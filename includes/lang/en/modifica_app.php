@@ -37,6 +37,7 @@ case "modifica":  				$messaggio = "modify"; break;
 case "commento":  				$messaggio = "comment"; break;
 case "Persona":  				$messaggio = "Person"; break;
 case "più bassa viene assegnata prima":  	$messaggio = "lower assigned first"; break;
+case "Rimane solo":  				$messaggio = "It remains only"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

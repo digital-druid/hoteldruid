@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Crea Database":				$messaggio = "Create Database"; break;
 case "Inserimento dei dati permanenti":  	$messaggio = "Insert the permanent data."; break;
 case "Inserisci questi dati per poi creare il database":	$messaggio = "Insert this data to create the database"; break;
 case "Nome del database da utilizzare":		$messaggio = "Name of the database to be used"; break;

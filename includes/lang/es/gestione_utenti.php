@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Gestione Utenti":  			$messaggio = "Gestión Usuarios"; break;
 case "Il <b>nome</b> dell'utente":  		$messaggio = "El <b>nombre</b> del usuario"; break;
 case "verrà cambiato da":  			$messaggio = "se cambiará de"; break;
 case "a":  					$messaggio = "a"; break;
@@ -24,6 +25,7 @@ case "Le nuove password non coincidono":  	$messaggio = "Las nuevas contraseñas
 case "Inserisci una nuova password per l'utente":	$messaggio = "Inserta una nueva contraseña para el usuario"; break;
 case "Nuova password":  			$messaggio = "Nueva contraseña"; break;
 case "Gestione degli utenti di hoteldruid":	$messaggio = "Gestión de usuarios de hoteldruid"; break;
+case "Gestione degli utenti":			$messaggio = "Gestión de usuarios"; break;
 case "N°":  					$messaggio = "N°"; break;
 case "nome":  					$messaggio = "nombre"; break;
 case "login":  					$messaggio = "login"; break;
@@ -62,6 +64,10 @@ case "privilegi e gruppi":  			$messaggio = "privilegios y grupos"; break;
 case "personalizzazioni e gruppi":  		$messaggio = "personalizaciones y grupos"; break;
 case "solo i gruppi":  				$messaggio = "solo grupos"; break;
 case "Gruppi importati":  			$messaggio = "Grupos importados"; break;
+case "Password aggiornata":  			$messaggio = "Contraseña actualizada"; break;
+case "Password troppo debole":			$messaggio = "Contraseña demasiado débil"; break;
+case "almeno":  				$messaggio = "al menos"; break;
+case "caratteri":  				$messaggio = "caracteres"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

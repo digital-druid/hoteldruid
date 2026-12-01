@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2018 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2025 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -25,20 +25,33 @@
 $pag = "inizio.php";
 $titolo = "HotelDruid";
 
+$var_pag = array();
+$var_pag[0] = 'nuovo_mess';
+$var_pag[1] = 'mos_tut_dat';
+$var_pag[2] = 'mese';
+$var_pag[3] = 'tipo_tabella';
+$var_pag[4] = 'torna_indietro';
+$var_pag[5] = 'logout';
+$var_pag[6] = 'vai_anno';
+$var_pag[7] = 'origine_vecchia';
+$var_pag[8] = 'indietro';
+$var_pag[9] = 'canc_mess_periodi';
+$n_var_pag = 10;
+
 include("./costanti.php");
 include("./includes/funzioni.php");
 
 
 unset($numconnessione);
 $id_utente = controlla_login($numconnessione,$PHPR_TAB_PRE,$id_sessione,$nome_utente_phpr,$password_phpr,$anno);
-if ($id_utente and $numconnessione and $logout == "SI") {
+if ($id_utente and $numconnessione and isset($logout)) {
 $tabelle_lock = array($PHPR_TAB_PRE."sessioni");
 $tabelle_lock = lock_tabelle($tabelle_lock);
 esegui_query("delete from $PHPR_TAB_PRE"."sessioni where idsessioni = '$id_sessione'");
 unlock_tabelle($tabelle_lock);
 unset($id_sessione);
 $id_utente = controlla_login($numconnessione,$PHPR_TAB_PRE,$id_sessione,$nome_utente_phpr,$password_phpr,$anno);
-} # fine if ($id_utente and $numconnessione and $logout == "SI")
+} # fine if ($id_utente and $numconnessione and isset($logout))
 if ($id_utente) {
 
 
@@ -68,7 +81,7 @@ break;
 if (@is_file("./COPYING")) $file_copying = "file <a href=\"COPYING\">COPYING</a>";
 else $file_copying = "<a href=\"http://www.gnu.org/licenses/agpl-3.0.html\">AGPLv3</a> License";
 echo "<div style=\"text-align: center;\"><h3>".mex("Benvenuto a HOTELDRUID",$pag).".</h3><br><br>
-HOTELDRUID version ".C_PHPR_VERSIONE_TXT.", Copyright (C) 2001-2018 Marco M. F. De Santis<br>
+HOTELDRUID version ".C_PHPR_VERSIONE_TXT.", Copyright (C) 2001-2025 Marco M. F. De Santis<br>
 HotelDruid comes with ABSOLUTELY NO WARRANTY; <br>for details see the $file_copying.<br>
 This is free software, and you are welcome to redistribute it<br>
  under certain conditions; see the $file_copying for details.<br>
@@ -76,22 +89,46 @@ This is free software, and you are welcome to redistribute it<br>
 <form accept-charset=\"utf-8\" method=\"post\" action=\"creadb.php\"><div>
 <br><br>
 ".mex("Scegli la lingua",$pag).": <select name=\"lingua\">";
-if ($lingua_mex == "ita") $sel = " selected";
-else $sel = "";
-echo "<option value=\"ita\"$sel>italiano</option>";
+if ($lingua_mex == "ita") {
+$sel = " selected";
+include("./includes/locale.php");
+} # fine if ($lingua_mex == "ita")
+else {
+$sel = "";
+include("./includes/lang/$lingua_mex/locale.php");
+} # fine else if ($lingua_mex == "ita")
+if (!empty($locale['language_capitalization'])) $nome_lingua = "Italiano";
+else $nome_lingua = "italiano";
+echo "<option value=\"ita\"$sel>$nome_lingua</option>";
 $lang_dir = opendir("./includes/lang/");
 while ($ini_lingua = readdir($lang_dir)) {
-if ($ini_lingua != "." && $ini_lingua != "..") {
+if (preg_replace("/[a-z]*/i","",$ini_lingua) == "" and strlen($ini_lingua) < 4 and is_dir("./includes/lang/$ini_lingua")) {
 $nome_lingua = file("./includes/lang/$ini_lingua/l_n");
 $nome_lingua = togli_acapo($nome_lingua[0]);
+if (!empty($locale['language_capitalization'])) {
+if (function_exists('mb_convert_case')) $nome_lingua = mb_convert_case($nome_lingua,MB_CASE_TITLE,'UTF-8');
+else $nome_lingua = ucwords($nome_lingua);
+} # fine if (!empty($locale['language_capitalization']))
 if ($ini_lingua == $lingua_mex) $sel = " selected";
 else $sel = "";
 echo "<option value=\"$ini_lingua\"$sel>$nome_lingua</option>";
-} # fine if ($file != "." && $file != "..")
+if (@is_dir("./includes/lang/$ini_lingua/locales")) {
+$locale_dir = opendir("./includes/lang/$ini_lingua/locales");
+while ($ini_locale = readdir($locale_dir)) {
+if (preg_replace("/[a-z]*/i","",$ini_locale) == "" and strlen($ini_locale) < 4 and is_file("./includes/lang/$ini_lingua/locales/$ini_locale/l_n")) {
+$nome_locale = file("./includes/lang/$ini_lingua/locales/$ini_locale/l_n");
+$nome_locale = togli_acapo($nome_locale[0]);
+if (function_exists('mb_convert_case')) $nome_locale = mb_convert_case($nome_locale,MB_CASE_TITLE,'UTF-8');
+else $nome_locale = ucwords($nome_locale);
+echo "<option value=\"$ini_lingua-$ini_locale\">$nome_lingua - $nome_locale</option>";
+} # fine if ($ini_locale != "." && $ini_locale != ".." and...
+} # fine while ($ini_locale = readdir($locale_dir))
+} # fine if (@is_dir("./includes/lang/$ini_lingua/locales"))
+} # fine if (preg_replace("/[a-z]*/i","",$ini_lingua) == "" and strlen($ini_lingua) < 4 and...
 } # fine while ($file = readdir($lang_dig))
 closedir($lang_dir);
 echo "</select><br>
-<input class=\"sbutton\" type=\"submit\" name=\"crealo\" value=\"".mex("crea il database",$pag)."\"><br>
+<input class=\"sbutton\" type=\"submit\" value=\"".mex("crea il database",$pag)."\"><br>
 </div></form>";
 if ($tema[$id_utente] != "base") include("./themes/".$tema[$id_utente]."/php/foot.php");
 else include("./includes/foot.php");
@@ -104,22 +141,31 @@ $fileaperto = @fopen(C_DATI_PATH."/ultimo_accesso","w+");
 @fwrite($fileaperto,date("d-m-Y H:i:s"));
 @fclose($fileaperto);
 } # fine if (defined('C_CREA_ULTIMO_ACCESSO') and C_CREA_ULTIMO_ACCESSO == "SI")
+if (is_file(C_DATI_PATH."/selectperiodi$anno.1.php")) $anno_esistente = "SI";
+else {
+$anno_esistente = "NO";
+$anno_attuale = date("Y",(time() + (C_DIFF_ORE * 3600) - (C_GIORNI_NUOVO_ANNO * 86400)));
+} # fine else if (is_file(C_DATI_PATH."/selectperiodi$anno.1.php"))
 
 if ($id_utente != 1) {
 $tableprivilegi = $PHPR_TAB_PRE."privilegi";
 $tablerelgruppi = $PHPR_TAB_PRE."relgruppi";
-$privilegi_annuali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '$anno'");
+$prendi_gruppi = "";
+if ($anno_esistente == "NO" and $anno == $anno_attuale and is_file(C_DATI_PATH."/selectperiodi".((int) $anno - 1).".1.php")) $privilegi_annuali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '".((int) $anno - 1)."'");
+else $privilegi_annuali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '$anno'");
 if (numlin_query($privilegi_annuali_utente) == 0) $anno_utente_attivato = "NO";
 else {
 $anno_utente_attivato = "SI";
 $privilegi_globali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '1'");
 $priv_mod_pers = risul_query($privilegi_globali_utente,0,'priv_mod_pers');
 if (substr($priv_mod_pers,0,1) != "s") $modifica_pers = "NO";
+else $modifica_pers = "SI";
 $priv_crea_backup = substr($priv_mod_pers,1,1);
 $priv_crea_interconnessioni = substr($priv_mod_pers,3,1);
 $priv_gest_pass_cc = substr($priv_mod_pers,5,1);
 $priv_ins_clienti = risul_query($privilegi_globali_utente,0,'priv_ins_clienti');
 if (substr($priv_ins_clienti,0,1) != "s") $inserimento_nuovi_clienti = "NO";
+else $inserimento_nuovi_clienti = "SI";
 if (substr($priv_ins_clienti,1,1) != "s" and substr($priv_ins_clienti,1,1) != "p" and substr($priv_ins_clienti,1,1) != "g") $modifica_clienti = "NO";
 $vedi_clienti = "NO";
 if (substr($priv_ins_clienti,2,1) == "s") $vedi_clienti = "SI";
@@ -157,6 +203,8 @@ $priv_vedi_tab_doc = substr($priv_vedi_tab,7,1);
 $priv_ins_tariffe = risul_query($privilegi_annuali_utente,0,'priv_ins_tariffe');
 $priv_mod_tariffe = substr($priv_ins_tariffe,0,1);
 $priv_ins_costi_agg = substr($priv_ins_tariffe,1,1);
+$priv_mod_reg1 = substr($priv_ins_tariffe,4,1);
+$priv_mod_reg2 = substr($priv_ins_tariffe,5,1);
 } # fine else if (numlin_query($privilegi_annuali_utente) == 0)
 unset($utenti_gruppi);
 $utenti_gruppi[$id_utente] = 1;
@@ -202,6 +250,8 @@ $priv_vedi_tab_appartamenti = "s";
 $priv_vedi_tab_doc = "s";
 $priv_vedi_tab_stat = "s";
 $priv_mod_tariffe = "s";
+$priv_mod_reg1 = "s";
+$priv_mod_reg2 = "s";
 $priv_ins_costi_agg = "s";
 } # fine else if ($id_utente != 1)
 
@@ -232,6 +282,8 @@ $priv_ins_nuove_prenota = "n";
 $priv_ins_spese = "n";
 $priv_ins_entrate = "n";
 $priv_mod_tariffe = "n";
+$priv_mod_reg1 = "n";
+$priv_mod_reg2 = "n";
 $priv_ins_costi_agg = "n";
 $priv_mod_costi_agg = "n";
 $priv_mod_checkin = "n";
@@ -239,19 +291,18 @@ $priv_mod_checkin = "n";
 else $form_aggiorna_sub = "";
 
 
-$anno_esistente = "SI";
-if (!@is_file(C_DATI_PATH."/selectperiodi$anno.1.php") or $anno_utente_attivato != "SI") {
-$anno_esistente = "NO";
-$anno_attuale = date("Y",(time() + (C_DIFF_ORE * 3600) - (C_GIORNI_NUOVO_ANNO * 86400)));
-if ($anno == $anno_attuale) {
+if ($anno_esistente == "NO" and $anno == $anno_attuale) {
 if (!$numconnessione) {
 include(C_DATI_PATH."/dati_connessione.php");
 include("./includes/funzioni_$PHPR_DB_TYPE.php");
 $numconnessione = connetti_db($PHPR_DB_NAME,$PHPR_DB_HOST,$PHPR_DB_PORT,$PHPR_DB_USER,$PHPR_DB_PASS,$PHPR_LOAD_EXT);
 } # fine if (!$numconnessione)
 $tablepersonalizza = $PHPR_TAB_PRE."personalizza";
+if (defined('C_CREA_ANNO_MANUALMENTE') and C_CREA_ANNO_MANUALMENTE == "SI") {
 $auto_crea_anno = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'auto_crea_anno' and idutente = '1'");
 $auto_crea_anno = risul_query($auto_crea_anno,0,'valpersonalizza');
+} # fine if (defined('C_CREA_ANNO_MANUALMENTE') and C_CREA_ANNO_MANUALMENTE == "SI")
+else $auto_crea_anno = "SI";
 if ($auto_crea_anno == "SI") {
 $tableanni = $PHPR_TAB_PRE."anni";
 $ultimi_anni = esegui_query("select * from $tableanni order by idanni desc");
@@ -261,7 +312,7 @@ else {
 $ultimo_anno = "-2";
 include_once("./includes/costanti.php");
 } # fine else if ($num_ultimi_anni)
-if ($anno == ($ultimo_anno + 1) or (!$num_ultimi_anni and C_UTILIZZA_SEMPRE_DEFAULTS == "AUTO")) {
+if ($anno == ($ultimo_anno + 1) or (!$num_ultimi_anni and defined('C_UTILIZZA_SEMPRE_DEFAULTS') and C_UTILIZZA_SEMPRE_DEFAULTS == "AUTO")) {
 if ($num_ultimi_anni) {
 $tipo_periodi_prec = risul_query($ultimi_anni,0,'tipo_periodi');
 $importa_anno_prec = "SI";
@@ -280,6 +331,7 @@ $giorno_ini_fine = risul_query($giorno_ini_fine,0,'datainizio');
 $giorno_ini_fine = explode("-",$giorno_ini_fine);
 $giorno_ini_fine = date("w",mktime(0,0,0,$giorno_ini_fine[1],$giorno_ini_fine[2],$giorno_ini_fine[0]));
 } # fine if ($tipo_periodi_prec == "s")
+else $giorno_ini_fine = "";
 include("./includes/funzioni_costi_agg.php");
 include("./includes/funzioni_anno.php");
 # metto l'utente come 1 per evitare rallentamenti per la scrittura dei log
@@ -288,14 +340,15 @@ $id_utente = 1;
 crea_nuovo_anno($anno,$PHPR_TAB_PRE,$DATETIME,$tipo_periodi_prec,$giorno_ini_fine,"1",$mese_fine,$importa_anno_prec,"SI",$pag);
 $id_utente = $id_utente_orig;
 $anno_esistente = "SI";
-} # fine if ($anno == ($ultimo_anno + 1) or (!$num_ultimi_anni and C_UTILIZZA_SEMPRE_DEFAULTS == "AUTO"))
+} # fine if ($anno == ($ultimo_anno + 1) or (!$num_ultimi_anni and defined('C_UTILIZZA_SEMPRE_DEFAULTS') and C_UTILIZZA_SEMPRE_DEFAULTS == "AUTO"))
 } # fine if ($auto_crea_anno == "SI")
-} # fine if ($anno == $anno_attuale)
-} # fine if (!@is_file(C_DATI_PATH."/selectperiodi$anno.1.php") or $anno_utente_attivato != "SI")
+} # fine if ($anno_esistente == "NO" and $anno == $anno_attuale)
 
 
 if ($anno_esistente == "SI") {
 //esiste l'anno richiesto
+if ($anno_utente_attivato == "SI") {
+
 
 if ($numconnessione and $anno and $id_sessione and substr($id_sessione,0,4) != $anno) {
 $n_id_sessione = $anno.substr($id_sessione,4);
@@ -323,8 +376,10 @@ echo "<div class=\"logout\">".mex("Utente",$pag).": $nome_utente_login".".
 } # fine if ($nome_utente_login)
 
 $anno_succ = $anno + 1;
-echo "<br><div style=\"text-align: center;\"><h3 id=\"h_mm\"><span>".mex("Menù principale dell'anno",$pag)." $anno";
-if ($commento_subordinazione) echo " ($commento_subordinazione)";
+if ($anno_corrente == $anno_succ and (!defined('C_CREA_ANNO_MANUALMENTE') or C_CREA_ANNO_MANUALMENTE != "SI") and !@is_file(C_DATI_PATH."/selectperiodi$anno_corrente.1.php")) $anno_menu = $anno_corrente;
+else $anno_menu = $anno;
+echo "<br><div style=\"text-align: center;\"><h3 id=\"h_mm\"><span>".mex("Menù principale dell'anno",$pag)." $anno_menu";
+if (isset($commento_subordinazione)) echo " ($commento_subordinazione)";
 echo "</span></h3><div id=\"mm_sub0\"></div>";
 if ($priv_ins_nuove_prenota == "s") {
 echo "<table class=\"ires\" cellspacing=0 cellpadding=0>
@@ -373,6 +428,7 @@ echo " <select name=\"mese\">
 echo "<div id=\"mm_sub2\"></div>";
 
 if ($priv_vedi_beni_inv == "n" and $priv_vedi_inv_mag == "n" and $priv_vedi_inv_app == "n") $priv_vedi_tab_inventario = "n";
+else $priv_vedi_tab_inventario = "s";
 if ($priv_vedi_tab_prenotazioni != "n" or $vedi_clienti != "NO" or $priv_vedi_tab_costi != "n" or $priv_vedi_tab_periodi != "n" or $priv_vedi_tab_regole != "n" or $priv_vedi_tab_appartamenti != "n" or $priv_vedi_tab_stat != "n" or $priv_vedi_tab_doc != "n" or $priv_vedi_tab_inventario != "n") {
 echo "<form id=\"vtab\" accept-charset=\"utf-8\" method=\"post\" action=\"visualizza_tabelle.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
@@ -420,8 +476,8 @@ echo "<td style=\"width: 13px;\"></td><td>
 </div></form></td><td style=\"width: 13px;\"></td>";
 } # fine if ($priv_mod_prenotazioni != "n" and $priv_mod_costi_agg == "s")
 if ($priv_vedi_messaggi == "s") {
-if ($numconnessione) {
 $nuovo_mess = 0;
+if ($numconnessione) {
 $tablemessaggi = $PHPR_TAB_PRE."messaggi";
 $adesso = date("Y-m-d H:i:s",(time() + (C_DIFF_ORE * 3600)));
 $messaggi = esegui_query("select idmessaggi from $tablemessaggi where datavisione < '$adesso' and idutenti_visto $LIKE '%,$id_utente,%'");
@@ -447,6 +503,15 @@ $gt<button class=\"mess\" type=\"submit\"><div>".mex("Messaggi",$pag)."</div></b
 echo "</tr></table>";
 
 if ($priv_ins_nuove_prenota == "s" or $priv_vedi_tab_mesi != "n" or $priv_vedi_tab_prenotazioni != "n") {
+if ($numconnessione) {
+include_once("./includes/funzioni_tariffe.php");
+$tablepersonalizza = $PHPR_TAB_PRE."personalizza";
+$dati_cat_pers = dati_cat_pers($id_utente,$tablepersonalizza,$lingua_mex,'s',0);
+} # fine if ($numconnessione)
+else {
+$dati_cat_pers = array();
+$dati_cat_pers['num'] = 0;
+} # fine else if ($numconnessione)
 echo "<table class=\"rbox\" style=\"margin-left: auto; margin-right: auto;\" cellspacing=0 cellpadding=0><tr><td>
 <div id=\"mm_sub4\">
 <form accept-charset=\"utf-8\" method=\"post\" action=\"disponibilita.php\"><div>
@@ -465,11 +530,18 @@ $fine_select = risul_query($date_select,0,'datafine');
 mostra_menu_date(C_DATI_PATH."/selperiodimenu$anno.$id_utente.php","inizioperiodo",$inizio_select,"","",$id_utente,$tema);
 echo " ".mex("al",$pag)." ";
 mostra_menu_date(C_DATI_PATH."/selperiodimenu$anno.$id_utente.php","fineperiodo",$fine_select,"","",$id_utente,$tema);
-echo " (".mex("per",$pag)."
- <input type=\"text\" name=\"numpersone\" size=\"2\" maxlength=\"2\">
- ".mex("persone",$pag).")
-<button class=\"chav\" type=\"submit\"><div>".ucfirst(mex("controlla",$pag))."</div></button>
-</div></form></div></td></tr></table>";
+if (!$dati_cat_pers['num']) echo " <span class=\"wsnw\">(".mex("per",$pag)." <input type=\"text\" name=\"numpersone\" size=\"2\" maxlength=\"2\"> ".mex("persone",$pag).")</span>";
+echo " <button class=\"chav\" type=\"submit\"><div>".ucfirst(mex("controlla",$pag))."</div></button>";
+if ($dati_cat_pers['num']) {
+echo "<div style=\"height: 2px;\"></div>(";
+for ($num1 = 0 ; $num1 < $dati_cat_pers['num'] ; $num1++) {
+echo "<span class=\"wsnw\">".$dati_cat_pers[$num1]['n_plur'].": <input type=\"text\" name=\"cat$num1"."_numpers\" size=\"2\" maxlength=\"2\"></span>";
+if ($num1 != ($dati_cat_pers['num'] - 1)) echo "; ";
+} # for $num1
+echo ")
+<input type=\"hidden\" name=\"num_cat_pers_passa\" value=\"".$dati_cat_pers['num']."\">";
+} # fine if ($dati_cat_pers['num'])
+echo "</div></form></div></td></tr></table>";
 } # fine if ($priv_ins_nuove_prenota == "s" or $priv_vedi_tab_mesi != "n" or $priv_vedi_tab_prenotazioni != "n")
 
 echo "<hr id=\"mm_sub5\" style=\"width: 95%;\">";
@@ -484,16 +556,16 @@ $tableclienti = $PHPR_TAB_PRE."clienti";
 $tableanni = $PHPR_TAB_PRE."anni";
 
 if ($id_utente == 1) {
-if ($canc_mess_periodi) {
+if (isset($canc_mess_periodi)) {
 $tabelle_lock = array($tablepersonalizza);
 $altre_tab_lock = array($tableanni,$tableperiodi);
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
-} # fine if ($canc_mess_periodi)
+} # fine if (isset($canc_mess_periodi))
 else {
 $tabelle_lock = "";
 $altre_tab_lock = array($tableanni,$tableperiodi,$tablepersonalizza);
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
-} # fine else if ($canc_mess_periodi)
+} # fine else if (isset($canc_mess_periodi))
 $mesi_avviso = 4;
 $limite_avviso_date = date("Y-m-d",mktime(0,0,0,((int) date("m") + $mesi_avviso),date("d"),date("Y")));
 $limite_avviso_date = esegui_query("select * from $tableperiodi where datafine > '$limite_avviso_date' limit 1 ");
@@ -502,7 +574,7 @@ $anni_succ = esegui_query("select * from $tableanni where idanni > '$anno' ");
 if (!numlin_query($anni_succ)) {
 $visto = esegui_query("select * from $tablepersonalizza where idpersonalizza = 'visto_messaggio_periodi' and idutente = '$id_utente' ");
 if (!numlin_query($visto)) {
-if ($canc_mess_periodi) esegui_query("insert into $tablepersonalizza (idpersonalizza,valpersonalizza,idutente) values ('visto_messaggio_periodi','1','$id_utente')");
+if (isset($canc_mess_periodi)) esegui_query("insert into $tablepersonalizza (idpersonalizza,valpersonalizza,idutente) values ('visto_messaggio_periodi','1','$id_utente')");
 else {
 echo "<b class=\"colwarn\">".mex("Avviso",$pag)."</b>: ".mex("nel database sono ancora disponibili periodi solo per meno di",$pag)." $mesi_avviso ".mex("mesi",$pag).".
 <table style=\"margin-left: auto; margin-right: auto; margin-top: 6px;\"><tr><td>
@@ -521,7 +593,7 @@ echo "<b class=\"colwarn\">".mex("Avviso",$pag)."</b>: ".mex("nel database sono 
 <button class=\"amon\" type=\"submit\"><div>".mex("Aggiungi periodi","visualizza_tabelle.php")."</div></button>
 </div></form></td></tr></table>
 <div class=\"mm_sub7\"></div><hr style=\"width: 95%;\">";
-} # fine else if ($canc_mess_periodi) 
+} # fine else if (isset($canc_mess_periodi))
 } # fine if (!numlin_query($visto))
 } # fine if (!numlin_query($anni_succ))
 } # fine if (!numlin_query($limite_avviso_date))
@@ -601,7 +673,10 @@ if ($mostra_cliente == "NO") $cognome = mex("Cliente",$pag)." $id_clienti";
 else $cognome = risul_query($cognome,0,'cognome');
 
 $id_data_inizio = risul_query($prenotazioni,$num1,'iddatainizio');
-if ($id_data_inizio == 0) { $data_inizio = "<".$data_inizio_assoluta; }
+if ($id_data_inizio == 0) {
+$data_inizio = "<".$data_inizio_assoluta;
+$data_inizio_f = "<".formatta_data($data_inizio_assoluta,$stile_data);
+} # fine if ($id_data_inizio == 0)
 else {
 $data_inizio = esegui_query("select * from $tableperiodi where idperiodi = $id_data_inizio");
 $data_inizio = risul_query($data_inizio,0,'datainizio');
@@ -618,8 +693,8 @@ $num_persone = risul_query($prenotazioni,$num1,'num_persone');
 if (!$num_persone or $num_persone == 0) { $num_persone = "?"; }
 $n_letti_agg = 0;
 $dati_cap = dati_costi_agg_prenota($tablecostiprenota,$numero);
-unset($num_letti_agg);
-for ($numca = 0 ; $numca < $dati_cap['num'] ; $numca++) aggiorna_letti_agg_in_periodi($dati_cap,$numca,$num_letti_agg,$d_id_data_inizio,$d_id_data_fine,$dati_cap[$numca]['settimane'],$dati_cap[$numca]['moltiplica_costo'],"","");
+$num_letti_agg = array('max' => 0);
+for ($numca = 0 ; $numca < $dati_cap['num'] ; $numca++) aggiorna_letti_agg_in_periodi($dati_cap,$numca,$num_letti_agg,$id_data_inizio,$id_data_fine,$dati_cap[$numca]['settimane'],$dati_cap[$numca]['moltiplica_costo'],"","");
 $n_letti_agg = $num_letti_agg['max'];
 
 $caparra = risul_query($prenotazioni,$num1,'caparra');
@@ -633,7 +708,7 @@ $costo_tot_p = punti_in_num($costo_tot,$stile_soldi);
 $da_pagare = $costo_tot - $pagato;
 $da_pagare_p = punti_in_num($da_pagare,$stile_soldi);
 $confermato = risul_query($prenotazioni,$num1,'conferma');
-$confermato = substr($confermato,0,1);
+$confermato = substr((string) $confermato,0,1);
 $colore = "";
 if ($pagato < $costo_tot) {
 $colore = $colore_giallo; #giallo
@@ -646,12 +721,12 @@ if ($priv_mod_prenotazioni == "n") $link_modifica = "NO";
 if ($priv_mod_prenotazioni == "p" and $utente_inserimento_prenota != $id_utente) $link_modifica = "NO";
 if ($priv_mod_prenotazioni == "g" and !$utenti_gruppi[$utente_inserimento_prenota]) $link_modifica = "NO";
 if ($priv_mod_prenota_iniziate != "s" and $id_periodo_corrente >= $id_data_inizio) $link_modifica = "NO";
-if ($priv_mod_prenota_ore != "000") {
+if ($priv_mod_prenota_ore != "000" and controlla_num_pos($priv_mod_prenota_ore) == "SI") {
 $adesso = date("YmdHis",(time() + (C_DIFF_ORE * 3600)));
 $data_ins = risul_query($prenotazioni,$num1,'datainserimento');
-$limite = date("YmdHis",mktime((substr($data_ins,11,2) + $priv_mod_prenota_ore),substr($data_ins,14,2),substr($data_ins,17,2),substr($data_ins,5,2),substr($data_ins,8,2),substr($data_ins,0,4)));
+$limite = date("YmdHis",mktime((substr($data_ins,11,2) + (int) $priv_mod_prenota_ore),substr($data_ins,14,2),substr($data_ins,17,2),substr($data_ins,5,2),substr($data_ins,8,2),substr($data_ins,0,4)));
 if ($adesso > $limite) $link_modifica = "NO";
-} # fine if ($priv_mod_prenota_ore != "000")
+} # fine if ($priv_mod_prenota_ore != "000" and controlla_num_pos($priv_mod_prenota_ore) == "SI")
 $checkin = risul_query($prenotazioni,$num1,'checkin');
 $checkout = risul_query($prenotazioni,$num1,'checkout');
 if ($checkout and !$checkin) {
@@ -663,11 +738,11 @@ $checkout = "";
 else $stima_checkin = "";
 $promemoria = "&nbsp;";
 $commento = risul_query($prenotazioni,$num1,'commento');
-if (strstr($commento,">")) {
+if (strstr((string) $commento,">")) {
 $commento = explode(">",$commento);
-if (!$checkin and strcmp($commento[1],"")) $promemoria = "<small><small>".$commento[1]."</small></small>";
-if ($checkin and !$checkout and strcmp($commento[2],"")) $promemoria = "<small><small>".$commento[2]."</small></small>";
-} # fine if (strstr($commento,">"))
+if (!$checkin and strcmp((string) $commento[1],"")) $promemoria = "<small><small>".$commento[1]."</small></small>";
+if ($checkin and !$checkout and strcmp((string) $commento[2],"")) $promemoria = "<small><small>".$commento[2]."</small></small>";
+} # fine if (strstr((string) $commento,">"))
 $data_inserimento = risul_query($prenotazioni,$num1,'datainserimento');
 $host_inserimento = risul_query($prenotazioni,$num1,'hostinserimento');
 
@@ -682,7 +757,7 @@ else echo "&nbsp;/&nbsp;<span class=\"smlscr\"> </span>";
 echo "$data_fine_f</td>
 <td$class_opt>$costo_tot_p</td>
 <td";
-if ($colore) echo " style=\"background-color: $colore;\"";
+if ($colore) echo " style=\"background-color: $colore; background-image: none;\"";
 echo ">$da_pagare_p</td>";
 if (strlen($appartamento) > 6) echo "<td><small>$appartamento</small></td>";
 else echo "<td>$appartamento</td>";
@@ -741,13 +816,13 @@ echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"creaprezzi.php\"><
 <button class=\"ipri\" type=\"submit\"><div>".mex("Inserisci o modifica i prezzi",$pag)."</div></button>
 </div></form><div class=\"mm_sub7\"></div>";
 } # fine if ($priv_mod_tariffe != "n" or $priv_ins_costi_agg != "n")
-if ($id_utente == 1 and $installazione_subordinata != "SI") {
+if ($priv_mod_reg1 != "n" or $priv_mod_reg2 != "n") {
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"crearegole.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <button class=\"irul\" type=\"submit\"><div>".mex("Inserisci o modifica le regole di assegnazione",$pag)."</div></button><br>
 </div></form><div class=\"mm_sub7\"></div>";
-} # fine if ($id_utente == 1 and $installazione_subordinata != "SI")
+} # fine if ($priv_mod_reg1 != "n" or $priv_mod_reg2 != "n")
 if ($modifica_pers != "NO" or $priv_crea_backup == "s" or $priv_crea_interconnessioni == "s" or $priv_gest_pass_cc == "s") {
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"personalizza.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
@@ -755,12 +830,18 @@ echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"personalizza.php\"
 <button class=\"conf\" type=\"submit\"><div>".mex("Configura e personalizza",$pag)."</div></button><br>
 </div></form><div class=\"mm_sub7\"></div>";
 } # fine if ($modifica_pers != "NO" or $priv_crea_backup == "s" or $priv_crea_interconnessioni == "s" or $priv_gest_pass_cc == "s")
+if (isset($vai_anno) and controlla_anno($vai_anno) != "NO") echo "<a name=\"vai_anno\"></a><div class=\"infobox\" style=\"margin: 4px auto; width: 22%; min-width: 220px;\">";
+else $vai_anno = "";
+if ($anno_corrente > $anno_menu and !$vai_anno and @is_file(C_DATI_PATH."/selectperiodi$anno_corrente.1.php")) $val_anno = $anno_corrente;
+else $val_anno = $vai_anno;
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"inizio.php\"><div>
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 ".ucfirst(mex("richiedi l'anno",$pag))."
-<input type=\"text\" name=\"anno\" size=\"4\" maxlength=\"4\">
+<input type=\"text\" name=\"anno\" size=\"4\" maxlength=\"4\" value=\"$val_anno\">
 <button class=\"gooo\" type=\"submit\"><div>".mex("vai",$pag)."</div></button>
-</div></form><br></div>
+</div></form>";
+if ($vai_anno) echo "<div style=\"height: 4px;\"></div><span class=\"colinfo\">".mex("Nota",$pag)."</span>: ".mex("ricordarsi di tornare al",$pag)." $anno ".mex("una volta conclusa la consultazione del",$pag)." $vai_anno.</div>";
+echo "<br></div>
 
 </div>";
 
@@ -781,6 +862,7 @@ else include("./includes/foot.php");
 
 
 
+} # fine if ($anno_utente_attivato == "SI")
 } # fine if ($anno_esistente == "SI")
 
 
@@ -792,29 +874,39 @@ $show_bar = "NO";
 if ($tema[$id_utente] != "base") include("./themes/".$tema[$id_utente]."/php/head.php");
 else include("./includes/head.php");
 echo "$form_aggiorna_sub";
+$anno_attuale = date("Y",(time() + (C_DIFF_ORE * 3600) - (C_GIORNI_NUOVO_ANNO * 86400)));
+if (@is_file(C_DATI_PATH."/selectperiodi$anno_attuale.1.php")) $anno_attuale_esist = 1;
+else $anno_attuale_esist = 0;
+if ($anno_corrente == ($anno_attuale + 1) and @is_file(C_DATI_PATH."/selectperiodi$anno_corrente.1.php")) {
+$anno_attuale = $anno_corrente;
+$anno_attuale_esist = 1;
+} # fine if ($anno_corrente == ($anno_attuale + 1) and @is_file(C_DATI_PATH."/selectperiodi$anno_corrente.1.php"))
 
-if (controlla_anno($anno) == "NO" or $id_utente != 1 or $installazione_subordinata == "SI" or (defined('C_CREA_ANNO_NON_ATTUALE') and C_CREA_ANNO_NON_ATTUALE == "NO" and $anno != $anno_corrente)) {
+if (controlla_anno($anno) == "NO" or $id_utente != 1 or (isset($installazione_subordinata) and $installazione_subordinata == "SI") or (defined('C_CREA_ANNO_NON_ATTUALE') and C_CREA_ANNO_NON_ATTUALE == "NO" and $anno != $anno_corrente)) {
 if (controlla_anno($anno) == "SI" and $id_utente != 1) echo mex("Questo utente non ha i privilegi per creare nuovi anni",$pag).".<br>";
 else echo mex("Il formato dell'anno richiesto è sbagliato",$pag).".<br>";
-} # fine if (controlla_anno($anno) == "NO" or $id_utente != 1 or $installazione_subordinata == "SI" or...
+if ($anno_attuale == $anno) $anno_attuale = "";
+} # fine if (controlla_anno($anno) == "NO" or $id_utente != 1 or (isset($installazione_subordinata) and...
 else {
 
 echo "<br> ".mex("Non esiste l'anno ",$pag).$anno.mex(" nel database",$pag).". <br>";
-$anno_attuale = date("Y",(time() + (C_DIFF_ORE * 3600) - (C_GIORNI_NUOVO_ANNO * 86400)));
-if ($anno > $anno_attuale and @is_file(C_DATI_PATH."/selectperiodi$anno_attuale.1.php")) {
-$data_crea_anno = formatta_data(date("Y-m-d",mktime(0,0,0,1,(C_GIORNI_NUOVO_ANNO + 1),($anno_attuale + 1))),$stile_data);
-echo "<br>".mex("<span class=\"colred\">Avviso</span>: è consigliabile attendere fino al",$pag)." $data_crea_anno ".mex("per creare il nuovo anno, nel frattempo si possono aggiungere periodi oltre il",$pag)." $anno_attuale ".mex("dalla",$pag)."
+if ($anno_attuale_esist and $anno > $anno_attuale) {
+$data_crea_anno = formatta_data(date("Y-m-d",mktime(0,0,0,1,(C_GIORNI_NUOVO_ANNO + 1),($anno_attuale + 1))));
+if (defined('C_CREA_ANNO_MANUALMENTE') and (C_CREA_ANNO_MANUALMENTE == "SI" or (C_CREA_ANNO_MANUALMENTE == "NUOVO" and $anno == $anno_corrente))) echo "<br>".mex("<span class=\"colred\">Avviso</span>: è consigliabile attendere fino al",$pag)." $data_crea_anno ".mex("per creare il nuovo anno, nel frattempo si possono aggiungere periodi oltre il",$pag);
+else echo "<br><span class=\"colinfo\">".mex("Nota",$pag)."</span>: ".mex("l'anno",$pag)." $anno_attuale ".mex("verrà archiviato automaticamente il",$pag)." $data_crea_anno, ".mex("nel frattempo si possono aggiungere periodi oltre il",$pag);
+echo " $anno_attuale ".mex("dalla",$pag)."
  <a href=\"./visualizza_tabelle.php?anno=$anno_attuale&amp;id_sessione=$id_sessione&amp;tipo_tabella=periodi#agg_per\">".mex("tabella con i periodi e le tariffe",$pag)."</a> ".mex("anche senza creare un nuovo anno",$pag).".<br>";
-} # fine if ($anno > $anno_attuale and @is_file(C_DATI_PATH."/selectperiodi$anno_attuale.1.php"))
+} # fine if ($anno_attuale_esist and $anno > $anno_attuale)
+if ((!$anno_attuale_esist and $anno == $anno_attuale) or $anno < $anno_attuale or (defined('C_CREA_ANNO_MANUALMENTE') and (C_CREA_ANNO_MANUALMENTE == "SI") or (C_CREA_ANNO_MANUALMENTE == "NUOVO" and $anno == $anno_corrente))) {
 echo "<br><form accept-charset=\"utf-8\" method=\"post\" action=\"creaanno.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"nuovo_mess\" value=\"$nuovo_mess\">
+<input type=\"hidden\" name=\"nuovo_mess\" value=\"".htmlspecialchars(fixstr($nuovo_mess))."\">
 <input class=\"sbutton\" type=\"submit\" name=\"creaanno\" value=\"".mex("Crea l'anno",$pag)." $anno \">
  ".mex("con periodi",$pag).":<br>";
 unset($tipo_periodi_obbligati);
-unset($checked_g);
-unset($checked_s);
+$checked_g = "";
+$checked_s = "";
 if (!$numconnessione) {
 include(C_DATI_PATH."/dati_connessione.php");
 include("./includes/funzioni_$PHPR_DB_TYPE.php");
@@ -823,10 +915,11 @@ $numconnessione = connetti_db($PHPR_DB_NAME,$PHPR_DB_HOST,$PHPR_DB_PORT,$PHPR_DB
 $tableanni = $PHPR_TAB_PRE."anni";
 $tipo_periodi_esistenti = esegui_query("select * from $tableanni order by idanni desc");
 if (numlin_query($tipo_periodi_esistenti) != 0) $tipo_periodi_prec = risul_query($tipo_periodi_esistenti,0,'tipo_periodi');
+else $tipo_periodi_prec = "";
 if ($tipo_periodi_prec == "s") $checked_s = " checked";
 else $checked_g = " checked";
 if (defined('C_CAMBIA_TIPO_PERIODI') and C_CAMBIA_TIPO_PERIODI == "NO") $tipo_periodi_obbligati = $tipo_periodi_prec;
-if (!$tipo_periodi_obbligati or $tipo_periodi_obbligati == "s") {
+if (empty($tipo_periodi_obbligati) or $tipo_periodi_obbligati == "s") {
 echo "<label><input type=\"radio\" name=\"tipo_periodi\" value=\"s\"$checked_s>
 ".mex("settimanali",$pag)."</label> (<em>".mex("obsoleti",$pag)."</em>): 
  <select name=\"giorno_ini_fine\">
@@ -838,11 +931,11 @@ echo "<label><input type=\"radio\" name=\"tipo_periodi\" value=\"s\"$checked_s>
 <option value=\"5\">".mex("Venerdì",$pag)."</option>
 <option value=\"6\" selected>".mex("Sabato",$pag)."</option>
 </select> ".mex("come giorno di inizio/fine locazione",$pag)."<br>";
-} # fine if (!$tipo_periodi_obbligati or $tipo_periodi_obbligati == "s")
-if (!$tipo_periodi_obbligati or $tipo_periodi_obbligati == "g") {
+} # fine if (empty($tipo_periodi_obbligati) or $tipo_periodi_obbligati == "s")
+if (empty($tipo_periodi_obbligati) or $tipo_periodi_obbligati == "g") {
 echo "<label><input type=\"radio\" name=\"tipo_periodi\" value=\"g\"$checked_g>
 ".mex("giornalieri",$pag)."</label><br>";
-} # fine if (!$tipo_periodi_obbligati or $tipo_periodi_obbligati == "g")
+} # fine if (empty($tipo_periodi_obbligati) or $tipo_periodi_obbligati == "g")
 $sel_12 = "";
 $sel_24 = "";
 if (date("n") > 8) $sel_24 = " selected";
@@ -875,30 +968,30 @@ echo "".mex("e prenotazioni da",$pag)."
 <option value=\"10\">".mex("Ottobre",$pag)."</option>
 <option value=\"11\">".mex("Novembre",$pag)."</option>
 <option value=\"12\"$sel_12>".mex("Dicembre",$pag)."</option>
-<option value=\"13\">".mex("Gen",$pag).". ".mex("anno successivo",$pag)."</option>
-<option value=\"14\">".mex("Feb",$pag).". ".mex("anno successivo",$pag)."</option>
-<option value=\"15\">".mex("Mar",$pag).". ".mex("anno successivo",$pag)."</option>
-<option value=\"16\">".mex("Apr",$pag).". ".mex("anno successivo",$pag)."</option>
-<option value=\"17\">".mex("Mag",$pag).". ".mex("anno successivo",$pag)."</option>
-<option value=\"18\">".mex("Giu",$pag).". ".mex("anno successivo",$pag)."</option>
-<option value=\"19\">".mex("Lug",$pag).". ".mex("anno successivo",$pag)."</option>
-<option value=\"20\">".mex("Ago",$pag).". ".mex("anno successivo",$pag)."</option>
-<option value=\"21\">".mex("Set",$pag).". ".mex("anno successivo",$pag)."</option>
-<option value=\"22\">".mex("Ott",$pag).". ".mex("anno successivo",$pag)."</option>
-<option value=\"23\">".mex("Nov",$pag).". ".mex("anno successivo",$pag)."</option>
-<option value=\"24\"$sel_24>".mex("Dic",$pag).". ".mex("anno successivo",$pag)."</option>";
-$n_mese[1] = mex("Gen",$pag);
-$n_mese[2] = mex("Feb",$pag);
-$n_mese[3] = mex("Mar",$pag);
-$n_mese[4] = mex("Apr",$pag);
-$n_mese[5] = mex("Mag",$pag);
-$n_mese[6] = mex("Giu",$pag);
-$n_mese[7] = mex("Lug",$pag);
-$n_mese[8] = mex("Ago",$pag);
-$n_mese[9] = mex("Set",$pag);
-$n_mese[10] = mex("Ott",$pag);
-$n_mese[11] = mex("Nov",$pag);
-$n_mese[12] = mex("Dic",$pag);
+<option value=\"13\">".mex("Gen",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>
+<option value=\"14\">".mex("Feb",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>
+<option value=\"15\">".mex("Mar",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>
+<option value=\"16\">".mex("Apr",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>
+<option value=\"17\">".mex("Mag",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>
+<option value=\"18\">".mex("Giu",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>
+<option value=\"19\">".mex("Lug",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>
+<option value=\"20\">".mex("Ago",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>
+<option value=\"21\">".mex("Set",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>
+<option value=\"22\">".mex("Ott",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>
+<option value=\"23\">".mex("Nov",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>
+<option value=\"24\"$sel_24>".mex("Dic",'giorni_mesi.php').". ".mex("anno successivo",$pag)."</option>";
+$n_mese[1] = mex("Gen",'giorni_mesi.php');
+$n_mese[2] = mex("Feb",'giorni_mesi.php');
+$n_mese[3] = mex("Mar",'giorni_mesi.php');
+$n_mese[4] = mex("Apr",'giorni_mesi.php');
+$n_mese[5] = mex("Mag",'giorni_mesi.php');
+$n_mese[6] = mex("Giu",'giorni_mesi.php');
+$n_mese[7] = mex("Lug",'giorni_mesi.php');
+$n_mese[8] = mex("Ago",'giorni_mesi.php');
+$n_mese[9] = mex("Set",'giorni_mesi.php');
+$n_mese[10] = mex("Ott",'giorni_mesi.php');
+$n_mese[11] = mex("Nov",'giorni_mesi.php');
+$n_mese[12] = mex("Dic",'giorni_mesi.php');
 for ($num1 = 2 ; $num1 <= 3 ; $num1++) {
 for ($num2 = 1 ; $num2 <= 12 ; $num2++) {
 echo "<option value=\"".(($num1*12) + $num2)."\">".$n_mese[$num2].". $num1 ".mex("anni successivi",$pag)."</option>";
@@ -911,14 +1004,16 @@ echo "<label><input type=\"checkbox\" name=\"importa_anno_prec\" value=\"SI\" ch
 ".mex("Importa dall'anno precedente prenotazioni, tariffe (compresi costi aggiuntivi), privilegi degli utenti e regole d'assegnazione.",$pag)."</label>";
 } # fine if (@is_file(C_DATI_PATH."/selectperiodi$anno_prec.1.php"))
 echo "</div></form>";
+} # fine ((!$anno_attuale_esist and $anno == $anno_attuale) or $anno < $anno_attuale or...
 
 } # fine else if (controlla_anno($anno) == "NO" or $id_utente != 1 or...
+if (!$anno_attuale_esist) $anno_attuale = "";
 echo "<br><hr style=\"width: 95%\"><br>
 <form accept-charset=\"utf-8\" method=\"post\" action=\"inizio.php\"><div>
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <br> ".mex("richiedi l'anno",$pag)."
-<input type=\"text\" name=\"anno\" size=\"4\" maxlength=\"4\">
-<input class=\"sbutton\" type=\"submit\" name=\"vai\" value=\"".mex("vai",$pag)."\"><br>
+<input type=\"text\" name=\"anno\" size=\"4\" maxlength=\"4\" value=\"$anno_attuale\">
+<input class=\"sbutton\" type=\"submit\" value=\"".mex("vai",$pag)."\"><br>
 </div></form>";
 if ($tema[$id_utente] != "base") include("./themes/".$tema[$id_utente]."/php/foot.php");
 else include("./includes/foot.php");

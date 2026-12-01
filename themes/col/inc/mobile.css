@@ -15,6 +15,10 @@ table.t1 a, table.me1 a, table.usrs a { display: inline-block; padding-top: 3px;
 
 hr.pos { width: 300px; }
 
+.dbutton { width: 22px; background-size: cover; }
+.calbutton { font-size: 14px; padding: 0 8px 0 8px; }
+.datepick table table tr td { font-size: 14px; }
+
 
 
 @media only screen and (max-width: 480px) {
@@ -28,6 +32,10 @@ button.smlscrfnt div { font-size: 75%; padding-top: 10px; padding-bottom: 10px; 
 .canc_vsmlscr { display: none }
 .nb_res ul ul { left: auto; right: 0; }
 .widetxt { width: 280px; }
+#mm_sub4  { padding: 6px 1px 6px 1px; }
+.t1left {  max-width: 100px; overflow-wrap: break-word; }
+.t1left1 { min-width: 50px; max-width: 70px; overflow-wrap: break-word; }
+.t1left2 { left: 50px; min-width: 20px; max-width: 70px; overflow-wrap: break-word; }
 
 }
 
@@ -42,6 +50,12 @@ table.m1 tr td { padding: 0; height: 12px; }
 .pren table { padding: 0; }
 hr.pos { width: 70px; }
 .buttonbar td { float: left; padding-bottom: 4px; padding-right: 8px; }
+.buttonbar table td { float: none; }
+table.buttontab td { display: inline-block; padding-top: 2px; padding-bottom: 2px; }
+table.buttontab table td { display: table-cell; }
+.t1left {  max-width: 190px; overflow-wrap: break-word; }
+.t1left1 { max-width: 100px; overflow-wrap: break-word; }
+.t1left2 { max-width: 100px; overflow-wrap: break-word; }
 
 }
 

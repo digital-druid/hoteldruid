@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Clienti":  				$messaggio = "Clientes"; break;
 case "Le date sono sbagliate":  		$messaggio = "Las fechas están equivocadas"; break;
 case "Si deve inserire il tipo di tariffa":  	$messaggio = "Hay que insertar el tipo de tarifa"; break;
 case "tariffa":  				$messaggio = "tarifa"; break;
@@ -19,8 +20,8 @@ case "supera il numero totale di settimane della prenotazione":	$messaggio = "su
 case "supera il numero totale di giorni della prenotazione":	$messaggio = "supera el número total de días de la reserva"; break;
 case "persone":  				$messaggio = "personas"; break;
 case "Si dovrà occupare almeno un periodo della regola di assegnazione 1":	$messaggio = "Habrá que ocupar por lo menos un período de la regla de asignación 1"; break;
-case "Si devono fare i seguenti spostamenti nei periodi della <font color=\"blue\">regola di assegnazione 1</font>":	$messaggio = "Hay que hacer los siguientes movimientos en los períodos de la <font color=\"blue\">regla de asignación 1</font>"; break;
-case "Sono stati fatti i seguenti spostamenti nei periodi della <font color=\"blue\">regola di assegnazione 1</font>":	$messaggio = "Se han llevado a cabo los siguientes movimientos en los períodos de la <font color=\"blue\">regla de asignación 1</font>"; break;
+case "Si devono fare i seguenti spostamenti nei periodi della <div style=\"display: inline; color: blue;\">regola di assegnazione 1</div>":	$messaggio = "Hay que hacer los siguientes movimientos en los períodos de la <div style=\"display: inline; color: blue;\">regla de asignación 1</div>"; break;
+case "Sono stati fatti i seguenti spostamenti nei periodi della <div style=\"display: inline; color: blue;\">regola di assegnazione 1</div>":	$messaggio = "Se han llevado a cabo los siguientes movimientos en los períodos de la <div style=\"display: inline; color: blue;\">regla de asignación 1</div>"; break;
 case "La prenotazione dal":  			$messaggio = "La reserva desde el"; break;
 case "a nome di":  				$messaggio = "a nombre de"; break;
 case "Non si può procedere perchè la tabella prenotazioni è cambiata nel frattempo":	$messaggio = "No se puede continuar porque ha cambiado la tabla de reservas mientras tanto"; break;
@@ -127,6 +128,19 @@ case "ln.":  					$messaggio = "id."; break;
 case "non può essere moltiplicato per più di":	$messaggio = "no puede ser multiplicado por más de"; break;
 case "La tariffa richiesta è chiusa in questo periodo":	$messaggio = "La tarifa seleccionada está cerrada en este período"; break;
 case "Commento":  				$messaggio = "Comentario"; break;
+case "Si deve inserire almeno una persona che possa essere ospite principale":	$messaggio = "Hay que insertar por lo menos una persona que pueda ser huésped principal"; break;
+case "non si sono potuti usare":  		$messaggio = "No ha sido posible usar"; break;
+case "letti aggiuntivi perchè non c'era nessuna tipologia di persone con quel numero":	$messaggio = "camas extras porque no había ningún tipo de personas con ese número"; break;
+case "E-mail":  				$messaggio = "E-mail"; break;
+case "Seconda e-mail":  			$messaggio = "Segundo e-mail"; break;
+case "E-mail certificata (PEC) o codice destinatario":	$messaggio = "E-mail certificado"; break;
+case "email":  					$messaggio = "email"; break;
+case "2ª email":  				$messaggio = "2º email"; break;
+case "PEC/codice":  				$messaggio = "email certificado"; break;
+case "Per questa tariffa si deve inserire un numero minimo di":	$messaggio = "Para esta tarifa hay que insertar por lo menos"; break;
+case "persona":  				$messaggio = "persona"; break;
+case "Usa il cliente della prenotazione originale":	$messaggio = "Utilizar el cliente de la reserva original"; break;
+case "2° cognome":  				$messaggio = "2° apellido"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

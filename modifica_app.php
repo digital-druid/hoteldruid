@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2018 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2023 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -23,11 +23,59 @@
 $pag = "modifica_app.php";
 $titolo = "HotelDruid: Modifica Appartamenti";
 
+$var_pag = array();
+$var_pag[0] = 'idappartamenti';
+$var_pag[1] = 'tipo_tabella';
+$var_pag[2] = 'num_app_modifica';
+$var_pag[3] = 'modificaappartamento';
+$var_pag[4] = 'form_tabella';
+$var_pag[5] = 'cancella_app';
+$var_pag[6] = 'cancella_sicuro';
+$var_pag[7] = 'modificadescr';
+$var_pag[8] = 'n_descrizione_ita';
+$var_pag[9] = 'aggurlfoto';
+$var_pag[10] = 'n_urlfoto';
+$var_pag[11] = 'commentofoto';
+$var_pag[12] = 'numfoto';
+$var_pag[13] = 'n_commento_ita';
+$var_pag[14] = 'cancurlfoto';
+$var_pag[15] = 'MAX_FILE_SIZE';
+$n_var_pag = 16;
+$num2 = 0;
+if (isset($_POST['num_app_modifica'])) $num2 = (int) $_POST['num_app_modifica'];
+elseif (isset($_GET['num_app_modifica'])) $num2 = (int) $_GET['num_app_modifica'];
+for ($num1 = 0 ; $num1 < $num2 ; $num1++) {
+$var_pag[$n_var_pag++] = "idappartamenti$num1";
+$var_pag[$n_var_pag++] = "n_nome_app$num1";
+$var_pag[$n_var_pag++] = "n_numcasa$num1";
+$var_pag[$n_var_pag++] = "n_numpiano$num1";
+$var_pag[$n_var_pag++] = "n_maxoccupanti$num1";
+$var_pag[$n_var_pag++] = "n_priorita$num1";
+$var_pag[$n_var_pag++] = "n_app_vicini$num1";
+$var_pag[$n_var_pag++] = "n_commento$num1";
+$var_pag[$n_var_pag++] = "d_numcasa$num1";
+$var_pag[$n_var_pag++] = "d_numpiano$num1";
+$var_pag[$n_var_pag++] = "d_maxoccupanti$num1";
+$var_pag[$n_var_pag++] = "d_priorita$num1";
+$var_pag[$n_var_pag++] = "d_app_vicini$num1";
+$var_pag[$n_var_pag++] = "d_commento$num1";
+$var_pag[$n_var_pag++] = "nome_unita_app$num1";
+$var_pag[$n_var_pag++] = "num_unita_app$num1";
+} # fine for $num1
+$num2 = opendir("./includes/lang/");
+while ($num1 = readdir($num2)) {
+if ($num1 != "." and $num1 != ".." and strlen($num1) <= 3 and preg_replace("/[a-z]/","",$num1) == "") {
+$var_pag[$n_var_pag++] = "n_descrizione_$num1";
+$var_pag[$n_var_pag++] = "n_commento_$num1";
+} # fine if ($num1 != "." and $num1 != ".." and...
+} # fine while ($num1 = readdir($num2))
+
 include("./costanti.php");
 include(C_DATI_PATH."/dati_connessione.php");
 include("./includes/funzioni_$PHPR_DB_TYPE.php");
 $numconnessione = connetti_db($PHPR_DB_NAME,$PHPR_DB_HOST,$PHPR_DB_PORT,$PHPR_DB_USER,$PHPR_DB_PASS,$PHPR_LOAD_EXT);
 include("./includes/funzioni.php");
+include("./includes/funzioni_web.php");
 $tablenometariffe = $PHPR_TAB_PRE."ntariffe".$anno;
 $tableprenota = $PHPR_TAB_PRE."prenota".$anno;
 $tableperiodi = $PHPR_TAB_PRE."periodi".$anno;
@@ -44,15 +92,18 @@ $id_utente = controlla_login($numconnessione,$PHPR_TAB_PRE,$id_sessione,$nome_ut
 if ($id_utente and $id_utente == 1) {
 
 
+$titolo = "HotelDruid: ".ucfirst(mex("modifica",$pag))." ".mex("Appartamenti",'unit.php');
 if ($tema[$id_utente] and $tema[$id_utente] != "base" and @is_dir("./themes/".$tema[$id_utente]."/php")) include("./themes/".$tema[$id_utente]."/php/head.php");
 else include("./includes/head.php");
 
 
 
-if (!$url_enc) $idappartamenti = htmlspecialchars($idappartamenti);
-$idappartamenti = aggslashdb($idappartamenti);
+$idapp_contr = str_replace("&amp;","",str_replace("&quot;","",str_replace("&lt;","",str_replace("&gt;","",fixstr($idappartamenti)))));
+if (strstr($idapp_contr,">") or strstr($idapp_contr,"<") or strstr($idapp_contr,"\"") or strstr($idapp_contr,"&")) $idappartamenti = htmlspecialchars($idappartamenti,ENT_COMPAT);
+$dest = "";
 
-if ($cancella_app) {
+
+if (!empty($cancella_app)) {
 $mostra_form_modifica = "NO";
 $modificaappartamento = "";
 $modificadescr = "";
@@ -62,6 +113,7 @@ $aggurlfoto = "";
 
 $oggi = date("Y-m-d",(time() + (C_DIFF_ORE * 3600)));
 $anno_attuale = date("Y",(time() + (C_DIFF_ORE * 3600)));
+$cancellare = "";
 
 $anni_esistenti = esegui_query("select * from $tableanni order by idanni");
 $num_anni_esistenti = numlin_query($anni_esistenti);
@@ -106,7 +158,15 @@ if ($anno_esistente != $anno_esistente2) $cancellare = "NO";
 } # fine for $num1
 if ($cancellare == "NO") echo mex("<b>L'appartamento non è stato cancellato</b> perchè il database è cambiato nel frattempo",'unit.php').".<br>";
 
-$anni_da_controllare = esegui_query("select * from $tableanni where idanni >= $anno_attuale");
+$app_esiste = esegui_query("select * from $tableappartamenti where idappartamenti = '".aggslashdb($idappartamenti)."'");
+$num_app_esiste = numlin_query($app_esiste);
+if ($num_app_esiste != 1) {
+echo "<br>".mex("L'appartamento",'unit.php')." $idappartamenti ".mex("è già stato cancellato",'unit.php').".<br><br>";
+$cancellare = "NO";
+} # fine if ($num_app_esiste != 1)
+
+if ($cancellare != "NO") {
+$anni_da_controllare = esegui_query("select * from $tableanni where idanni >= '$anno_attuale' ");
 $num_anni_da_controllare = numlin_query($anni_da_controllare);
 include("./includes/liberasettimane.php");
 unset($app_richiesti);
@@ -116,7 +176,7 @@ $anno_controlla = risul_query($anni_da_controllare,$num1,'idanni');
 $tableprenota_controlla = $PHPR_TAB_PRE."prenota".$anno_controlla;
 $tableperiodi_controlla = $PHPR_TAB_PRE."periodi".$anno_controlla;
 unset($limiti_var);
-unset($profondita);
+$profondita = null;
 unset($app_prenota_id);
 unset($app_orig_prenota_id);
 unset($inizio_prenota_id);
@@ -130,24 +190,25 @@ else $min_periodo = 1;
 $max_periodo = esegui_query("select max(idperiodi) from $tableperiodi_controlla");
 $max_periodo = risul_query($max_periodo,0,0);
 liberasettimane ($min_periodo,$max_periodo,$limiti_var,$anno_controlla,$fatto_libera,$app_liberato,$profondita,$app_richiesti,$app_prenota_id,$app_orig_prenota_id,$inizio_prenota_id,$fine_prenota_id,$app_assegnabili_id,$prenota_in_app_sett,$dati_app,$PHPR_TAB_PRE."prenota");
-$prenota_presenti = esegui_query("select * from $tableprenota_controlla where idappartamenti = '$idappartamenti' and iddatainizio >= '$min_periodo'");
+$prenota_presenti = esegui_query("select * from $tableprenota_controlla where idappartamenti = '".aggslashdb($idappartamenti)."' and iddatafine >= '$min_periodo'");
 $num_prenota_presenti = numlin_query($prenota_presenti);
 if ($num_prenota_presenti != 0) {
 $cancellare = "NO";
-echo mex("L'appartamento",'unit.php')." $idappartamenti ".mex("contiene prenotazione future, non si può cancellare",$pag).".<br>";
+echo "<br>".mex("L'appartamento",'unit.php')." $idappartamenti ".mex("contiene prenotazione future, non si può cancellare",$pag).".<br><br>";
 break;
 } # fine if ($num_prenota_presenti != 0)
 } # fine for $num1
 
-$app_esiste = esegui_query("select * from $tableappartamenti where idappartamenti = '$idappartamenti'");
-$num_app_esiste = numlin_query($app_esiste);
-if ($num_app_esiste != 1) {
-echo mex("L'appartamento",'unit.php')." $idappartamenti ".mex("è già stato cancellato",'unit.php').".<br>";
+$ultimo_app = esegui_query("select idappartamenti from $tableappartamenti ");
+$ultimo_app = numlin_query($ultimo_app);
+if ($ultimo_app == 1) {
+echo "<br>".mex("Rimane solo",$pag)." ".mex("un appartamento",'unit.php').".<br><br>";
 $cancellare = "NO";
-} # fine if ($num_app_esiste != 1)
+} # fine if ($ultimo_app == 1)
+} # fine if ($cancellare != "NO")
 
 if ($cancellare != "NO") {
-if ($cancella_sicuro != "SI") {
+if (!isset($cancella_sicuro) or $cancella_sicuro != "SI") {
 echo mex("Sei sicuro di voler <b>cancellare</b> l'appartamento",'unit.php')." <b>$idappartamenti</b>?<br>
 <form accept-charset=\"utf-8\" method=\"post\" action=\"modifica_app.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
@@ -157,10 +218,10 @@ echo mex("Sei sicuro di voler <b>cancellare</b> l'appartamento",'unit.php')." <b
 <button class=\"croo\" type=\"submit\" name=\"cancella_app\" value=\"".mex("SI",$pag)."\"><div>".mex("SI",$pag)."</div></button>
 <button class=\"gobk\" type=\"submit\" name=\"non_cancellare\" value=\"".mex("NO",$pag)."\"><div>".mex("NO",$pag)."</div></button>
 <br></div></form>";
-} # fine if ($cancella_sicuro != "SI")
+} # fine if (!isset($cancella_sicuro) or $cancella_sicuro != "SI")
 
 else {
-$d_app_vicini = esegui_query("select app_vicini from $tableappartamenti where idappartamenti = '$idappartamenti' ");
+$d_app_vicini = esegui_query("select app_vicini from $tableappartamenti where idappartamenti = '".aggslashdb($idappartamenti)."' ");
 $d_app_vicini = risul_query($d_app_vicini,0,'app_vicini');
 $d_app_vicini_vett = explode(",",$d_app_vicini);
 for ($num2 = 0 ; $num2 < count($d_app_vicini_vett) ; $num2++) {
@@ -172,20 +233,20 @@ $app_reciprici = substr(str_replace(",".$idappartamenti.",",",",",".$app_recipri
 esegui_query("update $tableappartamenti set app_vicini = '".aggslashdb($app_reciprici)."' where idappartamenti = '".aggslashdb($d_app_vicino)."' ");
 } # fine if (numlin_query($app_reciprici) == 1)
 } # fine for $num2
-esegui_query("delete from $tableappartamenti where idappartamenti = '$idappartamenti'");
-esegui_query("delete from $tablerelinventario where idappartamento = '$idappartamenti'");
-esegui_query("delete from $tabledescrizioni where nome = '$idappartamenti' and (tipo = 'appdescr' or tipo = 'appfoto') ");
+esegui_query("delete from $tableappartamenti where idappartamenti = '".aggslashdb($idappartamenti)."'");
+esegui_query("delete from $tablerelinventario where idappartamento = '".aggslashdb($idappartamenti)."'");
+esegui_query("delete from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and (tipo = 'appdescr' or tipo = 'appfoto') ");
 $id_appartamenti = esegui_query("select idappartamenti from $tableappartamenti order by idappartamenti ");
 $num_appartamenti = numlin_query($id_appartamenti);
 $fileaperto = fopen(C_DATI_PATH."/selectappartamenti.php","w+");
 flock($fileaperto,2);
-fwrite($fileaperto,"<?php \necho \"\n");
+fwrite($fileaperto,"<?php \necho '\n");
 for ( $num = 0; $num < $num_appartamenti; $num = $num + 1) {
 $numapp = risul_query($id_appartamenti,$num,'idappartamenti');
-fwrite($fileaperto,"<option value=\\\"$numapp\\\">$numapp</option>
+fwrite($fileaperto,"<option value=\"$numapp\">$numapp</option>
 ");
 } # fine for $num
-fwrite($fileaperto,"\"; \n?>");
+fwrite($fileaperto,"';\n?>");
 flock($fileaperto,3);
 fclose($fileaperto);
 
@@ -218,28 +279,15 @@ echo mex("L'appartamento",'unit.php')." <b>$idappartamenti</b> ".mex("è stato c
 <button class=\"cont\" type=\"submit\"><div>OK</div></button>
 </div></form>";
 
-$file_interconnessioni = C_DATI_PATH."/dati_interconnessioni.php";
-if (@is_file($file_interconnessioni)) {
-include($file_interconnessioni);
-if (@is_array($ic_present)) {
-unlock_tabelle($tabelle_lock);
+if ($tabelle_lock) unlock_tabelle($tabelle_lock);
 unset($tabelle_lock);
-$interconn_dir = opendir("./includes/interconnect/");
-while ($mod_ext = readdir($interconn_dir)) {
-if ($mod_ext != "." and $mod_ext != ".." and @is_dir("./includes/interconnect/$mod_ext")) {
-include("./includes/interconnect/$mod_ext/name.php");
-if ($ic_present[$interconnection_name] == "SI") {
-include("./includes/interconnect/$mod_ext/functions.php");
-$funz_update_availability = "update_availability_".$interconnection_name;
-$funz_update_availability($file_interconnessioni,$anno,$PHPR_TAB_PRE,1);
-} # fine if ($ic_present[$interconnection_name] == "SI")
-} # fine if ($modello_ext != "." and $modello_ext != ".." and...
-} # fine while ($mod_ext = readdir($interconn_dir))
-closedir($interconn_dir);
-} # fine if (@is_array($ic_present))
-} # fine if (@is_file($file_interconnessioni))
+$lock = 1;
+$aggiorna_disp = 1;
+$aggiorna_tar = 0;
+if (@function_exists('pcntl_fork')) include("./includes/interconnect/aggiorna_ic_fork.php");
+else include("./includes/interconnect/aggiorna_ic.php");
 
-} # fine else if ($cancella_sicuro != "SI")
+} # fine else if (!isset($cancella_sicuro) or $cancella_sicuro != "SI")
 } # fine if ($cancellare != "NO")
 
 else {
@@ -252,23 +300,24 @@ echo "
 <br></div></form>";
 } # fine else if ($cancellare != "NO")
 
-if ($tabelle_lock) unlock_tabelle($tabelle_lock);
-} # fine if ($cancella_app)
+if (!empty($tabelle_lock)) unlock_tabelle($tabelle_lock);
+} # fine if (!empty($cancella_app))
 
 
 
-if ($modificaappartamento) {
+if (!empty($modificaappartamento)) {
 $mostra_form_modifica = "NO";
 $modificadescr = "";
 $commentofoto = "";
 $cancurlfoto = "";
 $aggurlfoto = "";
+if (!isset($form_tabella)) $form_tabella = "";
 
 if (!$num_app_modifica or controlla_num_pos($num_app_modifica) != "SI") $num_app_modifica = 1;
 
-unset($cambia_nome_app);
+$cambia_nome_app = null;
 for ($num1 = 0 ; $num1 < $num_app_modifica ; $num1++) {
-if (${"num_unita_app".$num1} and strcmp(${"nome_unita_app".$num1},"")) {
+if (!empty(${"num_unita_app".$num1}) and strcmp((string) ${"nome_unita_app".$num1},"")) {
 $n_nome_app_unita = ${"n_nome_app".$num1};
 $n_numc_app_unita = ${"n_numcasa".$num1};
 $n_nump_app_unita = ${"n_numpiano".$num1};
@@ -281,39 +330,41 @@ ${"n_numcasa".$num2} = $n_numc_app_unita;
 ${"n_numpiano".$num2} = $n_nump_app_unita;
 } # fine if (substr(${"idappartamenti".$num1},0,strlen(${"nome_unita_app".$num1})) == ${"nome_unita_app".$num1})
 } # fine for $num2
-} # fine if (${"num_unita_app".$num1} and strcmp(${"nome_unita_app".$num1},""))
-${"idappartamenti".$num1} = htmlspecialchars(${"idappartamenti".$num1});
+} # fine if (!empty(${"num_unita_app".$num1}) and strcmp((string) ${"nome_unita_app".$num1},""))
+${"idappartamenti".$num1} = htmlspecialchars(${"idappartamenti".$num1},ENT_COMPAT);
 ${"idappartamenti".$num1} = aggslashdb(${"idappartamenti".$num1});
-if (get_magic_quotes_gpc()) {
+if (@get_magic_quotes_gpc()) {
 ${"n_commento".$num1} = stripslashes(${"n_commento".$num1});
 ${"d_commento".$num1} = stripslashes(${"d_commento".$num1});
-} # fine if (get_magic_quotes_gpc())
+} # fine if (@get_magic_quotes_gpc())
 ${"n_nome_app".$num1} = str_replace(",","",${"n_nome_app".$num1});
 if (str_replace (" ","",${"n_nome_app".$num1}) == "") ${"n_nome_app".$num1} = str_replace(" ","_",${"n_nome_app".$num1});
 ${"n_nome_app".$num1} = trim(${"n_nome_app".$num1});
 ${"n_nome_app".$num1} = elimina_caratteri_slash(${"n_nome_app".$num1});
-${"n_nome_app".$num1} = htmlspecialchars(${"n_nome_app".$num1});
+${"n_nome_app".$num1} = htmlspecialchars(${"n_nome_app".$num1},ENT_COMPAT);
 ${"n_numcasa".$num1} = elimina_caratteri_slash(${"n_numcasa".$num1});
-${"n_numcasa".$num1} = htmlspecialchars(${"n_numcasa".$num1});
+${"n_numcasa".$num1} = htmlspecialchars(${"n_numcasa".$num1},ENT_COMPAT);
 ${"n_numpiano".$num1} = elimina_caratteri_slash(${"n_numpiano".$num1});
-${"n_numpiano".$num1} = htmlspecialchars(${"n_numpiano".$num1});
+${"n_numpiano".$num1} = htmlspecialchars(${"n_numpiano".$num1},ENT_COMPAT);
 ${"n_maxoccupanti".$num1} = elimina_caratteri_slash(${"n_maxoccupanti".$num1});
 ${"n_priorita".$num1} = elimina_caratteri_slash(${"n_priorita".$num1});
 ${"n_app_vicini".$num1} = elimina_caratteri_slash(${"n_app_vicini".$num1});
-${"n_app_vicini".$num1} = htmlspecialchars(${"n_app_vicini".$num1});
-if (controlla_num(${"n_maxoccupanti".$num1}) != "SI") unset(${"n_maxoccupanti".$num1});
-if (controlla_num(${"n_priorita".$num1}) != "SI") unset(${"n_priorita".$num1});
-${"n_commento".$num1} = htmlspecialchars(${"n_commento".$num1});
-${"d_numcasa".$num1} = htmlspecialchars(${"d_numcasa".$num1});
-${"d_numpiano".$num1} = htmlspecialchars(${"d_numpiano".$num1});
-${"d_commento".$num1} = htmlspecialchars(${"d_commento".$num1});
-if (($form_tabella and strcmp(${"idappartamenti".$num1},${"n_nome_app".$num1})) or (!$form_tabella and ${"n_nome_app".$num1})) $cambia_nome_app = "SI";
+${"n_app_vicini".$num1} = htmlspecialchars(${"n_app_vicini".$num1},ENT_COMPAT);
+if (controlla_num(${"n_maxoccupanti".$num1}) != "SI") ${"n_maxoccupanti".$num1} = "";
+if (controlla_num(${"n_priorita".$num1}) != "SI") ${"n_priorita".$num1} = "";
+${"n_commento".$num1} = htmlspecialchars(fixstr(${"n_commento".$num1}),ENT_COMPAT);
+${"d_numcasa".$num1} = htmlspecialchars(${"d_numcasa".$num1},ENT_COMPAT);
+${"d_numpiano".$num1} = htmlspecialchars(${"d_numpiano".$num1},ENT_COMPAT);
+${"d_maxoccupanti".$num1} = htmlspecialchars(${"d_maxoccupanti".$num1},ENT_COMPAT);
+${"d_priorita".$num1} = htmlspecialchars(${"d_priorita".$num1},ENT_COMPAT);
+${"d_commento".$num1} = htmlspecialchars(fixstr(${"d_commento".$num1}),ENT_COMPAT);
+if (strcmp(${"n_nome_app".$num1},"") and (($form_tabella and strcmp((string) ${"idappartamenti".$num1},${"n_nome_app".$num1})) or !$form_tabella)) $cambia_nome_app = "SI";
 } # fine for $num1
 
 $anni_esistenti = esegui_query("select * from $tableanni order by idanni");
 $num_anni_esistenti = numlin_query($anni_esistenti);
-unset($tabelle_lock);
-unset($altre_tab_lock);
+$tabelle_lock = array();
+$altre_tab_lock = array();
 $num_tab = 0;
 $num_altre_tab = 0;
 if ($cambia_nome_app and $modificaappartamento == "Continua") {
@@ -322,6 +373,12 @@ $num_tab++;
 for ($num1 = 0 ;$num1 < $num_anni_esistenti ; $num1++) {
 $anno_esistente = risul_query($anni_esistenti,$num1,'idanni');
 $tableprenota_lock = $PHPR_TAB_PRE."prenota".$anno_esistente;
+$tabelle_lock[$num_tab] = $tableprenota_lock;
+$num_tab++;
+} # fine for $num1
+for ($num1 = 0 ;$num1 < $num_anni_esistenti ; $num1++) {
+$anno_esistente = risul_query($anni_esistenti,$num1,'idanni');
+$tableprenota_lock = $PHPR_TAB_PRE."prenotacanc".$anno_esistente;
 $tabelle_lock[$num_tab] = $tableprenota_lock;
 $num_tab++;
 } # fine for $num1
@@ -351,9 +408,12 @@ $num_tab++;
 } # fine if ($cambia_nome_app)
 $tabelle_lock[$num_tab] = $tabledescrizioni;
 $num_tab++;
+$tabelle_lock[$num_tab] = $tablerelinventario;
+$num_tab++;
 } # fine if ($modificaappartamento == "Continua")
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
 unset($d_letto);
+$app_esistenti_nuovi = array();
 
 for ($num1 = 0 ;$num1 < $num_app_modifica ; $num1++) {
 $idappartamenti = ${"idappartamenti".$num1};
@@ -361,11 +421,12 @@ $n_commento = ${"n_commento".$num1};
 $n_nome_app = (string) ${"n_nome_app".$num1};
 $n_numcasa = ${"n_numcasa".$num1};
 $n_numpiano = ${"n_numpiano".$num1};
-$n_maxoccupanti = ${"n_maxoccupanti".$num1};
+$n_maxoccupanti = fixset(${"n_maxoccupanti".$num1});
 $n_priorita = ${"n_priorita".$num1};
 $n_app_vicini = ${"n_app_vicini".$num1};
 ${"d_app_vicini".$num1} = esegui_query("select app_vicini from $tableappartamenti where idappartamenti = '".aggslashdb($idappartamenti)."' ");
-if (numlin_query(${"d_app_vicini".$num1})) ${"d_app_vicini".$num1} = risul_query(${"d_app_vicini".$num1},0,'app_vicini');
+if (numlin_query(${"d_app_vicini".$num1})) ${"d_app_vicini".$num1} = (string) risul_query(${"d_app_vicini".$num1},0,'app_vicini');
+else ${"d_app_vicini".$num1} = "";
 
 if ($cambia_nome_app and $modificaappartamento == "Continua") {
 $anni_esistenti2 = esegui_query("select * from $tableanni order by idanni");
@@ -376,8 +437,8 @@ $anno_esistente = risul_query($anni_esistenti,$num2,'idanni');
 $anno_esistente2 = risul_query($anni_esistenti2,$num2,'idanni');
 if ($anno_esistente != $anno_esistente2) $modificare = "NO";
 } # fine for $num2
-if ($modificare == "NO") echo mex("<b>L'appartamento non è stato modificato</b> perchè il database è cambiato nel frattempo",'unit.php').".<br>";
-} # fine if ($n_nome_app and $modificaappartamento == "Continua")
+if (isset($modificare) and $modificare == "NO") echo mex("<b>L'appartamento non è stato modificato</b> perchè il database è cambiato nel frattempo",'unit.php').".<br>";
+} # fine if ($cambia_nome_app and $modificaappartamento == "Continua")
 
 $app_esiste = esegui_query("select * from $tableappartamenti where idappartamenti = '".aggslashdb($idappartamenti)."'");
 $num_app_esiste = numlin_query($app_esiste);
@@ -390,20 +451,25 @@ else {
 $tornare_a = $pag;
 $d_letto[$idappartamenti] = risul_query($app_esiste,0,'letto');
 } # fine else if ($num_app_esiste != 1)
-if ($n_nome_app and strcmp($n_nome_app,$idappartamenti)) {
-$app_esiste = esegui_query("select * from $tableappartamenti where idappartamenti = '".aggslashdb($n_nome_app)."'");
-$num_app_esiste = numlin_query($app_esiste);
-if ($num_app_esiste != 0) {
+if (!strcmp($n_nome_app,"") and $form_tabella) {
 echo mex("L'appartamento",'unit.php')." $n_nome_app ".mex("esiste già",$pag).".<br>";
 $modificare = "NO";
-} # fine if ($num_app_esiste != 0)
-} # fine if ($n_nome_app and strcmp($n_nome_app,$idappartamenti))
+} # fine if (!strcmp($n_nome_app,"") and $form_tabella)
+if (strcmp($n_nome_app,"") and strcmp($n_nome_app,$idappartamenti)) {
+$app_esiste = esegui_query("select * from $tableappartamenti where idappartamenti = '".aggslashdb($n_nome_app)."'");
+$num_app_esiste = numlin_query($app_esiste);
+if ($num_app_esiste != 0 or !empty($app_esistenti_nuovi[$n_nome_app])) {
+echo mex("L'appartamento",'unit.php')." $n_nome_app ".mex("esiste già",$pag).".<br>";
+$modificare = "NO";
+} # fine if ($num_app_esiste != 0 or !empty($app_esistenti_nuovi[$n_nome_app]))
+$app_esistenti_nuovi[$n_nome_app] = 1;
+} # fine if (strcmp($n_nome_app,"") and strcmp($n_nome_app,$idappartamenti))
 
 if ((string) $n_app_vicini != "") {
 $n_app_vicini_vett = explode(",",$n_app_vicini);
 for ($num2 = 0 ; $num2 < count($n_app_vicini_vett) ; $num2++) {
 $app_vic_esist = esegui_query("select idappartamenti from $tableappartamenti where idappartamenti = '".aggslashdb($n_app_vicini_vett[$num2])."' ");
-if (numlin_query($app_vic_esist) != 1 or $n_app_vicini_vett[$num2] == $idappartamenti or !strcmp($n_app_vicini_vett[$num2],$n_nome_app)) {
+if (numlin_query($app_vic_esist) != 1 or $n_app_vicini_vett[$num2] == $idappartamenti or !strcmp((string) $n_app_vicini_vett[$num2],$n_nome_app)) {
 echo mex("L'appartamento",'unit.php')." $n_app_vicini_vett[$num2] ".mex("non esiste più",$pag).".<br>";
 $modificare = "NO";
 } # fine if (numlin_query($app_vic_esist) != 1 or...
@@ -412,13 +478,13 @@ $modificare = "NO";
 } # fine for $num1
 
 
-if ($modificare != "NO") {
+if (!isset($modificare) or $modificare != "NO") {
 
 if ($modificaappartamento != "Continua") {
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"modifica_app.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"form_tabella\" value=\"$form_tabella\">
+<input type=\"hidden\" name=\"form_tabella\" value=\"".htmlspecialchars($form_tabella)."\">
 <input type=\"hidden\" name=\"num_app_modifica\" value=\"$num_app_modifica\">";
 for ($num1 = 0 ;$num1 < $num_app_modifica ; $num1++) {
 $idappartamenti = ${"idappartamenti".$num1};
@@ -428,7 +494,7 @@ $n_numpiano = ${"n_numpiano".$num1};
 $n_maxoccupanti = ${"n_maxoccupanti".$num1};
 $n_priorita = ${"n_priorita".$num1};
 $n_app_vicini = (string) ${"n_app_vicini".$num1};
-$d_app_vicini = (string) ${"d_app_vicini".$num1};
+$d_app_vicini = ${"d_app_vicini".$num1};
 $n_commento = ${"n_commento".$num1};
 if ($form_tabella) {
 $comp_nome_app = (string) ${"idappartamenti".$num1};
@@ -482,6 +548,7 @@ echo "<input type=\"hidden\" name=\"modificaappartamento\" value=\"Continua\">
 
 else {
 
+$nome_cambiato = array();
 for ($num1 = 0 ;$num1 < $num_app_modifica ; $num1++) {
 $idappartamenti = ${"idappartamenti".$num1};
 $n_nome_app = (string) ${"n_nome_app".$num1};
@@ -514,12 +581,15 @@ if ($d_letto[$idappartamenti]) $fr1 = "[1]";
 else $fr1 = "";
 $modificato = "NO";
 
-if (strcmp($n_nome_app,$comp_nome_app)) {
+if (strcmp((string) $n_nome_app,$comp_nome_app)) {
 $modificato = "SI";
 esegui_query("update $tableappartamenti set idappartamenti = '".aggslashdb($n_nome_app)."' where idappartamenti = '".aggslashdb($idappartamenti)."' ");
+$nome_cambiato[$idappartamenti] = $n_nome_app;
 for ($num2 = 0 ; $num2 < $num_anni_esistenti ; $num2++) {
 $anno_cambia = risul_query($anni_esistenti,$num2,'idanni');
-$tableprenota_cambia = $PHPR_TAB_PRE."prenota".$anno_cambia;
+for ($numt = 0 ; $numt < 2 ; $numt++) {
+if ($numt) $tableprenota_cambia = $PHPR_TAB_PRE."prenotacanc".$anno_cambia;
+else $tableprenota_cambia = $PHPR_TAB_PRE."prenota".$anno_cambia;
 esegui_query("update $tableprenota_cambia set idappartamenti = '".aggslashdb($n_nome_app)."' where idappartamenti = '".aggslashdb($idappartamenti)."' ");
 $prenota_c = esegui_query("select * from $tableprenota_cambia where app_assegnabili != '' ");
 $num_prenota_c = numlin_query($prenota_c);
@@ -541,6 +611,7 @@ $idprenota = risul_query($prenota_c,$num3,'idprenota');
 esegui_query("update $tableprenota_cambia set incompatibilita = '".aggslashdb($n_incompatibilita)."' where idprenota = '$idprenota' ");
 } # fine if ($incompatibilita != $n_incompatibilita)
 } # fine for $num3
+} # fine for $numt
 $tablecostiprenota_cambia = $PHPR_TAB_PRE."costiprenota".$anno_cambia;
 $costiprenota_c = esegui_query("select * from $tablecostiprenota_cambia where varappincompatibili != '' ");
 $num_costiprenota_c = numlin_query($costiprenota_c);
@@ -584,29 +655,31 @@ esegui_query("update $tableregole_cambia set motivazione2 = '".aggslashdb($lista
 $d_app_vicini_vett = explode(",",$d_app_vicini);
 for ($num2 = 0 ; $num2 < count($d_app_vicini_vett) ; $num2++) {
 $d_app_vicino = $d_app_vicini_vett[$num2];
+if (isset($nome_cambiato[$d_app_vicino])) $d_app_vicino = $nome_cambiato[$d_app_vicino];
 $app_reciprici = esegui_query("select * from $tableappartamenti where idappartamenti = '".aggslashdb($d_app_vicino)."' ");
 if (numlin_query($app_reciprici) == 1) {
-$app_reciprici = risul_query($app_reciprici,0,app_vicini);
+$app_reciprici = risul_query($app_reciprici,0,'app_vicini');
 $app_reciprici = substr(str_replace(",".$idappartamenti.",",",".$n_nome_app.",",",".$app_reciprici.","),1,-1);
 esegui_query("update $tableappartamenti set app_vicini = '".aggslashdb($app_reciprici)."' where idappartamenti = '".aggslashdb($d_app_vicino)."' ");
 } # fine if (numlin_query($app_reciprici) == 1)
 } # fine for $num2
-esegui_query("update $tabledescrizioni set nome = '$n_nome_app' where nome = '$idappartamenti' and (tipo = 'appdescr' or tipo = 'appfoto' or tipo = 'appcommfoto') ");
+esegui_query("update $tabledescrizioni set nome = '".aggslashdb($n_nome_app)."' where nome = '".aggslashdb($idappartamenti)."' and (tipo = 'appdescr' or tipo = 'appfoto' or tipo = 'appcommfoto') ");
+esegui_query("update $tablerelinventario set idappartamento = '".aggslashdb($n_nome_app)."' where idappartamento = '".aggslashdb($idappartamenti)."' ");
 $idappartamenti = $n_nome_app;
 $id_appartamenti = esegui_query("select idappartamenti from $tableappartamenti order by idappartamenti ");
 $num_appartamenti = numlin_query($id_appartamenti);
 $fileaperto = fopen(C_DATI_PATH."/selectappartamenti.php","w+");
 flock($fileaperto,2);
-fwrite($fileaperto,"<?php \necho \"\n");
+fwrite($fileaperto,"<?php \necho '\n");
 for ( $num = 0; $num < $num_appartamenti; $num = $num + 1) {
 $numapp = risul_query($id_appartamenti,$num,'idappartamenti');
-fwrite($fileaperto,"<option value=\\\"$numapp\\\">$numapp</option>
+fwrite($fileaperto,"<option value=\"$numapp\">$numapp</option>
 ");
 } # fine for $num
-fwrite($fileaperto,"\"; \n?>");
+fwrite($fileaperto,"';\n?>");
 flock($fileaperto,3);
 fclose($fileaperto);
-} # fine if (strcmp($n_nome_app,$comp_nome_app))
+} # fine if (strcmp((string) $n_nome_app,$comp_nome_app))
 
 if ($n_app_vicini != $comp_app_vicini) {
 $modificato = "SI";
@@ -652,7 +725,7 @@ if (!numlin_query($letto)) {
 $modificato = "SI";
 $n_maxoccupanti = (string) $n_maxoccupanti;
 if ($n_maxoccupanti == "") $n_maxoccupanti = "NULL";
-else $n_maxoccupanti = "'".aggslashdb($n_maxoccupanti)."'";
+else $n_maxoccupanti = "'".aggslashdb((int) $n_maxoccupanti)."'";
 esegui_query("update $tableappartamenti set maxoccupanti = $n_maxoccupanti where idappartamenti = '".aggslashdb($idappartamenti)."' ");
 } # fine if (!numlin_query($letto))
 } # fine if ($n_maxoccupanti != $comp_maxoccupanti)
@@ -660,7 +733,7 @@ if ($n_priorita != $comp_priorita) {
 $modificato = "SI";
 $n_priorita = (string) $n_priorita;
 if ($n_priorita == "") $n_priorita = "NULL";
-else $n_priorita = "'".aggslashdb($n_priorita)."'";
+else $n_priorita = "'".aggslashdb((int) $n_priorita)."'";
 esegui_query("update $tableappartamenti set priorita = $n_priorita where idappartamenti = '".aggslashdb($idappartamenti)."' ");
 } # fine if ($n_priorita != $comp_priorita)
 if ($n_commento != $comp_commento) {
@@ -673,7 +746,7 @@ if ($modificato == "SI") echo mex($fr1."L'appartamento",'unit.php')." $idapparta
 
 } # fine else if ($modificaappartamento != "Continua")
 
-} # fine if ($modificare != "NO")
+} # fine if (!isset($modificare) or $modificare != "NO")
 unlock_tabelle($tabelle_lock);
 
 if ($form_tabella) $tornare_a = "visualizza_tabelle.php";
@@ -681,43 +754,43 @@ echo "<div style=\"text-align: center;\">
 <form accept-charset=\"utf-8\" method=\"post\" action=\"$tornare_a\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"tipo_tabella\" value=\"appartamenti\">
-<input type=\"hidden\" name=\"idappartamenti\" value=\"$idappartamenti\">";
+<input type=\"hidden\" name=\"tipo_tabella\" value=\"appartamenti\">";
+if (!$form_tabella) echo "<input type=\"hidden\" name=\"idappartamenti\" value=\"$idappartamenti\">";
 echo "<button class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
 <br></div></form><br></div>";
-} # fine if ($modificaappartamento)
+} # fine if (!empty($modificaappartamento))
 
 
 
 
-if ($modificadescr) {
+if (!empty($modificadescr)) {
 $mostra_form_modifica = "NO";
 $tabelle_lock = array($tabledescrizioni);
 $altre_tab_lock = array($tableappartamenti);
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
-$app_esist = esegui_query("select idappartamenti from $tableappartamenti where idappartamenti = '$idappartamenti' ");
+$app_esist = esegui_query("select idappartamenti from $tableappartamenti where idappartamenti = '".aggslashdb($idappartamenti)."' ");
 if (numlin_query($app_esist)) {
-if (strcmp($n_descrizione_ita,"")) {
-if (get_magic_quotes_gpc()) $n_descrizione_ita = stripslashes($n_descrizione_ita);
+if (strcmp((string) $n_descrizione_ita,"")) {
+if (@get_magic_quotes_gpc()) $n_descrizione_ita = stripslashes($n_descrizione_ita);
 $n_descrizione_ita = aggslashdb(htmlspecialchars($n_descrizione_ita));
-$descr_esistente = esegui_query("select testo from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appdescr' and lingua = 'ita' and numero = '1' ");
-if (numlin_query($descr_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_descrizione_ita' where nome = '$idappartamenti' and tipo = 'appdescr' and lingua = 'ita' and numero = '1' ");
-else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('$idappartamenti','appdescr','ita','1','$n_descrizione_ita') ");
-} # fine if (strcmp($n_descrizione_ita,""))
-else esegui_query("delete from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appdescr' and lingua = 'ita' and numero = '1' ");
+$descr_esistente = esegui_query("select testo from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appdescr' and lingua = 'ita' and numero = '1' ");
+if (numlin_query($descr_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_descrizione_ita' where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appdescr' and lingua = 'ita' and numero = '1' ");
+else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('".aggslashdb($idappartamenti)."','appdescr','ita','1','$n_descrizione_ita') ");
+} # fine if (strcmp((string) $n_descrizione_ita,""))
+else esegui_query("delete from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appdescr' and lingua = 'ita' and numero = '1' ");
 $lang_dir = opendir("./includes/lang/");
-include(C_DATI_PATH."/lingua.php");
+#include(C_DATI_PATH."/lingua.php");
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != ".." and strlen($ini_lingua) <= 3 and preg_replace("/[a-z]/","",$ini_lingua) == "") {
 $n_descrizione = ${"n_descrizione_".$ini_lingua};
-if (strcmp($n_descrizione,"")) {
-if (get_magic_quotes_gpc()) $n_descrizione = stripslashes($n_descrizione);
+if (strcmp((string) $n_descrizione,"")) {
+if (@get_magic_quotes_gpc()) $n_descrizione = stripslashes($n_descrizione);
 $n_descrizione = aggslashdb(htmlspecialchars($n_descrizione));
-$descr_esistente = esegui_query("select testo from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appdescr' and lingua = '$ini_lingua' and numero = '1' ");
-if (numlin_query($descr_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_descrizione' where nome = '$idappartamenti' and tipo = 'appdescr' and lingua = '$ini_lingua' and numero = '1' ");
-else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('$idappartamenti','appdescr','$ini_lingua','1','$n_descrizione') ");
-} # fine if (strcmp($n_descrizione,""))
-else esegui_query("delete from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appdescr' and lingua = '$ini_lingua' and numero = '1' ");
+$descr_esistente = esegui_query("select testo from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appdescr' and lingua = '$ini_lingua' and numero = '1' ");
+if (numlin_query($descr_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_descrizione' where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appdescr' and lingua = '$ini_lingua' and numero = '1' ");
+else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('".aggslashdb($idappartamenti)."','appdescr','$ini_lingua','1','$n_descrizione') ");
+} # fine if (strcmp((string) $n_descrizione,""))
+else esegui_query("delete from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appdescr' and lingua = '$ini_lingua' and numero = '1' ");
 } # fine if ($file != "." && $file != ".." and...
 } # fine while ($file = readdir($lang_dig))
 closedir($lang_dir);
@@ -725,38 +798,39 @@ echo "<br>".ucfirst(mex("descrizione dell'appartamento",'unit.php'))." $idappart
 } # fine if (numlin_query($app_esist))
 unlock_tabelle($tabelle_lock);
 $mostra_torna_indietro = "SI";
-} # fine if ($modificadescr)
+$dest = "#descrcocont";
+} # fine if (!empty($modificadescr))
 
 
-if ($commentofoto) {
+if (!empty($commentofoto)) {
 $mostra_form_modifica = "NO";
-$app_esist = esegui_query("select idappartamenti from $tableappartamenti where idappartamenti = '$idappartamenti' ");
+$app_esist = esegui_query("select idappartamenti from $tableappartamenti where idappartamenti = '".aggslashdb($idappartamenti)."' ");
 if ($numfoto and controlla_num_pos($numfoto) == "SI" and numlin_query($app_esist)) {
 $tabelle_lock = array($tabledescrizioni);
 $tabelle_lock = lock_tabelle($tabelle_lock);
-$foto_esistente = esegui_query("select testo from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appfoto' and numero = '$numfoto' ");
+$foto_esistente = esegui_query("select testo from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appfoto' and numero = '$numfoto' ");
 if (numlin_query($foto_esistente)) {
-if (strcmp($n_commento_ita,"")) {
-if (get_magic_quotes_gpc()) $n_commento_ita = stripslashes($n_commento_ita);
+if (strcmp((string) $n_commento_ita,"")) {
+if (@get_magic_quotes_gpc()) $n_commento_ita = stripslashes($n_commento_ita);
 $n_commento_ita = aggslashdb(htmlspecialchars($n_commento_ita));
-$comm_esistente = esegui_query("select testo from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appcommfoto' and lingua = 'ita' and numero = '$numfoto' ");
-if (numlin_query($comm_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_commento_ita' where nome = '$idappartamenti' and tipo = 'appcommfoto' and lingua = 'ita' and numero = '$numfoto' ");
-else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('$idappartamenti','appcommfoto','ita','$numfoto','$n_commento_ita') ");
-} # fine if (strcmp($n_commento_ita,""))
-else esegui_query("delete from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appcommfoto' and lingua = 'ita' and numero = '$numfoto' ");
+$comm_esistente = esegui_query("select testo from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appcommfoto' and lingua = 'ita' and numero = '$numfoto' ");
+if (numlin_query($comm_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_commento_ita' where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appcommfoto' and lingua = 'ita' and numero = '$numfoto' ");
+else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('".aggslashdb($idappartamenti)."','appcommfoto','ita','$numfoto','$n_commento_ita') ");
+} # fine if (strcmp((string) $n_commento_ita,""))
+else esegui_query("delete from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appcommfoto' and lingua = 'ita' and numero = '$numfoto' ");
 $lang_dir = opendir("./includes/lang/");
-include(C_DATI_PATH."/lingua.php");
+#include(C_DATI_PATH."/lingua.php");
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != ".." and strlen($ini_lingua) <= 3 and preg_replace("/[a-z]/","",$ini_lingua) == "") {
 $n_commento = ${"n_commento_".$ini_lingua};
-if (strcmp($n_commento,"")) {
-if (get_magic_quotes_gpc()) $n_commento = stripslashes($n_commento);
+if (strcmp((string) $n_commento,"")) {
+if (@get_magic_quotes_gpc()) $n_commento = stripslashes($n_commento);
 $n_commento = aggslashdb(htmlspecialchars($n_commento));
-$comm_esistente = esegui_query("select testo from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appcommfoto' and lingua = '$ini_lingua' and numero = '$numfoto' ");
-if (numlin_query($comm_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_commento' where nome = '$idappartamenti' and tipo = 'appcommfoto' and lingua = '$ini_lingua' and numero = '$numfoto' ");
-else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('$idappartamenti','appcommfoto','$ini_lingua','$numfoto','$n_commento') ");
-} # fine if (strcmp($n_commento,""))
-else esegui_query("delete from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appcommfoto' and lingua = '$ini_lingua' and numero = '$numfoto' ");
+$comm_esistente = esegui_query("select testo from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appcommfoto' and lingua = '$ini_lingua' and numero = '$numfoto' ");
+if (numlin_query($comm_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_commento' where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appcommfoto' and lingua = '$ini_lingua' and numero = '$numfoto' ");
+else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('".aggslashdb($idappartamenti)."','appcommfoto','$ini_lingua','$numfoto','$n_commento') ");
+} # fine if (strcmp((string) $n_commento,""))
+else esegui_query("delete from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appcommfoto' and lingua = '$ini_lingua' and numero = '$numfoto' ");
 } # fine if ($file != "." && $file != ".." and...
 } # fine while ($file = readdir($lang_dig))
 closedir($lang_dir);
@@ -765,61 +839,69 @@ echo "<br>".ucfirst(mex("commento della foto",$pag))." $numfoto ".mex("aggiornat
 unlock_tabelle($tabelle_lock);
 } # fine if ($numfoto and controlla_num_pos($numfoto) == "SI" and...
 $mostra_torna_indietro = "SI";
-} # fine if ($commentofoto)
+$dest = "#fotocont";
+} # fine if (!empty($commentofoto))
 
 
-if ($cancurlfoto) {
+if (!empty($cancurlfoto)) {
 $mostra_form_modifica = "NO";
 if ($numfoto and controlla_num_pos($numfoto) == "SI") {
-esegui_query("delete from $tabledescrizioni where nome = '$idappartamenti' and (tipo = 'appfoto' or tipo = 'appcommfoto') and numero = '$numfoto' ");
+esegui_query("delete from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and (tipo = 'appfoto' or tipo = 'appcommfoto') and numero = '$numfoto' ");
 echo "".ucfirst(mex("foto eliminata",$pag)).".<br>";
-} # fine if ($numfoto and controlla_num_pos($numfoto) == "SI") 
+} # fine if ($numfoto and controlla_num_pos($numfoto) == "SI")
 $mostra_torna_indietro = "SI";
-} # fine if ($aggurlfoto)
+$dest = "#fotocont";
+} # fine if (!empty($cancurlfoto))
 
 
-if ($aggurlfoto) {
+if (!empty($aggurlfoto)) {
 $mostra_form_modifica = "NO";
-if (get_magic_quotes_gpc()) $n_urlfoto = stripslashes($n_urlfoto);
+$dest = "#aggfoto";
+$errore = "";
+if (@get_magic_quotes_gpc()) $n_urlfoto = stripslashes($n_urlfoto);
+$n_urlfoto = trim(fixstr($n_urlfoto));
 $lowurl = strtolower($n_urlfoto);
-if (substr($lowurl,-4) != ".jpg" and substr($lowurl,-5) != ".jpeg" and substr($lowurl,-4) != ".gif" and substr($lowurl,-4) != ".png") $errore = "SI";
+if (substr($lowurl,-4) != ".jpg" and substr($lowurl,-5) != ".jpeg" and substr($lowurl,-4) != ".gif" and substr($lowurl,-4) != ".png" and substr($lowurl,-5) != ".webp") $errore = "SI";
 if (str_replace("<","",$n_urlfoto) != $n_urlfoto or str_replace(">","",$n_urlfoto) != $n_urlfoto or str_replace("\"","",$n_urlfoto) != $n_urlfoto) $errore = "SI";
-$app_esist = esegui_query("select idappartamenti from $tableappartamenti where idappartamenti = '$idappartamenti' ");
+if (substr($lowurl,0,5) != "http:" and substr($lowurl,0,6) != "https:" and preg_match("/^[a-z ]+:/i",$n_urlfoto)) $errore = "SI";
+$app_esist = esegui_query("select idappartamenti from $tableappartamenti where idappartamenti = '".aggslashdb($idappartamenti)."' ");
 if (!numlin_query($app_esist)) $errore = "SI";
 if ($errore != "SI") {
 $tabelle_lock = array($tabledescrizioni);
 $tabelle_lock = lock_tabelle($tabelle_lock);
-$foto_esistenti = esegui_query("select * from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appfoto' order by numero desc ");
+$foto_esistenti = esegui_query("select * from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appfoto' order by numero desc ");
 if (numlin_query($foto_esistenti)) $numfoto = (risul_query($foto_esistenti,0,'numero') + 1);
 else $numfoto = 1;
-esegui_query("insert into $tabledescrizioni (nome,tipo,numero,testo) values ('$idappartamenti','appfoto','$numfoto','".aggslashdb($n_urlfoto)."') ");
+upload_hd_img($n_urlfoto);
+esegui_query("insert into $tabledescrizioni (nome,tipo,numero,testo) values ('".aggslashdb($idappartamenti)."','appfoto','$numfoto','".aggslashdb($n_urlfoto)."') ");
 echo "<br>".ucfirst(mex("la nuova foto è stata aggiunta",$pag)).".<br>";
 unlock_tabelle($tabelle_lock);
+$dest = "#ultimafoto";
 } # fine if ($errore != "SI")
 else echo "".ucfirst(mex("l'url della foto è sbagliata",$pag)).".<br>";
 $mostra_torna_indietro = "SI";
-} # fine if ($aggurlfoto)
+} # fine if (!empty($aggurlfoto))
 
 
 
-if ($mostra_torna_indietro == "SI") {
+if (isset($mostra_torna_indietro) and $mostra_torna_indietro == "SI") {
 echo "<div style=\"text-align: center;\">
-<form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div>
+<form accept-charset=\"utf-8\" method=\"post\" action=\"$pag$dest\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"idappartamenti\" value=\"$idappartamenti\">";
 echo "<button class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
 <br></div></form><br></div>";
-} # fine if ($mostra_torna_indietro == "SI")
+} # fine if (isset($mostra_torna_indietro) and $mostra_torna_indietro == "SI")
 
 
 
 
-if ($mostra_form_modifica != "NO") {
+if (!isset($mostra_form_modifica) or $mostra_form_modifica != "NO") {
 
 
 # Form per modificare l'appartamento.
-$appartamento = esegui_query("select * from $tableappartamenti where idappartamenti = '$idappartamenti'");
+$appartamento = esegui_query("select * from $tableappartamenti where idappartamenti = '".aggslashdb($idappartamenti)."'");
 if (numlin_query($appartamento)) {
 $d_numcasa = risul_query($appartamento,0,'numcasa');
 $d_numpiano = risul_query($appartamento,0,'numpiano');
@@ -828,9 +910,9 @@ $d_priorita = risul_query($appartamento,0,'priorita');
 $d_letto = risul_query($appartamento,0,'letto');
 $d_app_vicini = risul_query($appartamento,0,'app_vicini');
 $d_commento = risul_query($appartamento,0,'commento');
-} # fine if (numlin_query($appartamento))
 
-if ($d_letto) $fr1 = "[1]";
+
+if (!empty($d_letto)) $fr1 = "[1]";
 else $fr1 = "";
 
 echo "<h3 id=\"h_mroo\"><span>".mex($fr1."Modifica l'appartamento",'unit.php')." $idappartamenti.</span></h3>";
@@ -876,10 +958,10 @@ echo "</td></tr>
 </div><br></div></form>
 <hr style=\"width: 95%\">";
 
-$d_descrizione = esegui_query("select testo from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appdescr' and lingua = 'ita' and numero = '1' ");
+$d_descrizione = esegui_query("select testo from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appdescr' and lingua = 'ita' and numero = '1' ");
 if (numlin_query($d_descrizione)) $d_descrizione = risul_query($d_descrizione,0,'testo');
 else $d_descrizione = "";
-echo "<br><form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div>
+echo "<br><div id=\"descrcocont\" class=\"rbox\"><form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div style=\"padding: 2px 0 5px; 0;\">
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"idappartamenti\" value=\"".$idappartamenti."\">
@@ -891,13 +973,22 @@ $col = 0;
 $max_col = 2;
 unset($lingue_vett);
 $lang_dir = opendir("./includes/lang/");
-include(C_DATI_PATH."/lingua.php");
+#include(C_DATI_PATH."/lingua.php");
+if ($lingua_mex == "ita") include("./includes/locale.php");
+else {
+if ($locale_mex and is_file("./includes/lang/$lingua_mex/locales/$locale_mex/locale.php")) include("./includes/lang/$lingua_mex/locales/$locale_mex/locale.php");
+else include("./includes/lang/$lingua_mex/locale.php");
+} # fine else if ($lingua_mex == "ita")
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != ".." and strlen($ini_lingua) <= 3 and preg_replace("/[a-z]/","",$ini_lingua) == "") {
 $nome_lingua = file("./includes/lang/$ini_lingua/l_n");
 $nome_lingua = togli_acapo($nome_lingua[0]);
+if (!empty($locale['language_capitalization'])) {
+if (function_exists('mb_convert_case')) $nome_lingua = mb_convert_case($nome_lingua,MB_CASE_TITLE,'UTF-8');
+else $nome_lingua = ucwords($nome_lingua);
+} # fine if (!empty($locale['language_capitalization']))
 $lingue_vett[$ini_lingua] = $nome_lingua;
-$d_descrizione = esegui_query("select testo from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appdescr' and lingua = '$ini_lingua' and numero = '1' ");
+$d_descrizione = esegui_query("select testo from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appdescr' and lingua = '$ini_lingua' and numero = '1' ");
 if (numlin_query($d_descrizione)) $d_descrizione = risul_query($d_descrizione,0,'testo');
 else $d_descrizione = "";
 $col++;
@@ -912,15 +1003,17 @@ echo "<textarea name=\"n_descrizione_$ini_lingua\" rows=4 cols=60 style=\"white-
 } # fine while ($file = readdir($lang_dig))
 closedir($lang_dir);
 echo "</tr></table>
-<button class=\"edit\" type=\"submit\"><div>".ucfirst(mex("modifica",$pag))."</div></button></div></form><br><br>";
+<button class=\"edit\" type=\"submit\"><div>".ucfirst(mex("modifica",$pag))."</div></button></div></form></div><br><br>";
 
-$foto = esegui_query("select * from $tabledescrizioni where nome = '".$idappartamenti."' and tipo = 'appfoto' order by numero ");
+$foto = esegui_query("select * from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appfoto' order by numero ");
 $num_foto = numlin_query($foto);
-echo "".ucfirst(mex($fr1."foto dell'appartamento",'unit.php'))." <em>".$idappartamenti."</em>:<br>";
+echo "<div id=\"fotocont\" class=\"rbox\"><div style=\"padding-top: 2px;\">".ucfirst(mex($fr1."foto dell'appartamento",'unit.php'))." <em>".$idappartamenti."</em>:<br>";
 for ($num1 = 1 ; $num1 <= $num_foto ; $num1++) {
 $url_foto = risul_query($foto,($num1 - 1),'testo');
 $numfoto = risul_query($foto,($num1 - 1),'numero');
-echo "<table><tr><td valign=\"top\">$num1.</td><td>
+if ($num1 == $num_foto) $id_foto = " id=\"ultimafoto\"";
+else $id_foto = "";
+echo "<table$id_foto><tr><td valign=\"top\">$num1.</td><td>
 <a href=\"$url_foto\"><img class=\"dphoto\" style=\"border: 0px none ; text-decoration: none;\" src=\"$url_foto\" alt=\"".htmlspecialchars($url_foto)."\"></a>
 </td><td style=\"width: 20px;\"></td><td>
 <form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div class=\"linhbox\">
@@ -930,14 +1023,14 @@ echo "<table><tr><td valign=\"top\">$num1.</td><td>
 <input type=\"hidden\" name=\"commentofoto\" value=\"SI\">
 <input type=\"hidden\" name=\"numfoto\" value=\"$numfoto\">
 ".ucfirst(mex("commento",$pag)).":<br>";
-$d_commento = esegui_query("select testo from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appcommfoto' and lingua = 'ita' and numero = '$numfoto' ");
+$d_commento = esegui_query("select testo from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appcommfoto' and lingua = 'ita' and numero = '$numfoto' ");
 if (numlin_query($d_commento)) $d_commento = risul_query($d_commento,0,'testo');
 else $d_commento = "";
 if ($priv_mod_tariffe != "n") echo "Italiano: <input type=\"text\" name=\"n_commento_ita\" value=\"$d_commento\" size=\"24\"><br>";
 else echo "<div style=\"width: 300px;\">Italiano: \"<em>$d_commento</em>\"</div>";
 reset($lingue_vett);
 foreach ($lingue_vett as $ini_lingua => $nome_lingua) {
-$d_commento = esegui_query("select testo from $tabledescrizioni where nome = '$idappartamenti' and tipo = 'appcommfoto' and lingua = '$ini_lingua' and numero = '$numfoto' ");
+$d_commento = esegui_query("select testo from $tabledescrizioni where nome = '".aggslashdb($idappartamenti)."' and tipo = 'appcommfoto' and lingua = '$ini_lingua' and numero = '$numfoto' ");
 if (numlin_query($d_commento)) $d_commento = risul_query($d_commento,0,'testo');
 else $d_commento = "";
 echo "".ucfirst($nome_lingua).": <input type=\"text\" name=\"n_commento_$ini_lingua\" value=\"$d_commento\" size=\"24\"><br>";
@@ -956,15 +1049,15 @@ echo "<button class=\"edtm\" type=\"submit\"><div>".ucfirst(mex("modifica",$pag)
 
 if (defined('C_RESTRIZIONI_DEMO_ADMIN') and C_RESTRIZIONI_DEMO_ADMIN == "SI") $readonly = " readonly=\"readonly\"";
 else $readonly = "";
-echo "<br><form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div>
+echo "<br><form id=\"aggfoto\" accept-charset=\"utf-8\" method=\"post\" action=\"$pag\" enctype=\"multipart/form-data\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"idappartamenti\" value=\"".$idappartamenti."\">
 <input type=\"hidden\" name=\"aggurlfoto\" value=\"SI\">
 ".ucfirst(mex("url di una nuova foto",$pag)).":
-<input type=\"text\" name=\"n_urlfoto\" size=\"30\" value=\"http://\"$readonly>
-<button class=\"apho\" type=\"submit\"><div>".ucfirst(mex("aggiungi",$pag))."</div></button>
-</div></form>";
+<input id=\"n_urlf\" type=\"text\" name=\"n_urlfoto\" size=\"30\" value=\"https://\"$readonly>
+<button class=\"apho\" type=\"submit\"><div>".ucfirst(mex("aggiungi",$pag))."</div></button><br>
+".upload_hd_img_form('n_urlf',$tablepersonalizza)."</div></form><br></div></div>";
 
 echo "<hr style=\"width: 95%\"><br><div style=\"text-align: center;\">
 <form accept-charset=\"utf-8\" method=\"post\" action=\"modifica_app.php\"><div>
@@ -973,9 +1066,11 @@ echo "<hr style=\"width: 95%\"><br><div style=\"text-align: center;\">
 <input type=\"hidden\" name=\"idappartamenti\" value=\"$idappartamenti\">
 <input type=\"hidden\" name=\"cancella_app\" value=\"1\">
 <button class=\"croo\" id=\"canc\" type=\"submit\"><div>".mex($fr1."Cancella l'appartamento",'unit.php')." $idappartamenti</div></button>
-</div><br></form></div>
+</div><br></form></div>";
 
-<hr style=\"width: 95%\"><br><div style=\"text-align: center;\">
+} # fine if (numlin_query($appartamento))
+
+echo "<hr style=\"width: 95%\"><br><div style=\"text-align: center;\">
 <form accept-charset=\"utf-8\" method=\"post\" action=\"visualizza_tabelle.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
@@ -984,7 +1079,8 @@ echo "<hr style=\"width: 95%\"><br><div style=\"text-align: center;\">
 </div></form><br></div>";
 
 
-} # fine if ($mostra_form_modifica != "NO")
+
+} # fine if (!isset($mostra_form_modifica) or $mostra_form_modifica != "NO")
 
 
 

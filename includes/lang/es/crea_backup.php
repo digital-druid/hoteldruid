@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Backup":  				$messaggio = "Backup"; break;
 case "File creato":  				$messaggio = "Archivo creado"; break;
 case "Non ho il permesso di scrittura sul file":	$messaggio = "No tengo el permiso de escritura sobre el archivo"; break;
 case "Si è verificato un errore cancellando il file":	$messaggio = "Se ha producido un error al borrar el archivo"; break;
@@ -29,7 +30,8 @@ case "Database creato":  			$messaggio = "Base de datos creada"; break;
 case "Non è stato possibile connettersi al nuovo database, controllare i dati per la connessione, i privilegi dell' utente o il nome del database":	$messaggio = "No ha sido posible conectarse a la nueva base de datos, controlar los datos de conexión, los privilejios del usuario o el nombre de la base de datos"; break;
 case "Non è stato possibile creare il nuovo database, controllare i dati per la connessione, i privilegi dell' utente, il nome del database o se esiste già un database chiamato":	$messaggio = "No ha sido posible crear la nueva base de datos, controlar los datos de conexión, los privilejios del usuario, el nombre de la base de datos o si ya existe una base de datos llamada"; break;
 case "Non ho i permessi di scrittura sulla cartella dati":	$messaggio = "No tengo los permisos de escritura sobre el directorio dati"; break;
-case "La versione attuale di hoteldruid e quella del file non coincidono":	$messaggio = "La versión actual de hoteldruid y la del archivo no coinciden"; break;
+case "La versione attuale di HotelDruid e quella del file non coincidono":	$messaggio = "La versión actual de HotelDruid y la del archivo no coinciden"; break;
+case "La versione attuale e quella del file non coincidono":	$messaggio = "La versión actual y la del archivo no coinciden"; break;
 case "Non ho potuto leggere il file":  		$messaggio = "No he podido leer el archivo"; break;
 case "Torna indietro":  			$messaggio = "Volver atrás"; break;
 case "Sistema di backup per HotelDruid":  	$messaggio = "Sistema de backup para HotelDruid"; break;
@@ -67,7 +69,7 @@ case "i documenti attuali verranno cancellati":	$messaggio = "los documentos act
 case "Ripristina i documenti dal file":  	$messaggio = "Restaurar los documentos desde el archivo"; break;
 case "Documenti ripristinati":  		$messaggio = "Documentos restaurados"; break;
 case "Backup completo":  			$messaggio = "Backup completo"; break;
-case "Includi i modelli internet":  		$messaggio = "Incluir los modelos para intenet"; break;
+case "Includi le pagine per il sito web":  	$messaggio = "Incluir las páginas para el sitio web"; break;
 case "creato il":  				$messaggio = "creado el"; break;
 case "alle":  					$messaggio = "a las"; break;
 case "copia":  					$messaggio = "copiar"; break;
@@ -82,6 +84,7 @@ case "alcuni dati di questi anni potrebbero comunque venir persi":	$messaggio = 
 case "tutti i documenti contenuti nel file":	$messaggio = "todos los documentos contenidos en el archivo"; break;
 case "solo il documento":  			$messaggio = "solo el documento"; break;
 case "Raggiunto il limite giornaliero di backup":	$messaggio = "Se ha alcanzado el lìmite de backups diarios"; break;
+case "Il file di backup contiene più di":  	$messaggio = "El archivo de backup contiene más de"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

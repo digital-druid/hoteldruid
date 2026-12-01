@@ -6,7 +6,7 @@
 #                                                 #
 ###################################################
 
-HOTELDRUID versione 2.2.3
+HOTELDRUID versione 3.0.8
 Programma per la gestione di camere di hotel o di affitti 
 settimanali e giornalieri di appartamenti.
 
@@ -31,7 +31,7 @@ utilizzando il sistema di backup di hoteldruid.
 
 REQUISITI SOFTWARE
 -apache (>=1.3.26) o altro web server che supporti php
--php (>=3.0.18) con estensione per postgresql, mysql o sqlite3
+-php (>=4.1) con estensione per postgresql, mysql o sqlite3
 -postgresql (>=7.4.7) o mysql (>=4.1.11) o sqlite (>=3.7.9)
 -un browser che supporti html 4.01 con encoding utf-8
 
@@ -267,6 +267,23 @@ Dati della prenotazione:
 [unita_assegnabili]	lista delle camere o appartamenti  
 			assegnabili, separati da virgole
 [pagato]		quanto e' stato pagato finora
+[nome_costo_agg]	nome del costo aggiuntivo, definito solo
+			all'interno delle ripetizioni dei costi
+[valore_costo_agg]	valore del costo aggiuntivo, definito
+			all'interno delle ripetizioni dei costi
+[moltiplica_max_costo_agg]	massimo numero per cui viene
+			moltiplicato un costo, definito solo
+			all'interno delle ripetizioni dei costi.
+			Se anche in ripetizione di un array dei 
+			giorni, rappresenta il valore per cui il
+			costo è moltiplicato in quel giorno	
+[valore_giornaliero_max_costo_agg]    massimo valore giornaliero
+			(non moltiplicato) di un costo, definito
+			solo all'interno delle ripetizioni dei
+			costi. Se anche in ripetizione di un 
+			array dei giorni, rappresenta il valore
+			del costo in quel giorno (già
+			moltiplicato)
 [tutti_i_costi_agg]	lista con tutti i costi aggiuntivi con i
 			rispettivi valori
 [nome_costo_agg_sel]	nome del costo aggiuntivo selezionato 
@@ -292,7 +309,31 @@ Dati della prenotazione:
 Inoltre si possono creare delle variabili personalizzate del 
 tipo [var] o anche array del tipo [var1(var2)]. Per assegnare ad 
 un array un valore fisso all'interno del documento si può usare 
-la notazione [var1('valore')].
+la notazione [var1('valore')]. Queste variabili e le loro 
+condizioni vengono create dalla pagina a cui si accede con il 
+tasto in fondo alla pagina di modifica del documento.
+Le condizioni sulle variabili possono essere inserite anche 
+all'interno del testo del documento, in modo che la parte 
+circondata dalla condizione venga mostrata solo se la condizione 
+è soddisfatta. Il formato di queste condizioni è:
+
+[c nome_variabile="valore"]Testo sotto condizione[/c]
+
+in cui i nomi delle variabili sono scritti senza parentesi 
+quadre. Il "valore" con il quale la variabile viene comparata 
+può essere un testo circondato dalle virgolette " o un'altra 
+variabile, in questo caso senza virgolette. I tipi di 
+comparazione possono essere = (uguale), != (diverso), % (testo 
+compreso nella prima variabile), !% (testo non compreso), > 
+(maggiore) e < (minore). Si possono unire più condizioni con 
+& (AND) oppure | (OR). Le condizioni vengono sempre considerate 
+come raggruppate a destra, per esempio in:
+
+[c var1="val" & var2!=var3 | var4>"val2" & var5%var6]Testo[/c]
+
+le condizioni vengono così raggruppate:
+
+var1="val" & (var2!=var3 | (var4>"val2" & var5%var6))
 
 
 PAGINE PER IL SITO WEB

@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2015 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2021 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -34,12 +34,12 @@ replica_tasti();
 ";
 } # fine if ($pag != "visualizza_contratto.php" or $show_bar != "NO")
 
-if ($pag == "visualizza_tabelle.php" and $tipo_tabella == "prenotazioni") {
+if ($pag == "visualizza_tabelle.php" and isset($tipo_tabella) and $tipo_tabella == "prenotazioni") {
 echo "
 <script type=\"text/javascript\">
 <!--
-var lista_prenota_contr_orig = '$lista_prenota_contr';
-var lista_prenota_mod_orig = ',$lista_prenota_mod,';
+var lista_prenota_contr_orig = '".htmlspecialchars(fixstr($lista_prenota_contr))."';
+var lista_prenota_mod_orig = ',".htmlspecialchars(fixstr($lista_prenota_mod)).",';
 attiva_seleziona_uguali('');
 -->
 </script>
@@ -56,7 +56,7 @@ ridim_col_modres();
 ";
 } # fine if ($pag == "modifica_prenota.php" or $pag == "modifica_cliente.php")
 
-if ($mobile_device) {
+if (!empty($mobile_device)) {
 echo "
 <script type=\"text/javascript\">
 <!--
@@ -64,17 +64,26 @@ tab_in_container();
 -->
 </script>
 ";
-} # fine if ($mobile_device)
+} # fine if (!empty($mobile_device))
 
 
 
-if ($start_time) {
+if (isset($start_time)) {
 $start_time = explode(" ",$start_time);
-$start_time = (double) $start_time[0] + (double) $start_time[1];
+$start_time = (float) $start_time[0] + (float) $start_time[1];
 $end_time = explode(" ",microtime());
-$end_time = (double) $end_time[0] + (double) $end_time[1];
+$end_time = (float) $end_time[0] + (float) $end_time[1];
 echo "<small><small>seconds: ".round(($end_time - $start_time),2)."</small></small>";
-} # fine if ($start_time)
+} # fine if (isset($start_time))
+
+
+
+if (defined('C_FILE_JS_PERS') and C_FILE_JS_PERS != "" and @is_file(C_FILE_JS_PERS)) echo "
+<script type=\"text/javascript\" src=\"".C_FILE_JS_PERS."\">
+</script>
+";
+
+
 
 echo "
 </body>

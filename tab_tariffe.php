@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2018 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2023 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -23,12 +23,62 @@
 $pag = "tab_tariffe.php";
 $titolo = "HotelDruid: Tariffe";
 
+$var_pag = array();
+$var_pag[0] = 'mostra_disp';
+$var_pag[1] = 'mostra_pmm';
+$var_pag[2] = 'raggruppa_date';
+$var_pag[3] = 'mos_per_sing';
+$var_pag[4] = 'form_tabella';
+$var_pag[5] = 'fine_form';
+$var_pag[6] = 'num_tariffe_mostra';
+$var_pag[7] = 'tipo_tabella';
+$var_pag[8] = 'lista_periodi';
+$var_pag[9] = 'lista_sett_in_per';
+$var_pag[10] = 'tariffe_sel';
+$var_pag[11] = 'origine';
+$var_pag[12] = 'solo_sel';
+$var_pag[13] = 'numtariffa1';
+$var_pag[14] = 'tariffa_sel1';
+$var_pag[15] = 'cambia_mostra_tab';
+$var_pag[16] = 'n_tar_passa';
+$var_pag[17] = 'azione';
+$var_pag[18] = 'aggurlfoto';
+$var_pag[19] = 'n_urlfoto';
+$var_pag[20] = 'MAX_FILE_SIZE';
+$var_pag[21] = 'cancurlfoto';
+$var_pag[22] = 'numfoto';
+$var_pag[23] = 'commentofoto';
+$var_pag[24] = 'n_commento_ita';
+$var_pag[25] = 'modificadescr';
+$var_pag[26] = 'n_descrizione_ita';
+$var_pag[27] = 'n_per_passa';
+$n_var_pag = 28;
+$num2 = 0;
+if (isset($_POST['num_tariffe_mostra'])) $num2 = (int) $_POST['num_tariffe_mostra'];
+elseif (isset($_GET['num_tariffe_mostra'])) $num2 = (int) $_GET['num_tariffe_mostra'];
+$num3 = 0;
+if (isset($_POST['n_tar_passa'])) $num3 = (int) $_POST['n_tar_passa'];
+elseif (isset($_GET['n_tar_passa'])) $num3 = (int) $_GET['n_tar_passa'];
+if ($num3 > $num2) $num2 = $num3;
+for ($num1 = 2 ; $num1 <= $num2 ; $num1++) {
+$var_pag[$n_var_pag++] = "numtariffa$num1";
+$var_pag[$n_var_pag++] = "tariffa_sel$num1";
+} # fine for $num1
+$num2 = opendir("./includes/lang/");
+while ($num1 = readdir($num2)) {
+if ($num1 != "." and $num1 != ".." and strlen($num1) <= 3 and preg_replace("/[a-z]/","",$num1) == "") {
+$var_pag[$n_var_pag++] = "n_descrizione_$num1";
+$var_pag[$n_var_pag++] = "n_commento_$num1";
+} # fine if ($num1 != "." and $num1 != ".." and...
+} # fine while ($num1 = readdir($num2))
+
 include("./costanti.php");
 include(C_DATI_PATH."/dati_connessione.php");
 include("./includes/funzioni_$PHPR_DB_TYPE.php");
 $numconnessione = connetti_db($PHPR_DB_NAME,$PHPR_DB_HOST,$PHPR_DB_PORT,$PHPR_DB_USER,$PHPR_DB_PASS,$PHPR_LOAD_EXT);
 include("./includes/funzioni.php");
 include("./includes/funzioni_testo.php");
+include("./includes/funzioni_web.php");
 include("./includes/sett_gio.php");
 $base_js = 1;
 $tablenometariffe = $PHPR_TAB_PRE."ntariffe".$anno;
@@ -38,12 +88,16 @@ $tabledescrizioni = $PHPR_TAB_PRE."descrizioni";
 $tableregole = $PHPR_TAB_PRE."regole".$anno;
 $tableappartamenti = $PHPR_TAB_PRE."appartamenti";
 $tablerelgruppi = $PHPR_TAB_PRE."relgruppi";
+$tablepersonalizza = $PHPR_TAB_PRE."personalizza";
 
 
 $id_utente = controlla_login($numconnessione,$PHPR_TAB_PRE,$id_sessione,$nome_utente_phpr,$password_phpr,$anno);
 if ($id_utente) {
+$tariffe_consentite_vett = array();
+$costi_agg_consentiti_vett = array();
 
 if ($id_utente != 1) {
+$prendi_gruppi = "";
 $tableprivilegi = $PHPR_TAB_PRE."privilegi";
 $privilegi_annuali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '$anno'");
 if (numlin_query($privilegi_annuali_utente) == 0) $anno_utente_attivato = "NO";
@@ -69,14 +123,12 @@ $tariffe_consentite = risul_query($privilegi_annuali_utente,0,'tariffe_consentit
 $attiva_tariffe_consentite = substr($tariffe_consentite,0,1);
 if ($attiva_tariffe_consentite == "s") {
 $tariffe_consentite = explode(",",substr($tariffe_consentite,2));
-unset($tariffe_consentite_vett);
 for ($num1 = 0 ; $num1 < count($tariffe_consentite) ; $num1++) if ($tariffe_consentite[$num1]) $tariffe_consentite_vett[$tariffe_consentite[$num1]] = "SI";
 } # fine if ($attiva_tariffe_consentite == "s")
 $costi_agg_consentiti = risul_query($privilegi_annuali_utente,0,'costi_agg_consentiti');
 $attiva_costi_agg_consentiti = substr($costi_agg_consentiti,0,1);
 if ($attiva_costi_agg_consentiti == "s") {
 $costi_agg_consentiti = explode(",",substr($costi_agg_consentiti,2));
-unset($costi_agg_consentiti_vett);
 for ($num1 = 0 ; $num1 < count($costi_agg_consentiti) ; $num1++) if ($costi_agg_consentiti[$num1]) $costi_agg_consentiti_vett[$costi_agg_consentiti[$num1]] = "SI";
 } # fine if ($attiva_costi_agg_consentiti == "s")
 $priv_ins_tariffe = risul_query($privilegi_annuali_utente,0,'priv_ins_tariffe');
@@ -84,6 +136,8 @@ $priv_mod_tariffe = substr($priv_ins_tariffe,0,1);
 $priv_ins_costi_agg = substr($priv_ins_tariffe,1,1);
 $priv_mod_costo_agg = substr($priv_ins_tariffe,2,1);
 $priv_canc_costi_agg = substr($priv_ins_tariffe,3,1);
+$priv_mod_reg1 = substr($priv_ins_tariffe,4,1);
+$priv_mod_reg2 = substr($priv_ins_tariffe,5,1);
 } # fine else if (numlin_query($privilegi_annuali_utente) == 0)
 
 unset($attiva_regole1_consentite_gr);
@@ -121,7 +175,7 @@ $utenti_gruppo = esegui_query("select idutente from $tablerelgruppi where idgrup
 $num_utenti_gruppo = numlin_query($utenti_gruppo);
 for ($num2 = 0 ; $num2 < $num_utenti_gruppo ; $num2++) {
 $idutente_gruppo = risul_query($utenti_gruppo,$num2,'idutente');
-if ($idutente_gruppo != $id_utente and !$utenti_gruppi[$idutente_gruppo]) {
+if ($idutente_gruppo != $id_utente and empty($utenti_gruppi[$idutente_gruppo])) {
 $utenti_gruppi[$idutente_gruppo] = 1;
 unset($priv_anno_ut_gr);
 
@@ -164,7 +218,7 @@ for ($num3 = 0 ; $num3 < count($costi_agg_consentiti_tmp) ; $num3++) if ($costi_
 } # fine if (numlin_query($priv_anno_ut_gr) == 1)
 } # fine if ($priv_vedi_tab_periodi == "g")
 
-} # fine if ($idutente_gruppo != $id_utente)
+} # fine if ($idutente_gruppo != $id_utente and...
 } # fine for $num2
 } # fine for $num1
 } # fine if ($prendi_gruppi == "SI")
@@ -187,6 +241,8 @@ $priv_mod_tariffe = "s";
 $priv_ins_costi_agg = "s";
 $priv_mod_costo_agg = "s";
 $priv_canc_costi_agg = "s";
+$priv_mod_reg1 = "s";
+$priv_mod_reg2 = "s";
 } # fine else if ($id_utente != 1)
 if ($anno_utente_attivato == "SI" and $priv_vedi_tab_periodi != "n") {
 
@@ -197,9 +253,12 @@ $priv_mod_tariffe = "n";
 $priv_ins_costi_agg = "n";
 $priv_mod_costo_agg = "n";
 $priv_canc_costi_agg = "n";
+$priv_mod_reg1 = "n";
+$priv_mod_reg2 = "n";
 } # fine if (@is_file(C_DATI_PATH."/dati_subordinazione.php"))
 
 
+$titolo = "HotelDruid: ".mex("Tariffe",$pag);
 if ($tema[$id_utente] and $tema[$id_utente] != "base" and @is_dir("./themes/".$tema[$id_utente]."/php")) include("./themes/".$tema[$id_utente]."/php/head.php");
 else include("./includes/head.php");
 
@@ -209,6 +268,7 @@ include("./includes/funzioni_costi_agg.php");
 $Euro = nome_valuta();
 $stile_soldi = stile_soldi();
 $stile_data = stile_data();
+$dest = "";
 
 unset($tabelle_lock);
 $tabelle_lock = array();
@@ -223,12 +283,12 @@ dati_regole2($dati_r2,$app_regola2_predef,"","","",$id_periodo_corrente,$tipo_pe
 unlock_tabelle($tabelle_lock);
 
 $numero_tariffe = $dati_tariffe['num'];
-if (!$num_tariffe_mostra) $num_tariffe_mostra = 1;
+if (empty($num_tariffe_mostra) or controlla_num_pos($num_tariffe_mostra) != "SI") $num_tariffe_mostra = 1;
 for ($num1 = 1 ; $num1 <= $num_tariffe_mostra ; $num1++) {
-if (${"numtariffa".$num1} < 1 or ${"numtariffa".$num1} > $numero_tariffe) {
+if (!isset(${"numtariffa".$num1}) or ${"numtariffa".$num1} < 1 or ${"numtariffa".$num1} > $numero_tariffe or controlla_num_pos(${"numtariffa".$num1}) != "SI") {
 if ($num1 == 1) ${"numtariffa".$num1} = 1;
-else $num_tariffe_mostra = ($num1 - 1);
-} # fine if (${"numtariffa".$num1} < 1 or ${"numtariffa".$num1} > $numero_tariffe)
+else $num_tariffe_mostra = 1;
+} # fine if (!isset(${"numtariffa".$num1}) or ${"numtariffa".$num1} < 1 or ${"numtariffa".$num1} > $numero_tariffe or...
 } # fine for $num1
 
 $attiva_tariffe_consentite_ut = $attiva_tariffe_consentite;
@@ -238,11 +298,11 @@ $costi_agg_consentiti_vett_ut = $costi_agg_consentiti_vett;
 if ($priv_vedi_tab_periodi == "g") {
 $priv_vedi_tab_periodi = "p";
 foreach ($attiva_tariffe_consentite_gr as $val) if ($val == "n") $attiva_tariffe_consentite = "n";
-unset($tariffe_consentite_vett);
+$tariffe_consentite_vett = array();
 foreach ($tariffe_consentite_vett_gr as $idut_gr => $val) {
 if (is_array($val)) {
 $tar_cons_vett_tmp = $val;
-foreach ($tar_cons_vett_tmp as $val2) if ($val2 == "SI") $tariffe_consentite_vett[$tar] = "SI";
+foreach ($tar_cons_vett_tmp as $tar => $val2) if ($val2 == "SI") $tariffe_consentite_vett[$tar] = "SI";
 } # fine if (is_array($val))
 } # fine foreach ($tariffe_consentite_vett_gr as $idut_gr => $val)
 $attiva_costi_agg_consentiti = $attiva_costi_agg_consentiti_gr;
@@ -251,87 +311,95 @@ $costi_agg_consentiti_vett = $costi_agg_consentiti_vett_gr;
 
 
 
-if ($azione) {
+if (!empty($azione)) {
 $mostra_tab_tariffe = "NO";
 
 
-if ($modificadescr and $priv_mod_tariffe != "n") {
+if (!empty($modificadescr) and $priv_mod_tariffe != "n") {
 $tabelle_lock = array($tabledescrizioni);
 $tabelle_lock = lock_tabelle($tabelle_lock);
-if (strcmp($n_descrizione_ita,"")) {
-if (get_magic_quotes_gpc()) $n_descrizione_ita = stripslashes($n_descrizione_ita);
-$n_descrizione_ita = aggslashdb(htmlspecialchars($n_descrizione_ita));
+if (strcmp((string) $n_descrizione_ita,"")) {
+if (@get_magic_quotes_gpc()) $n_descrizione_ita = stripslashes($n_descrizione_ita);
+$n_descrizione_ita = aggslashdb(htmlspecialchars($n_descrizione_ita,ENT_COMPAT));
 $descr_esistente = esegui_query("select testo from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tardescr' and lingua = 'ita' and numero = '1' ");
 if (numlin_query($descr_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_descrizione_ita' where nome = 'tariffa".$numtariffa1."' and tipo = 'tardescr' and lingua = 'ita' and numero = '1' ");
 else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('tariffa".$numtariffa1."','tardescr','ita','1','$n_descrizione_ita') ");
-} # fine if (strcmp($n_descrizione_ita,""))
+} # fine if (strcmp((string) $n_descrizione_ita,""))
 else esegui_query("delete from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tardescr' and lingua = 'ita' and numero = '1' ");
 $lang_dir = opendir("./includes/lang/");
-include(C_DATI_PATH."/lingua.php");
+#include(C_DATI_PATH."/lingua.php");
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != ".." and strlen($ini_lingua) <= 3 and preg_replace("/[a-z]/","",$ini_lingua) == "") {
 $n_descrizione = ${"n_descrizione_".$ini_lingua};
-if (strcmp($n_descrizione,"")) {
-if (get_magic_quotes_gpc()) $n_descrizione = stripslashes($n_descrizione);
-$n_descrizione = aggslashdb(htmlspecialchars($n_descrizione));
+if (strcmp((string) $n_descrizione,"")) {
+if (@get_magic_quotes_gpc()) $n_descrizione = stripslashes($n_descrizione);
+$n_descrizione = aggslashdb(htmlspecialchars($n_descrizione,ENT_COMPAT));
 $descr_esistente = esegui_query("select testo from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tardescr' and lingua = '$ini_lingua' and numero = '1' ");
 if (numlin_query($descr_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_descrizione' where nome = 'tariffa".$numtariffa1."' and tipo = 'tardescr' and lingua = '$ini_lingua' and numero = '1' ");
 else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('tariffa".$numtariffa1."','tardescr','$ini_lingua','1','$n_descrizione') ");
-} # fine if (strcmp($n_descrizione,""))
+} # fine if (strcmp((string) $n_descrizione,""))
 else esegui_query("delete from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tardescr' and lingua = '$ini_lingua' and numero = '1' ");
 } # fine if ($file != "." && $file != ".." and...
 } # fine while ($file = readdir($lang_dig))
 closedir($lang_dir);
 echo "<br>".ucfirst(mex("descrizione della tariffa",$pag))." ".mex("aggiornata",$pag).".<br>";
 unlock_tabelle($tabelle_lock);
-} # fine if ($modificadescr and $priv_mod_tariffe != "n")
+$dest = "#descrcocont";
+} # fine if (!empty($modificadescr) and $priv_mod_tariffe != "n")
 
 
-if ($aggurlfoto and $priv_mod_tariffe != "n" and (!defined('C_RESTRIZIONI_DEMO_ADMIN') or C_RESTRIZIONI_DEMO_ADMIN != "SI")) {
-if (get_magic_quotes_gpc()) $n_urlfoto = stripslashes($n_urlfoto);
+if (!empty($aggurlfoto) and $priv_mod_tariffe != "n" and (!defined('C_RESTRIZIONI_DEMO_ADMIN') or C_RESTRIZIONI_DEMO_ADMIN != "SI")) {
+$dest = "#aggfoto";
+$errore = "";
+if (@get_magic_quotes_gpc()) $n_urlfoto = stripslashes($n_urlfoto);
+$n_urlfoto = trim(fixstr($n_urlfoto));
 $lowurl = strtolower($n_urlfoto);
-if (substr($lowurl,-4) != ".jpg" and substr($lowurl,-5) != ".jpeg" and substr($lowurl,-4) != ".gif" and substr($lowurl,-4) != ".png") $errore = "SI";
+if (substr($lowurl,-4) != ".jpg" and substr($lowurl,-5) != ".jpeg" and substr($lowurl,-4) != ".gif" and substr($lowurl,-4) != ".png" and substr($lowurl,-5) != ".webp") $errore = "SI";
 if (str_replace("<","",$n_urlfoto) != $n_urlfoto or str_replace(">","",$n_urlfoto) != $n_urlfoto or str_replace("\"","",$n_urlfoto) != $n_urlfoto) $errore = "SI";
+if (substr($lowurl,0,5) != "http:" and substr($lowurl,0,6) != "https:" and preg_match("/^[a-z ]+:/i",$n_urlfoto)) $errore = "SI";
 if ($errore != "SI") {
 $tabelle_lock = array($tabledescrizioni);
 $tabelle_lock = lock_tabelle($tabelle_lock);
 $foto_esistenti = esegui_query("select * from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tarfoto' order by numero desc ");
 if (numlin_query($foto_esistenti)) $numfoto = (risul_query($foto_esistenti,0,'numero') + 1);
 else $numfoto = 1;
+upload_hd_img($n_urlfoto);
 esegui_query("insert into $tabledescrizioni (nome,tipo,numero,testo) values ('tariffa".$numtariffa1."','tarfoto','$numfoto','".aggslashdb($n_urlfoto)."') ");
 echo "<br>".ucfirst(mex("la nuova foto è stata aggiunta",$pag)).".<br>";
+if (substr($n_urlfoto,0,17) == "https://localhost" or substr($n_urlfoto,0,16) == "http://localhost" or substr($n_urlfoto,0,17) == "https://127.0.0.1" or substr($n_urlfoto,0,16) == "http://127.0.0.1") echo mex("Attenzione: l'indirizzo usato potrà essere raggiungibile solo da questo computer",$pag).".<br>";
 unlock_tabelle($tabelle_lock);
+$dest = "#ultimafoto";
 } # fine if ($errore != "SI")
 else echo "".ucfirst(mex("l'url della foto è sbagliata",$pag)).".<br>";
-} # fine if ($aggurlfoto and $priv_mod_tariffe != "n" and...
+} # fine if (!empty($aggurlfoto) and $priv_mod_tariffe != "n" and...
 
 
-if ($commentofoto and $priv_mod_tariffe != "n") {
+if (!empty($commentofoto) and $priv_mod_tariffe != "n") {
 if ($numfoto and controlla_num_pos($numfoto) == "SI") {
 $tabelle_lock = array($tabledescrizioni);
 $tabelle_lock = lock_tabelle($tabelle_lock);
 $foto_esistente = esegui_query("select testo from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tarfoto' and numero = '$numfoto' ");
 if (numlin_query($foto_esistente)) {
-if (strcmp($n_commento_ita,"")) {
-if (get_magic_quotes_gpc()) $n_commento_ita = stripslashes($n_commento_ita);
-$n_commento_ita = aggslashdb(htmlspecialchars($n_commento_ita));
+if (strcmp((string) $n_commento_ita,"")) {
+if (@get_magic_quotes_gpc()) $n_commento_ita = stripslashes($n_commento_ita);
+$n_commento_ita = aggslashdb(htmlspecialchars($n_commento_ita,ENT_COMPAT));
 $comm_esistente = esegui_query("select testo from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tarcommfoto' and lingua = 'ita' and numero = '$numfoto' ");
 if (numlin_query($comm_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_commento_ita' where nome = 'tariffa".$numtariffa1."' and tipo = 'tarcommfoto' and lingua = 'ita' and numero = '$numfoto' ");
 else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('tariffa".$numtariffa1."','tarcommfoto','ita','$numfoto','$n_commento_ita') ");
-} # fine if (strcmp($n_commento_ita,""))
+} # fine if (strcmp((string) $n_commento_ita,""))
 else esegui_query("delete from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tarcommfoto' and lingua = 'ita' and numero = '$numfoto' ");
 $lang_dir = opendir("./includes/lang/");
-include(C_DATI_PATH."/lingua.php");
+#include(C_DATI_PATH."/lingua.php");
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != ".." and strlen($ini_lingua) <= 3 and preg_replace("/[a-z]/","",$ini_lingua) == "") {
 $n_commento = ${"n_commento_".$ini_lingua};
-if (strcmp($n_commento,"")) {
-if (get_magic_quotes_gpc()) $n_commento = stripslashes($n_commento);
-$n_commento = aggslashdb(htmlspecialchars($n_commento));
+if (strcmp((string) $n_commento,"")) {
+if (@get_magic_quotes_gpc()) $n_commento = stripslashes($n_commento);
+$n_commento = aggslashdb(htmlspecialchars($n_commento,ENT_COMPAT));
 $comm_esistente = esegui_query("select testo from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tarcommfoto' and lingua = '$ini_lingua' and numero = '$numfoto' ");
 if (numlin_query($comm_esistente)) esegui_query("update $tabledescrizioni set testo = '$n_commento' where nome = 'tariffa".$numtariffa1."' and tipo = 'tarcommfoto' and lingua = '$ini_lingua' and numero = '$numfoto' ");
 else esegui_query("insert into $tabledescrizioni (nome,tipo,lingua,numero,testo) values ('tariffa".$numtariffa1."','tarcommfoto','$ini_lingua','$numfoto','$n_commento') ");
-} # fine if (strcmp($n_commento,""))
+} # fine if (strcmp((string) $n_commento,""))
 else esegui_query("delete from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tarcommfoto' and lingua = '$ini_lingua' and numero = '$numfoto' ");
 } # fine if ($file != "." && $file != ".." and...
 } # fine while ($file = readdir($lang_dig))
@@ -340,19 +408,21 @@ echo "<br>".ucfirst(mex("commento della foto",$pag))." $numfoto ".mex("aggiornat
 } # fine if (numlin_query($foto_esistente))
 unlock_tabelle($tabelle_lock);
 } # fine if ($numfoto and controlla_num_pos($numfoto) == "SI") 
-} # fine if ($commentofoto and $priv_mod_tariffe != "n")
+$dest = "#fotocont";
+} # fine if (!empty($commentofoto) and $priv_mod_tariffe != "n")
 
 
-if ($cancurlfoto and $priv_mod_tariffe != "n") {
+if (!empty($cancurlfoto) and $priv_mod_tariffe != "n") {
 if ($numfoto and controlla_num_pos($numfoto) == "SI") {
 esegui_query("delete from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and (tipo = 'tarfoto' or tipo = 'tarcommfoto') and numero = '$numfoto' ");
 echo "".ucfirst(mex("foto eliminata",$pag)).".<br>";
 } # fine if ($numfoto and controlla_num_pos($numfoto) == "SI") 
-} # fine if ($cancurlfoto and $priv_mod_tariffe != "n")
+$dest = "#fotocont";
+} # fine if (!empty($cancurlfoto) and $priv_mod_tariffe != "n")
 
 
 echo "<br><div style=\"text-align: center;\">
-<form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div>
+<form accept-charset=\"utf-8\" method=\"post\" action=\"$pag$dest\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"num_tariffe_mostra\" value=\"1\">
@@ -360,31 +430,31 @@ echo "<br><div style=\"text-align: center;\">
 <button class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
 </div></form></div>";
 
-} # fine if ($azione)
+} # fine if (!empty($azione))
 
 
 
-if ($mostra_tab_tariffe != "NO") {
+if (!isset($mostra_tab_tariffe) or $mostra_tab_tariffe != "NO") {
 
-if ($cambia_mostra_tab) {
-if ($mostra_disp != "s") $mostra_disp = "n";
-if ($mostra_pmm != "s") $mostra_pmm = "n";
-if ($raggruppa_date != "s") $raggruppa_date = "n";
-} # fine if ($cambia_mostra_tab)
-if ($mostra_disp != "n") $mostra_disp = "s";
-if ($mostra_pmm != "n") $mostra_pmm = "s";
-if ($raggruppa_date != "n") $raggruppa_date = "s";
+if (!empty($cambia_mostra_tab)) {
+if (!isset($mostra_disp) or $mostra_disp != "s") $mostra_disp = "n";
+if (!isset($mostra_pmm) or $mostra_pmm != "s") $mostra_pmm = "n";
+if (!isset($raggruppa_date) or $raggruppa_date != "s") $raggruppa_date = "n";
+} # fine if (!empty($cambia_mostra_tab))
+if (!isset($mostra_disp) or $mostra_disp != "n") $mostra_disp = "s";
+if (!isset($mostra_pmm) or $mostra_pmm != "n") $mostra_pmm = "s";
+if (!isset($raggruppa_date) or $raggruppa_date != "n") $raggruppa_date = "s";
 
 include(C_DATI_PATH."/selperiodimenu$anno.$id_utente.php");
 $raggr_per = 0;
 $date_menu = array();
 for ($num1 = 0 ; $num1 <  count($d_increment) ; $num1++) if ($d_increment[$num1] != 1) $raggr_per = 1;
-if ($raggr_per = 1 and $mos_per_sing != "SI") {
+if ($raggr_per = 1 and (!isset($mos_per_sing) or $mos_per_sing != "SI")) {
 $datafine_periodi = explode("<option value=\"",$dates_options_list);
 $num_dp = count($datafine_periodi);
 for ($num1 = 1 ; $num1 < $num_dp ; $num1++) $date_menu[substr($datafine_periodi[$num1],0,10)] = 1;
 $datafine_periodi = substr($datafine_periodi[($num_dp - 1)],0,10);
-} # fine if ($raggr_per = 1 and $mos_per_sing != "SI")
+} # fine if ($raggr_per = 1 and (!isset($mos_per_sing) or $mos_per_sing != "SI"))
 else $datafine_periodi = "1970-01-01";
 $max_periodo = risul_query($periodi,(numlin_query($periodi) - 1),'idperiodi');
 
@@ -393,7 +463,7 @@ $max_periodo = risul_query($periodi,(numlin_query($periodi) - 1),'idperiodi');
 if ($mostra_disp == "s") {
 unset($limiti_var);
 unset($profondita);
-unset($dati_app);
+$dati_app = array();
 unset($app_prenota_id);
 unset($app_orig_prenota_id);
 unset($inizio_prenota_id);
@@ -433,25 +503,31 @@ $app_orig_prenota_id = $app_prenota_id;
 } # fine if ($info_periodi_ag['numero'])
 } # fine if ($num_app_agenzia != 0)
 } # fine if ($mostra_disp == "s")
+else {
+$idapp = esegui_query("select idappartamenti from $tableappartamenti order by priorita ");
+$dati_app['totapp'] = numlin_query($idapp);
+$dati_app['lista'] = ",";
+for ($num1 = 0 ; $num1 < $dati_app['totapp'] ; $num1++) $dati_app['lista'] .= risul_query($idapp,$num1,'idappartamenti').",";
+} # fine if ($mostra_disp == "s")
 
 
 $app_regola2_orig = array();
 for ($num1 = 1 ; $num1 <= $num_tariffe_mostra ; $num1++) {
 $tariffa[$num1] = "tariffa".${"numtariffa".$num1};
 $nometariffa[$num1] = $dati_tariffe[$tariffa[$num1]]['nome'];
-if (!strcmp($nometariffa[$num1],"")) {
+if (!strcmp((string) $nometariffa[$num1],"")) {
 $nometariffa_vedi[$num1] = mex("tariffa",$pag).${"numtariffa".$num1};
 $nometariffa[$num1] = $nometariffa_vedi[$num1];
-} # fine if (!strcmp($nometariffa[$num1],""))
+} # fine if (!strcmp((string) $nometariffa[$num1],""))
 else {
 if (num_caratteri_testo($nometariffa[$num1]) > 10) $nometariffa_vedi[$num1] = "<small><small>".$nometariffa[$num1]."</small></small>";
 else $nometariffa_vedi[$num1] = $nometariffa[$num1];
-} # fine else if (!strcmp($nometariffa[$num1],""))
+} # fine else if (!strcmp((string) $nometariffa[$num1],""))
 $nome_tariffa[${"numtariffa".$num1}] = $tariffa[$num1];
-if (($priv_vedi_tab_periodi == "s" and $priv_vedi_tab_regole == "s" and $priv_vedi_tab_mesi == "s") or $attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[${"numtariffa".$num1}] == "SI") {
-if (!$dati_r2[$tariffa[$num1]]) $app_regola2_orig[${"numtariffa".$num1}] = substr($dati_app['lista'],1,-1);
+if (($priv_vedi_tab_periodi == "s" and $priv_vedi_tab_regole == "s" and $priv_vedi_tab_mesi == "s") or $attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[${"numtariffa".$num1}]) and $tariffe_consentite_vett[${"numtariffa".$num1}] == "SI")) {
+if (empty($dati_r2[$tariffa[$num1]])) $app_regola2_orig[${"numtariffa".$num1}] = substr($dati_app['lista'],1,-1);
 else $app_regola2_orig[${"numtariffa".$num1}] = $dati_r2[$tariffa[$num1]];
-} # fine if (($priv_vedi_tab_periodi == "s" and $priv_vedi_tab_regole == "s" and $priv_vedi_tab_mesi == "s") or $attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[${"numtariffa".$num1}] == "SI")
+} # fine if (($priv_vedi_tab_periodi == "s" and $priv_vedi_tab_regole == "s" and $priv_vedi_tab_mesi == "s") or $attiva_tariffe_consentite == "n" or...
 } # fine for $num1
 
 
@@ -478,6 +554,12 @@ $nome_mese["10"] = "10";
 $nome_mese["11"] = "11";
 $nome_mese["12"] = "12";
 $colonna_destra_tab_disp = "";
+$condizioni_regole1_consentite = "";
+if ($attiva_regole1_consentite == "s") {
+for ($num1 = 0 ; $num1 < count($regole1_consentite) ; $num1++) if ($regole1_consentite[$num1]) $condizioni_regole1_consentite .= "motivazione = '".aggslashdb($regole1_consentite[$num1])."' or ";
+if (!$condizioni_regole1_consentite) $condizioni_regole1_consentite = "app_agenzia = ''";
+else $condizioni_regole1_consentite = "(".str_replace("motivazione = ' '","motivazione = '' or motivazione is null",substr($condizioni_regole1_consentite,0,-4)).")";
+} # fine if ($attiva_regole1_consentite == "s")
 trova_app_consentiti_per_tab_disp($app_consentito,$app_consentito_sett,$quadro_non_preciso,$dati_app,$dati_tariffe,$id_data_inizio_tab_disp,$num_colonne_tab_disp,$dati_r2,$attiva_regole1_consentite,0,"",$condizioni_regole1_consentite,"","","","","","","",$tableregole);
 $tab_liberi = crea_quadro_disp($id_data_inizio_tab_disp,$num_colonne_tab_disp,"reg2","SI",$app_consentito,$app_consentito_sett,$app_regola2_orig,$tipo_periodi,$dati_tariffe['num'],$nome_tariffa,$dati_app,$prenota_in_app_sett,$app_orig_prenota_id,$tableperiodi,"SI",$dati_tariffe,1);
 } # fine if ($mostra_disp == "s")
@@ -490,7 +572,7 @@ $permanenza_massima = array();
 $pmax_attiva = 0;
 for ($num1 = 1 ; $num1 <= $num_tariffe_mostra ; $num1++) {
 for ($num2 = 0 ; $num2 < $dati_ca['num'] ; $num2++) {
-if ($dati_ca[$num2]["tipo_associa_".$tariffa[$num1]] == "s" or $dati_ca[$num2]["tipo_associa_".$tariffa[$num1]] == "r") {
+if (isset($dati_ca[$num2]["tipo_associa_".$tariffa[$num1]]) and ($dati_ca[$num2]["tipo_associa_".$tariffa[$num1]] == "s" or $dati_ca[$num2]["tipo_associa_".$tariffa[$num1]] == "r")) {
 if (substr($dati_ca[$num2][$tariffa[$num1]],0,1) != "s") {
 $p_min = 0;
 $p_max = 0;
@@ -509,6 +591,7 @@ $num_for = 1;
 $ini_for[1] = 1;
 $fine_for[1] = $max_periodo;
 if ($dati_ca[$num2]["tipo_associa_".$tariffa[$num1]] == "r" and $dati_ca[$num2]['periodipermessi']) {
+$num_for = 0;
 for ($num3 = 0 ; $num3 < count($dati_ca[$num2]['sett_periodipermessi_ini']) ; $num3++) {
 $num_for = $num3 + 1;
 $ini_for[$num_for] = $dati_ca[$num2]['sett_periodipermessi_ini'][$num3];
@@ -517,13 +600,13 @@ $fine_for[$num_for] = $dati_ca[$num2]['sett_periodipermessi_fine'][$num3];
 } # fine if ($dati_ca[$num2]["tipo_associa_".$tariffa[$num1]] == "r" and...
 for ($num3 = 1 ; $num3 <= $num_for ; $num3++) {
 for ($num4 = $ini_for[$num3] ; $num4 <= $fine_for[$num3] ; $num4++) {
-if ($p_min and (!$permanenza_minima[$tariffa[$num1]][$num4] or $p_min > $permanenza_minima[$tariffa[$num1]][$num4])) $permanenza_minima[$tariffa[$num1]][$num4] = $p_min;
-if ($p_max and (!$permanenza_massima[$tariffa[$num1]][$num4] or $p_max < $permanenza_massima[$tariffa[$num1]][$num4])) $permanenza_massima[$tariffa[$num1]][$num4] = $p_max;
+if ($p_min and (empty($permanenza_minima[$tariffa[$num1]][$num4]) or $p_min > $permanenza_minima[$tariffa[$num1]][$num4])) $permanenza_minima[$tariffa[$num1]][$num4] = $p_min;
+if ($p_max and (empty($permanenza_massima[$tariffa[$num1]][$num4]) or $p_max < $permanenza_massima[$tariffa[$num1]][$num4])) $permanenza_massima[$tariffa[$num1]][$num4] = $p_max;
 } # fine for $num4
 } # fine for $num3
 if ($p_max > 0) $pmax_attiva = 1;
 } # fine if (substr($dati_ca[$num2][$tariffa[$num1]],0,1) != "s")
-} # fine if ($dati_ca[$num2]["tipo_associa_".$tariffa[$num1]] == "s" or...
+} # fine if (isset($dati_ca[$num2]["tipo_associa_".$tariffa[$num1]]) and ($dati_ca[$num2]["tipo_associa_".$tariffa[$num1]] == "s" or...
 } # fine for $num2
 } # fine for $num1
 } # fine if ($mostra_pmm == "s")
@@ -546,43 +629,44 @@ $sett_in_per = 0;
 $p_pers = mex("p","visualizza_tabelle.php");
 $p_app = array();
 
-while ($sett_in_per == 0 or ($datafine <= $datafine_periodi and !$date_menu[$datafine] and !$mos_per_sing)) {
+while ($sett_in_per == 0 or ($datafine <= $datafine_periodi and empty($date_menu[$datafine]) and empty($mos_per_sing))) {
 $sett_in_per++;
 $datafine = risul_query($periodi,($sett_in_per - 1),'datafine');
 $idper_corr = risul_query($periodi,($sett_in_per - 1),'idperiodi');
 for ($num1 = 1 ; $num1 <= $num_tariffe_mostra ; $num1++) {
-if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[${"numtariffa".$num1}] == "SI") {
+if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[${"numtariffa".$num1}]) and $tariffe_consentite_vett[${"numtariffa".$num1}] == "SI")) {
 $tar_corr = (string) risul_query($periodi,($sett_in_per - 1),$tariffa[$num1]);
-$tarp_corr = (string) risul_query($periodi,($sett_in_per - 1),$tariffa[$num1]."p");
-if ($dati_r2['napp'][$tariffa[$num1]] > 1) {
+if ($dati_tariffe[$tariffa[$num1]]['moltiplica'] != "p") $tarp_corr = "";
+else $tarp_corr = (string) risul_query($periodi,($sett_in_per - 1),$tariffa[$num1]."p");
+if (isset($dati_r2['napp'][$tariffa[$num1]]) and $dati_r2['napp'][$tariffa[$num1]] > 1) {
 $p_app[${"numtariffa".$num1}] = "*".$dati_r2['napp'][$tariffa[$num1]];
-if (!$form_tabella) $tar_corr = (string) ((double) $tar_corr * (double) $dati_r2['napp'][$tariffa[$num1]]);
-#$tarp_corr = (string) ((double) $tarp_corr * (double) $dati_r2['napp'][$tariffa[$num1]]);
-} # fine if ($dati_r2['napp'][$tariffa[$num1]] > 1)
-if ($sett_in_per == 1 or (!strcmp($tar_corr,"") and !strcmp($tarp_corr,""))) {
+if (empty($form_tabella)) $tar_corr = (string) ((float) $tar_corr * (float) $dati_r2['napp'][$tariffa[$num1]]);
+#$tarp_corr = (string) ((float) $tarp_corr * (float) $dati_r2['napp'][$tariffa[$num1]]);
+} # fine if (isset($dati_r2['napp'][$tariffa[$num1]]) and $dati_r2['napp'][$tariffa[$num1]] > 1)
+if ($sett_in_per == 1 or (!strcmp((string) $tar_corr,"") and !strcmp((string) $tarp_corr,""))) {
 if ($sett_in_per == 1) {
 $chiusa_colonna_periodo[$num1][0] = "";
 $importata_colonna_periodo[$num1][0] = "";
-if ($mostra_disp == "s") $liberi_colonna_periodo[$num1][0] = $tab_liberi[$tariffa[$num1]][$idper_corr];
-if ($mostra_pmm == "s") $pminima_colonna_periodo[$num1][0] = $permanenza_minima[$tariffa[$num1]][$idper_corr];
-if ($mostra_pmm == "s") $pmassima_colonna_periodo[$num1][0] = $permanenza_massima[$tariffa[$num1]][$idper_corr];
+if ($mostra_disp == "s") $liberi_colonna_periodo[$num1][0] = fixset($tab_liberi[$tariffa[$num1]][$idper_corr]);
+if ($mostra_pmm == "s") $pminima_colonna_periodo[$num1][0] = fixset($permanenza_minima[$tariffa[$num1]][$idper_corr]);
+if ($mostra_pmm == "s") $pmassima_colonna_periodo[$num1][0] = fixset($permanenza_massima[$tariffa[$num1]][$idper_corr]);
 } # fine if ($sett_in_per == 1)
 $tariffa_colonna_periodo[$num1][0] = $tar_corr;
 $tariffap_colonna_periodo[$num1][0] = $tarp_corr;
-} # fine if ($sett_in_per == 1 or (!strcmp($tar_corr,"") and !strcmp($tarp_corr,"")))
-elseif (strcmp($tariffa_colonna_periodo[$num1][0],"") or strcmp($tariffap_colonna_periodo[$num1][0],"")) {
-if (!strcmp($tariffa_colonna_periodo[$num1][0],"")) $tariffa_colonna_periodo[$num1][0] = 0;
-if (!strcmp($tariffap_colonna_periodo[$num1][0],"")) $tariffap_colonna_periodo[$num1][0] = 0;
-$tariffa_colonna_periodo[$num1][0] += (double) $tar_corr;
-$tariffap_colonna_periodo[$num1][0] += (double) $tarp_corr;
-} # fine elseif (strcmp($tariffa_colonna_periodo[$num1][0],"") or strcmp($tariffap_colonna_periodo[$num1][0],""))
-if ($dati_tariffe[$tariffa[$num1]]['chiusa'][$idper_corr]) $chiusa_colonna_periodo[$num1][0] = 1;
+} # fine if ($sett_in_per == 1 or (!strcmp((string) $tar_corr,"") and !strcmp((string) $tarp_corr,"")))
+elseif (strcmp((string) $tariffa_colonna_periodo[$num1][0],"") or strcmp((string) $tariffap_colonna_periodo[$num1][0],"")) {
+if (!strcmp((string) $tariffa_colonna_periodo[$num1][0],"")) $tariffa_colonna_periodo[$num1][0] = 0;
+if (!strcmp((string) $tariffap_colonna_periodo[$num1][0],"")) $tariffap_colonna_periodo[$num1][0] = 0;
+$tariffa_colonna_periodo[$num1][0] += (float) $tar_corr;
+$tariffap_colonna_periodo[$num1][0] += (float) $tarp_corr;
+} # fine elseif (strcmp((string) $tariffa_colonna_periodo[$num1][0],"") or strcmp((string) $tariffap_colonna_periodo[$num1][0],""))
+if (!empty($dati_tariffe[$tariffa[$num1]]['chiusa'][$idper_corr])) $chiusa_colonna_periodo[$num1][0] = 1;
 $tar_imp = periodo_importato_tar($tariffa[$num1],$idper_corr,$dati_tariffe);
 if (!$importata_colonna_periodo[$num1][0]) $importata_colonna_periodo[$num1][0] = $tar_imp;
 elseif ($tar_imp and $importata_colonna_periodo[$num1][0] != $tar_imp) $importata_colonna_periodo[$num1][0] = -1;
-if ($mostra_disp == "s" and $tab_liberi[$tariffa[$num1]][$idper_corr] < $liberi_colonna_periodo[$num1][0]) $liberi_colonna_periodo[$num1][0] = $tab_liberi[$tariffa[$num1]][$idper_corr];
-if ($mostra_pmm == "s" and $permanenza_minima[$tariffa[$num1]][$idper_corr] > $pminima_colonna_periodo[$num1][0]) $pminima_colonna_periodo[$num1][0] = $permanenza_minima[$tariffa[$num1]][$idper_corr];
-if ($mostra_pmm == "s" and $permanenza_massima[$tariffa[$num1]][$idper_corr] < $pmassima_colonna_periodo[$num1][0]) $pmassima_colonna_periodo[$num1][0] = $permanenza_massima[$tariffa[$num1]][$idper_corr];
+if ($mostra_disp == "s" and fixset($tab_liberi[$tariffa[$num1]][$idper_corr]) < $liberi_colonna_periodo[$num1][0]) $liberi_colonna_periodo[$num1][0] = $tab_liberi[$tariffa[$num1]][$idper_corr];
+if ($mostra_pmm == "s" and isset($permanenza_minima[$tariffa[$num1]][$idper_corr]) and $permanenza_minima[$tariffa[$num1]][$idper_corr] > $pminima_colonna_periodo[$num1][0]) $pminima_colonna_periodo[$num1][0] = $permanenza_minima[$tariffa[$num1]][$idper_corr];
+if ($mostra_pmm == "s" and isset($permanenza_massima[$tariffa[$num1]][$idper_corr]) and $permanenza_massima[$tariffa[$num1]][$idper_corr] < $pmassima_colonna_periodo[$num1][0]) $pmassima_colonna_periodo[$num1][0] = $permanenza_massima[$tariffa[$num1]][$idper_corr];
 } # fine if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or...
 } # fine for $num1
 } # fine while ($sett_in_per == 0 or...
@@ -595,49 +679,50 @@ for ($num1 = $sett_in_per_col[0] ; $num1 < $num_periodi ; $num1++) {
 $datainizio1 = risul_query($periodi,$num1,'datainizio');
 $periodo1 = risul_query($periodi,$num1,'idperiodi');
 $sett_in_per = 0;
-while ($sett_in_per == 0 or ($datafine <= $datafine_periodi and !$date_menu[$datafine]) and !$mos_per_sing) {
+while ($sett_in_per == 0 or ($datafine <= $datafine_periodi and empty($date_menu[$datafine])) and empty($mos_per_sing)) {
 $sett_in_per++;
 if ($sett_in_per > 1) $num1++;
 $datafine = risul_query($periodi,$num1,'datafine');
 $idper_corr = risul_query($periodi,$num1,'idperiodi');
 for ($num2 = 1 ; $num2 <= $num_tariffe_mostra ; $num2++) {
-if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[${"numtariffa".$num2}] == "SI") {
+if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[${"numtariffa".$num2}]) and $tariffe_consentite_vett[${"numtariffa".$num2}] == "SI")) {
 $tar_corr = (string) risul_query($periodi,$num1,$tariffa[$num2]);
-$tarp_corr = (string) risul_query($periodi,$num1,$tariffa[$num2]."p");
-if ($dati_r2['napp'][$tariffa[$num2]] > 1) {
-if (!$form_tabella) $tar_corr = (string) ((double) $tar_corr * (double) $dati_r2['napp'][$tariffa[$num2]]);
-#$tarp_corr = (string) ((double) $tarp_corr * (double) $dati_r2['napp'][$tariffa[$num2]]);
-} # fine if ($dati_r2['napp'][$tariffa[$num2]] > 1)
-if ($sett_in_per == 1 or (!strcmp($tar_corr,"") and !strcmp($tarp_corr,""))) {
+if ($dati_tariffe[$tariffa[$num2]]['moltiplica'] != "p") $tarp_corr = "";
+else $tarp_corr = (string) risul_query($periodi,$num1,$tariffa[$num2]."p");
+if (isset($dati_r2['napp'][$tariffa[$num2]]) and $dati_r2['napp'][$tariffa[$num2]] > 1) {
+if (empty($form_tabella)) $tar_corr = (string) ((float) $tar_corr * (float) $dati_r2['napp'][$tariffa[$num2]]);
+#$tarp_corr = (string) ((float) $tarp_corr * (float) $dati_r2['napp'][$tariffa[$num2]]);
+} # fine if (isset($dati_r2['napp'][$tariffa[$num2]]) and $dati_r2['napp'][$tariffa[$num2]] > 1)
+if ($sett_in_per == 1 or (!strcmp((string) $tar_corr,"") and !strcmp((string) $tarp_corr,""))) {
 ${$tariffa[$num2]} = $tar_corr;
 ${$tariffa[$num2]."p"} = $tarp_corr;
 if ($sett_in_per == 1) {
 ${$tariffa[$num2]."c"} = "";
 ${$tariffa[$num2]."i"} = "";
-if ($mostra_disp == "s") ${$tariffa[$num2]."l"} = $tab_liberi[$tariffa[$num2]][$idper_corr];
-if ($mostra_pmm == "s") ${$tariffa[$num2]."pmin"} = $permanenza_minima[$tariffa[$num2]][$idper_corr];
-if ($mostra_pmm == "s") ${$tariffa[$num2]."pmax"} = $permanenza_massima[$tariffa[$num2]][$idper_corr];
+if ($mostra_disp == "s") ${$tariffa[$num2]."l"} = fixset($tab_liberi[$tariffa[$num2]][$idper_corr]);
+if ($mostra_pmm == "s") ${$tariffa[$num2]."pmin"} = fixset($permanenza_minima[$tariffa[$num2]][$idper_corr]);
+if ($mostra_pmm == "s") ${$tariffa[$num2]."pmax"} = fixset($permanenza_massima[$tariffa[$num2]][$idper_corr]);
 } # fine if ($sett_in_per == 1)
-} # fine if ($sett_in_per == 1 or (!strcmp($tar_corr,"") and !strcmp($tarp_corr,"")))
-elseif (strcmp(${$tariffa[$num2]},"") or strcmp(${$tariffa[$num2]."p"},"")) {
-if (!strcmp(${$tariffa[$num2]},"")) ${$tariffa[$num2]} = 0;
-if (!strcmp(${$tariffa[$num2]."p"},"")) ${$tariffa[$num2]."p"} = 0;
-${$tariffa[$num2]} += (double) $tar_corr;
-${$tariffa[$num2]."p"} += (double) $tarp_corr;
-} # fine elseif (strcmp(${$tariffa[$num2]},"") or strcmp(${$tariffa[$num2]."p"},""))
-if ($dati_tariffe[$tariffa[$num2]]['chiusa'][$idper_corr]) ${$tariffa[$num2]."c"} = 1;
+} # fine if ($sett_in_per == 1 or (!strcmp((string) $tar_corr,"") and !strcmp((string) $tarp_corr,"")))
+elseif (strcmp((string) ${$tariffa[$num2]},"") or strcmp((string) ${$tariffa[$num2]."p"},"")) {
+if (!strcmp((string) ${$tariffa[$num2]},"")) ${$tariffa[$num2]} = 0;
+if (!strcmp((string) ${$tariffa[$num2]."p"},"")) ${$tariffa[$num2]."p"} = 0;
+${$tariffa[$num2]} += (float) $tar_corr;
+${$tariffa[$num2]."p"} += (float) $tarp_corr;
+} # fine elseif (strcmp((string) ${$tariffa[$num2]},"") or strcmp((string) ${$tariffa[$num2]."p"},""))
+if (!empty($dati_tariffe[$tariffa[$num2]]['chiusa'][$idper_corr])) ${$tariffa[$num2]."c"} = 1;
 $tar_imp = periodo_importato_tar($tariffa[$num2],$idper_corr,$dati_tariffe);
 if (!${$tariffa[$num2]."i"}) ${$tariffa[$num2]."i"} = $tar_imp;
 elseif ($tar_imp and ${$tariffa[$num2]."i"} != $tar_imp) ${$tariffa[$num2]."i"} = -1;
-if ($mostra_disp == "s" and $tab_liberi[$tariffa[$num2]][$idper_corr] < ${$tariffa[$num2]."l"}) ${$tariffa[$num2]."l"} = $tab_liberi[$tariffa[$num2]][$idper_corr];
-if ($mostra_pmm == "s" and $permanenza_minima[$tariffa[$num2]][$idper_corr] > ${$tariffa[$num2]."pmin"}) ${$tariffa[$num2]."pmin"} = $permanenza_minima[$tariffa[$num2]][$idper_corr];
-if ($mostra_pmm == "s" and $permanenza_massima[$tariffa[$num2]][$idper_corr] > ${$tariffa[$num2]."pmax"}) ${$tariffa[$num2]."pmax"} = $permanenza_massima[$tariffa[$num2]][$idper_corr];
+if ($mostra_disp == "s" and fixset($tab_liberi[$tariffa[$num2]][$idper_corr]) < ${$tariffa[$num2]."l"}) ${$tariffa[$num2]."l"} = $tab_liberi[$tariffa[$num2]][$idper_corr];
+if ($mostra_pmm == "s" and fixset($permanenza_minima[$tariffa[$num2]][$idper_corr]) > ${$tariffa[$num2]."pmin"}) ${$tariffa[$num2]."pmin"} = $permanenza_minima[$tariffa[$num2]][$idper_corr];
+if ($mostra_pmm == "s" and fixset($permanenza_massima[$tariffa[$num2]][$idper_corr]) > ${$tariffa[$num2]."pmax"}) ${$tariffa[$num2]."pmax"} = $permanenza_massima[$tariffa[$num2]][$idper_corr];
 } # fine if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or...
 } # fine for $num2
 } # fine while ($sett_in_per == 0 or...
 if ($sett_in_per != $sett_in_per_col[$num_colonne_periodi]) $nuova_colonna = "SI";
 for ($num2 = 1 ; $num2 <= $num_tariffe_mostra ; $num2++) {
-if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[${"numtariffa".$num2}] == "SI") {
+if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[${"numtariffa".$num2}]) and $tariffe_consentite_vett[${"numtariffa".$num2}] == "SI")) {
 if ((string) ${$tariffa[$num2]} != (string) $tariffa_colonna_periodo[$num2][$num_colonne_periodi]) $nuova_colonna = "SI";
 if ((string) ${$tariffa[$num2]."p"} != (string) $tariffap_colonna_periodo[$num2][$num_colonne_periodi]) $nuova_colonna = "SI";
 if (${$tariffa[$num2]."c"} != $chiusa_colonna_periodo[$num2][$num_colonne_periodi]) $nuova_colonna = "SI";
@@ -661,7 +746,7 @@ $ini_colonna_periodo[$num_colonne_periodi] = $datainizio;
 $per_colonna_periodo[$num_colonne_periodi] = $periodo1;
 $sett_in_per_col[$num_colonne_periodi] = $sett_in_per;
 for ($num2 = 1 ; $num2 <= $num_tariffe_mostra ; $num2++) {
-if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[${"numtariffa".$num2}] == "SI") {
+if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[${"numtariffa".$num2}]) and $tariffe_consentite_vett[${"numtariffa".$num2}] == "SI")) {
 $tariffa_colonna_periodo[$num2][$num_colonne_periodi] = ${$tariffa[$num2]};
 $tariffap_colonna_periodo[$num2][$num_colonne_periodi] = ${$tariffa[$num2]."p"};
 $chiusa_colonna_periodo[$num2][$num_colonne_periodi] = ${$tariffa[$num2]."c"};
@@ -669,7 +754,7 @@ $importata_colonna_periodo[$num2][$num_colonne_periodi] = ${$tariffa[$num2]."i"}
 if ($mostra_disp == "s") $liberi_colonna_periodo[$num2][$num_colonne_periodi] = ${$tariffa[$num2]."l"};
 if ($mostra_pmm == "s") $pminima_colonna_periodo[$num2][$num_colonne_periodi] = ${$tariffa[$num2]."pmin"};
 if ($mostra_pmm == "s") $pmassima_colonna_periodo[$num2][$num_colonne_periodi] = ${$tariffa[$num2]."pmax"};
-} # fine if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[${"numtariffa".$num2}] == "SI")
+} # fine if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[${"numtariffa".$num2}]) and...
 } # fine for $num2
 $nuova_colonna = "NO";
 } # fine if ($nuova_colonna == "SI")
@@ -684,7 +769,9 @@ $lista_sett_in_per .= $sett_in_per_col[$num_colonne_periodi].",";
 if (!$mobile_device) $max_num_colonne = 18;
 else $max_num_colonne = 8;
 $num_tabelle = ceil($num_colonne_periodi / $max_num_colonne);
+if (!$num_tabelle) $num_tabelle = 1;
 $max_num_colonne = ceil($num_colonne_periodi / $num_tabelle);
+if (!$max_num_colonne) $max_num_colonne = 1;
 if ($raggruppa_date == "n") {
 $mese_ini = substr($ini_colonna_periodo[0],5,2);
 $anno_ini = substr($ini_colonna_periodo[0],0,4);
@@ -700,7 +787,7 @@ if ($num_tariffe_mostra == 1) {
 echo "<h3 id=\"h_rat\"><span>".ucfirst(mex("tariffa",$pag))." ".$numtariffa1;
 if ($dati_tariffe[$tariffa[1]]['nome']) echo ": ".$dati_tariffe[$tariffa[1]]['nome'];
 echo ".</span>";
-if ($dati_tariffe[$tariffa[1]]['importa_prezzi'][0]) echo "<br><small><small>(".mex("prezzi importati",'visualizza_tabelle.php')." ".mex("dalla tariffa",'visualizza_tabelle.php')." ".$dati_tariffe[$tariffa[1]]['importa_prezzi'][0].")</small></small>";
+if (!empty($dati_tariffe[$tariffa[1]]['importa_prezzi'][0])) echo "<br><small><small>(".mex("prezzi importati",'visualizza_tabelle.php')." ".mex("dalla tariffa",'visualizza_tabelle.php')." ".$dati_tariffe[$tariffa[1]]['importa_prezzi'][0].")</small></small>";
 echo "</h3>";
 } # fine if ($num_tariffe_mostra == 1)
 else echo "<h3 id=\"h_rat\"><span>".mex("Tabella tariffe del",$pag)." $anno.</span></h3>";
@@ -709,11 +796,13 @@ echo "<br><div style=\"text-align: center; font-size: 80%;\">
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"cambia_mostra_tab\" value=\"1\">
-<input type=\"hidden\" name=\"mos_per_sing\" value=\"$mos_per_sing\">
-<input type=\"hidden\" name=\"form_tabella\" value=\"$form_tabella\">
+<input type=\"hidden\" name=\"mos_per_sing\" value=\"".htmlspecialchars(fixstr($mos_per_sing))."\">
+<input type=\"hidden\" name=\"form_tabella\" value=\"".htmlspecialchars(fixstr($form_tabella))."\">
 <input type=\"hidden\" name=\"num_tariffe_mostra\" value=\"$num_tariffe_mostra\">";
 $lista_tariffe_sel = "";
+$num_tar_max = 0;
 for ($num1 = 1 ; $num1 <= $num_tariffe_mostra ; $num1++) {
+if (${"numtariffa".$num1} > $num_tar_max) $num_tar_max = ${"numtariffa".$num1};
 echo "<input type=\"hidden\" name=\"numtariffa$num1\" value=\"".${"numtariffa".$num1}."\">";
 $lista_tariffe_sel .= "&amp;numtariffa$num1=".${"numtariffa".$num1}."";
 } # fine for $num1
@@ -730,27 +819,29 @@ echo "<label><input type=\"checkbox\" name=\"mostra_disp\" value=\"s\"$check_dis
 </div></form></div>";
 
 if ($priv_mod_tariffe != "n") {
-if (!$form_tabella) $azione = $pag;
+if (empty($form_tabella)) $azione = $pag;
 else $azione = 'visualizza_tabelle.php';
 echo "<form id=\"f_tpt\" accept-charset=\"utf-8\" method=\"post\" action=\"$azione\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"tipo_tabella\" value=\"periodi\">
-<input type=\"hidden\" name=\"mostra_disp\" value=\"$mostra_disp\">
-<input type=\"hidden\" name=\"mostra_pmm\" value=\"$mostra_pmm\">
-<input type=\"hidden\" name=\"raggruppa_date\" value=\"$raggruppa_date\">
-<input type=\"hidden\" name=\"mos_per_sing\" value=\"$mos_per_sing\">
+<input type=\"hidden\" name=\"mostra_disp\" value=\"".htmlspecialchars($mostra_disp)."\">
+<input type=\"hidden\" name=\"mostra_pmm\" value=\"".htmlspecialchars($mostra_pmm)."\">
+<input type=\"hidden\" name=\"raggruppa_date\" value=\"".htmlspecialchars($raggruppa_date)."\">
+<input type=\"hidden\" name=\"mos_per_sing\" value=\"".htmlspecialchars(fixstr($mos_per_sing))."\">
 <input type=\"hidden\" name=\"lista_periodi\" value=\"".substr($lista_periodi,0,-1)."\">
 <input type=\"hidden\" name=\"lista_sett_in_per\" value=\"".substr($lista_sett_in_per,0,-1)."\">
 <input type=\"hidden\" name=\"tariffe_sel\" value=\"SI\">
 <input type=\"hidden\" name=\"origine\" value=\"tab_tariffe.php\">
-<input type=\"hidden\" name=\"num_tariffe_mostra\" value=\"$num_tariffe_mostra\">";
+<input type=\"hidden\" name=\"num_tariffe_mostra\" value=\"$num_tariffe_mostra\">
+<input type=\"hidden\" name=\"n_tar_passa\" value=\"$num_tar_max\">
+<input type=\"hidden\" name=\"n_per_passa\" value=\"$num_periodi\">";
 if ($form_tabella) echo "<input type=\"hidden\" name=\"ins_form_tabella\" value=\"SI\">";
 else echo "<input type=\"hidden\" name=\"solo_sel\" value=\"1\">";
 $tab_modificabile = 0;
 for ($num1 = 1 ; $num1 <= $num_tariffe_mostra ; $num1++) {
-if (!$dati_tariffe[$tariffa[$num1]]['importa_prezzi'][0] and ($attiva_tariffe_consentite_ut == "n" or $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI")) $tab_modificabile = 1;
-if ($mostra_pmm == "s" and ($attiva_tariffe_consentite_ut == "n" or $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI") and $priv_ins_costi_agg != "n" and $priv_mod_costo_agg != "n" and $priv_canc_costi_agg != "n") $tab_modificabile = 1;
+if (empty($dati_tariffe[$tariffa[$num1]]['importa_prezzi'][0]) and ($attiva_tariffe_consentite_ut == "n" or (isset($tariffe_consentite_vett_ut[${"numtariffa".$num1}]) and $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI"))) $tab_modificabile = 1;
+if ($mostra_pmm == "s" and ($attiva_tariffe_consentite_ut == "n" or (isset($tariffe_consentite_vett_ut[${"numtariffa".$num1}]) and $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI")) and $priv_ins_costi_agg != "n" and $priv_mod_costo_agg != "n" and $priv_canc_costi_agg != "n") $tab_modificabile = 1;
 echo "<input type=\"hidden\" name=\"numtariffa$num1\" value=\"".${"numtariffa".$num1}."\">
 <input type=\"hidden\" name=\"tariffa_sel".${"numtariffa".$num1}."\" value=\"SI\">";
 } # fine for $num1
@@ -773,7 +864,7 @@ $mostra_data = array();
 for ($num1 = 0 ; $num1 <= $num_colonne_periodi ; $num1++) {
 if ($raggruppa_date == "n" and substr($ini_colonna_periodo[$num1],0,8) == "$anno_corr-$mese_corr-") $mostra_data[$num1] = 1;
 if ($raggruppa_date != "n" and (($num1 == 0 and $num0 == 1) or $num1 > ($max_num_colonne * ($num0 - 1))) and $num1 <= ($max_num_colonne * $num0)) $mostra_data[$num1] = 1;
-if ($mostra_data[$num1]) {
+if (!empty($mostra_data[$num1])) {
 echo "<td align=\"center\" valign=\"top\"><small>";
 if ($raggruppa_date != "s") {
 echo substr($ini_colonna_periodo[$num1],8,2);
@@ -781,84 +872,84 @@ if ($sett_in_per_col[$num1] > 1) echo " - ".substr($fine_colonna_periodo[$num1],
 } # fine if ($raggruppa_date != "s")
 else echo formatta_data($ini_colonna_periodo[$num1],$stile_data)."<br>---<br>".formatta_data($fine_colonna_periodo[$num1],$stile_data);
 if ($sett_in_per_col[$num1] > 1) echo "<br><small>".str_replace(" ","&nbsp;","(".$sett_in_per_col[$num1]." ".mex($parola_settimane,$pag).")")."</small><a
- href=\"./$pag?anno=$anno&amp;id_sessione=$id_sessione&amp;mostra_disp=$mostra_disp&amp;mostra_pmm=$mostra_pmm&amp;raggruppa_date=$raggruppa_date&amp;mos_per_sing=1&amp;form_tabella=$form_tabella$lista_tariffe_sel\" style=\"text-decoration: none; color: #777777;\" title=\"".mex("mostra prezzi $parola_settimanali",'visualizza_tabelle.php')."\"><b>&prime;</b></a>";
+ href=\"./$pag?anno=$anno&amp;id_sessione=$id_sessione&amp;mostra_disp=".htmlspecialchars(fixstr($mostra_disp))."&amp;mostra_pmm=".htmlspecialchars(fixstr($mostra_pmm))."&amp;raggruppa_date=".htmlspecialchars(fixstr($raggruppa_date))."&amp;mos_per_sing=1&amp;form_tabella=".htmlspecialchars(fixstr($form_tabella))."$lista_tariffe_sel\" style=\"text-decoration: none; color: #777777;\" title=\"".mex("mostra prezzi $parola_settimanali",'visualizza_tabelle.php')."\"><b>&prime;</b></a>";
 echo "</small></td>";
-} # fine if ($mostra_data[$num1])
+} # fine if (!empty($mostra_data[$num1]))
 } # fine for $num1
 echo "</tr>";
 for ($num1 = 1 ; $num1 <= $num_tariffe_mostra ; $num1++) {
-if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[${"numtariffa".$num1}] == "SI") {
+if ($priv_vedi_tab_periodi == "s" or $attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[${"numtariffa".$num1}]) and $tariffe_consentite_vett[${"numtariffa".$num1}] == "SI")) {
 echo "<tr><td style=\"text-align: left;\">".$nometariffa_vedi[$num1];
-if (!$form_tabella and $p_app[${"numtariffa".$num1}]) echo "<small><small> (".$p_app[${"numtariffa".$num1}].")</small></small>";
-if ($num_tariffe_mostra > 1 and $dati_tariffe[$tariffa[$num1]]['importa_prezzi'][0]) echo "<small><small> (".mex("dalla tariffa",'visualizza_tabelle.php')." ".$dati_tariffe[$tariffa[$num1]]['importa_prezzi'][0].")</small></small>";
+if (empty($form_tabella) and !empty($p_app[${"numtariffa".$num1}])) echo "<small><small> (".$p_app[${"numtariffa".$num1}].")</small></small>";
+if ($num_tariffe_mostra > 1 and !empty($dati_tariffe[$tariffa[$num1]]['importa_prezzi'][0])) echo "<small><small> (".mex("dalla tariffa",'visualizza_tabelle.php')." ".$dati_tariffe[$tariffa[$num1]]['importa_prezzi'][0].")</small></small>";
 echo "</td>";
 for ($num2 = 0 ; $num2 <= $num_colonne_periodi ; $num2++) {
-if ($mostra_data[$num2]) {
-if ($form_tabella and ($attiva_tariffe_consentite_ut == "n" or $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI") and !$importata_colonna_periodo[$num1][$num2]) {
-$tariffa_vedi = "<input type=\"text\" name=\"per".$per_colonna_periodo[$num2]."tar".${"numtariffa".$num1}."\" value=\"".$tariffa_colonna_periodo[$num1][$num2]."\" size=\"8\">".$p_app[${"numtariffa".$num1}];
+if (!empty($mostra_data[$num2])) {
+if (!empty($form_tabella) and ($attiva_tariffe_consentite_ut == "n" or (isset($tariffe_consentite_vett_ut[${"numtariffa".$num1}]) and $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI")) and !$importata_colonna_periodo[$num1][$num2]) {
+$tariffa_vedi = "<input type=\"text\" name=\"per".fixset($per_colonna_periodo[$num2])."tar".${"numtariffa".$num1}."\" value=\"".$tariffa_colonna_periodo[$num1][$num2]."\" size=\"8\">".fixset($p_app[${"numtariffa".$num1}]);
 if ($dati_tariffe[$tariffa[$num1]]['moltiplica'] == "p") $tariffa_vedi .= " + <input type=\"text\" name=\"per".$per_colonna_periodo[$num2]."tar".${"numtariffa".$num1}.""."p\" value=\"".$tariffap_colonna_periodo[$num1][$num2]."\" size=\"6\">*$p_pers";
-} # fine if ($form_tabella and ($attiva_tariffe_consentite_ut == "n" or $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI") and...
+} # fine if (!empty($form_tabella) and ($attiva_tariffe_consentite_ut == "n" or (isset($tariffe_consentite_vett_ut[${"numtariffa".$num1}]) and...
 else {
-if (!$tariffa_colonna_periodo[$num1][$num2] and !$tariffap_colonna_periodo[$num1][$num2]) $tariffa_vedi = "&nbsp;";
+if (!strcmp((string) $tariffa_colonna_periodo[$num1][$num2],"") and !$tariffap_colonna_periodo[$num1][$num2]) $tariffa_vedi = "&nbsp;";
 else {
-if ($tariffa_colonna_periodo[$num1][$num2]) $tariffa_vedi = punti_in_num($tariffa_colonna_periodo[$num1][$num2],$stile_soldi);
+if (strcmp((string) $tariffa_colonna_periodo[$num1][$num2],"") and ($tariffa_colonna_periodo[$num1][$num2] or !$tariffap_colonna_periodo[$num1][$num2])) $tariffa_vedi = punti_in_num($tariffa_colonna_periodo[$num1][$num2],$stile_soldi);
 else $tariffa_vedi = "";
 if ($tariffap_colonna_periodo[$num1][$num2]) {
 if ($tariffa_colonna_periodo[$num1][$num2]) $tariffa_vedi .= " + ";
 $tariffa_vedi .= punti_in_num($tariffap_colonna_periodo[$num1][$num2],$stile_soldi)."*$p_pers";
 } # fine if ($tariffap_colonna_periodo[$num1][$num2])
-} # fine else if (!$tariffa_colonna_periodo[$num1][$num2] and...
+} # fine else if (!strcmp((string) $tariffa_colonna_periodo[$num1][$num2],"") and...
 if ($importata_colonna_periodo[$num1][$num2] and $importata_colonna_periodo[$num1][$num2] != $dati_tariffe[$tariffa[$num1]]['importa_prezzi'][0]) {
 $tariffa_vedi .= "<br><small><small>";
 if ((string) $importata_colonna_periodo[$num1][$num2] == "-1") $tariffa_vedi .= "(".mex("da varie tariffe",'visualizza_tabelle.php').")";
 else $tariffa_vedi .= str_replace(" ","&nbsp;","(".mex("dalla tariffa",'visualizza_tabelle.php')." ".$importata_colonna_periodo[$num1][$num2].")");
 $tariffa_vedi .= "</small></small>";
 } # fine if ($importata_colonna_periodo[$num1][$num2] and $importata_colonna_periodo[$num1][$num2] != $dati_tariffe[$tariffa[$num1]]['importa_prezzi'][0])
-} # fine else if ($form_tabella and ($attiva_tariffe_consentite_ut == "n" or $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI") and...
+} # fine else if (!empty($form_tabella) and ($attiva_tariffe_consentite_ut == "n" or (isset($tariffe_consentite_vett_ut[${"numtariffa".$num1}]) and...
 if ($chiusa_colonna_periodo[$num1][$num2]) $style = " style=\"background-color: #777777;\"";
 else $style = "";
-if (!$form_tabella and !$dati_tariffe[$tariffa[$num1]]['importa_prezzi'][0] and !$importata_colonna_periodo[$num1][$num2] and ($attiva_tariffe_consentite_ut == "n" or $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI")) $id_td = " id=\"per".$per_colonna_periodo[$num2]."tar".${"numtariffa".$num1}."\"";
+if (empty($form_tabella) and empty($dati_tariffe[$tariffa[$num1]]['importa_prezzi'][0]) and empty($importata_colonna_periodo[$num1][$num2]) and ($attiva_tariffe_consentite_ut == "n" or (isset($tariffe_consentite_vett_ut[${"numtariffa".$num1}]) and $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI"))) $id_td = " id=\"per".$per_colonna_periodo[$num2]."tar".${"numtariffa".$num1}."\"";
 else $id_td = "";
 echo "<td$id_td align=\"center\"$style>$tariffa_vedi</td>";
-} # fine if ($mostra_data[$num2])
+} # fine if (!empty($mostra_data[$num2]))
 } # fine for $num2
 echo "</tr>";
-if ($mostra_disp == "s" and (($priv_vedi_tab_periodi == "s" and $priv_vedi_tab_regole == "s" and $priv_vedi_tab_mesi == "s") or $attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[${"numtariffa".$num1}] == "SI")) {
+if ($mostra_disp == "s" and (($priv_vedi_tab_periodi == "s" and $priv_vedi_tab_regole == "s" and $priv_vedi_tab_mesi == "s") or $attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[${"numtariffa".$num1}]) and $tariffe_consentite_vett[${"numtariffa".$num1}] == "SI"))) {
 echo "<tr><td style=\"text-align: left;\">&nbsp;&nbsp;<small><small><em>".mex("disponibilità",$pag)."</em></small></small></td>";
 for ($num2 = 0 ; $num2 <= $num_colonne_periodi ; $num2++) {
-if ($mostra_data[$num2]) {
+if (!empty($mostra_data[$num2])) {
 if ($liberi_colonna_periodo[$num1][$num2]) $style = " style=\"background-color: $c_libero_tab_disp;\"";
 else $style = " style=\"background-color: $c_occupato_tab_disp;\"";
 echo "<td align=\"center\"$style>".$liberi_colonna_periodo[$num1][$num2]."</td>";
-} # fine if ($mostra_data[$num2])
+} # fine if (!empty($mostra_data[$num2]))
 } # fine for $num2
 echo "</tr>";
 } # fine if ($mostra_disp == "s" and (($priv_vedi_tab_periodi == "s" and $priv_vedi_tab_regole == "s" and...
 if ($mostra_pmm == "s") {
 echo "<tr><td style=\"text-align: left;\">&nbsp;&nbsp;<small><small><em>".mex("permanenza min.",$pag)."</em></small></small></td>";
 for ($num2 = 0 ; $num2 <= $num_colonne_periodi ; $num2++) {
-if ($mostra_data[$num2]) {
-if ($form_tabella and ($attiva_tariffe_consentite_ut == "n" or $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI") and $priv_ins_costi_agg != "n" and $priv_mod_costo_agg != "n" and $priv_canc_costi_agg != "n") {
+if (!empty($mostra_data[$num2])) {
+if (!empty($form_tabella) and ($attiva_tariffe_consentite_ut == "n" or (isset($tariffe_consentite_vett_ut[${"numtariffa".$num1}]) and $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI")) and $priv_ins_costi_agg != "n" and $priv_mod_costo_agg != "n" and $priv_canc_costi_agg != "n") {
 $p_min = "<input type=\"text\" name=\"per".$per_colonna_periodo[$num2]."tar".${"numtariffa".$num1}."pmin\" value=\"".$pminima_colonna_periodo[$num1][$num2]."\" size=\"3\"><small><small>".mex($parola_settimane,$pag)."</small></small>";
-} # fine if ($form_tabella and ($attiva_tariffe_consentite_ut == "n" or $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI") and...
+} # fine if (!empty($form_tabella) and ($attiva_tariffe_consentite_ut == "n" or (isset($tariffe_consentite_vett_ut[${"numtariffa".$num1}]) and...
 else {
 if ($pminima_colonna_periodo[$num1][$num2]) $p_min = $pminima_colonna_periodo[$num1][$num2]."&nbsp;<small><small>".mex($parola_settimane,$pag)."</small></small>";
 else $p_min = "&nbsp;";
-} # fine else if ($form_tabella and ($attiva_tariffe_consentite_ut == "n" or $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI") and...
-if (!$form_tabella and ($attiva_tariffe_consentite_ut == "n" or $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI")) $id_td = " id=\"per".$per_colonna_periodo[$num2]."tar".${"numtariffa".$num1}."pmin\"";
+} # fine else if (!empty($form_tabella) and ($attiva_tariffe_consentite_ut == "n" or $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI") and...
+if (empty($form_tabella) and ($attiva_tariffe_consentite_ut == "n" or (isset($tariffe_consentite_vett_ut[${"numtariffa".$num1}]) and $tariffe_consentite_vett_ut[${"numtariffa".$num1}] == "SI"))) $id_td = " id=\"per".$per_colonna_periodo[$num2]."tar".${"numtariffa".$num1}."pmin\"";
 else $id_td = "";
 echo "<td$id_td align=\"center\">$p_min</td>";
-} # fine if ($mostra_data[$num2])
+} # fine if (!empty($mostra_data[$num2]))
 } # fine for $num2
 echo "</tr>";
 if ($pmax_attiva) {
 echo "<tr><td style=\"text-align: left;\">&nbsp;&nbsp;<small><small><em>".mex("permanenza mass.",$pag)."</em></small></small></td>";
 for ($num2 = 0 ; $num2 <= $num_colonne_periodi ; $num2++) {
-if ($mostra_data[$num2]) {
+if (!empty($mostra_data[$num2])) {
 if ($pmassima_colonna_periodo[$num1][$num2]) $p_max = $pmassima_colonna_periodo[$num1][$num2]."&nbsp;<small><small>".mex($parola_settimane,$pag)."</small></small>";
 else $p_max = "&nbsp;";
 echo "<td align=\"center\">$p_max</td>";
-} # fine if ($mostra_data[$num2])
+} # fine if (!empty($mostra_data[$num2]))
 } # fine for $num2
 echo "</tr>";
 } # fine if ($pmax_attiva)
@@ -873,7 +964,7 @@ if ($priv_mod_tariffe != "n") {
 echo "<div style=\"text-align: center;\">";
 $id_repl = "";
 if ($num_tariffe_mostra == 1 or ($num_tariffe_mostra * $num_tabelle) > 8) $id_repl = " id=\"modi\"";
-if (!$form_tabella) {
+if (empty($form_tabella)) {
 echo "<input type=\"hidden\" name=\"form_tabella\" value=\"SI\">
 <input type=\"hidden\" name=\"fine_form\" value=\"1\">";
 if ($tab_modificabile) echo "<button$id_repl class=\"edit\" type=\"submit\"><div id=\"but_tpt\">".mex("Modifica i campi della tabella",'visualizza_tabelle.php')."</div></button>";
@@ -890,13 +981,13 @@ var tar_per_app = new Array();
 for ($numtariffa = 1 ; $numtariffa <= $dati_tariffe['num'] ; $numtariffa++) {
 if ($dati_tariffe["tariffa$numtariffa"]['moltiplica'] == "p") echo "tar_per_pers[$numtariffa] = 1;
 ";
-if ($p_app[$numtariffa]) echo "tar_per_app[$numtariffa] = '".$p_app[$numtariffa]."';
+if (!empty($p_app[$numtariffa])) echo "tar_per_app[$numtariffa] = '".$p_app[$numtariffa]."';
 ";
 } # fine if for $numtariffa
 echo "attiva_mod_prezzi_cella();
 -->
 </script>";
-} # fine if (!$form_tabella)
+} # fine if (empty($form_tabella))
 else echo "<input type=\"hidden\" name=\"fine_form\" value=\"1\">
 <button$id_repl class=\"mpri\" type=\"submit\"><div>".mex("Modifica i valori",$pag)."</div></button>";
 echo "</div></div></form>";
@@ -906,13 +997,13 @@ if ($tab_modificabile) echo "<br>";
 
 $select_tariffe = "";
 for ($numtariffa = 1 ; $numtariffa <= $numero_tariffe ; $numtariffa++) {
-if ($attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[$numtariffa] == "SI") {
+if ($attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[$numtariffa]) and $tariffe_consentite_vett[$numtariffa] == "SI")) {
 $presente = "NO";
 for ($num2 = 1 ; $num2 <= $num_tariffe_mostra ; $num2++) if (${"numtariffa".$num2} == $numtariffa) $presente = "SI";
 if ($presente == "NO") {
 $tariffa_corr = "tariffa".$numtariffa;
 $nometariffa_vedi_corr = $dati_tariffe[$tariffa_corr]['nome'];
-if (!strcmp($nometariffa_vedi_corr,"")) $nometariffa_vedi_corr = mex("tariffa",$pag).$numtariffa;
+if (!strcmp((string) $nometariffa_vedi_corr,"")) $nometariffa_vedi_corr = mex("tariffa",$pag).$numtariffa;
 else $nometariffa_vedi_corr = mex("tariffa",$pag)."$numtariffa ($nometariffa_vedi_corr)";
 $select_tariffe .= "<option value=\"$numtariffa\">$nometariffa_vedi_corr</option>";
 } # fine if ($presente == "NO")
@@ -923,11 +1014,11 @@ echo "<div style=\"text-align: center;\">
 <form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"mostra_disp\" value=\"$mostra_disp\">
-<input type=\"hidden\" name=\"mostra_pmm\" value=\"$mostra_pmm\">
-<input type=\"hidden\" name=\"raggruppa_date\" value=\"$raggruppa_date\">
-<input type=\"hidden\" name=\"mos_per_sing\" value=\"$mos_per_sing\">
-<input type=\"hidden\" name=\"form_tabella\" value=\"$form_tabella\">
+<input type=\"hidden\" name=\"mostra_disp\" value=\"".htmlspecialchars($mostra_disp)."\">
+<input type=\"hidden\" name=\"mostra_pmm\" value=\"".htmlspecialchars($mostra_pmm)."\">
+<input type=\"hidden\" name=\"raggruppa_date\" value=\"".htmlspecialchars($raggruppa_date)."\">
+<input type=\"hidden\" name=\"mos_per_sing\" value=\"".htmlspecialchars(fixstr($mos_per_sing))."\">
+<input type=\"hidden\" name=\"form_tabella\" value=\"".htmlspecialchars(fixstr($form_tabella))."\">
 <input type=\"hidden\" name=\"num_tariffe_mostra\" value=\"".($num_tariffe_mostra + 1)."\">";
 for ($num1 = 1 ; $num1 <= $num_tariffe_mostra ; $num1++) {
 echo "<input type=\"hidden\" name=\"numtariffa$num1\" value=\"".${"numtariffa".$num1}."\">";
@@ -943,44 +1034,42 @@ $select_tariffe</select>
 
 if ($num_tariffe_mostra == 1) {
 
-if ($dati_r2[$tariffa[1]]) {
+if (!empty($dati_r2[$tariffa[1]])) {
 $num_app = explode(",",$dati_r2[$tariffa[1]]);
 $num_app = count($num_app);
-} # fine if ($dati_r2[$tariffa[1]])
-else {
-if ($dati_app) $num_app = $dati_app['totapp'];
-else {
-$num_app = esegui_query("select idappartamenti from $tableappartamenti ");
-$num_app = numlin_query($num_app);
-} # fine else if ($dati_app)
-} # fine else if ($dati_r2[$tariffa[1]])
-if ($dati_r2['napp'][$tariffa[1]] > 1) {
+} # fine if (!empty($dati_r2[$tariffa[1]]))
+else $num_app = $dati_app['totapp'];
+if (isset($dati_r2['napp'][$tariffa[1]]) and $dati_r2['napp'][$tariffa[1]] > 1) {
 echo "<em><b>".$dati_r2['napp'][$tariffa[1]]."</b> ";
-if ($dati_r2['napp']['v'][$tariffa[1]]) echo strtolower(mex("Appartamenti vicini",'unit.php'));
+if (!empty($dati_r2['napp']['v'][$tariffa[1]])) echo strtolower(mex("Appartamenti vicini",'unit.php'));
 else echo mex("appartamenti",'unit.php');
 echo "</em>"." ".mex("tra",'crearegole.php')." ";
-} # fine if ($dati_r2['napp'][$tariffa[1]] > 1)
+} # fine if (isset($dati_r2['napp'][$tariffa[1]]) and $dati_r2['napp'][$tariffa[1]] > 1)
 if ($num_app != 1) echo "$num_app ".strtolower(mex("Appartamenti disponibili",'unit.php'));
 else echo "$num_app ".strtolower(mex("Appartamento disponibile",'unit.php'));
 echo " ".mex("in modo predefinito per la tariffa",$pag)." \"".$nometariffa_vedi[1]."\": ";
-if (!$dati_r2[$tariffa[1]]) echo "<span class=\"colwarn\"><em>".mex("tutti gli appartamenti",'unit.php')."</em></span>.";
+if (empty($dati_r2[$tariffa[1]])) echo "<span class=\"colwarn\"><em>".mex("tutti gli appartamenti",'unit.php')."</em></span>.";
 else echo "<em>".str_replace(",","</em>, <em>",$dati_r2[$tariffa[1]])."</em>.";
-if ($id_utente == 1) echo " <a style=\"display: inline-block; margin-bottom: 2px;\" href=\"./crearegole.php?id_sessione=$id_sessione&amp;anno=$anno&amp;tipotariffa_regola2=".$tariffa[1]."&amp;origine=tab_tariffa\">".mex("Modifica la regola di assegnazione",'interconnessioni.php')." 2</a>";
+if ($priv_mod_reg2 == "s") echo " <a style=\"display: inline-block; margin-bottom: 2px;\" href=\"./crearegole.php?id_sessione=$id_sessione&amp;anno=$anno&amp;tipotariffa_regola2=".$tariffa[1]."&amp;origine=tab_tariffa\">".mex("Modifica la regola di assegnazione",'interconnessioni.php')." 2</a>";
 echo "<br><br>";
 
-$regola4 = esegui_query("select * from $tableregole where tariffa_per_persone = '".$tariffa[1]."'");
-if (numlin_query($regola4)) $num_pers_reg4 = risul_query($regola4,0,'iddatainizio');
+$regola4 = esegui_query("select * from $tableregole where tariffa_per_persone = '".$tariffa[1]."' ");
+if (numlin_query($regola4) and risul_query($regola4,0,'iddatainizio')) $num_pers_reg4 = risul_query($regola4,0,'iddatainizio');
 else $num_pers_reg4 = mex("non definito",$pag);
+if (numlin_query($regola4) and risul_query($regola4,0,'iddatafine')) $num_pers_reg4m = risul_query($regola4,0,'iddatafine');
+else $num_pers_reg4m = mex("non definito",$pag);
 echo mex("Numero di persone predefinito per la tariffa",$pag)." \"".$nometariffa_vedi[1]."\": <em>$num_pers_reg4</em>.";
-if ($id_utente == 1) echo " <a style=\"display: inline-block; margin-bottom: 2px;\" href=\"./crearegole.php?id_sessione=$id_sessione&amp;anno=$anno&amp;tipotariffa_regola4=".$tariffa[1]."&amp;origine=tab_tariffa\">".mex("Modifica la regola di assegnazione",'interconnessioni.php')." 4</a>";
+if ($priv_mod_reg2 == "s") echo " <a style=\"display: inline-block; margin-bottom: 2px;\" href=\"./crearegole.php?id_sessione=$id_sessione&amp;anno=$anno&amp;tipotariffa_regola3=".$tariffa[1]."&amp;nor3m=1&amp;origine=tab_tariffa\">".mex("Modifica la regola di assegnazione",'interconnessioni.php')." 3</a>";
+echo "<br><br>".mex("Numero di persone minimo per la tariffa",$pag)." \"".$nometariffa_vedi[1]."\": <em>$num_pers_reg4m</em>.";
+if ($priv_mod_reg2 == "s") echo " <a style=\"display: inline-block; margin-bottom: 2px;\" href=\"./crearegole.php?id_sessione=$id_sessione&amp;anno=$anno&amp;tipotariffa_regola3=".$tariffa[1]."&amp;nor3=1&amp;origine=tab_tariffa\">".mex("Modifica la regola di assegnazione",'interconnessioni.php')." 3</a>";
 echo "<br><br><br>";
 
-if ($attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[$numtariffa1] == "SI") {
+if ($attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[$numtariffa1]) and $tariffe_consentite_vett[$numtariffa1] == "SI")) {
 $d_descrizione = esegui_query("select testo from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tardescr' and lingua = 'ita' and numero = '1' ");
 if (numlin_query($d_descrizione)) $d_descrizione = risul_query($d_descrizione,0,'testo');
 else $d_descrizione = "";
 if ($priv_mod_tariffe != "n") {
-echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div>
+echo "<div id=\"descrcocont\" class=\"rbox\"><form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div style=\"padding: 2px 0 5px; 0;\">
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"num_tariffe_mostra\" value=\"1\">
@@ -998,11 +1087,20 @@ $col = 0;
 $max_col = 2;
 unset($lingue_vett);
 $lang_dir = opendir("./includes/lang/");
-include(C_DATI_PATH."/lingua.php");
+#include(C_DATI_PATH."/lingua.php");
+if ($lingua_mex == "ita") include("./includes/locale.php");
+else {
+if ($locale_mex and is_file("./includes/lang/$lingua_mex/locales/$locale_mex/locale.php")) include("./includes/lang/$lingua_mex/locales/$locale_mex/locale.php");
+else include("./includes/lang/$lingua_mex/locale.php");
+} # fine else if ($lingua_mex == "ita")
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != ".." and strlen($ini_lingua) <= 3 and preg_replace("/[a-z]/","",$ini_lingua) == "") {
 $nome_lingua = file("./includes/lang/$ini_lingua/l_n");
 $nome_lingua = togli_acapo($nome_lingua[0]);
+if (!empty($locale['language_capitalization'])) {
+if (function_exists('mb_convert_case')) $nome_lingua = mb_convert_case($nome_lingua,MB_CASE_TITLE,'UTF-8');
+else $nome_lingua = ucwords($nome_lingua);
+} # fine if (!empty($locale['language_capitalization']))
 $lingue_vett[$ini_lingua] = $nome_lingua;
 $d_descrizione = esegui_query("select testo from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tardescr' and lingua = '$ini_lingua' and numero = '1' ");
 if (numlin_query($d_descrizione)) $d_descrizione = risul_query($d_descrizione,0,'testo');
@@ -1020,15 +1118,17 @@ else echo "<div style=\"width: 580px;\">\"<em>".nl2br($d_descrizione)."</em>\"</
 } # fine while ($file = readdir($lang_dig))
 closedir($lang_dir);
 echo "</tr></table>";
-if ($priv_mod_tariffe != "n") echo "<button class=\"edit\" type=\"submit\"><div>".ucfirst(mex("modifica",$pag))."</div></button></div></form><br>";
+if ($priv_mod_tariffe != "n") echo "<button class=\"edit\" type=\"submit\"><div>".ucfirst(mex("modifica",$pag))."</div></button></div></form></div><br>";
 
 $foto = esegui_query("select * from $tabledescrizioni where nome = 'tariffa".$numtariffa1."' and tipo = 'tarfoto' order by numero ");
 $num_foto = numlin_query($foto);
-echo "<br>".ucfirst(mex("foto della tariffa",$pag))." \"<em>".$nometariffa[1]."</em>\":<br>";
+echo "<br><div id=\"fotocont\" class=\"rbox\"><div style=\"padding-top: 2px;\">".ucfirst(mex("foto della tariffa",$pag))." \"<em>".$nometariffa[1]."</em>\":<br>";
 for ($num1 = 1 ; $num1 <= $num_foto ; $num1++) {
 $url_foto = risul_query($foto,($num1 - 1),'testo');
 $numfoto = risul_query($foto,($num1 - 1),'numero');
-echo "<table><tr><td valign=\"top\">$num1.</td><td>
+if ($num1 == $num_foto) $id_foto = " id=\"ultimafoto\"";
+else $id_foto = "";
+echo "<table$id_foto><tr><td valign=\"top\">$num1.</td><td>
 <a href=\"$url_foto\"><img class=\"dphoto\" style=\"border: 0px none ; text-decoration: none;\" src=\"$url_foto\" alt=\"".htmlspecialchars($url_foto)."\"></a>
 </td><td style=\"width: 20px;\"></td><td>
 <form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div class=\"linhbox\">
@@ -1071,7 +1171,7 @@ echo "<br>";
 if ($priv_mod_tariffe != "n") {
 if (defined('C_RESTRIZIONI_DEMO_ADMIN') and C_RESTRIZIONI_DEMO_ADMIN == "SI") $readonly = " readonly=\"readonly\"";
 else $readonly = "";
-echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div>
+echo "<form id=\"aggfoto\" accept-charset=\"utf-8\" method=\"post\" action=\"$pag\" enctype=\"multipart/form-data\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"num_tariffe_mostra\" value=\"1\">
@@ -1079,11 +1179,12 @@ echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div>
 <input type=\"hidden\" name=\"azione\" value=\"SI\">
 <input type=\"hidden\" name=\"aggurlfoto\" value=\"SI\">
 ".ucfirst(mex("url di una nuova foto",$pag)).":
-<input type=\"text\" name=\"n_urlfoto\" size=\"30\" value=\"http://\"$readonly>
-<button class=\"apho\" type=\"submit\"><div>".ucfirst(mex("aggiungi",$pag))."</div></button>
-</div></form><br>";
+<input id=\"n_urlf\" type=\"text\" name=\"n_urlfoto\" size=\"30\" value=\"https://\"$readonly>
+<button class=\"apho\" type=\"submit\"><div>".ucfirst(mex("aggiungi",$pag))."</div></button><br>
+".upload_hd_img_form('n_urlf',$tablepersonalizza)."</div></form><br>";
 } # fine if ($priv_mod_tariffe != "n")
-} # fine if ($attiva_tariffe_consentite == "n" or $tariffe_consentite_vett[$numtariffa1] == "SI")
+echo "</div></div>";
+} # fine if ($attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[$numtariffa1]) and...
 
 } # fine if ($num_tariffe_mostra == 1)
 
@@ -1097,7 +1198,7 @@ echo "<div style=\"text-align: center;\">
 <button id=\"indi\" class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
 </div></form><br></div>";
 
-} # fine if ($mostra_tab_tariffe != "NO")
+} # fine if (!isset($mostra_tab_tariffe) or $mostra_tab_tariffe != "NO")
 
 
 if ($tema[$id_utente] and $tema[$id_utente] != "base" and @is_dir("./themes/".$tema[$id_utente]."/php")) include("./themes/".$tema[$id_utente]."/php/foot.php");

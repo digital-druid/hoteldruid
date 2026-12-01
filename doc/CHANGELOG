@@ -1,3 +1,313 @@
+3.0.8 (4/12/2025)
+======================
+-don't accept referrer from other domains when login not enabled (CVE-2025-25748)
+-if defined "C_CARTELLA_CREA_MODELLI" possibility to create folders for webpages
+-possibility to exclude pages where each document can appear
+-possibility to use a timezone for hours of difference in "configure and customize"
+-create again webpages when hours of difference with the server are changed
+-for email documents in HTML format possibility to add plain text and inline images
+-fixed bug: commissions not updated when changing rates order or deleting rates
+-if a user can't modify html documents don't modify emails in html format either
+-link titular client of a reservation with the main guest even if he's not a guest
+-in documents API searching by insertion date now searches also by deletion date
+-new default Spanish/Spain document to transmit guests to Spanish authorities
+-updated nations/regions/cities/documents IDs/relatednesses lists in Spanish/Spain
+-possibility to include different localizations for each language
+-new "locale.php" file in translations for default customizations
+-fixed bug: XSS vulnerability in photos URLs (CVE-2025-55816)
+-updated hoteldruid logo
+-allow only some html tags in error messages of documents not in html format
+-documents variable [guests_tot_num] now defined also without a guests repetition
+-create lockfiles while creating database (CVE-2025-44203)
+-added variable [selected_reservations_number] to documents
+-conditions in documents text are now grouped on the right
+-possibility for conditions in documents text to compare 2 variables
+-added an optional "second surname" field to clients data
+-fixed bug: unique version id not updated in database after 1000000
+-fixed bug: XSS vulnerability (CVE-2025-25747)
+-check minimum password length and complexity (CVE-2025-25749)
+-for reservations begun in previous year show confirmation, deposit and commissions
+-fixed bug: specific periods for imported rates not imported in new year
+-possibility to search both deleted and undeleted reservations in reservations table
+
+
+3.0.7 (15/11/2024)
+======================
+-default invoices now calculate VAT on totals (can be disabled in conditions)
+-fixed bug: sometimes rules 1 not imported correctly when adding periods
+-fixed bug: room inventory was lost when changing room name
+-new document variables with lists of inventory items in units repetitions
+-consider privileges to view rooms in documents
+-added PWA web app manifest and offline service worker
+-fixed bug: sometimes wrong taxes rounding in documents when there was a discount
+-new C_FILE_JS_PERS and C_URL_MANIFEST in includes/costanti.php to customize themes
+-when importing costs now user privileges and webpage selections are also imported
+-fixed bug: in month table sometimes old assigned rooms reappeared when moving a
+ reservation from mobile to fixed assignment and back to mobile
+-you can insert reservations with multi-rooms rates in rooms with different capacity
+-fixed bug: no custom suffix for not saved documents viewed from api
+-fixed bug: room name not changed in deleted reservations
+-finished fixing warnings from php 7.4 and enabled them again in the logs
+-fixed bug: lost nearby rooms when modifying the name of 2 nearby rooms at once
+-assign correctly extra beds when inserting a reservation with a rate for multiple
+ rooms and number of people over the capacity of all rooms
+-possibility to upload css and js files when creating webpages
+-fixed bug: costs excluded from total percentage not calculated correctly in
+ documents opened from tables or from modifying multiple reservations
+-possibility to search reservation numbers from previous year in documents API
+-possibility to view deleted reservations from documents API
+-added ENT_COMPAT to htmlspecialchars when storing values in database (php 8.1)
+-possibility to delete also clients with only deleted reservations in past years
+-when searching a reservation number show also deleted reservations
+-possibility to add both a fixed price and a % price when importing rate prices
+-importing rate prices you can now import fixed price from per person or viceversa
+-fixed bug: empty documents repetition in new year reservations before year archived
+-when C_CREA_ANNO_MANUALMENTE is set to NUOVO user can create new year when begun
+-possibility to modify money paid by reservations not permanently deleted
+-possibility to try to restore reservations not deleted permanently
+
+
+3.0.6 (03/11/2023)
+======================
+-when using a remote server smtp.gmail.com suggest to create an app password
+-if email in structure data has a public provider suggest to use their remote server
+-don't pass anymore unregistered _REQUEST variables (register globals off)
+-when changing reservation client, possibility to replace him also in payments made
+-added "doesn't contain" to "if" comparisons in document conditions
+-new privilege for normal users to change their password
+-updated Italian document ROSS1000 to use residence data from main guest if missing
+-insert from modification page a copy of the reservation(s), also for deleted ones
+-fixed bugs: XSS vulnerabilities (CVE-2023-43375) (CVE-2023-43376) (CVE-2023-43377)
+ (CVE-2023-43378)
+-fixed bug: possible SQL injection in personalizza.php (CVE-2023-43374)
+-fixed bug: possible SQL injection in interconnessioni.php (CVE-2023-43373)
+-customization of upper/lower case format in names, surnames, nations, etc.
+-don't upload files in documents table if user can't modify any document, no html
+ suffix if he can't mofify html documents (CVE-2022-45592)
+-global privilege to don't allow users to modify documents in html format
+-fixed bug: avoid cross site scripting in errors from database (CVE-2023-47164)
+-fixed bug: custom comments deleted when inserting check-out and sometimes check-in
+-fixed bug: remote code execution in backup from administrator user (CVE-2023-34854)
+ as disclosed by Glen Husman and Donovan Jasper
+-fixed bugs: some cross site scripting vulnerabilities in backend (CVE-2023-34537)
+-fixed bug: SQL injection in creaprezzi.php (CVE-2023-33817) (CVE-2023-43371)
+-fixed bug: sometimes extra bed not added when searching availability from main menu
+-fixed bug: possible SQL injection from administrator user in privilegi_utente.php
+-fixed bug: identity document type not inserted in clients data
+-fixed bug: wrong update of api documents from 3.0.4
+
+
+3.0.5 (16/03/2023)
+======================
+-in rules 1 table show rates in natural order
+-insert deposits and commissions for "all rates" or all rates with existing value
+-encode html characters in predefined variables in HTML documents (CVE-2023-29839)
+-optional "transaction date" for reservations and cashbox payments
+-optional "notes" when inserting reservation payments
+-optional "payment id" when inserting a reservation or cashbox payment
+-fixed bug: costs non added to reservations from pos with sqlite or postgres
+-removed document last_payment_* variables, added last_payment (1 or empty) in [r5]
+-for documents as API possibility to allow access only from some IPs
+-for parts under condition in documents added & (and) or | (or) to conditions and >,
+ <, % (contains) or !% to comparisons
+-new variables for attachments and don't select attachment if variable empty
+-possibility to attach multiple files and in different languages to email documents
+-when assigning a variable in document conditions added encode/decode in MIME
+ base64, in HTML and convertions between bases 10 and 2, 16 or 36
+-added new variable [last_reservation_for_client] set to 1 only for last reservation
+ of current client in reservations repetitions
+-added [client_number] to documents variables, also for guests
+-added document variable [confirmation] equal to 1 if reservation is confirmed
+-possibility to use a variable of the document as the name of the downloaded file
+-multilingual subjects in email documents when the document is multi-lingual
+-variable [extra_cost_days] set to number of days for costs not associated to days
+-create future years only automatically on set date (new constant to change default)
+-don't allow deleting current year if no constant set in includes/costanti.php
+-added rule 3 for minimum number of people for each rate
+-fixed bug: incompatible units were not registered from extra costs automatically
+ added as extra beds when inserting and modifying reservations
+-fixed bug: sometimes it was not possible to change the list of units assigned to
+ reservations
+-in document conditions variables are now always compared as strings
+-fixed bug: arrays in conditions inside document text wrongly initialitiated with
+ null value
+-when possible use mbstring functions instead of utf8_encode (deprecated in php 8.2)
+-fixed bug: sometimes wrong total price in documents called from "check
+ availability" page
+-fixed bug: documents variable [occupied_unit] not defined in web pages
+-fixed bug: empty menus dates updated wrongly when adding periods with multiple
+ users
+-when a backup is restored check that selectperiodi file is present for each year
+-fixed bug: could not configure an external SMTP server
+
+
+3.0.4 (16/04/2022)
+======================
+-New default Italian document "Dati per ISA" with total daily presences in period
+-added constant C_MASSIMO_NUM_EMAIL_GIORNALIERE to limit emails sent in 24h from documents
+-availability webpage now follows general value for email masquerading (option removed)
+-if constant C_MASCHERA_EMAIL set to spf records, check spf before sending email with maquerading
+-sent email subjects are now encoded in utf-8 with base64
+-possibility to use external smtp server instead of php mail() function, using phpmailer
+-when insering dates for users and for webpages accept when periods are not ordered in time
+-possibility to select years older than 5 in statistics (limit to 8 years simultaneously)
+-new default Italian document for ROSS1000
+-when periods are added also import rules 1, dates in menus and periods of imported rates
+-fixed bugs: some cross site scripting vulnerabilities in backend (CVE-2022-26564)
+-possibility for normal users to split a reservation when it can't be inserted in one unit
+-use single quotes in dati/selectappartamenti.php (CVE-2022-22909)
+-possibility to use cookies for session handling (CVE-2021-42948)
+-better handling of session and transaction IDs (CVE-2021-42949)
+-better handling of inconsistent sql logs, also when restoring backup
+-don't make indicative availability table overflow in mobile and first row/column are now sticky
+-better order of internal id number for variables of restored documents
+-fixed bug: document arrays wrongly initialitiated with null value when present in conditions
+-fixed more php 8 and 8.1 WARNINGs
+
+
+3.0.3 (20/08/2021)
+======================
+-added a default document to export reservations data in csv
+-added 2nd email, certified email, 2nd and 3rd telephone to "export clients data" document
+-fixed vulnerabilities CVE-2021-37832, CVE-2021-37833 and CVE-2021-38559
+-fixed more php8 WARNINGs
+
+
+3.0.2 (20/07/2021)
+======================
+-when setting import between rates remember last selections
+-set the document variable [email_already_sent] to the last sending date if email has been sent
+-for reserevations not permanently deleted the deletion time and deleting user are shown
+-fixed bug: documents not updated correctly in website pages when documents order changed
+-fixed bug: in web pages the input that contaied a slash kept adding slashes at each creation
+-in availability page consider minimum stay for dates selected by default
+-fixed problem: in new chrome browser the month table columns were not aligned correctly sometimes
+-added to availability webpage theme the javascript to open calendar when clicking on dates menus
+-default themes and framed mode in web pages now can load an external javascript file
+-save documents with long names inserting reservation numbers in another ".dat" file
+-added check-in and check-out times to document variables, empty if check-in or check-out not done
+-fixed some bugs for reservations not permanently deleted
+-fixed bug: variables and array repetitions not shown modifying a document with imported variables
+-started fixing warnings in php 7.4 and 8.0
+-added debug output (commented in release) for variables in GET/POST not set in list for each page
+-fixed bug: could never modify a reservation if new extra cost applied to its rate had restrictions
+-fixed bug: not possible to modify a reservation with new assignment rule 3 and people types
+-fixed bug: it was not possible to delete rooms
+-from top menu search reservations also by reservation code instead of only reservation number
+-modified fast insertion of extra cost "number of children" in "number of infants"
+-fixed bug: in Italian default document "alloggiatiweb" fixed state codes with new default values
+-fixed bug: no start date for reservations beginning in previous year in documents from some pages
+-fixed bug: reservation number in past year not imported correctly when creating new year
+
+
+3.0.1 (11/02/2020)
+======================
+-for extra costs as extra beds select if the discount of person type must be applied to the cost
+-possibility to multiply extra costs only by selected person types (or exclude them)
+-possibility for certain extra costs to be shown as person type when inserting reservations
+-let some buttons stay on top-right in their section while scrolling
+-headers row and first column to stay visible in all tables
+-show paid and total price of reservations from previous year in month table
+-try to use the character set utf8mb4 for mysql/mariadb tables
+-fixed bug: in "modify client" wrong display of reservations if there are current and deleted ones
+-fixed bug: possible wrong room assignment with php above 7.1
+-check webpage directories for duplicates and delete existing webpages if directory removed
+-now delimiters of html in webpages don't depend on translation and have the code of language
+-fixed bug: table "prenotacanc" not locked when deleting a client
+-fixed bug: wrong [document_progressive_number] variable inside documents with php above 7.1
+
+
+3.0.0 (07/11/2019)
+======================
+-new default documents "welcome email" with links to web check-in
+-fixed renaming with new reservation numbers of documents already created when creating new year
+-upload photos for rates, rooms and logo if constant C_CARTELLA_CREA_MODELLI is defined
+-added a new Italian default document "Ricevuta elettronica prova" for reservations incomes
+-possibility to select documents from below a cashbox table or all payments in a cashbox from API
+-added "modify" links in tables with rules 1 and 3 and possibility to overwrite existing rules 1
+-in default themes added a lang tag to html element
+-global privilege for users to create webpages
+-added a confirmation step when adding periods
+-privileges for users to insert/modify/delete assignment rules 1 or rules 2 and 3
+-intechanged numbers between assignment rule 3 and assignment rule 4
+-fixed bugs: errors when viewing rates tables with privilege to insert only inside rule 1
+-when restoring a document backup add "_" before the p for existing variables that end with _p
+-possibility to delete reservations not permanently (keeping their data)
+-fixed bug: rounding of percentage extra costs could be set to zero
+-added region to structure data and defined structure nation/region/city codes in documents
+-added second email and certified email to client data
+-possibility for a document to use a defined style for money and dates instead of the user ones
+-new repetition with saved documents of reservation in document variables
+-inserting nations or other lists, if admin has same code 1, use code 2 and 3 from admin if empty
+-interchanged code 1 with code 2 in default nations and documents
+-removed obsolete "Turistat" document from default Italian documents
+-fixed bug: wrong roundig of money with resulting value minor than 0.1 (also in documents)
+-in documents with a repetition inside [r] don't apply again conditions after the repetition
+-multiple currencies in cashboxes and for reservations payments and discounts
+-fixed bug: rates order not changed for prices imported in multiple dates 
+-fixed bug: could not modify reservation in closed room
+-locks work again with sqlite v3
+-privileges to modify currencies and people types for all other users or users from own groups
+-new global privilege to modify currency customization
+-updated the format of default Italian document "fattura elettronica"
+-in availability webpage the availability overview can be shown only when there is no availability
+-fixed bug: when deleting rates corresponding rules 1 for closure not deleted
+
+
+2.3.2 (27/02/2019)
+======================
+-fixed bugs: multiple cross site scripting vulnerabilities in backend
+-fixed bug: sometimes reservations could not be moved if there were some rules 1 not for closure
+-fixed bug: errors when wiewing reservations table with extra beds and without people types
+-updated the format of default Italian document "fattura elettronica"
+-fixed bug: search dates not escaped in reservation payments page
+
+
+2.3.1 (20/02/2019)
+======================
+-new document variables for person types and person type for extra costs as extra beds
+-extended custom person types support to availability check, webpages and reservations tables
+-fiexd bug: custom comments and client fields not defined in document conditions if not in Italian
+-updated the format of default Italian document "fattura elettronica"
+-fixed bugs: multiple cross site scripting vulnerabilities in backend
+-fixed bug: rate number not escaped in single rate page
+-fixed bug: error when modifying final date of reservations begun in previous year
+-fixed bug: user id not escaped when changing user groups
+-fixed bug: cost multiplied by people may be wrong when inserting reservations with multiple rule 2
+-set selection_starting_date and selection_ending_date variables in corresponding documents API
+-fixed bug: error when setting a % deposit for a reservation with a rate with daily deposit
+-fixed bug: values of custom client fields not escaped
+-try again to alter a table in mysqli functions if error occurs (mariadb temporary table bug)
+-fixed bug: errors when viewing deleted reservation
+-fixed bug: error when viewing single rate table with one column
+-php log of sql database errors
+
+
+2.3.0 (09/11/2018)
+======================
+-initial support for different custom person types
+-fixed bug: user id not escaped in privileges page
+-fixed bug: dates values not escaped in some places in hoteldruid and created webpages
+
+
+2.2.4 (01/10/2018)
+======================
+-added new document variable [extra_cost_max_daily_value] with daily price in repetitons of costs
+-fixed bug: reservations not inserted when using "continue anyway" with an "ask before" rule 1
+-new italian default document for "fattura elettronica" (alpha version)
+-fixed bug: sometimes (empty) documents were saved even if there was an error message
+-fixed bug: when creating new year, dates of imported rate prices not updated
+-privileges to don't show money when modifying a reservation
+-privilege to view and modify inserting reservation user
+-Italian document "file alloggiatiweb" now replaces non-ascii characters for names and surnames
+-better display of calendars to pick dates on mobile devices
+-fixed bug: error when inserting an extra cost with no characteristics that could be mantained
+-fixed bug: normal user without priviles to modify all rates could not modify imported prices
+-fixed bug: saved documents not displayed correctly in reservations table
+-fixed bug: sometimes reservations could not be moved with automatic assignment (from 2.2.3)
+-fixed bug: rule 1 not working if room name had special html characters
+
+
 2.2.3 (04/06/2018)
 ======================
 -mantain confirmation status when modifying reservations as a group and only some are confirmed
@@ -356,7 +666,7 @@
 -html invoice in document examples
 -special document variable [repetition_error] that can make a reservation/client not shown in repeated documents
 -reservation insertion date in document variables
--possibility to automatically create saved documents at checkin or checkout
+-possibility to automatically create saved documents at check-in or check-out
 -possibility to view documents from below the clients table
 -special document variable [error_message] that when set an error is shown instead of the document
 -save documents with a different name from document name and share the progressive number with other documents
@@ -410,7 +720,7 @@
 -create automatically new year on January 10th instead of 1st
 -creating new year update imported reservations numbers in saved documents
 -creating new year import also messages, res. payments, payments and receipts inserted in created year
--possibility to make an item needed for checkin when adding it to an apartment inventory
+-possibility to make an item needed for check-in when adding it to an apartment inventory
 -encrypt clients' credit card data with ssl public/private keys
 -fixed amount as deposit
 -automatic version update with non-interactive logins (interconnections)
@@ -661,7 +971,7 @@
 -when modifying a reservation, updade also the corresponding next year reservation if present
 -do not permit inserting reservations for next year if asked final date exists in next year
 -delete imported reservations from previous year when importing in new year
--changed assignation in assignment in english translation
+-changed assignment in assignment in english translation
 -possibility to use an extra cost as minimum stay (associate cost if "always" on)
 -fixed bug: couldn't modify permitted periods of extra costs
 -fixed bug: "continue anyway" didn't work when inserting reservations
@@ -775,9 +1085,9 @@
 -interconnection: subordination to another php-residence installation
 -changed backup.txt in backup.php for security
 -user column in payments history and all reservations tables
--fixed bug: don't move already present reservations in periods of assignation rules 1
+-fixed bug: don't move already present reservations in periods of assignment rules 1
 -import also the privileges and rules 3 from the previous year
--assignation rule 3: when admin inserts a reservation associate fares with users
+-assignment rule 3: when admin inserts a reservation associate fares with users
 -possibility for admin to change the owner of a reservation or client
 -fixed bug: error when inserting or modifying the street of a client
 
@@ -799,7 +1109,7 @@
 
 0.3.3 (07/04/2004)
 ======================
--fixed bug: possible error in assignation function
+-fixed bug: possible error in assignment function
 
 
 0.3.2 (30/05/2003)
@@ -814,7 +1124,7 @@
 -fixed bug: contract variables of other languages not defined
 -fixed bug: when creating template only last fare name is used
 -possibility to add a prefix to all tables
--improved performance of assignation function (including a bug fixed)
+-improved performance of assignment function (including a bug fixed)
 -sort by different fields the table with all reservations
 -fare name field in table with all reservations
 
@@ -852,7 +1162,7 @@
 
 0.2.4 (14/06/2002)
 ======================
--fixed bug: possible error in assignation function
+-fixed bug: possible error in assignment function
 
 
 0.2.3 (30/05/2002)
@@ -864,7 +1174,7 @@
 ======================
 -compatible with php3
 -possibility to change surnames length in months tables
--internal changes to assignation rule 1 and assigning function for better performance
+-internal changes to assignment rule 1 and assigning function for better performance
 -fixed bug: inserting a new reservation you could choose only the last client of a list
 -fixed bug: not considering old list of apartments when modifying a reservation
 -fixed bug: was unable to free apartment under certain conditions

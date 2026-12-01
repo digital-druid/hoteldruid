@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2018 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2021 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -22,6 +22,53 @@
 
 $pag = "inventario.php";
 $titolo = "HotelDruid: Inventario";
+
+$var_pag = array();
+$var_pag[0] = 'origine';
+$var_pag[1] = 'tipo_tabella';
+$var_pag[2] = 'idmag';
+$var_pag[3] = 'origine_vecchia';
+$var_pag[4] = 'aggiorna_inventario';
+$var_pag[5] = 'manda_form_tab';
+$var_pag[6] = 'tipo_nuova_quantita';
+$var_pag[7] = 'modifica_quantita';
+$var_pag[8] = 'n_id';
+$var_pag[9] = 'n_quantita_min_predef';
+$var_pag[10] = 'n_quantita';
+$var_pag[11] = 'aggiungi_bene';
+$var_pag[12] = 'lista_id_beni_in_mag_passa';
+$var_pag[13] = 'id_bene';
+$var_pag[14] = 'elimina';
+$var_pag[15] = 'elimina_cont';
+$var_pag[16] = 'crea_ca';
+$var_pag[17] = 'continua';
+$var_pag[18] = 'nome_costo_agg';
+$var_pag[19] = 'n_categoria_ca';
+$var_pag[20] = 'prezzo_costo_agg';
+$var_pag[21] = 'tasseperc_ca';
+$var_pag[22] = 'tipo_categoria_ca';
+$var_pag[23] = 'categoria_esist_ca';
+$var_pag[24] = 'ric_checkin';
+$var_pag[25] = 'ricarica';
+$var_pag[26] = 'lista_magda_passa';
+$var_pag[27] = 'num_appda';
+$n_var_pag = 28;
+if (isset($_REQUEST['lista_id_beni_in_mag_passa'])) {
+$num2 = explode(",",$_REQUEST['lista_id_beni_in_mag_passa']);
+$num3 = count($num2);
+for ($num1 = 0 ; $num1 < $num3 ; $num1++) $var_pag[$n_var_pag++] = "n_quantita".(int) $num2[$num1];
+} # fine if (isset($_REQUEST['lista_id_beni_in_mag_passa']))
+if (isset($_REQUEST['lista_magda_passa'])) {
+$num2 = explode(",",$_REQUEST['lista_magda_passa']);
+$num3 = count($num2);
+for ($num1 = 0 ; $num1 < $num3 ; $num1++) $var_pag[$n_var_pag++] = "mag_da".(int) $num2[$num1];
+} # fine if (isset($_REQUEST['$lista_magda_passa']))
+if (isset($_REQUEST['num_appda'])) $num2 = (int) $_REQUEST['num_appda'];
+else $num2 = 0;
+for ($num1 = 1 ; $num1 <= $num2 ; $num1++) {
+$var_pag[$n_var_pag++] = "app_da$num1";
+$var_pag[$n_var_pag++] = "nome_app_da$num1";
+} # fine for $num2
 
 include("./costanti.php");
 include(C_DATI_PATH."/dati_connessione.php");
@@ -45,9 +92,12 @@ $tablerelgruppi = $PHPR_TAB_PRE."relgruppi";
 
 $id_utente = controlla_login($numconnessione,$PHPR_TAB_PRE,$id_sessione,$nome_utente_phpr,$password_phpr,$anno);
 if ($id_utente) {
+$tariffe_consentite_vett = array();
+$costi_agg_consentiti_vett = array();
 
 
 if ($id_utente != 1) {
+$prendi_gruppi = "";
 $privilegi_annuali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '$anno'");
 if (numlin_query($privilegi_annuali_utente) == 0) $anno_utente_attivato = "NO";
 else {
@@ -82,14 +132,12 @@ $tariffe_consentite = risul_query($privilegi_annuali_utente,0,'tariffe_consentit
 $attiva_tariffe_consentite = substr($tariffe_consentite,0,1);
 if ($attiva_tariffe_consentite == "s") {
 $tariffe_consentite = explode(",",substr($tariffe_consentite,2));
-unset($tariffe_consentite_vett);
 for ($num1 = 0 ; $num1 < count($tariffe_consentite) ; $num1++) if ($tariffe_consentite[$num1]) $tariffe_consentite_vett[$tariffe_consentite[$num1]] = "SI";
 } # fine if ($attiva_tariffe_consentite == "s")
 $costi_agg_consentiti = risul_query($privilegi_annuali_utente,0,'costi_agg_consentiti');
 $attiva_costi_agg_consentiti = substr($costi_agg_consentiti,0,1);
 if ($attiva_costi_agg_consentiti == "s") {
 $costi_agg_consentiti = explode(",",substr($costi_agg_consentiti,2));
-unset($costi_agg_consentiti_vett);
 for ($num1 = 0 ; $num1 < count($costi_agg_consentiti) ; $num1++) if ($costi_agg_consentiti[$num1]) $costi_agg_consentiti_vett[$costi_agg_consentiti[$num1]] = "SI";
 } # fine if ($attiva_costi_agg_consentiti == "s")
 $priv_ins_tariffe = risul_query($privilegi_annuali_utente,0,'priv_ins_tariffe');
@@ -97,6 +145,14 @@ $priv_ins_costi_agg = substr($priv_ins_tariffe,1,1);
 if ($priv_ins_costi_agg == "g") $prendi_gruppi = "SI";
 } # fine else if (numlin_query($privilegi_annuali_utente) == 0)
 
+$attiva_regole1_consentite_gr = array();
+$regole1_consentite_gr = array();
+$attiva_tariffe_consentite_gr = array();
+$tariffe_consentite_vett_gr = array();
+$priv_ins_nuove_prenota_gr = array();
+$priv_ins_assegnazione_app_gr = array();
+$priv_mod_prenotazioni_gr = array();
+$priv_mod_assegnazione_app_gr = array();
 $priv_app_gruppi = "NO";
 if ($priv_vedi_inv_app == "g" or $priv_ins_beni_in_app == "g" or $priv_mod_beni_in_app == "g") $priv_app_gruppi = "SI";
 if ($priv_app_gruppi == "SI") {
@@ -120,7 +176,7 @@ $utenti_gruppo = esegui_query("select idutente from $tablerelgruppi where idgrup
 $num_utenti_gruppo = numlin_query($utenti_gruppo);
 for ($num2 = 0 ; $num2 < $num_utenti_gruppo ; $num2++) {
 $idutente_gruppo = risul_query($utenti_gruppo,$num2,'idutente');
-if ($idutente_gruppo != $id_utente and !$utenti_gruppi[$idutente_gruppo]) {
+if ($idutente_gruppo != $id_utente and empty($utenti_gruppi[$idutente_gruppo])) {
 $utenti_gruppi[$idutente_gruppo] = 1;
 
 if ($priv_app_gruppi == "SI") {
@@ -149,7 +205,7 @@ $priv_mod_prenotazioni_gr[$idutente_gruppo] = "n";
 } # fine else if (numlin_query($priv_anno_ut_gr) == 1)
 } # fine if ($priv_app_gruppi == "SI")
 
-} # fine if ($idutente_gruppo != $id_utente)
+} # fine if ($idutente_gruppo != $id_utente and empty($utenti_gruppi[$idutente_gruppo]))
 } # fine for $num2
 } # fine for $num1
 } # fine if ($prendi_gruppi == "SI")
@@ -171,6 +227,7 @@ $attiva_regole1_consentite = "n";
 $attiva_tariffe_consentite = "n";
 $attiva_costi_agg_consentiti = "n";
 $priv_ins_costi_agg = "s";
+$utenti_gruppi = "";
 } # fine else if ($id_utente != 1)
 if ($anno_utente_attivato == "SI") {
 
@@ -187,6 +244,7 @@ $priv_mod_checkin = "n";
 } # fine if (@is_file(C_DATI_PATH."/dati_subordinazione.php"))
 
 
+$titolo = "HotelDruid: ".mex("Inventario",$pag);
 if ($tema[$id_utente] and $tema[$id_utente] != "base" and @is_dir("./themes/".$tema[$id_utente]."/php")) include("./themes/".$tema[$id_utente]."/php/head.php");
 else include("./includes/head.php");
 
@@ -195,9 +253,10 @@ else include("./includes/head.php");
 $Euro = nome_valuta();
 $frase_modifica = "";
 
-if (!$url_enc) $idmag = htmlspecialchars($idmag);
+#if (empty($url_enc)) $idmag = htmlspecialchars($idmag,ENT_COMPAT);
+$idmag_url = urlencode($idmag);
+$idmag_orig = htmlspecialchars($idmag);
 $idmag = aggslashdb($idmag);
-$idmag_orig = $idmag;
 if (substr($idmag,0,1) == "a") {
 $idmag = substr($idmag,1);
 $tipoid = "idappartamento";
@@ -215,10 +274,12 @@ $parola_mag = "magazzino";
 $priv_ins_beni = $priv_ins_beni_in_mag;
 $priv_mod_beni = $priv_mod_beni_in_mag;
 } # fine else if (substr($idmag,0,1) == "a")
+$tipo_tabella = htmlspecialchars(fixstr($tipo_tabella));
 
 $id_esist = esegui_query("select * from $tablemag where $tipoidmag = '$idmag' ");
 if (numlin_query($id_esist) and (($tipoid == "idappartamento" and $priv_vedi_inv_app != "n") or ($tipoid == "idmagazzino" and $priv_vedi_inv_mag != "n"))) {
 
+$priv_vedi_inv = "";
 if ($tipoid == "idmagazzino" and ($priv_vedi_inv_mag != "s" or $priv_ins_beni != "s" or $priv_mod_beni != "s")) {
 $id_utente_esist = risul_query($id_esist,0,'utente_inserimento');
 $utente_trovato = "NO";
@@ -263,7 +324,7 @@ $condizione_beni_propri .= " )";
 else $condizione_beni_propri = "";
 
 
-if ($aggiorna_inventario and $priv_vedi_beni_inv != "n") {
+if (!empty($aggiorna_inventario) and $priv_vedi_beni_inv != "n") {
 $beni_inv = esegui_query("select * from $tablebeniinventario $condizione_beni_propri order by idbeniinventario");
 $num_beni_inv = numlin_query($beni_inv);
 unset($bene_permesso);
@@ -272,18 +333,18 @@ $idinv = risul_query($beni_inv,$num1,'idbeniinventario');
 $bene_permesso[$idinv] = 1;
 } # fine for $num1
 
-if ($manda_form_tab) {
+if (!empty($manda_form_tab)) {
 
-if ($aggiungi_bene) {
+if (!empty($aggiungi_bene)) {
 if ($priv_ins_beni != "n") {
-if (!strcmp($n_quantita_min_predef,"")) $n_quantita_min_predef = 0;
+if (!strcmp((string) $n_quantita_min_predef,"")) $n_quantita_min_predef = 0;
 if (controlla_num_pos($n_quantita_min_predef) == "SI") {
-if (!strcmp($n_quantita,"")) $n_quantita = $n_quantita_min_predef;
+if (!strcmp((string) $n_quantita,"")) $n_quantita = $n_quantita_min_predef;
 if (controlla_num_pos($n_quantita) == "SI") {
 $n_id = aggslashdb($n_id);
-if ($ric_checkin != "s" or $tipoid != "idappartamento" or $priv_mod_checkin != "s") $ric_checkin = "n";
+if (!isset($ric_checkin) or $ric_checkin != "s" or $tipoid != "idappartamento" or $priv_mod_checkin != "s") $ric_checkin = "n";
 if ($priv_ins_costi_agg == "n") $crea_ca = 0;
-if ($crea_ca) $tabelle_lock = array($tablenometariffe,$tableprivilegi,$tablerelinventario);
+if (!empty($crea_ca)) $tabelle_lock = array($tablenometariffe,$tableprivilegi,$tablerelinventario);
 else $tabelle_lock = array($tablerelinventario);
 $altre_tab_lock = array($tablebeniinventario);
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
@@ -293,14 +354,14 @@ $n_id_in_mag = esegui_query("select idbeneinventario from $tablerelinventario wh
 if (!numlin_query($n_id_in_mag)) {
 $nome_bene = risul_query($n_id_esist,0,'nome_bene');
 
-if ($crea_ca and !$continua) {
+if (!empty($crea_ca) and empty($continua)) {
 $mostra_form_inventario = "NO";
 $nomi_esist = array();
 $nomecostoagg = $nome_bene;
 $costiagg_esist = esegui_query("select * from $tablenometariffe where nomecostoagg $LIKE '".aggslashdb($nomecostoagg)."%' and idntariffe > 10 ");
 for ($num1 = 0 ; $num1 < numlin_query($costiagg_esist) ; $num1++) $nomi_esist[risul_query($costiagg_esist,$num1,'nomecostoagg')] = 1;
-if ($nomi_esist[$nomecostoagg]) $nomecostoagg .= " *";
-while ($nomi_esist[$nomecostoagg]) $nomecostoagg .= "*";
+if (!empty($nomi_esist[$nomecostoagg])) $nomecostoagg .= " *";
+while (!empty($nomi_esist[$nomecostoagg])) $nomecostoagg .= "*";
 if ($tipoid == "idappartamento") $mag_esist = "app";
 else $mag_esist = "mag$idmag";
 $beniinv_ca_esist = esegui_query("select * from $tablenometariffe where beniinv_ca $LIKE '$mag_esist;%' and beniinv_ca $LIKE '%;$n_id,%' and idntariffe > 10 ");
@@ -313,9 +374,9 @@ echo "<br>
 <form accept-charset=\"utf-8\" method=\"post\" action=\"$pag#tab_inventario\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"origine\" value=\"$origine\">
-<input type=\"hidden\" name=\"origine_vecchia\" value=\"$origine_vecchia\">
-<input type=\"hidden\" name=\"tipo_tabella\" value=\"$tipo_tabella\">
+<input type=\"hidden\" name=\"origine\" value=\"".htmlspecialchars(fixstr($origine))."\">
+<input type=\"hidden\" name=\"origine_vecchia\" value=\"".htmlspecialchars(fixstr($origine_vecchia))."\">
+<input type=\"hidden\" name=\"tipo_tabella\" value=\"".htmlspecialchars(fixstr($tipo_tabella))."\">
 <input type=\"hidden\" name=\"idmag\" value=\"$idmag_orig\">
 <input type=\"hidden\" name=\"aggiorna_inventario\" value=\"SI\">
 <input type=\"hidden\" name=\"manda_form_tab\" value=\"SI\">
@@ -344,7 +405,7 @@ echo "<div style=\"height: 5px;\"></div>
 ".mex("<em>Prezzo</em> del costo aggiuntivo",$pag).":
  <input type=\"text\" name=\"prezzo_costo_agg\" size=\"8\">$Euro<br>
 <div style=\"height: 5px;\"></div>
-<em>".mex("Tasse",'creaprezzi.php')."</em>: <input type=\"text\" name=\"tasseperc_ca\" value=\"$tasseperc_ca\" size=\"4\">%
+<em>".mex("Tasse",'creaprezzi.php')."</em>: <input type=\"text\" name=\"tasseperc_ca\" size=\"4\">%
  <small>(".mex("il valore del costo si intente con tasse già incluse",'creaprezzi.php').")</small><br>
 <div style=\"height: 5px;\"></div>
 <button class=\"aexc\" type=\"submit\"><div>".mex("Continua",$pag)."</div></button>
@@ -352,23 +413,23 @@ echo "<div style=\"height: 5px;\"></div>
 <form accept-charset=\"utf-8\" method=\"post\" action=\"$pag#tab_inventario\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"origine\" value=\"$origine\">
-<input type=\"hidden\" name=\"origine_vecchia\" value=\"$origine_vecchia\">
-<input type=\"hidden\" name=\"tipo_tabella\" value=\"$tipo_tabella\">
+<input type=\"hidden\" name=\"origine\" value=\"".htmlspecialchars(fixstr($origine))."\">
+<input type=\"hidden\" name=\"origine_vecchia\" value=\"".htmlspecialchars(fixstr($origine_vecchia))."\">
+<input type=\"hidden\" name=\"tipo_tabella\" value=\"".htmlspecialchars(fixstr($tipo_tabella))."\">
 <input type=\"hidden\" name=\"idmag\" value=\"$idmag_orig\">
 <button class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
 </div></form><br>";
-} # fine if ($crea_ca and !$continua)
+} # fine if (!empty($crea_ca) and empty($continua))
 
 else {
 $datainserimento = date("Y-m-d H:i:s",(time() + (C_DIFF_ORE * 3600)));
 esegui_query("insert into $tablerelinventario (idbeneinventario,$tipoid,quantita,quantita_min_predef,richiesto_checkin,datainserimento,hostinserimento,utente_inserimento) values ('$n_id','$idmag','$n_quantita','$n_quantita_min_predef','$ric_checkin','$datainserimento','$HOSTNAME','$id_utente') ");
 $frase_modifica .= "".mex("Nuovo bene",$pag)." \"<em>$nome_bene</em>\" ".mex("aggiunto",$pag).".<br>";
 
-if ($crea_ca) {
+if (!empty($crea_ca)) {
 $prezzo_costo_agg = formatta_soldi($prezzo_costo_agg);
-if (strcmp($prezzo_costo_agg,"") and controlla_soldi($prezzo_costo_agg) == "SI") {
-if (get_magic_quotes_gpc()) $nome_costo_agg = stripslashes($nome_costo_agg);
+if (strcmp((string) $prezzo_costo_agg,"") and controlla_soldi($prezzo_costo_agg) == "SI") {
+if (@get_magic_quotes_gpc()) $nome_costo_agg = stripslashes($nome_costo_agg);
 $costiagg_esist = esegui_query("select * from $tablenometariffe where nomecostoagg = '".aggslashdb($nome_costo_agg)."' and idntariffe > 10 ");
 if (!numlin_query($costiagg_esist)) {
 include_once("./includes/funzioni_costi_agg.php");
@@ -382,10 +443,10 @@ $tasseperc_ca = formatta_soldi($tasseperc_ca);
 if (controlla_soldi($tasseperc_ca) == "SI" and $tasseperc_ca <= 100 and $tasseperc_ca > 0) {
 esegui_query("update $tablenometariffe set tasseperc_ca = '".aggslashdb($tasseperc_ca)."' where idntariffe = '$idntariffe' ");
 } # fine if (controlla_soldi($tasseperc_ca) == "SI" and $tasseperc_ca <= 100 and $tasseperc_ca > 0)
-if ($tipo_categoria_ca != "ce") $categoria = $n_categoria_ca;
+if (!isset($tipo_categoria_ca) or $tipo_categoria_ca != "ce") $categoria = $n_categoria_ca;
 else $categoria = $categoria_esist_ca;
 if ($categoria) {
-if (get_magic_quotes_gpc()) $categoria = stripslashes($categoria);
+if (@get_magic_quotes_gpc()) $categoria = stripslashes($categoria);
 esegui_query("update $tablenometariffe set categoria_ca = '".aggslashdb($categoria)."' where idntariffe = '$idntariffe' ");
 } # fine if ($categoria)
 aggiorna_privilegi_ins_costo($idntariffe,$tableprivilegi,$id_utente,$anno,$attiva_costi_agg_consentiti,$priv_ins_costi_agg,$utenti_gruppi);
@@ -395,16 +456,16 @@ $frase_modifica .= "<form accept-charset=\"utf-8\" method=\"post\" action=\"modi
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"idntariffe\" value=\"".($idntariffe - 1)."\">
-<input type=\"hidden\" name=\"origine\" value=\"$pag?idmag=$idmag_orig&origine=visualizza_tabelle.php&tipo_tabella=inventario\">
+<input type=\"hidden\" name=\"origine\" value=\"$pag?idmag=$idmag_url&origine=visualizza_tabelle.php&tipo_tabella=inventario\">
 ".mex("Il costo aggiuntivo",'creaprezzi.php')." \"<em>$nome_costo_agg</em>\" ".mex("è stato inserito",'creaprezzi.php').".
  <button class=\"exco\" type=\"submit\"><div>".mex("Modifica il costo",'creaprezzi.php')."</div></button>
 </div></form>";
 } # fine if (!numlin_query($costiagg_esist))
 else $frase_modifica .= "<span class=\"colred\">".mex("Costo aggiuntivo non inserito",$pag)."</span>: ".mex("costo già esistente",$pag).".<br>";
-} # fine if (strcmp($prezzo_costo_agg,"") and controlla_soldi($prezzo_costo_agg) == "SI")
+} # fine if (strcmp((string) $prezzo_costo_agg,"") and controlla_soldi($prezzo_costo_agg) == "SI")
 else $frase_modifica .= "<span class=\"colred\">".mex("Costo aggiuntivo non inserito",$pag)."</span>: ".mex("prezzo sbagliato",$pag).".<br>";
-} # fine if ($crea_ca)
-} # fine else if ($crea_ca and !$continua)
+} # fine if (!empty($crea_ca))
+} # fine else if (!empty($crea_ca) and empty($continua))
 
 } # fine if (!numlin_query($n_id_in_mag))
 } # fine if (numlin_query($n_id_esist))
@@ -412,7 +473,7 @@ unlock_tabelle($tabelle_lock);
 } # fine if (controlla_num_pos($n_quantita) == "SI")
 } # fine if (controlla_num_pos($n_quantita_min_predef) == "SI")
 } # fine if ($priv_ins_beni != "n")
-} # fine if ($aggiungi_bene)
+} # fine if (!empty($aggiungi_bene))
 
 else {
 if ($priv_mod_beni != "n") {
@@ -431,7 +492,7 @@ for ($num1 = 0 ; $num1 < $num_beni_in_mag ; $num1++) {
 $id_bene_in_mag = risul_query($beni_in_mag,$num1,'idbeneinventario',$tablerelinventario);
 if ($bene_permesso[$id_bene_in_mag]) {
 $n_quant = aggslashdb(${"n_quantita".$id_bene_in_mag});
-if (strcmp($n_quant,"") and controlla_num_pos($n_quant) == "SI") {
+if (strcmp((string) $n_quant,"") and controlla_num_pos($n_quant) == "SI") {
 $quantita = risul_query($beni_in_mag,$num1,'quantita',$tablerelinventario);
 if ($tipo_nuova_quantita == "piu") $n_quant = $quantita + $n_quant;
 if ($tipo_nuova_quantita == "meno") $n_quant = $quantita - $n_quant;
@@ -444,18 +505,18 @@ if ($diff < 0) $diff = "- ".substr($diff,1);
 else $diff = "+ $diff";
 $frasi_quantita .= "<b>$nome_bene</b>: $quantita $diff = $n_quant<br>";
 } # fine if ($quantita != $n_quant)
-} # fine if (strcmp($n_quant,"") and controlla_num_pos($n_quant) == "SI")
+} # fine if (strcmp((string) $n_quant,"") and controlla_num_pos($n_quant) == "SI")
 } # fine if ($bene_permesso[$id_bene_in_mag])
 } # fine for $num1
 unlock_tabelle($tabelle_lock);
 if ($frasi_quantita) $frase_modifica .= "<b>".mex("Quantità aggiornate",$pag)."</b>:<br>$frasi_quantita";
 } # fine if ($priv_mod_beni != "n")
-} # fine else if ($aggiungi_bene)
+} # fine else if (!empty($aggiungi_bene))
 
-} # fine if ($manda_form_tab)
+} # fine if (!empty($manda_form_tab))
 
 
-if ($ricarica and $id_bene and $priv_mod_beni != "n") {
+if (!empty($ricarica) and $id_bene and $priv_mod_beni != "n") {
 $id_bene = aggslashdb($id_bene);
 if ($bene_permesso[$id_bene]) {
 $tabelle_lock = array($tablerelinventario);
@@ -521,9 +582,9 @@ mancanti_elem.innerHTML = mancanti_val;
 <form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"origine\" value=\"$origine\">
-<input type=\"hidden\" name=\"origine_vecchia\" value=\"$origine_vecchia\">
-<input type=\"hidden\" name=\"tipo_tabella\" value=\"$tipo_tabella\">
+<input type=\"hidden\" name=\"origine\" value=\"".htmlspecialchars(fixstr($origine))."\">
+<input type=\"hidden\" name=\"origine_vecchia\" value=\"".htmlspecialchars(fixstr($origine_vecchia))."\">
+<input type=\"hidden\" name=\"tipo_tabella\" value=\"".htmlspecialchars(fixstr($tipo_tabella))."\">
 <input type=\"hidden\" name=\"idmag\" value=\"$idmag_orig\">
 <input type=\"hidden\" name=\"aggiorna_inventario\" value=\"SI\">
 <input type=\"hidden\" name=\"id_bene\" value=\"$id_bene\">
@@ -534,6 +595,9 @@ else echo mex("del magazzino",$pag);
 echo " <b>$nome_mag</b> ".mex("da",$pag).":<br>
 <table><tr><td>";
 $luogo_da_trovato = "NO";
+$lista_magda_passa = "";
+$lista_appda = "";
+$num_appda = 0;
 for ($num1 = 0 ; $num1 < $num_mag ; $num1++) {
 $idmag_da = risul_query($magazzini,$num1,'idmagazzini');
 if ($tipoid != "idmagazzino" or $idmag_da != $idmag) {
@@ -542,6 +606,7 @@ if (numlin_query($bene_in_mag_da) == 1) {
 $quantita_da = risul_query($bene_in_mag_da,0,'quantita');
 if ($quantita_da > 0) {
 $luogo_da_trovato = "SI";
+$lista_magda_passa .= ",$idmag_da";
 $nome_mag_da = risul_query($magazzini,$num1,'nome_magazzino');
 echo "<br>".mex("magazzino",$pag)." <i>$nome_mag_da</i>:
  <select name=\"mag_da$idmag_da\" id=\"mag_da$idmag_da\" onchange=\"aggiorna_mancanti('mag','$idmag_da')\">
@@ -562,11 +627,13 @@ $quantita_min_predef_da = risul_query($bene_in_app_da,0,'quantita_min_predef');
 $num_diff_da = $quantita_da - $quantita_min_predef_da;
 if ($num_diff_da > 0) {
 $luogo_da_trovato = "SI";
+$num_appda++;
+$lista_appda .= ",$idapp_da";
 echo "<br>".mex("appartamento",'unit.php')." <i>$idapp_da</i>:
- <select name=\"app_da$idapp_da\" id=\"app_da$idapp_da\" onchange=\"aggiorna_mancanti('app','$idapp_da')\">
+ <select name=\"app_da$num_appda\" id=\"app_da$idapp_da\" onchange=\"aggiorna_mancanti('app','$idapp_da')\">
 <option value=\"0\" selected>0</option>";
 for ($num2 = 1 ; $num2 <= $num_diff_da ; $num2++) echo "<option value=\"$num2\">$num2</option>";
-echo "</select><br>";
+echo "</select><input type=\"hidden\" name=\"nome_app_da$num_appda\" value=\"$idapp_da\"><br>";
 } # fine if ($num_diff_da > 0)
 } # fine if (numlin_query($bene_in_app_da) == 1)
 } # fine if ($priv_vedi_inv_app == "s" or $appartamenti_consentiti[$idapp_da] != "NO")
@@ -575,13 +642,15 @@ if ($luogo_da_trovato != "SI") echo "<br>".mex("Nessun posto da cui ricaricare",
 echo "</td><td style=\"width: 50px;\"></td>
 <td valign=\"middle\">".mex("mancanti",$pag).": <span id=\"mancanti\">".($num_diff * -1)."</span></td></tr></table>";
 if ($luogo_da_trovato == "SI") echo "<br><button class=\"xinv\" type=\"submit\"><div>".mex("Continua",$pag)."</div></button>";
-echo "</div></form><br><hr style=\"width: 350px; margin-left: 0; text-align: left;\"><br><br>
+if ($lista_magda_passa) echo "<input type=\"hidden\" name=\"lista_magda_passa\" value=\"$lista_magda_passa\">";
+echo "<input type=\"hidden\" name=\"num_appda\" value=\"$num_appda\">
+</div></form><br><hr style=\"width: 350px; margin-left: 0; text-align: left;\"><br><br>
 <form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"origine\" value=\"$origine\">
-<input type=\"hidden\" name=\"origine_vecchia\" value=\"$origine_vecchia\">
-<input type=\"hidden\" name=\"tipo_tabella\" value=\"$tipo_tabella\">
+<input type=\"hidden\" name=\"origine\" value=\"".htmlspecialchars(fixstr($origine))."\">
+<input type=\"hidden\" name=\"origine_vecchia\" value=\"".htmlspecialchars(fixstr($origine_vecchia))."\">
+<input type=\"hidden\" name=\"tipo_tabella\" value=\"".htmlspecialchars(fixstr($tipo_tabella))."\">
 <input type=\"hidden\" name=\"idmag\" value=\"$idmag_orig\">
 <button class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
 </div></form>";
@@ -591,7 +660,7 @@ else {
 $ricaricato = "NO";
 for ($num1 = 0 ; $num1 < $num_mag ; $num1++) {
 $idmag_da = risul_query($magazzini,$num1,'idmagazzini');
-if (${"mag_da".$idmag_da} and controlla_num_pos(${"mag_da".$idmag_da}) == "SI") {
+if (!empty(${"mag_da".$idmag_da}) and controlla_num_pos(${"mag_da".$idmag_da}) == "SI") {
 $bene_in_mag_da = esegui_query("select * from $tablerelinventario where idmagazzino = '$idmag_da' and idbeneinventario = '$id_bene' ");
 if (numlin_query($bene_in_mag_da) == 1) {
 $quantita_da = risul_query($bene_in_mag_da,0,'quantita');
@@ -606,25 +675,30 @@ esegui_query("update $tablerelinventario set quantita = '$quantita' where $tipoi
 } # fine if (numlin_query($bene_in_mag_da) == 1)
 } # fine if (${"mag_da".$idmag_da} and...
 } # fine for $num1
+if (!empty($num_appda)) {
+$num_appda = (int) $num_appda;
 for ($num1 = 0 ; $num1 < $num_appartamenti ; $num1++) {
 $idapp_da = risul_query($appartamenti,$num1,'idappartamenti');
-if (${"app_da".$idapp_da} and controlla_num_pos(${"app_da".$idapp_da}) == "SI") {
+$num_appda_corr = 0;
+for ($num2 = 1 ; $num2 <= $num_appda ; $num2++) if (htmlspecialchars(${"nome_app_da$num2"},ENT_COMPAT) == $idapp_da) $num_appda_corr = $num2;
+if ($num_appda_corr and !empty(${"app_da$num_appda_corr"}) and controlla_num_pos(${"app_da$num_appda_corr"}) == "SI") {
 if ($priv_vedi_inv_app == "s" or $appartamenti_consentiti[$idapp] != "NO") {
 $bene_in_app_da = esegui_query("select * from $tablerelinventario where idappartamento = '$idapp_da' and idbeneinventario = '$id_bene' ");
 if (numlin_query($bene_in_app_da) == 1) {
 $quantita_da = risul_query($bene_in_app_da,0,'quantita');
 $quantita_min_predef_da = risul_query($bene_in_app_da,0,'quantita_min_predef');
 $num_diff_da = $quantita_da - $quantita_min_predef_da;
-if ($num_diff_da >= ${"app_da".$idapp_da}) {
+if ($num_diff_da >= ${"app_da$num_appda_corr"}) {
 $ricaricato = "SI";
-esegui_query("update $tablerelinventario set quantita = '".($quantita_da - ${"app_da".$idapp_da})."' where idappartamento = '$idapp_da' and idbeneinventario = '$id_bene' ");
-$quantita = $quantita + ${"app_da".$idapp_da};
+esegui_query("update $tablerelinventario set quantita = '".($quantita_da - ${"app_da$num_appda_corr"})."' where idappartamento = '$idapp_da' and idbeneinventario = '$id_bene' ");
+$quantita = $quantita + ${"app_da$num_appda_corr"};
 esegui_query("update $tablerelinventario set quantita = '$quantita' where $tipoid = '$idmag' and idbeneinventario = '$id_bene' ");
-} # fine if ($num_diff_da > ${"app_da".$idapp_da})
+} # fine if ($num_diff_da > ${"app_da$num_appda_corr"})
 } # fine if (numlin_query($bene_in_app_da) == 1)
 } # fine if ($priv_vedi_inv_app == "s" or $appartamenti_consentiti[$idapp] != "NO")
-} # fine if (${"app_da".$idapp_da} and...
+} # fine if ($num_appda_corr and ${"app_da$num_appda_corr"} and...
 } # fine for $num1
+} # fine if (!empty($num_appda))
 if ($ricaricato == "SI") $frase_modifica .= "<b>".mex("Bene ricaricato",$pag)."</b>.<br>";
 } # fine else if ($ricarica != "continua")
 
@@ -632,10 +706,10 @@ if ($ricaricato == "SI") $frase_modifica .= "<b>".mex("Bene ricaricato",$pag)."<
 } # fine if (numlin_query($bene_in_mag) == 1)
 unlock_tabelle($tabelle_lock);
 } # fine if ($bene_permesso[$id_bene])
-} # fine if ($ricarica and $id_bene and $priv_mod_beni != "n")
+} # fine if (!empty($ricarica) and $id_bene and $priv_mod_beni != "n")
 
 
-if ($elimina and $id_bene and $priv_ins_beni != "n") {
+if (!empty($elimina) and $id_bene and $priv_ins_beni != "n") {
 $id_bene = aggslashdb($id_bene);
 if ($bene_permesso[$id_bene]) {
 $tabelle_lock = array("$tablerelinventario");
@@ -645,14 +719,14 @@ $id_bene_in_mag = esegui_query("select idbeneinventario from $tablerelinventario
 if (numlin_query($id_bene_in_mag)) {
 $nome_bene = esegui_query("select nome_bene from $tablebeniinventario where idbeniinventario = '$id_bene'");
 $nome_bene = risul_query($nome_bene,0,'nome_bene');
-if (!$elimina_cont) {
+if (empty($elimina_cont)) {
 $mostra_form_inventario = "NO";
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"$pag\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"origine\" value=\"$origine\">
-<input type=\"hidden\" name=\"origine_vecchia\" value=\"$origine_vecchia\">
-<input type=\"hidden\" name=\"tipo_tabella\" value=\"$tipo_tabella\">
+<input type=\"hidden\" name=\"origine\" value=\"".htmlspecialchars(fixstr($origine))."\">
+<input type=\"hidden\" name=\"origine_vecchia\" value=\"".htmlspecialchars(fixstr($origine_vecchia))."\">
+<input type=\"hidden\" name=\"tipo_tabella\" value=\"".htmlspecialchars(fixstr($tipo_tabella))."\">
 <input type=\"hidden\" name=\"idmag\" value=\"$idmag_orig\">
 <input type=\"hidden\" name=\"aggiorna_inventario\" value=\"SI\">
 <input type=\"hidden\" name=\"id_bene\" value=\"$id_bene\">
@@ -664,23 +738,36 @@ echo " <b>$nome_mag</b>?<br>
 <button class=\"cinv\" type=\"submit\" name=\"elimina\" value=\"1\"><div>".mex("SI",$pag)."</div></button>
 <button class=\"gobk\" type=\"submit\"><div>".mex("NO",$pag)."</div></button>
 </div></form>";
-} # fine if (!$elimina_cont)
+} # fine if (empty($elimina_cont))
 else {
 esegui_query("delete from $tablerelinventario where idbeneinventario = '$id_bene' and $tipoid = '$idmag' ");
 $frase_modifica .= "<b>".mex("Bene",$pag)." \"<em>$nome_bene</em>\" ".mex("cancellato",$pag)."</b>.<br>";
-} # fine else if (!$elimina_cont)
+} # fine else if (empty($elimina_cont))
 } # fine if (numlin_query($id_bene_in_mag))
 unlock_tabelle($tabelle_lock);
 } # fine if ($bene_permesso[$id_bene])
-} # fine if ($elimina and $id_bene and $priv_ins_beni != "n")
+} # fine if (!empty($elimina) and $id_bene and $priv_ins_beni != "n")
 
-} # fine if ($aggiorna_inventario and $priv_vedi_beni_inv != "n")
+} # fine if (!empty($aggiorna_inventario) and $priv_vedi_beni_inv != "n")
 
 
 
 # Form per modificare l'inventario.
-if ($mostra_form_inventario != "NO") {
-if ($tipoid == "idappartamento") echo "<h3 id=\"h_stkr\"></span>".mex("Inventario dell'appartamento",'unit.php')." <b>$nome_mag</b>.</span></h3><br>";
+if (!isset($mostra_form_inventario) or $mostra_form_inventario != "NO") {
+
+$ordine_inventario = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'ordine_inventario' and idutente = '$id_utente' ");
+$ordine_inventario = risul_query($ordine_inventario,0,'valpersonalizza');
+if ($ordine_inventario == "ins") $ordine_inventario = "idbeniinventario";
+else $ordine_inventario = "nome_bene";
+
+if ($ordine_inventario == "idbeniinventario") $beni_in_mag = esegui_query("select * from $tablerelinventario where $tipoid = '$idmag' order by idbeneinventario ");
+else $beni_in_mag = esegui_query("select * from $tablerelinventario left outer join $tablebeniinventario on $tablerelinventario.idbeneinventario = $tablebeniinventario.idbeniinventario where $tablerelinventario.$tipoid = '$idmag' order by $tablebeniinventario.nome_bene ");
+$num_beni_in_mag = numlin_query($beni_in_mag);
+$beni_inv = esegui_query("select * from $tablebeniinventario $condizione_beni_propri order by $ordine_inventario");
+$num_beni_inv = numlin_query($beni_inv);
+if ($priv_vedi_beni_inv == "n") $num_beni_inv = 0;
+
+if ($tipoid == "idappartamento") echo "<h3 id=\"h_stkr\"><span>".mex("Inventario dell'appartamento",'unit.php')." <b>$nome_mag</b>.</span></h3><br>";
 else echo "<h3 id=\"h_stkr\"><span>".mex("Inventario del magazzino",$pag)." $nome_mag.</span></h3><br>";
 if ($frase_modifica) echo "$frase_modifica<div style=\"height: 5px;\"></div>";
 
@@ -704,44 +791,34 @@ for (var n1 = 0; n1 < simb_nq.length; n1++) simb_nq[n1].innerHTML = n_simb;
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"$pag#tab_inventario\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"origine\" value=\"$origine\">
-<input type=\"hidden\" name=\"origine_vecchia\" value=\"$origine_vecchia\">
-<input type=\"hidden\" name=\"tipo_tabella\" value=\"$tipo_tabella\">
+<input type=\"hidden\" name=\"origine\" value=\"".htmlspecialchars(fixstr($origine))."\">
+<input type=\"hidden\" name=\"origine_vecchia\" value=\"".htmlspecialchars(fixstr($origine_vecchia))."\">
+<input type=\"hidden\" name=\"tipo_tabella\" value=\"".htmlspecialchars(fixstr($tipo_tabella))."\">
 <input type=\"hidden\" name=\"idmag\" value=\"$idmag_orig\">
 <input type=\"hidden\" name=\"aggiorna_inventario\" value=\"SI\">
 <input type=\"hidden\" name=\"manda_form_tab\" value=\"SI\">
-<table class=\"t1\" style=\"background-color: $t1color; margin-left: auto; margin-right: auto;\" width=3 border=\"$t1border\" cellspacing=\"$t1cellspacing\" cellpadding=\"$t1cellpadding\">
+<div class=\"tab_cont\">
+<table class=\"t1 t1color\" style=\"margin-left: auto; margin-right: auto;\" width=3 border=\"$t1border\" cellspacing=\"$t1cellspacing\" cellpadding=\"$t1cellpadding\">
 <tr><td>".mex("Nome bene",$pag)."</td>
-<td style=\"line-height: 70%\"><small><small>".mex("Quantità minima predefinita",$pag)."</small></small></td>
-<td><small>".mex("Quantità attuale",$pag)."</small></td>";
+<td class=\"t1top\" style=\"line-height: 70%\"><small><small>".mex("Quantità minima predefinita",$pag)."</small></small></td>
+<td class=\"t1top\"><small>".mex("Quantità attuale",$pag)."</small></td>";
 if ($priv_mod_beni != "n") {
-echo "<td><select id=\"ti_nq\" class=\"smallsel85\" name=\"tipo_nuova_quantita\" onchange=\"simb_tipo_quant();\">
+echo "<td class=\"t1top\"><select id=\"ti_nq\" class=\"smallsel85\" name=\"tipo_nuova_quantita\" onchange=\"simb_tipo_quant();\">
 <option value=\"nq\" selected>".mex("Nuova quantità",$pag)."</option>
 <option value=\"piu\">".mex("Aggiungi",$pag)."</option>
 <option value=\"meno\">".mex("Sottrai",$pag)."</option>
 </select></td>";
 } # fine if ($priv_mod_beni != "n")
+$attiva_checkin = "";
 if ($priv_ins_beni != "n" or $priv_mod_beni != "n") {
 if ($tipoid == "idappartamento" or $priv_mod_checkin != "s") {
 $attiva_checkin = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'attiva_checkin' and idutente = '$id_utente'");
 $attiva_checkin = risul_query($attiva_checkin,0,'valpersonalizza');
-if ($attiva_checkin == "SI") echo "<td style=\"line-height: 70%\"><small><small>".str_replace("_","&nbsp;",mex("richiesto_per registrare entrata",$pag))."</small></small></td>";
+if ($attiva_checkin == "SI") echo "<td class=\"t1top\" style=\"line-height: 70%\"><small><small>".str_replace("_","&nbsp;",mex("richiesto_per registrare entrata",$pag))."</small></small></td>";
 } # fine if ($tipoid == "idappartamento" or $priv_mod_checkin != "s")
-echo "<td>".mex("Modifica",$pag)."</td>";
+echo "<td class=\"t1top\">".mex("Modifica",$pag)."</td>";
 } # fine if ($priv_ins_beni != "n" or $priv_mod_beni != "n")
 echo "</tr>";
-
-$ordine_inventario = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'ordine_inventario' and idutente = '$id_utente' ");
-$ordine_inventario = risul_query($ordine_inventario,0,'valpersonalizza');
-if ($ordine_inventario == "ins") $ordine_inventario = "idbeniinventario";
-else $ordine_inventario = "nome_bene";
-
-if ($ordine_inventario == "idbeniinventario") $beni_in_mag = esegui_query("select * from $tablerelinventario where $tipoid = '$idmag' order by idbeneinventario ");
-else $beni_in_mag = esegui_query("select * from $tablerelinventario left outer join $tablebeniinventario on $tablerelinventario.idbeneinventario = $tablebeniinventario.idbeniinventario where $tablerelinventario.$tipoid = '$idmag' order by $tablebeniinventario.nome_bene ");
-$num_beni_in_mag = numlin_query($beni_in_mag);
-$beni_inv = esegui_query("select * from $tablebeniinventario $condizione_beni_propri order by $ordine_inventario");
-$num_beni_inv = numlin_query($beni_inv);
-if ($priv_vedi_beni_inv == "n") $num_beni_inv = 0;
 
 unset($nomi_beni);
 unset($codici_beni);
@@ -753,10 +830,12 @@ $nomi_beni[$idinv] = risul_query($beni_inv,$num1,'nome_bene');
 $codici_beni[$idinv] = risul_query($beni_inv,$num1,'codice_bene');
 } # fine for $num1
 
-unset($id_in_mag);
+$id_in_mag = array();
+$lista_id_beni_in_mag_passa = "";
 for ($num1 = 0 ; $num1 < $num_beni_in_mag ; $num1++) {
 $id_bene_in_mag = risul_query($beni_in_mag,$num1,'idbeneinventario',$tablerelinventario);
-if ($bene_permesso[$id_bene_in_mag]) {
+if (!empty($bene_permesso[$id_bene_in_mag])) {
+$lista_id_beni_in_mag_passa .= ",$id_bene_in_mag";
 $quantita = risul_query($beni_in_mag,$num1,'quantita',$tablerelinventario);
 $quantita_min_predef = risul_query($beni_in_mag,$num1,'quantita_min_predef',$tablerelinventario);
 $richiesto_checkin = risul_query($beni_in_mag,$num1,'richiesto_checkin',$tablerelinventario);
@@ -775,9 +854,9 @@ else {
 if (substr($diff,0,1) != "-") $diff = "+".$diff;
 $diff = "<small><small> ($diff)</small></small>";
 } # fine else if (!$diff)
-if ($aggiungi_bene and ($num1 == ($num_beni_inv - 12) or ($num1 == 0 and ($num_beni_inv - 12) < 0))) $anchor = "<a name=\"tab_inventario\"></a>";
+if (!empty($aggiungi_bene) and ($num1 == ($num_beni_inv - 12) or ($num1 == 0 and ($num_beni_inv - 12) < 0))) $anchor = "<a name=\"tab_inventario\"></a>";
 else $anchor = "";
-echo "<tr><td>$anchor$nome_bene</td>
+echo "<tr><td class=\"t1left\">$anchor$nome_bene</td>
 <td>$quantita_min_predef</td>
 <td$colore>$quantita$diff</td>";
 if ($priv_mod_beni != "n") echo "<td><span class=\"simb_nq\"></span><input type=\"text\" name=\"n_quantita$id_bene_in_mag\" size=\"5\"></td>";
@@ -787,35 +866,35 @@ if ($richiesto_checkin == "s") echo "<td>".ucfirst(mex("si",$pag))."</td>";
 else echo "<td>".ucfirst(mex("no",$pag))."</td>";
 } # fine if ($attiva_checkin == "SI")
 echo "<td>";
-if ($priv_mod_beni != "n" and $num_diff < 0) echo "<a href=\"inventario.php?anno=$anno&amp;id_sessione=$id_sessione&amp;origine=$origine&amp;tipo_tabella=$tipo_tabella&amp;idmag=$idmag_orig&amp;aggiorna_inventario=SI&amp;id_bene=$id_bene_in_mag&amp;ricarica=SI\">".mex("ricarica",$pag)."</a>";
+if ($priv_mod_beni != "n" and $num_diff < 0) echo "<a href=\"inventario.php?anno=$anno&amp;id_sessione=$id_sessione&amp;origine=".urlencode($origine)."&amp;tipo_tabella=$tipo_tabella&amp;idmag=$idmag_url&amp;aggiorna_inventario=SI&amp;id_bene=$id_bene_in_mag&amp;ricarica=SI\">".mex("ricarica",$pag)."</a>";
 if ($priv_mod_beni != "n" and $num_diff < 0 and $priv_ins_beni != "n") echo "<br>";
-if ($priv_ins_beni != "n") echo "<a href=\"inventario.php?anno=$anno&amp;id_sessione=$id_sessione&amp;origine=$origine&amp;tipo_tabella=$tipo_tabella&amp;idmag=$idmag_orig&amp;aggiorna_inventario=SI&amp;id_bene=$id_bene_in_mag&amp;elimina=SI\">".mex("cancella",$pag)."</a>";
+if ($priv_ins_beni != "n") echo "<a href=\"inventario.php?anno=$anno&amp;id_sessione=$id_sessione&amp;origine=".urlencode($origine)."&amp;tipo_tabella=$tipo_tabella&amp;idmag=$idmag_url&amp;aggiorna_inventario=SI&amp;id_bene=$id_bene_in_mag&amp;elimina=SI\">".mex("cancella",$pag)."</a>";
 if ($priv_ins_beni == "n" and ($num_diff >= 0 or $priv_mod_beni == "n")) echo "&nbsp;";
 echo "</td>";
 } # fine if ($priv_ins_beni != "n" or $priv_mod_beni != "n")
 echo "</tr>";
-} # fine if ($bene_permesso[$id_bene_in_mag])
+} # fine if (!empty($bene_permesso[$id_bene_in_mag]))
 } # fine for $num1
 
 $opt_beni = "";
 for ($num1 = 0 ; $num1 < $num_beni_inv ; $num1++) {
 $idinv = risul_query($beni_inv,$num1,"idbeniinventario");
-if (!$id_in_mag[$idinv]) {
+if (empty($id_in_mag[$idinv])) {
 $opt_beni .= "<option value=\"$idinv\">".$nomi_beni[$idinv];
 if ($codici_beni[$idinv]) $opt_beni .= " (".$codici_beni[$idinv].")";
 $opt_beni .= "</option>";
-} # fine if (!$id_in_mag[$idinv])
+} # fine if (empty($id_in_mag[$idinv]))
 } # fine for $num1
 
 if ($opt_beni and $priv_ins_beni != "n") {
-if ($aggiungi_bene) $autofocus = " autofocus";
+if (!empty($aggiungi_bene)) $autofocus = " autofocus";
 else $autofocus = "";
 echo "<tr><td><select name=\"n_id\">$opt_beni</select></td>
 <td><input type=\"text\" name=\"n_quantita_min_predef\" size=\"5\"></td>
 <td><input type=\"text\" name=\"n_quantita\" size=\"5\"$autofocus></td>";
 if ($priv_ins_costi_agg != "n") {
 echo "<td><small style=\"white-space: nowrap;\"><label><input type=\"checkbox\" name=\"crea_ca\" value=\"1\" style=\"width: 14px; height: 12px;\">";
-echo "".mex("crea un <em>costo aggiuntivo</em>",$pag)."<br> ".mex("per il punto vendita",$pag).".</label></td>";
+echo "".mex("crea un <em>costo aggiuntivo</em>",$pag)."<br> ".mex("per il punto vendita",$pag).".</label></small></td>";
 } # fine if ($priv_ins_costi_agg != "n")
 else echo "<td>&nbsp;</td>";
 if ($attiva_checkin == "SI") {
@@ -827,30 +906,31 @@ echo "<td><select name=\"ric_checkin\">
 echo "<td><button class=\"plum\" type=\"submit\" name=\"aggiungi_bene\" value=\"1\"><div>".mex("aggiungi",$pag)."</div></button></td></tr>";
 } # fine if ($opt_beni and $priv_ins_beni != "n")
 
-if ($num_beni_in_mag > 15) {
+if ($num_beni_in_mag > 40 or ($mobile_device and $num_beni_in_mag > 20)) {
 $id_modi = " id=\"modi\"";
-$id_indi = " id=\"indi\"";
-} # fine if ($num_beni_in_mag > 15)
+$a_bottom = "<a id=\"bott\" name=\"bottom\"><span style=\"display: none;\">".mex("Vai a fondo pagina",$pag)."</span></a>";
+} # fine if ($num_beni_in_mag > 40 or ($mobile_device and $num_beni_in_mag > 20))
 else {
 $id_modi = "";
-$id_indi = "";
+$a_bottom = "";
 } # fine else if ($num_beni_in_mag > 15)
-echo "</table><br><div style=\"text-align: center;\">";
+echo "</table></div><br><div style=\"text-align: center;\">";
 if ($priv_mod_beni != "n") echo "<button$id_modi class=\"ainv\" type=\"submit\" name=\"modifica_quantita\" value=\"".mex("Modifica le quantità attuali",$pag)."\"><div>".mex("Modifica le quantità attuali",$pag)."</div></button>";
+if ($lista_id_beni_in_mag_passa) echo "<input type=\"hidden\" name=\"lista_id_beni_in_mag_passa\" value=\"".substr($lista_id_beni_in_mag_passa,1)."\">";
 echo "</div></div></form>
 $frase_modifica<br>";
 
 
 echo "<hr style=\"width: 95%\"><br><div style=\"text-align: center;\">
-<form accept-charset=\"utf-8\" method=\"post\" action=\"$origine\"><div>
+<form accept-charset=\"utf-8\" method=\"post\" action=\"".controlla_pag_origine($origine)."\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"tipo_tabella\" value=\"$tipo_tabella\">";
-if ($origine_vecchia) echo "<input type=\"hidden\" name=\"origine\" value=\"$origine_vecchia\">";
-echo "<button$id_indi class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
-</div></form><br></div>";
+if (!empty($origine_vecchia)) echo "<input type=\"hidden\" name=\"origine\" value=\"".htmlspecialchars($origine_vecchia)."\">";
+echo "<button class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
+</div></form><br>$a_bottom</div>";
 
-} # fine if ($mostra_form_inventario != "NO")
+} # fine if (!isset($mostra_form_inventario) or $mostra_form_inventario != "NO")
 
 
 

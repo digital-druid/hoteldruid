@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Modifica Variabili Documenti":  		$messaggio = "Modify Documents Variables"; break;
 case "Torna indietro":  			$messaggio = "Go back"; break;
 case "Variabili personalizzate dei documenti":  $messaggio = "Documents custom variables"; break;
 case "Variabili personalizzate":  		$messaggio = "Custom variables"; break;
@@ -91,6 +92,7 @@ case "l'anno":  				$messaggio = "the year"; break;
 case "il giorno della settimana":  		$messaggio = "the day of the week"; break;
 case "della data":  				$messaggio = "from date"; break;
 case "contiene":  				$messaggio = "contains"; break;
+case "non contiene":  				$messaggio = "doesn't contain"; break;
 case "maiusc./minusc.":  			$messaggio = "case sensitive"; break;
 case "la data":  				$messaggio = "the date"; break;
 case "formato ISO":  				$messaggio = "ISO format"; break;
@@ -109,7 +111,7 @@ case "solo nelle ripetizioni dei costi aggiuntivi":	$messaggio = "only inside re
 case "solo nelle ripetizioni dei pagamenti":	$messaggio = "only inside repetitions of payments"; break;
 case "solo nelle ripetizioni delle unità":	$messaggio = "only inside repetitions of units"; break;
 case "Condizioni applicate":  			$messaggio = "Conditions applied"; break;
-case "tutte le altre condizioni non verranno più applicate in queste ripetizioni":	$messaggio = "all other conditions won't be apllied anymore in these repetitions"; break;
+case "tutte le altre condizioni non verranno più applicate in queste ripetizioni":	$messaggio = "all other conditions won't be applied anymore in these repetitions"; break;
 case "solo nelle ripetizioni dell'array":	$messaggio = "only inside repetitions of array"; break;
 case "prima di con valori negativi":  		$messaggio = "before with negative values"; break;
 case "prima di":  				$messaggio = "before"; break;
@@ -119,6 +121,23 @@ case "codificato per URL":  			$messaggio = "encoded for URL"; break;
 case "codificato in ASCII":  			$messaggio = "encoded in ASCII"; break;
 case "in ASCII esteso":  			$messaggio = "in extended ASCII"; break;
 case "codificato con MD5":  			$messaggio = "encoded with MD5"; break;
+case "solo nelle ripetizioni dei documenti salvati":	$messaggio = "only inside repetitions of saved documents"; break;
+case "Condizioni eliminate":  			$messaggio = "Deleted conditions"; break;
+case "tutti i documenti":  			$messaggio = "all documents"; break;
+case "documento":  				$messaggio = "document"; break;
+case "anche condizioni":  			$messaggio = "also conditions"; break;
+case "codif. in base64":  			$messaggio = "encoded to base64"; break;
+case "decodif. da base64":  			$messaggio = "dec. from base64"; break;
+case "codif. in HTML":  			$messaggio = "encoded to HTML"; break;
+case "decodif. da HTML":  			$messaggio = "dec. from HTML"; break;
+case "da base":  				$messaggio = "from base"; break;
+case "a":  					$messaggio = "to"; break;
+case "codificato in MIME base64":  		$messaggio = "encoded to MIME base64"; break;
+case "decodificato da MIME base64":  		$messaggio = "decoded from MIME base64"; break;
+case "codificato in HTML":  			$messaggio = "encoded to HTML"; break;
+case "decodificato da HTML":  			$messaggio = "decoded from HTML"; break;
+case "convertito da base":  			$messaggio = "converted from base"; break;
+case "a base":  				$messaggio = "to base"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

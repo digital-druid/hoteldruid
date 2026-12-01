@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2018 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2025 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -41,8 +41,10 @@ if ($PHPR_LOAD_EXT == "SI") {
 dl("pgsql.so");
 $ext_pgsql_caricata = "SI";
 } # fine if ($PHPR_LOAD_EXT == "SI")
+global $link_pgsql;
 $numconnessione = pg_connect("dbname=$PHPR_DB_NAME host=$PHPR_DB_HOST port=$PHPR_DB_PORT user=$PHPR_DB_USER password=$PHPR_DB_PASS ");
-pg_exec("set datestyle to 'iso'");
+$link_pgsql = $numconnessione;
+pg_exec($numconnessione,"set datestyle to 'iso'");
 } # fine if ($PHPR_DB_TYPE == "postgresql")
 if ($PHPR_DB_TYPE == "mysql") {
 if ($PHPR_LOAD_EXT == "SI") {
@@ -62,8 +64,12 @@ $ext_mysql_caricata = "SI";
 global $link_mysqli;
 $numconnessione = mysqli_connect($PHPR_DB_HOST,$PHPR_DB_USER,$PHPR_DB_PASS,$PHPR_DB_NAME,$PHPR_DB_PORT);
 $link_mysqli = $numconnessione;
-@mysqli_query($numconnessione,"SET NAMES 'utf8'");
+@mysqli_query($numconnessione,"SET NAMES 'utf8mb4'");
+$risul = @mysqli_query($numconnessione,"SET default_storage_engine=MYISAM");
+if (!$risul) {
+sleep(1);
 @mysqli_query($numconnessione,"SET default_storage_engine=MYISAM");
+} # fine if (!$risul)
 } # fine if ($PHPR_DB_TYPE == "mysqli")
 if ($PHPR_DB_TYPE == "sqlite") {
 if ($PHPR_LOAD_EXT == "SI") {
@@ -71,6 +77,7 @@ dl("sqlite.so");
 $ext_sqlite_caricata = "SI";
 } # fine if ($PHPR_LOAD_EXT == "SI")
 $numconnessione = new SQLite3(C_DATI_PATH."/db_".$PHPR_DB_NAME);
+$numconnessione->busyTimeout(60000);
 } # fine if ($PHPR_DB_TYPE == "sqlite")
 
 return $numconnessione;
@@ -123,7 +130,7 @@ if (substr($num1,-4) == "0000") http_keep_alive("&nbsp;");
 $riga_corr = "";
 $riga = array();
 for ($num2 = 0 ; $num2 < $num_colonne ; $num2++) {
-$riga[$num2] = risul_query_unbuffered($contenuto_tab,$num1,$num2);
+$riga[$num2] = (string) risul_query_unbuffered($contenuto_tab,$num1,$num2);
 $riga[$num2] = str_replace("@%&@","@%&@@%&@",$riga[$num2]);
 $riga[$num2] = str_replace("</cmp>","</cmp@%&@>",$riga[$num2]);
 if ($id_utente == "b" and $tabella == "utenti") {
@@ -135,17 +142,18 @@ if ($num2 == 4 and $riga[0] != "1") $riga[$num2] = "n";
 } # fine if ($id_utente == "b" and $tabella == "utenti")
 if ($contr and $tabella == "contratti" and $num2 == 2 and $riga[1] == "api") {
 $var_tmp = explode(";",$riga[$num2]);
-$riga[$num2] = substr($riga[$num2],0,(strlen($var_tmp[(count($var_tmp) - 1)]) * -1));
+$riga[$num2] = substr($riga[$num2],0,(strlen($var_tmp[0]) + strlen($var_tmp[1]) + 2));
 } # fine if ($contr and $tabella == "contratti" and $num2 == 2 and $riga[1] == "api")
 $riga_corr .= "<cmp>".$riga[$num2]."</cmp>";
 } # fine for $num2
 $riga_corr = str_replace("</righetabella>","</righetabella@%&@>",$riga_corr);
 $riga_corr = str_replace("</riga>","</riga@%&@>",$riga_corr);
 $riga_corr = str_replace("<riga>","<riga@%&@>",$riga_corr);
-fwrite($file,"<riga>$riga_corr</riga>
+$scritto = fwrite($file,"<riga>$riga_corr</riga>
 ");
+if (!$scritto) { echo "Write ERROR<br>"; break; }
 fflush($file);
-} # fine while ($riga = arraylin_query_unbuffered($contenuto_tab,$num1))
+} # fine for $num1
 fwrite($file,"</righetabella>
 </tabella>
 ");
@@ -165,7 +173,8 @@ fwrite($file,"<file>
 $linee_file = file(C_DATI_PATH.$file_dump);
 $num_linee_file = count($linee_file);
 for ($num1 = 0 ; $num1 < $num_linee_file ; $num1++) {
-fwrite($file,$linee_file[$num1]);
+$scritto = fwrite($file,$linee_file[$num1]);
+if (!$scritto) { echo "Write ERROR<br>"; break; }
 } # fine for $num1
 fwrite($file,"</contenuto>
 </file>
@@ -205,7 +214,7 @@ $dati_db = "
 if (str_replace($dati_db,"",$prima_parte) != $prima_parte) {
 $prima_parte = str_replace($dati_db,"",$prima_parte);
 $limite2 = "
-<!-- ".mex("INIZIO DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  -->
+<!-- START2: ".mex("INIZIO DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  -->
 ";
 $seconda_parte = explode($limite2,$linee_file[1]);
 if (count($seconda_parte) == 2) {
@@ -236,14 +245,11 @@ fwrite($file,"</contenuto>
 
 
 function esegui_query2 ($query,$tipo_db,$silenzio = "") {
-if ($tipo_db == "postgresql") $risul = pg_exec($query);
+global $numconnessione;
+if ($tipo_db == "postgresql") $risul = pg_exec($numconnessione,$query);
 if ($tipo_db == "mysql") $risul = mysql_query($query);
-if ($tipo_db == "mysqli") {
-global $numconnessione;
-$risul = mysqli_query($numconnessione,$query);
-} # fine if ($tipo_db == "mysqli")
+if ($tipo_db == "mysqli") $risul = mysqli_query($numconnessione,$query);
 if ($tipo_db == "sqlite") {
-global $numconnessione;
 $risul = $numconnessione->query($query);
 if (is_object($risul)) $risul->finalize();
 } # fine if ($tipo_db == "sqlite")
@@ -256,14 +262,11 @@ return $risul;
 
 
 function esegui_query3 (&$query,$tipo_db,$silenzio = "") {
-if ($tipo_db == "postgresql") $risul = pg_exec($query);
+global $numconnessione;
+if ($tipo_db == "postgresql") $risul = pg_exec($numconnessione,$query);
 if ($tipo_db == "mysql") $risul = mysql_query($query);
-if ($tipo_db == "mysqli") {
-global $numconnessione;
-$risul = mysqli_query($numconnessione,$query);
-} # fine if ($tipo_db == "mysqli")
+if ($tipo_db == "mysqli") $risul = mysqli_query($numconnessione,$query);
 if ($tipo_db == "sqlite") {
-global $numconnessione;
 $risul = $numconnessione->query($query);
 if (is_object($risul)) $risul->finalize();
 } # fine if ($tipo_db == "sqlite")
@@ -276,14 +279,11 @@ return $risul;
 
 
 function crea_indice2 ($tabella,$colonne,$nome,$tipo_db) {
-if ($tipo_db == "postgresql") pg_exec("create index $nome on $tabella ($colonne)");
+global $numconnessione;
+if ($tipo_db == "postgresql") pg_exec($numconnessione,"create index $nome on $tabella ($colonne)");
 if ($tipo_db == "mysql") mysql_query("alter table $tabella add index $nome ($colonne)");
-if ($tipo_db == "mysqli") {
-global $numconnessione;
-$risul = mysqli_query($numconnessione,"alter table $tabella add index $nome ($colonne)");
-} # fine if ($tipo_db == "mysqli")
+if ($tipo_db == "mysqli") $risul = mysqli_query($numconnessione,"alter table $tabella add index $nome ($colonne)");
 if ($tipo_db == "sqlite") {
-global $numconnessione;
 $risul = $numconnessione->query("create index $nome on $tabella ($colonne)");
 if (is_object($risul)) $risul->finalize();
 } # fine if ($tipo_db == "sqlite")
@@ -291,23 +291,22 @@ if (is_object($risul)) $risul->finalize();
 
 
 function aggslashdb2 (&$stringa,$tipo_db) {
+global $numconnessione;
+correggi_utf8($stringa);
 if ($tipo_db == "postgresql") {
-if (function_exists('pg_escape_string')) $stringa = pg_escape_string($stringa);
+if (function_exists('pg_escape_string')) $stringa = pg_escape_string($numconnessione,$stringa);
 else $stringa = addslashes($stringa);
 } # fine if ($tipo_db == "postgresql")
 if ($tipo_db == "mysql") $stringa = addslashes($stringa);
 if ($tipo_db == "mysqli") $stringa = addslashes($stringa);
-if ($tipo_db == "sqlite") {
-global $numconnessione;
-$stringa = $numconnessione->escapeString($stringa);
-} # fine if ($tipo_db == "sqlite")
+if ($tipo_db == "sqlite") $stringa = $numconnessione->escapeString($stringa);
 } # fine function aggslashdb2
 
 
 function ripristina_nome_var_cond ($lista_cmp,&$cond_vecchia,$nuovo_nome_var) {
 reset($lista_cmp);
 foreach ($lista_cmp as $key => $num_cmp) {
-if ($nuovo_nome_var[$cond_vecchia[$num_cmp]]) $cond_vecchia[$num_cmp] = $nuovo_nome_var[$cond_vecchia[$num_cmp]];
+if (!empty($nuovo_nome_var[$cond_vecchia[$num_cmp]])) $cond_vecchia[$num_cmp] = $nuovo_nome_var[$cond_vecchia[$num_cmp]];
 } # fine foreach ($lista_cmp as $key => $num_cmp)
 } # fine function ripristina_nome_var_cond
 
@@ -343,11 +342,20 @@ $tipo_periodi_prec[$ultimo_anno_prec] = risul_query($anni,$num1,'tipo_periodi');
 # Prima lettura di controllo del file
 $file_coerente = "SI";
 $num_err = "";
+$leggendo_backup = "NO";
+$leggendo_database = "NO";
+$leggendo_tabella = "NO";
+$leggendo_colonne = "NO";
+$leggendo_file = "NO";
+$leggendo_modello = "NO";
+$tab_anno_esistente = array();
+$file_anno_esistente = array();
 
 $ultima_linea = "";
 $fbackup = fopen($file,"r");
 if ($fbackup) {
 $leggendo_righe = "NO";
+$leggendo_colonne = "NO";
 while (!feof($fbackup)) {
 unset($linee_backup);
 $linee_backup = fread($fbackup,524288);
@@ -372,7 +380,7 @@ $nome_tabella = substr($nome_tabella,0,-14);
 } # fine if (substr($linea,0,13) == "<nometabella>")
 
 if ($linea == "</colonnetabella>" and $leggendo_righe != "SI") {
-$leggendo_colonne == "NO";
+$leggendo_colonne = "NO";
 $anno_ins = "";
 if ($nome_tabella == "clienti") $tab_presente['clienti'] = "SI";
 if ($nome_tabella == "relclienti") $tab_presente['relclienti'] = "SI";
@@ -401,7 +409,8 @@ if ($nome_tabella == "casse") $tab_presente['casse'] = "SI";
 if ($nome_tabella == "contratti") $tab_presente['contratti'] = "SI";
 if ($nome_tabella == "interconnessioni") $tab_presente['interconnessioni'] = "SI";
 if ($nome_tabella == "messaggi") $tab_presente['messaggi'] = "SI";
-if (substr($nome_tabella,0,7) == "prenota") { $anno_ins = substr($nome_tabella,7); $tab_presente[$anno_ins]['prenota'] = "SI"; }
+if (substr($nome_tabella,0,11) == "prenotacanc") { $anno_ins = substr($nome_tabella,11); $tab_presente[$anno_ins]['prenotacanc'] = "SI"; }
+elseif (substr($nome_tabella,0,7) == "prenota") { $anno_ins = substr($nome_tabella,7); $tab_presente[$anno_ins]['prenota'] = "SI"; }
 if (substr($nome_tabella,0,12) == "costiprenota") { $anno_ins = substr($nome_tabella,12); $tab_presente[$anno_ins]['costiprenota'] = "SI"; }
 else if (substr($nome_tabella,0,5) == "costi") { $anno_ins = substr($nome_tabella,5); $tab_presente[$anno_ins]['costi'] = "SI"; }
 if (substr($nome_tabella,0,15) == "rclientiprenota") { $anno_ins = substr($nome_tabella,15); $tab_presente[$anno_ins]['rclientiprenota'] = "SI"; }
@@ -410,7 +419,7 @@ if (substr($nome_tabella,0,5) == "soldi") { $anno_ins = substr($nome_tabella,5);
 if (substr($nome_tabella,0,7) == "periodi") { $anno_ins = substr($nome_tabella,7); $tab_presente[$anno_ins]['periodi'] = "SI"; }
 if (substr($nome_tabella,0,8) == "ntariffe") { $anno_ins = substr($nome_tabella,8); $tab_presente[$anno_ins]['ntariffe'] = "SI"; }
 if ($anno_ins and controlla_anno($anno_ins) == "NO") { $file_coerente = "NO"; $num_err .= "#1"; }
-if ($anno_ins and $tab_anno_esistente[$anno_ins] != "SI") $tab_anno_esistente[$anno_ins] = "SI";
+if ($anno_ins and (!isset($tab_anno_esistente[$anno_ins]) or $tab_anno_esistente[$anno_ins] != "SI")) $tab_anno_esistente[$anno_ins] = "SI";
 } # fine if ($linea == "</colonnetabella>" and $leggendo_righe != "SI")
 if ($leggendo_colonne == "SI") {
 if (substr($linea,0,13) == "<nomecolonna>") {
@@ -448,18 +457,20 @@ if ($nome_tabella == "contratti") {
 $tipo_contr = $riga[$num_colonna['tipo']];
 if (substr($tipo_contr,0,3) == "var") {
 $nome = $riga[$num_colonna['testo']];
-if ($var_riserv[$nome]) { $file_coerente = "NO"; $num_err .= "#3"; }
+if (!empty($var_riserv[$nome])) { $file_coerente = "NO"; $num_err .= "#3"; }
 } # fine if (substr($tipo_contr,0,3) == "var")
 if (substr($tipo_contr,0,4) == "vett") {
 $nome = explode(";",$riga[$num_colonna['testo']]);
-if ($var_riserv[$nome[0]]) { $file_coerente = "NO"; $num_err .= "#4"; }
-if ($var_riserv[$nome[1]]) { $file_coerente = "NO"; $num_err .= "#5"; }
+if (!empty($var_riserv[$nome[0]])) { $file_coerente = "NO"; $num_err .= "#4"; }
+if (!empty($var_riserv[$nome[1]])) { $file_coerente = "NO"; $num_err .= "#5"; }
 } # fine if (substr($tipo_contr,0,4) == "vett")
 } # fine if ($nome_tabella == "contratti")
 
 unset($valore_colonna);
-for ($num2 = 0 ; $num2 < count($riga) ; $num2++) {
+$num_col = count($riga);
+for ($num2 = 0 ; $num2 < $num_col ; $num2++) {
 $valore = aggslashdb($riga[$num2]);
+unset($riga[$num2]);
 if ($valore != "") {
 $valore = str_replace("</righetabella@%&@>","</righetabella>",$valore);
 $valore = str_replace("</riga@%&@>","</riga>",$valore);
@@ -467,9 +478,10 @@ $valore = str_replace("<riga@%&@>","<riga>",$valore);
 $valore = str_replace("</cmp@%&@>","</cmp>",$valore);
 $valore = str_replace("@%&@@%&@","@%&@",$valore);
 $valore_colonna[$nome_colonna[($num2+1)]] = $valore;
+unset($valore);
 } # fine if ($valore != "")
 } # fine for $num2
-if (((defined('C_CREA_NUOVI_APP') and C_CREA_NUOVI_APP == "NO") or (defined('C_MASSIMO_NUM_APP') and C_MASSIMO_NUM_APP != 0)) and $nome_tabella == "appartamenti" and $linee_inserite_in_tabella[$nome_tabella] >= $num_appartamenti_prec) { $file_coerente = "NO"; $num_err .= "#6"; }
+if (((defined('C_CREA_NUOVI_APP') and C_CREA_NUOVI_APP == "NO") or (defined('C_MASSIMO_NUM_APP') and C_MASSIMO_NUM_APP != 0)) and $nome_tabella == "appartamenti" and $linee_inserite_in_tabella[$nome_tabella] >= $num_appartamenti_prec) { $file_coerente = "NO"; $num_err .= "#6"; echo "<br>".mex("Il file di backup contiene più di",$pag)." $num_appartamenti_prec ".mex("appartamenti",'unit.php').".<br><br>"; }
 if ($nome_tabella == "anni") $campo_anno_esistente[$valore_colonna['idanni']] = $valore_colonna['tipo_periodi'];
 if (defined('C_CREA_ANNO_NON_ATTUALE') and C_CREA_ANNO_NON_ATTUALE == "NO" and $nome_tabella == "anni" and $valore_colonna['idanni'] < C_PRIMO_ANNO_CREATO) { $file_coerente = "NO"; $num_err .= "#7"; }
 if (defined("C_MASSIMO_NUM_UTENTI") and C_MASSIMO_NUM_UTENTI != 0 and $nome_tabella == "utenti" and $linee_inserite_in_tabella[$nome_tabella] >= C_MASSIMO_NUM_UTENTI) { $file_coerente = "NO"; $num_err .= "#8"; }
@@ -503,10 +515,10 @@ if ($nome_tabella == "versioni" and $linee_inserite_in_tabella[$nome_tabella] >=
 $linee_inserite_in_tabella[$nome_tabella]++;
 } # fine if (substr($linea,-7) == "</riga>")
 } # fine if ($leggendo_righe == "SI")
-if ($linea == "<righetabella>") {
+if ($linea == "<righetabella>" and $leggendo_colonne == "NO") {
 $leggendo_righe = "SI";
 $linee_inserite_in_tabella[$nome_tabella] = 0;
-} # fine if ($linea == "<righetabella>")
+} # fine if ($linea == "<righetabella>" and $leggendo_colonne == "NO")
 } # fine if ($leggendo_tabella == "SI")
 if ($linea == "<tabella>") $leggendo_tabella = "SI";
 } # fine if ($leggendo_database == "SI")
@@ -514,8 +526,8 @@ if ($linea == "<tabella>") $leggendo_tabella = "SI";
 else {
 if ($linea == "</file>") $leggendo_file = "NO";
 if ($leggendo_file == "SI") {
-if ($nome_file) {
-if ($leggendo_contenuto == "SI") {
+if (!empty($nome_file)) {
+if (isset($leggendo_contenuto) and $leggendo_contenuto == "SI") {
 if (substr($linea,-12) == "</contenuto>") {
 $leggendo_contenuto = "NO";
 $leggendo_cont_file_sel = "NO";
@@ -527,17 +539,18 @@ $prima_linea = $linea;
 $leggendo_prima_linea = "NO";
 } # fine if ($leggendo_prima_linea == "SI")
 if ($nome_file == "./dati/versione.php") {
-if ($linea != "" and $linea != "<?php" and $linea != "define('C_VERSIONE_ATTUALE',".C_PHPR_VERSIONE_NUM.");" and preg_replace("/define\('C_DIFF_ORE',-?[0-9]{1,2}\);/","",$linea) != "" and $linea != "?>") { $file_coerente = "NO"; $num_err .= "#34"; }
+if ($linea != "" and $linea != "<?php" and $linea != "define('C_VERSIONE_ATTUALE',".C_PHPR_VERSIONE_NUM.");" and preg_replace("/define\('C_DIFF_ORE',-?[0-9]{1,2}\);/","",$linea) != "" and preg_replace("|define\('C_DIFF_TZ','[A-Z][A-Za-z_/]*'\);|","",$linea) != "" and preg_replace("/define\('C_MIN_SESSIONE',-?[0-9]{1,999}\);/","",$linea) != "" and preg_replace("/define\('C_USA_COOKIES',-?[0-9]{1,1}\);/","",$linea) != "" and $linea != "?>") { $file_coerente = "NO"; $num_err .= "#34"; }
 } # fine if ($nome_file == "./dati/versione.php")
 if ($nome_file == "./dati/selectappartamenti.php") {
-if ($linea == "\";") $leggendo_cont_file_sel = "NO";
-if ($leggendo_cont_file_sel != "SI" and $linea != "" and $linea != "<?php" and $linea != "?>" and $linea != "\";" and $linea != "echo \"") { $file_coerente = "NO"; $num_err .= "#35"; }
+if ($linea == "';") $leggendo_cont_file_sel = "NO";
+if ($leggendo_cont_file_sel != "SI" and $linea != "" and $linea != "<?php" and $linea != "?>" and $linea != "';" and $linea != "echo '") { $file_coerente = "NO"; $num_err .= "#35"; }
 if ($leggendo_cont_file_sel == "SI") {
-if (str_replace("\\\\","",$linea) != $linea) { $file_coerente = "NO"; $num_err .= "#36"; }
-$linea = str_replace("\\\"","",$linea);
-if (str_replace("\"","",$linea) != $linea) { $file_coerente = "NO"; $num_err .= "#37"; }
+#if (str_replace("\\\\","",$linea) != $linea) { $file_coerente = "NO"; $num_err .= "#36"; }
+#$linea = str_replace("\\\"","",$linea);
+#if (str_replace("\"","",$linea) != $linea) { $file_coerente = "NO"; $num_err .= "#37"; }
+if (str_replace("'","",$linea) != $linea) { $file_coerente = "NO"; $num_err .= "#37"; }
 } # fine if ($leggendo_cont_file_sel == "SI")
-if ($linea == "echo \"") $leggendo_cont_file_sel = "SI";
+if ($linea == "echo '") $leggendo_cont_file_sel = "SI";
 } # fine if ($nome_file == "./dati/selectappartamenti.php")
 
 if (substr($nome_file,0,20) == "./dati/selectperiodi" or substr($nome_file,0,21) == "./dati/selperiodimenu") {
@@ -554,14 +567,14 @@ if (str_replace("\$m_ini_menu = array();","",$linea) == "")  $linea_trovata = "S
 if (str_replace("\$d_ini_menu = array();","",$linea) == "")  $linea_trovata = "SI";
 if (str_replace("\$n_dates_menu = array();","",$linea) == "")  $linea_trovata = "SI";
 if (str_replace("\$d_increment = array();","",$linea) == "")  $linea_trovata = "SI";
-if (preg_replace("/\\\$y_ini_menu\\[[0-9]{1,2}\\] = \"[0-9]{1,4}\";/","",$linea) == "") $linea_trovata = "SI";
-if (preg_replace("/\\\$m_ini_menu\\[[0-9]{1,2}\\] = \"[0-9]{1,2}\";/","",$linea) == "") $linea_trovata = "SI";
-if (preg_replace("/\\\$d_ini_menu\\[[0-9]{1,2}\\] = \"[0-9]{1,2}\";/","",$linea) == "") $linea_trovata = "SI";
+if (preg_replace("/\\\$y_ini_menu\\[[0-9]{1,2}\\] = \"[0-9]{0,4}\";/","",$linea) == "") $linea_trovata = "SI";
+if (preg_replace("/\\\$m_ini_menu\\[[0-9]{1,2}\\] = \"[0-9-]{0,2}\";/","",$linea) == "") $linea_trovata = "SI";
+if (preg_replace("/\\\$d_ini_menu\\[[0-9]{1,2}\\] = \"[0-9]{0,2}\";/","",$linea) == "") $linea_trovata = "SI";
 if (preg_replace("/\\\$n_dates_menu\\[[0-9]{1,2}\\] = \"[0-9]{1,4}\";/","",$linea) == "") $linea_trovata = "SI";
-if (preg_replace("/\\\$d_increment\\[[0-9]{1,2}\\] = \"[0-9]{1,2}\";/","",$linea) == "") $linea_trovata = "SI";
+if (preg_replace("/\\\$d_increment\\[[0-9]{1,2}\\] = \"[0-9]{1,3}\";/","",$linea) == "") $linea_trovata = "SI";
 if ($linea == "\$partial_dates = 1;") $linea_trovata = "SI";
-if (preg_replace("/\\\$d_names = \"\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\"\";/","",$linea) == "") $linea_trovata = "SI";
-if (preg_replace("/\\\$m_names = \"\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\",\\\\\"[^\"]{1,16}\\\\\"\";/","",$linea) == "") $linea_trovata = "SI";
+if (preg_replace("/\\\$d_names = \"\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\"\";/","",$linea) == "") $linea_trovata = "SI";
+if (preg_replace("/\\\$m_names = \"\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\",\\\\\"[^\"\${}]{1,16}\\\\\"\";/","",$linea) == "") $linea_trovata = "SI";
 if ($linea_trovata != "SI") { $file_coerente = "NO"; $num_err .= "#38"; }
 } # fine if ($leggendo_cont_file_sel != "SI")
 if ($leggendo_cont_file_sel == "SI") {
@@ -573,7 +586,7 @@ if ($linea == "\$dates_options_list = \"") $leggendo_cont_file_sel = "SI";
 } # fine if (substr($nome_file,0,20) == "./dati/selectperiodi" or...
 
 if ($nome_file == "./dati/abilita_login" and $linea != "") { $file_coerente = "NO"; $num_err .= "#41"; }
-if ($nome_file == "./dati/lingua.php" and $linea != "" and $linea != "<?php" and $linea != "?>" and preg_replace("/\\\$lingua\\[[0-9]{1,8}\\] = \"[a-z]{1,3}\";/","",$linea) != "") { $file_coerente = "NO"; $num_err .= "#42"; }
+if ($nome_file == "./dati/lingua.php" and $linea != "" and $linea != "<?php" and $linea != "?>" and preg_replace("/\\\$lingua\\[[0-9]{1,8}\\] = \"[a-z-]{1,7}\";/","",$linea) != "") { $file_coerente = "NO"; $num_err .= "#42"; }
 if ($nome_file == "./dati/unit.php" or $nome_file == "./dati/unit_single.php") {
 $linea_trovata = "NO";
 if ($linea == "") $linea_trovata = "SI";
@@ -590,7 +603,7 @@ if ($linea == "for (\$num1 = 0 ; \$num1 < count(\$car_spec) ; \$num1++) if (subs
 if ($linea_trovata != "SI") { $file_coerente = "NO"; $num_err .= "#42.1"; }
 } # fine if ($nome_file == "./dati/unit.php" or $nome_file == "./dati/unit_single.php")
 if ($nome_file == "./dati/tema.php" and $linea != "" and $linea != "<?php" and $linea != "?>" and preg_replace("/\\\$tema\\[[0-9]{1,8}\\] = \"[a-z]{1,4}\";/","",$linea) != "" and preg_replace("/\\\$parole_sost = [01];/","",$linea) != "") { $file_coerente = "NO"; $num_err .= "#43"; }
-if ($nome_file == "./dati/parole_sost.php" and $linea != "" and $linea != "<?php" and $linea != "?>" and preg_replace("/\\\$messaggio = str_replace\\(\"[^\"]*\",\"[^\"]*\",\\\$messaggio\\);/","",$linea) != "") { $file_coerente = "NO"; $num_err .= "#44"; }
+if ($nome_file == "./dati/parole_sost.php" and $linea != "" and $linea != "<?php" and $linea != "?>" and preg_replace("/\\\$messaggio = str_replace\\(\"[^\"\${}]*\",\"[^\"\${}]*\",\\\$messaggio\\);/","",$linea) != "") { $file_coerente = "NO"; $num_err .= "#44"; }
 if ($nome_file == "./dati/dati_interconnessioni.php") {
 $linea_trovata = "NO";
 if ($linea == "") $linea_trovata = "SI";
@@ -598,18 +611,21 @@ if ($linea == "<?php") $linea_trovata = "SI";
 if ($linea == "?>") $linea_trovata = "SI";
 if (preg_replace("/^#[0-9a-zA-Z _]*/","",$linea) == "") $linea_trovata = "SI";
 if (preg_replace("/^unset\\(\\\$ic_[a-z_]+[0-9a-z_]*\\);/","",$linea) == "") $linea_trovata = "SI";
-if (preg_replace("/\\\$ic_[a-z_]+[0-9a-z_]*\\[?\"?[0-9a-zA-Z_]*\"?\\]?\\[?\"?[0-9a-zA-Z_]*\"?\\]?\\[?\"?[0-9a-zA-Z_]*\"?\\]? = \"[^\"]*\";/","",$linea) == "") $linea_trovata = "SI";
+if (preg_replace("/\\\$ic_[a-z_]+[0-9a-z_]*\\[?\"?[0-9a-zA-Z_]*\"?\\]?\\[?\"?[0-9a-zA-Z_]*\"?\\]?\\[?\"?[0-9a-zA-Z_]*\"?\\]? = \"[^\"\${}]*\";/","",$linea) == "") $linea_trovata = "SI";
 if (preg_replace("/\\\$ic_org[a-z_]+[0-9a-z_]*_ic = C_[A-Z][A-Z_]*[A-Z]_IC;/","",$linea) == "") $linea_trovata = "SI";
+if (preg_replace("/\\\$ic_(org|password|user)[a-z_]+[0-9a-z_]*_ic = constant\\('C_[A-Z][A-Z_]*[A-Z]_IC'\\);/","",$linea) == "") $linea_trovata = "SI";
+if (preg_replace("/if +\\(defined\\('C_[A-Z][A-Z_]*[A-Z]_IC'\\)\\) +\\\$ic_(org|password|user)[a-z_]+[0-9a-z_]*_ic += +C_[A-Z][A-Z_]*[A-Z]_IC;/","",$linea) == "") $linea_trovata = "SI";
+if (preg_replace("/else +\\\$ic_(org|password|user)[a-z_]+[0-9a-z_]*_ic += +\"\";/","",$linea) == "") $linea_trovata = "SI";
 if ($linea_trovata != "SI") { $file_coerente = "NO"; $num_err .= "#45<br>".htmlspecialchars($linea)."<br>"; }
 } # fine if ($nome_file == "./dati/dati_interconnessioni.php")
-if ($nome_file == "./dati/log_utenti.php" and ($prima_linea != "<?php exit(); ?>" or ($linea != "<?php exit(); ?>" and preg_replace("/^[a0-9-]{1,1}[0-9]*>[0-9]{4,4}-[0-9]{2,2}-[0-9]{2,2} [0-9]{2,2}:[0-9]{2,2}:[0-9]{2,2}>[a-zA-Z]?.*/","",$linea) != ""))) { $file_coerente = "NO"; $num_err .= "#46"; }
+if ($nome_file == "./dati/log_utenti.php" and ($prima_linea != "<?php exit(); ?>" or ($linea != "<?php exit(); ?>" and preg_replace("/^[a0-9-]{1,1}[0-9]*>[0-9]{4,4}-[0-9]{2,2}-[0-9]{2,2} [0-9]{2,2}:[0-9]{2,2}:[0-9]{2,2}>[a-zA-Z]?.*/","",$linea) != ""))) { $salta_file_log = 1; $num_err .= "#46(NO-STOP)"; }
 if ($leggendo_contenuto == "NO") $nome_file = "";
-} # fine if ($leggendo_contenuto == "SI")
+} # fine if (isset($leggendo_contenuto) and $leggendo_contenuto == "SI")
 if ($linea == "<contenuto>") {
 $leggendo_contenuto = "SI";
 $leggendo_prima_linea = "SI";
 } # fine if ($linea == "<contenuto>")
-} # fine if ($nome_file)
+} # fine if (!empty($nome_file))
 if (substr($linea,0,10) == "<nomefile>") {
 $nome_file = substr($linea,10);
 $nome_file = substr($nome_file,0,-11);
@@ -628,7 +644,10 @@ if ($nome_file == "./dati/parole_sost.php") $nome_file_trovato = "SI";
 if ($nome_file == "./dati/dati_interconnessioni.php") $nome_file_trovato = "SI";
 if ($nome_file == "./dati/log_utenti.php") $nome_file_trovato = "SI";
 if ($nome_file == "./dati/versione.php") $nome_file_trovato = "SI";
-if (substr($nome_file,0,20) == "./dati/selectperiodi") $nome_file_trovato = "SI";
+if (substr($nome_file,0,20) == "./dati/selectperiodi") {
+$nome_file_trovato = "SI";
+if (substr($nome_file,-6) == ".1.php") $file_anno_esistente[substr($nome_file,20,-6)] = "SI";
+} # fine if (substr($nome_file,0,20) == "./dati/selectperiodi")
 if (substr($nome_file,0,21) == "./dati/selperiodimenu") $nome_file_trovato = "SI";
 if ($nome_file_trovato == "NO") { $file_coerente = "NO"; $num_err .= "#50"; }
 } # fine if (substr($linea,0,9) == "<nomefile>")
@@ -654,30 +673,32 @@ else {
 if (count($campo_anno_esistente) != count($tab_anno_esistente)) { $file_coerente = "NO"; $num_err .= "#53"; }
 reset($campo_anno_esistente);
 foreach ($campo_anno_esistente as $key => $val) {
-if ($tab_anno_esistente[$key] != "SI") { $file_coerente = "NO"; $num_err .= "#54"; }
-if ($tab_presente[$key]['prenota'] != "SI") { $file_coerente = "NO"; $num_err .= "#55"; }
-if ($tab_presente[$key]['costiprenota'] != "SI") { $file_coerente = "NO"; $num_err .= "#56"; }
-if ($tab_presente[$key]['rclientiprenota'] != "SI") { $file_coerente = "NO"; $num_err .= "#57"; }
-if ($tab_presente[$key]['costi'] != "SI") { $file_coerente = "NO"; $num_err .= "#58"; }
-if ($tab_presente[$key]['regole'] != "SI") { $file_coerente = "NO"; $num_err .= "#59"; }
-if ($tab_presente[$key]['soldi'] != "SI") { $file_coerente = "NO"; $num_err .= "#60"; }
-if ($tab_presente[$key]['periodi'] != "SI") { $file_coerente = "NO"; $num_err .= "#61"; }
-if ($tab_presente[$key]['ntariffe'] != "SI") { $file_coerente = "NO"; $num_err .= "#62"; }
+if (!isset($tab_anno_esistente[$key]) or $tab_anno_esistente[$key] != "SI") { $file_coerente = "NO"; $num_err .= "#54"; }
+if (!isset($file_anno_esistente[$key]) or $file_anno_esistente[$key] != "SI") { $file_coerente = "NO"; $num_err .= "#54b"; }
+if (!isset($tab_presente[$key]['prenota']) or $tab_presente[$key]['prenota'] != "SI") { $file_coerente = "NO"; $num_err .= "#55"; }
+if (!isset($tab_presente[$key]['prenotacanc']) or $tab_presente[$key]['prenotacanc'] != "SI") { $file_coerente = "NO"; $num_err .= "#100"; }
+if (!isset($tab_presente[$key]['costiprenota']) or $tab_presente[$key]['costiprenota'] != "SI") { $file_coerente = "NO"; $num_err .= "#56"; }
+if (!isset($tab_presente[$key]['rclientiprenota']) or $tab_presente[$key]['rclientiprenota'] != "SI") { $file_coerente = "NO"; $num_err .= "#57"; }
+if (!isset($tab_presente[$key]['costi']) or $tab_presente[$key]['costi'] != "SI") { $file_coerente = "NO"; $num_err .= "#58"; }
+if (!isset($tab_presente[$key]['regole']) or $tab_presente[$key]['regole'] != "SI") { $file_coerente = "NO"; $num_err .= "#59"; }
+if (!isset($tab_presente[$key]['soldi']) or $tab_presente[$key]['soldi'] != "SI") { $file_coerente = "NO"; $num_err .= "#60"; }
+if (!isset($tab_presente[$key]['periodi']) or $tab_presente[$key]['periodi'] != "SI") { $file_coerente = "NO"; $num_err .= "#61"; }
+if (!isset($tab_presente[$key]['ntariffe']) or $tab_presente[$key]['ntariffe'] != "SI") { $file_coerente = "NO"; $num_err .= "#62"; }
 if (defined("C_PRIMO_ANNO_CREATO") and C_CREA_ANNO_NON_ATTUALE == "NO" and $key < C_PRIMO_ANNO_CREATO) { $file_coerente = "NO"; $num_err .= "#63"; }
 if (defined('C_CREA_ANNO_NON_ATTUALE') and C_CREA_ANNO_NON_ATTUALE == "NO" and $key > date("Y",(time() + (C_DIFF_ORE * 3600)))) { $file_coerente = "NO"; $num_err .= "#64"; }
-if (!$anno_max or $key > $anno_max) {
+if (empty($anno_max) or $key > $anno_max) {
 $anno_max = $key;
 $ultimo_tipo_periodi = $val;
-} # fine if (!$anno_max or $key > $anno_max)
-if (!$numero_tariffe[$key] or controlla_num_pos($numero_tariffe[$key]) == "NO") { $file_coerente = "NO"; $num_err .= "#65"; }
-if (defined("C_MASSIMO_NUM_TARIFFE") and C_MASSIMO_NUM_TARIFFE != 0 and $numero_tariffe[$key] > C_MASSIMO_NUM_TARIFFE) { $file_coerente = "NO"; $num_err .= "#66"; }
+} # fine if (empty($anno_max) or $key > $anno_max)
+if (empty($numero_tariffe[$key]) or controlla_num_pos($numero_tariffe[$key]) == "NO") { $file_coerente = "NO"; $num_err .= "#65"; }
+elseif (defined("C_MASSIMO_NUM_TARIFFE") and C_MASSIMO_NUM_TARIFFE != 0 and $numero_tariffe[$key] > C_MASSIMO_NUM_TARIFFE) { $file_coerente = "NO"; $num_err .= "#66"; }
 if ($val != "g" and $val != "s") { $file_coerente = "NO"; $num_err .= "#67"; }
-if (($val == "g" and $linee_inserite_in_tabella["periodi".$key] > 1825) or ($val == "s" and $linee_inserite_in_tabella["periodi".$key] > 260)) { $file_coerente = "NO"; $num_err .= "#68"; }
-$prenotazioni_max = ($linee_inserite_in_tabella["periodi".$key] * ($linee_inserite_in_tabella["appartamenti"] + 2));
-if (defined("C_MASSIMO_NUM_COSTI_AGG_IN_PRENOTA") and C_MASSIMO_NUM_COSTI_AGG_IN_PRENOTA != 0 and $linee_inserite_in_tabella["costiprenota".$key] > (C_MASSIMO_NUM_COSTI_AGG_IN_PRENOTA * $prenotazioni_max)) { $file_coerente = "NO"; $num_err .= "#69"; }
-if (defined("C_MASSIMO_NUM_CLIENTI") and C_MASSIMO_NUM_CLIENTI != 0 and $linee_inserite_in_tabella["rclientiprenota".$key] > (C_MASSIMO_NUM_CLIENTI * $prenotazioni_max)) { $file_coerente = "NO"; $num_err .= "#70"; }
-if ($linee_inserite_in_tabella["prenota".$key] > $prenotazioni_max) { $file_coerente = "NO"; $num_err .= "#71"; }
-if ($linee_inserite_in_tabella["regole".$key] > ($prenotazioni_max + ($numero_tariffe[$key] * 2))) { $file_coerente = "NO"; $num_err .= "#72"; }
+if (($val == "g" and fixset($linee_inserite_in_tabella["periodi".$key]) > 1825) or ($val == "s" and fixset($linee_inserite_in_tabella["periodi".$key]) > 260)) { $file_coerente = "NO"; $num_err .= "#68"; }
+$prenotazioni_max = (fixset($linee_inserite_in_tabella["periodi".$key]) * (fixset($linee_inserite_in_tabella["appartamenti"]) + 2));
+if (defined("C_MASSIMO_NUM_COSTI_AGG_IN_PRENOTA") and C_MASSIMO_NUM_COSTI_AGG_IN_PRENOTA != 0 and fixset($linee_inserite_in_tabella["costiprenota".$key]) > (C_MASSIMO_NUM_COSTI_AGG_IN_PRENOTA * $prenotazioni_max)) { $file_coerente = "NO"; $num_err .= "#69"; }
+if (defined("C_MASSIMO_NUM_CLIENTI") and C_MASSIMO_NUM_CLIENTI != 0 and fixset($linee_inserite_in_tabella["rclientiprenota".$key]) > (C_MASSIMO_NUM_CLIENTI * $prenotazioni_max)) { $file_coerente = "NO"; $num_err .= "#70"; }
+if (fixset($linee_inserite_in_tabella["prenota".$key]) > $prenotazioni_max) { $file_coerente = "NO"; $num_err .= "#71"; }
+if (fixset($linee_inserite_in_tabella["regole".$key]) > ($prenotazioni_max + ((int) fixset($numero_tariffe[$key]) * 2))) { $file_coerente = "NO"; $num_err .= "#72"; }
 } # fine foreach ($campo_anno_esistente as $key => $val)
 } # fine else if (!@is_array($campo_anno_esistente) or...
 if (defined('C_CAMBIA_TIPO_PERIODI') and C_CAMBIA_TIPO_PERIODI == "NO" and $tipo_periodi_prec[$ultimo_anno_prec] != $ultimo_tipo_periodi) { $file_coerente = "NO"; $num_err .= "#73"; }
@@ -715,7 +736,7 @@ unset($var_riserv);
 if ($file_coerente == "NO") {
 if ($silenzio != "SI") echo mex("Il formato del file è errato",$pag).".<br>";
 # debug backup COMPLETO
-#if ($num_err) echo mex("Errori",$pag).": $num_err.<br>";
+if ($num_err and defined('C_DEBUG_HD') and C_DEBUG_HD == "on") echo mex("Errors",$pag).": $num_err.<br>";
 } # fine if ($file_coerente == "NO")
 else {
 
@@ -733,14 +754,23 @@ include(C_EXT_DB_DATA_PATH);
 if ($HOTELD_DB_TYPE) $N_PHPR_DB_TYPE = $HOTELD_DB_TYPE;
 if ($HOTELD_DB_NAME) $N_PHPR_DB_NAME = $HOTELD_DB_NAME;
 if ($HOTELD_DB_HOST) $N_PHPR_DB_HOST = $HOTELD_DB_HOST;
-if (strcmp($HOTELD_DB_PORT,"")) $N_PHPR_DB_PORT = $HOTELD_DB_PORT;
+if (strcmp((string) $HOTELD_DB_PORT,"")) $N_PHPR_DB_PORT = $HOTELD_DB_PORT;
 if ($HOTELD_DB_USER) $N_PHPR_DB_USER = $HOTELD_DB_USER;
-if (strcmp($HOTELD_DB_PASS,"")) $N_PHPR_DB_PASS = $HOTELD_DB_PASS;
+if (strcmp((string) $HOTELD_DB_PASS,"")) $N_PHPR_DB_PASS = $HOTELD_DB_PASS;
 if ($HOTELD_TAB_PRE) $N_PHPR_TAB_PRE = $HOTELD_TAB_PRE;
 } # fine if (defined('C_EXT_DB_DATA_PATH') and C_EXT_DB_DATA_PATH)
+
+if (strcmp($N_PHPR_LOAD_EXT,"") and $N_PHPR_LOAD_EXT != "SI") $N_PHPR_LOAD_EXT = "NO";
+if (strcmp($N_PHPR_DB_TYPE,"") and $N_PHPR_DB_TYPE != "mysqli" and $N_PHPR_DB_TYPE != "postgresql" and $N_PHPR_DB_TYPE != "sqlite") $N_PHPR_DB_TYPE = "mysql";
 if ($N_PHPR_DB_TYPE == "mysql" and @function_exists('mysqli_connect')) $N_PHPR_DB_TYPE = "mysqli";
+$N_PHPR_DB_HOST = substr(preg_replace("/[^a-z0-9-.]/i","",$N_PHPR_DB_HOST),0,253);
+if ($N_PHPR_DB_PORT and (controlla_num_pos($N_PHPR_DB_PORT) != "SI" or $N_PHPR_DB_PORT > "65535")) $N_PHPR_DB_PORT = "";
+$N_PHPR_DB_USER = substr(trim(str_replace(" ","",$N_PHPR_DB_USER)),0,128);
+$N_PHPR_DB_PASS = substr(trim(str_replace(" ","",$N_PHPR_DB_PASS)),0,128);
+$N_PHPR_TAB_PRE = substr(preg_replace("/[^a-z0-9_]/i","",$N_PHPR_TAB_PRE),0,12);
 
 
+$nuovo_db = "";
 if ($N_PHPR_DB_NAME != $PHPR_DB_NAME or $N_PHPR_DB_HOST != $PHPR_DB_HOST or $N_PHPR_DB_PORT != $PHPR_DB_PORT or $N_PHPR_DB_TYPE != $PHPR_DB_TYPE) {
 $nuovo_db = "SI";
 if ($N_PHPR_DB_NAME == $PHPR_DB_NAME and $N_PHPR_DB_HOST == $PHPR_DB_HOST and $N_PHPR_DB_PORT == $PHPR_DB_PORT and substr($N_PHPR_DB_TYPE,0,5) == "mysql" and substr($PHPR_DB_TYPE,0,5) == "mysql") $database_esistente = "SI";
@@ -768,8 +798,9 @@ esegui_query("drop table ".$PHPR_TAB_PRE."utenti");
 unlock_tabelle($tabelle_lock);
 for ($num1 = 0 ; $num1 < $num_anni_vecchi ; $num1 = $num1 + 1) {
 $anno_cancella = risul_query($anni_vecchi,$num1,'idanni');
-if (!$mantieni_anni or $campo_anno_esistente[$anno_cancella]) {
+if (!$mantieni_anni or !empty($campo_anno_esistente[$anno_cancella])) {
 esegui_query("drop table ".$PHPR_TAB_PRE."prenota$anno_cancella");
+esegui_query("drop table ".$PHPR_TAB_PRE."prenotacanc$anno_cancella");
 esegui_query("drop table ".$PHPR_TAB_PRE."costiprenota$anno_cancella");
 esegui_query("drop table ".$PHPR_TAB_PRE."rclientiprenota$anno_cancella");
 esegui_query("drop table ".$PHPR_TAB_PRE."periodi$anno_cancella");
@@ -782,16 +813,16 @@ $idutente_canc = risul_query($utenti_vecchi,$num2,'idutenti');
 if (@is_file(C_DATI_PATH."/selectperiodi$anno_cancella.$idutente_canc.php")) unlink(C_DATI_PATH."/selectperiodi$anno_cancella.$idutente_canc.php");
 if (@is_file(C_DATI_PATH."/selperiodimenu$anno_cancella.$idutente_canc.php")) unlink(C_DATI_PATH."/selperiodimenu$anno_cancella.$idutente_canc.php");
 } # fine for $num2
-} # fine if (!$mantieni_anni or $campo_anno_esistente[$anno_cancella])
+} # fine if (!$mantieni_anni or !empty($campo_anno_esistente[$anno_cancella]))
 elseif ($mantieni_anni) $anno_mantieni[$anno_cancella] = 1;
 } # fine for $num1
-if ($mantieni_anni and @is_array($anno_mantieni)) {
+if ($mantieni_anni and isset($anno_mantieni)) {
 $clienti_vecchi = esegui_query("select * from ".$PHPR_TAB_PRE."clienti order by idclienti");
 $max_clienti_vecchi = esegui_query("select max(idclienti) from ".$PHPR_TAB_PRE."clienti");
 $max_clienti_vecchi = risul_query($max_clienti_vecchi,0,0);
 $privilegi_vecchi = esegui_query("select * from ".$PHPR_TAB_PRE."privilegi order by idutente");
 $personalizza_vecchi = esegui_query("select * from ".$PHPR_TAB_PRE."personalizza where idpersonalizza $LIKE 'giorno_vedi_ini_sett%' ");
-} # fine if ($mantieni_anni and @is_array($anno_mantieni))
+} # fine if ($mantieni_anni and isset($anno_mantieni))
 esegui_query("drop table ".$PHPR_TAB_PRE."appartamenti");
 esegui_query("drop table ".$PHPR_TAB_PRE."clienti");
 esegui_query("drop table ".$PHPR_TAB_PRE."relclienti");
@@ -829,10 +860,11 @@ if ($N_PHPR_LOAD_EXT == "SI" and $ext_pgsql_caricata != "SI") {
 dl("pgsql.so");
 $ext_pgsql_caricata = "SI";
 } # fine if ($N_PHPR_LOAD_EXT == "SI" and $ext_pgsql_caricata != "SI")
+$tempdatabase = preg_replace("/[^a-z0-9_]/i","",$tempdatabase);
 $numconnessione = pg_connect("dbname=$tempdatabase host=$N_PHPR_DB_HOST port=$N_PHPR_DB_PORT user=$N_PHPR_DB_USER password=$N_PHPR_DB_PASS ");
 $encoding = " with encoding = 'SQL_ASCII'";
 $encoding = "";
-pg_exec("set datestyle to 'iso'");
+pg_exec($numconnessione,"set datestyle to 'iso'");
 } # fine if ($N_PHPR_DB_TYPE == "postgresql")
 if ($N_PHPR_DB_TYPE == "mysql") {
 if ($N_PHPR_LOAD_EXT == "SI" and $ext_mysql_caricata != "SI") {
@@ -850,8 +882,12 @@ dl("mysqli.so");
 $ext_mysql_caricata = "SI";
 } # fine if ($PHPR_LOAD_EXT == "SI" and $ext_mysql_caricata != "SI")
 $numconnessione = mysqli_connect($N_PHPR_DB_HOST,$N_PHPR_DB_USER,$N_PHPR_DB_PASS,"",$N_PHPR_DB_PORT);
-@mysqli_query($numconnessione,"SET NAMES 'utf8'");
+@mysqli_query($numconnessione,"SET NAMES 'utf8mb4'");
+$risul = @mysqli_query($numconnessione,"SET default_storage_engine=MYISAM");
+if (!$risul) {
+sleep(1);
 @mysqli_query($numconnessione,"SET default_storage_engine=MYISAM");
+} # fine if (!$risul)
 $encoding = "";
 } # fine if ($N_PHPR_DB_TYPE == "mysqli")
 if ($N_PHPR_DB_TYPE == "sqlite") {
@@ -860,6 +896,7 @@ dl("sqlite.so");
 $ext_sqlite_caricata = "SI";
 } # fine if ($PHPR_LOAD_EXT == "SI" and $ext_mysql_caricata != "SI")
 $numconnessione = new SQLite3(C_DATI_PATH."/db_".$N_PHPR_DB_NAME);
+$numconnessione->busyTimeout(60000);
 $query = $numconnessione;
 $database_esistente = "SI";
 } # fine if ($N_PHPR_DB_TYPE == "sqlite")
@@ -877,6 +914,8 @@ unlink(C_DATI_PATH."/unit.php");
 unlink(C_DATI_PATH."/unit_single.php");
 
 if ($query) {
+$character_set_db_orig = "";
+$collation_db_orig = "";
 $character_set_db = "";
 $collation_db = "";
 if ($N_PHPR_DB_TYPE == "postgresql") {
@@ -887,7 +926,7 @@ dl("pgsql.so");
 $ext_pgsql_caricata = "SI";
 } # fine if ($N_PHPR_LOAD_EXT == "SI" and $ext_pgsql_caricata != "SI")
 $numconnessione = pg_connect("dbname=$N_PHPR_DB_NAME host=$N_PHPR_DB_HOST port=$N_PHPR_DB_PORT user=$N_PHPR_DB_USER password=$N_PHPR_DB_PASS ");
-pg_exec("set datestyle to 'iso'");
+pg_exec($numconnessione,"set datestyle to 'iso'");
 } # fine if ($N_PHPR_DB_TYPE == "postgresql")
 if ($N_PHPR_DB_TYPE == "mysql") {
 $DATETIME = "datetime";
@@ -899,15 +938,17 @@ $ext_mysql_caricata = "SI";
 $numconnessione = mysql_connect ("$N_PHPR_DB_HOST:$N_PHPR_DB_PORT", "$N_PHPR_DB_USER", "$N_PHPR_DB_PASS");
 @mysql_query("SET NAMES 'utf8'");
 @mysql_query("SET default_storage_engine=MYISAM");
+$character_set_db = "utf8";
+$collation_db = "utf8_general_ci";
 $select_db = mysql_select_db($N_PHPR_DB_NAME);
 if (!$select_db) $numconnessione = "";
 else {
 $character_set = mysql_query("SHOW VARIABLES LIKE 'character_set_database'");
 $collation = mysql_query("SHOW VARIABLES LIKE 'collation_database'");
 if (mysql_num_rows($character_set) == 1 and mysql_num_rows($collation) == 1) {
-$character_set_db = mysql_result($character_set,0,'Value');
-$collation_db = mysql_result($collation,0,'Value');
-if ($character_set_db != "utf8" or $collation_db != "utf8_general_ci") mysql_query("alter database $N_PHPR_DB_NAME default character set 'utf8' collate 'utf8_general_ci'");
+$character_set_db_orig = mysql_result($character_set,0,'Value');
+$collation_db_orig = mysql_result($collation,0,'Value');
+if ($character_set_db_orig != "utf8" or $collation_db_orig != "utf8_general_ci") mysql_query("alter database $N_PHPR_DB_NAME default character set 'utf8' collate 'utf8_general_ci'");
 } # fine if (mysql_num_rows($character_set) == 1 and mysql_num_rows($collation) == 1)
 } # fine else if (!$select_db)
 } # fine if ($N_PHPR_DB_TYPE == "mysql")
@@ -921,19 +962,30 @@ $ext_mysql_caricata = "SI";
 global $link_mysqli;
 $numconnessione = mysqli_connect($N_PHPR_DB_HOST,$N_PHPR_DB_USER,$N_PHPR_DB_PASS,"",$N_PHPR_DB_PORT);
 $link_mysqli = $numconnessione;
-@mysqli_query($numconnessione,"SET NAMES 'utf8'");
+@mysqli_query($numconnessione,"SET NAMES 'utf8mb4'");
+$risul = @mysqli_query($numconnessione,"SET default_storage_engine=MYISAM");
+if (!$risul) {
+sleep(1);
 @mysqli_query($numconnessione,"SET default_storage_engine=MYISAM");
+} # fine if (!$risul)
+$character_set_db = "utf8mb4";
+$collation_db = "utf8mb4_unicode_520_ci";
 $select_db = mysqli_select_db($numconnessione,$N_PHPR_DB_NAME);
 if (!$select_db) $numconnessione = "";
 else {
 $character_set = mysqli_query($numconnessione,"SHOW VARIABLES LIKE 'character_set_database'");
 $collation = mysqli_query($numconnessione,"SHOW VARIABLES LIKE 'collation_database'");
 if (mysqli_num_rows($character_set) == 1 and mysqli_num_rows($collation) == 1) {
-$character_set_db = mysqli_fetch_assoc($character_set);
-$character_set_db = $character_set_db['Value'];
-$collation_db = mysqli_fetch_assoc($collation);
-$collation_db = $collation_db['Value'];
-if ($character_set_db != "utf8" or $collation_db != "utf8_general_ci") mysqli_query($numconnessione,"alter database $N_PHPR_DB_NAME default character set 'utf8' collate 'utf8_general_ci'");
+$character_set_db_orig = mysqli_fetch_assoc($character_set);
+$character_set_db_orig = $character_set_db_orig['Value'];
+$collation_db_orig = mysqli_fetch_assoc($collation);
+$collation_db_orig = $collation_db_orig['Value'];
+if ($character_set_db_orig != "utf8mb4" or $collation_db_orig != $collation_db) {
+$disp_err_orig = ini_get('display_errors');
+if ($disp_err_orig) ini_set('display_errors','0');
+mysqli_query($numconnessione,"alter database $N_PHPR_DB_NAME default character set 'utf8mb4' collate '$collation_db'");
+if ($disp_err_orig) ini_set('display_errors',$disp_err_orig);
+} # fine if ($character_set_db_orig != "utf8mb4" or $collation_db_orig != $collation_db)
 } # fine if (mysqli_num_rows($character_set) == 1 and mysqli_num_rows($collation) == 1)
 } # fine else if (!$select_db)
 } # fine if ($N_PHPR_DB_TYPE == "mysqli")
@@ -954,9 +1006,9 @@ if (defined('C_EXT_DB_DATA_PATH') and C_EXT_DB_DATA_PATH) {
 if ($HOTELD_DB_TYPE) $N_PHPR_DB_TYPE = "";
 if ($HOTELD_DB_NAME) $N_PHPR_DB_NAME = "";
 if ($HOTELD_DB_HOST) $N_PHPR_DB_HOST = "";
-if (strcmp($HOTELD_DB_PORT,"")) $N_PHPR_DB_PORT = "";
+if (strcmp((string) $HOTELD_DB_PORT,"")) $N_PHPR_DB_PORT = "";
 if ($HOTELD_DB_USER) $N_PHPR_DB_USER = "";
-if (strcmp($HOTELD_DB_PASS,"")) $N_PHPR_DB_PASS = "";
+if (strcmp((string) $HOTELD_DB_PASS,"")) $N_PHPR_DB_PASS = "";
 if ($HOTELD_TAB_PRE) $N_PHPR_TAB_PRE = "";
 } # fine if (defined('C_EXT_DB_DATA_PATH') and C_EXT_DB_DATA_PATH)
 $N_PHPR_DB_NAME = aggiungi_slash($N_PHPR_DB_NAME);
@@ -1001,9 +1053,9 @@ if ($N_PHPR_DB_TYPE == "mysql" and @function_exists('mysqli_connect')) $N_PHPR_D
 } # fine if ($HOTELD_DB_TYPE)
 if ($HOTELD_DB_NAME) $N_PHPR_DB_NAME = $HOTELD_DB_NAME;
 if ($HOTELD_DB_HOST) $N_PHPR_DB_HOST = $HOTELD_DB_HOST;
-if (strcmp($HOTELD_DB_PORT,"")) $N_PHPR_DB_PORT = $HOTELD_DB_PORT;
+if (strcmp((string) $HOTELD_DB_PORT,"")) $N_PHPR_DB_PORT = $HOTELD_DB_PORT;
 if ($HOTELD_DB_USER) $N_PHPR_DB_USER = $HOTELD_DB_USER;
-if (strcmp($HOTELD_DB_PASS,"")) $N_PHPR_DB_PASS = $HOTELD_DB_PASS;
+if (strcmp((string) $HOTELD_DB_PASS,"")) $N_PHPR_DB_PASS = $HOTELD_DB_PASS;
 if ($HOTELD_TAB_PRE) $N_PHPR_TAB_PRE = $HOTELD_TAB_PRE;
 } # fine if (defined('C_EXT_DB_DATA_PATH') and C_EXT_DB_DATA_PATH)
 fwrite($fileaperto,"?>");
@@ -1061,7 +1113,7 @@ $nome_tabella = substr($nome_tabella,0,-14);
 
 if ($linea == "</colonnetabella>" and $leggendo_righe != "SI") {
 $leggendo_colonne == "NO";
-if ($nome_tabella == "clienti") esegui_query2("create table ".$N_PHPR_TAB_PRE."clienti (idclienti integer primary key, cognome varchar(70) not null, nome varchar(70), soprannome varchar(70), sesso char, titolo varchar(30), lingua varchar(14), datanascita date, cittanascita varchar(70), regionenascita varchar(70), nazionenascita varchar(70), documento varchar(70), scadenzadoc date, tipodoc varchar(70), cittadoc varchar(70), regionedoc varchar(70), nazionedoc  varchar(70), nazionalita varchar(70), nazione varchar(70), regione varchar(70), citta varchar(70), via varchar(70), numcivico varchar(30), cap varchar(30), telefono varchar(50), telefono2 varchar(50), telefono3 varchar(50), fax varchar(50), email text, cod_fiscale varchar(50), partita_iva varchar(50), commento text, max_num_ordine integer, idclienti_compagni text, doc_inviati text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer )",$N_PHPR_DB_TYPE);
+if ($nome_tabella == "clienti") esegui_query2("create table ".$N_PHPR_TAB_PRE."clienti (idclienti integer primary key, cognome varchar(70) not null, cognome2 varchar(70), nome varchar(70), soprannome varchar(70), sesso char, titolo varchar(30), lingua varchar(14), datanascita date, cittanascita varchar(70), regionenascita varchar(70), nazionenascita varchar(70), documento varchar(70), scadenzadoc date, tipodoc varchar(70), cittadoc varchar(70), regionedoc varchar(70), nazionedoc  varchar(70), nazionalita varchar(70), nazione varchar(70), regione varchar(70), citta varchar(70), via varchar(70), numcivico varchar(30), cap varchar(30), telefono varchar(50), telefono2 varchar(50), telefono3 varchar(50), fax varchar(50), email text, email2 text, email3 text, cod_fiscale varchar(50), partita_iva varchar(50), commento text, max_num_ordine integer, idclienti_compagni text, doc_inviati text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer )",$N_PHPR_DB_TYPE);
 if ($nome_tabella == "relclienti") {
 esegui_query2("create table ".$N_PHPR_TAB_PRE."relclienti (idclienti integer, numero integer, tipo varchar(12), testo1 text, testo2 text, testo3 text, testo4 text, testo5 text, testo6 text, testo7 text, testo8 text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer )",$N_PHPR_DB_TYPE);
 crea_indice2($N_PHPR_TAB_PRE.$nome_tabella,"idclienti",$N_PHPR_TAB_PRE."iidp".$nome_tabella,$N_PHPR_DB_TYPE);
@@ -1086,9 +1138,9 @@ if ($nome_tabella == "relgruppi") {
 esegui_query2("create table ".$N_PHPR_TAB_PRE."relgruppi (idutente integer not null, idgruppo integer, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer )",$N_PHPR_DB_TYPE);
 crea_indice2($N_PHPR_TAB_PRE.$nome_tabella,"idutente",$N_PHPR_TAB_PRE."iidp".$nome_tabella,$N_PHPR_DB_TYPE);
 } # fine if ($nome_tabella == "relgruppi")
-if ($nome_tabella == "sessioni") esegui_query2("create table ".$N_PHPR_TAB_PRE."sessioni (idsessioni varchar(30) primary key, idutente integer, indirizzo_ip text, tipo_conn varchar(12), user_agent text, ultimo_accesso $DATETIME )",$N_PHPR_DB_TYPE);
-if ($nome_tabella == "transazioni")esegui_query2("create table ".$N_PHPR_TAB_PRE."transazioni (idtransazioni varchar(30) primary key, idsessione varchar(30), tipo_transazione varchar(5), anno integer, spostamenti text, dati_transazione1 text, dati_transazione2 text, dati_transazione3 text, dati_transazione4 text, dati_transazione5 text, dati_transazione6 text, dati_transazione7 text, dati_transazione8 text, dati_transazione9 text, dati_transazione10 text, dati_transazione11 text, dati_transazione12 text, dati_transazione13 text, dati_transazione14 text, dati_transazione15 text, dati_transazione16 text, dati_transazione17 text, dati_transazione18 text, dati_transazione19 text, dati_transazione20 text, ultimo_accesso $DATETIME)",$N_PHPR_DB_TYPE);
-if ($nome_tabella == "transazioniweb")esegui_query2("create table ".$N_PHPR_TAB_PRE."transazioniweb (idtransazioni varchar(30) primary key, idsessione varchar(30), tipo_transazione varchar(5), anno integer, spostamenti text, dati_transazione1 text, dati_transazione2 text, dati_transazione3 text, dati_transazione4 text, dati_transazione5 text, dati_transazione6 text, dati_transazione7 text, dati_transazione8 text, dati_transazione9 text, dati_transazione10 text, dati_transazione11 text, dati_transazione12 text, dati_transazione13 text, dati_transazione14 text, dati_transazione15 text, dati_transazione16 text, dati_transazione17 text, dati_transazione18 text, dati_transazione19 text, dati_transazione20 text, ultimo_accesso $DATETIME)",$N_PHPR_DB_TYPE);
+if ($nome_tabella == "sessioni") esegui_query2("create table ".$N_PHPR_TAB_PRE."sessioni (idsessioni varchar(42) primary key, idcliente varchar(42), idutente integer, indirizzo_ip text, tipo_conn varchar(12), user_agent text, ultimo_accesso $DATETIME )",$N_PHPR_DB_TYPE);
+if ($nome_tabella == "transazioni")esegui_query2("create table ".$N_PHPR_TAB_PRE."transazioni (idtransazioni varchar(42) primary key, idcliente varchar(42), idsessione varchar(42), tipo_transazione varchar(5), anno integer, spostamenti text, dati_transazione1 text, dati_transazione2 text, dati_transazione3 text, dati_transazione4 text, dati_transazione5 text, dati_transazione6 text, dati_transazione7 text, dati_transazione8 text, dati_transazione9 text, dati_transazione10 text, dati_transazione11 text, dati_transazione12 text, dati_transazione13 text, dati_transazione14 text, dati_transazione15 text, dati_transazione16 text, dati_transazione17 text, dati_transazione18 text, dati_transazione19 text, dati_transazione20 text, dati_transazione21 text, dati_transazione22 text, ultimo_accesso $DATETIME)",$N_PHPR_DB_TYPE);
+if ($nome_tabella == "transazioniweb")esegui_query2("create table ".$N_PHPR_TAB_PRE."transazioniweb (idtransazioni varchar(42) primary key, idcliente varchar(42), idsessione varchar(42), tipo_transazione varchar(5), anno integer, spostamenti text, dati_transazione1 text, dati_transazione2 text, dati_transazione3 text, dati_transazione4 text, dati_transazione5 text, dati_transazione6 text, dati_transazione7 text, dati_transazione8 text, dati_transazione9 text, dati_transazione10 text, dati_transazione11 text, dati_transazione12 text, dati_transazione13 text, dati_transazione14 text, dati_transazione15 text, dati_transazione16 text, dati_transazione17 text, dati_transazione18 text, dati_transazione19 text, dati_transazione20 text, dati_transazione21 text, dati_transazione22 text, ultimo_accesso $DATETIME)",$N_PHPR_DB_TYPE);
 if ($nome_tabella == "descrizioni") esegui_query2("create table ".$N_PHPR_TAB_PRE."descrizioni (nome text not null, tipo varchar(16), lingua varchar(3), numero integer, testo $MEDIUMTEXT )",$N_PHPR_DB_TYPE);
 if ($nome_tabella == "beniinventario") esegui_query2("create table ".$N_PHPR_TAB_PRE."beniinventario (idbeniinventario integer primary key, nome_bene varchar(70), codice_bene varchar(50), descrizione_bene text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer )",$N_PHPR_DB_TYPE);
 if ($nome_tabella == "magazzini") esegui_query2("create table ".$N_PHPR_TAB_PRE."magazzini (idmagazzini integer primary key, nome_magazzino varchar(70), codice_magazzino varchar(50), descrizione_magazzino text, numpiano text, numcasa text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer )",$N_PHPR_DB_TYPE);
@@ -1100,19 +1152,20 @@ if ($nome_tabella == "casse") esegui_query2("create table ".$N_PHPR_TAB_PRE."cas
 if ($nome_tabella == "contratti") esegui_query2("create table ".$N_PHPR_TAB_PRE."contratti (numero integer, tipo varchar(8), testo $MEDIUMTEXT )",$N_PHPR_DB_TYPE);
 if ($nome_tabella == "cache") esegui_query2("create table ".$N_PHPR_TAB_PRE."cache (numero integer, tipo varchar(8), testo $MEDIUMTEXT, data_modifica $DATETIME, datainserimento $DATETIME )",$N_PHPR_DB_TYPE);
 if ($nome_tabella == "interconnessioni") esegui_query2("create table ".$N_PHPR_TAB_PRE."interconnessioni (idlocale integer, idremoto1 text, idremoto2 text, tipoid varchar(12), nome_ic varchar(24), anno integer, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer )",$N_PHPR_DB_TYPE);
-if ($nome_tabella == "messaggi") esegui_query2("create table ".$N_PHPR_TAB_PRE."messaggi (idmessaggi integer primary key, tipo_messaggio varchar(8), stato varchar(8), idutenti text, idutenti_visto text, datavisione $DATETIME, mittente text, testo text, dati_messaggio1 text, dati_messaggio2 text, dati_messaggio3 text, dati_messaggio4 text, dati_messaggio5 text, dati_messaggio6 text, dati_messaggio7 text, dati_messaggio8 text, dati_messaggio9 text, dati_messaggio10 text, dati_messaggio11 text, dati_messaggio12 text, dati_messaggio13 text, dati_messaggio14 text, dati_messaggio15 text, dati_messaggio16 text, dati_messaggio17 text, dati_messaggio18 text, dati_messaggio19 text, dati_messaggio20 text, datainserimento $DATETIME)",$N_PHPR_DB_TYPE);
-if (substr($nome_tabella,0,7) == "prenota") esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idprenota integer primary key, idclienti integer, idappartamenti  varchar(100), iddatainizio integer, iddatafine integer, assegnazioneapp varchar(4), app_assegnabili text, num_persone integer, idprenota_compagna text, tariffa text, tariffesettimanali text, incompatibilita text, sconto float8, tariffa_tot float8, caparra float8, commissioni float8, tasseperc float4, pagato float8, metodo_pagamento text, origine varchar(70), codice varchar(10), commento text, conferma varchar(4), checkin $DATETIME, checkout $DATETIME, id_anni_prec text, datainserimento $DATETIME, hostinserimento varchar(50), data_modifica $DATETIME, utente_inserimento integer )",$N_PHPR_DB_TYPE);
+if ($nome_tabella == "messaggi") esegui_query2("create table ".$N_PHPR_TAB_PRE."messaggi (idmessaggi integer primary key, tipo_messaggio varchar(8), stato varchar(8), idutenti text, idutenti_visto text, datavisione $DATETIME, mittente text, testo text, dati_messaggio1 text, dati_messaggio2 text, dati_messaggio3 text, dati_messaggio4 text, dati_messaggio5 text, dati_messaggio6 text, dati_messaggio7 text, dati_messaggio8 text, dati_messaggio9 text, dati_messaggio10 text, dati_messaggio11 text, dati_messaggio12 text, dati_messaggio13 text, dati_messaggio14 text, dati_messaggio15 text, dati_messaggio16 text, dati_messaggio17 text, dati_messaggio18 text, dati_messaggio19 text, dati_messaggio20 text, dati_messaggio21 text, dati_messaggio22 text, datainserimento $DATETIME)",$N_PHPR_DB_TYPE);
+if (substr($nome_tabella,0,11) == "prenotacanc") esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idprenota integer primary key, idclienti integer, idappartamenti varchar(100), iddatainizio integer, iddatafine integer, assegnazioneapp varchar(4), app_assegnabili text, num_persone integer, cat_persone text, idprenota_compagna text, tariffa text, tariffesettimanali text, incompatibilita text, sconto float8, tariffa_tot float8, caparra float8, commissioni float8, tasseperc float4, pagato float8, valuta text, metodo_pagamento text, codice varchar(10), origine varchar(70), commento text, conferma varchar(4), checkin $DATETIME, checkout $DATETIME, id_anni_prec text, datainserimento $DATETIME, hostinserimento varchar(50), data_modifica $DATETIME, utente_inserimento integer )",$N_PHPR_DB_TYPE);
+elseif (substr($nome_tabella,0,7) == "prenota") esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idprenota integer primary key, idclienti integer, idappartamenti varchar(100), iddatainizio integer, iddatafine integer, assegnazioneapp varchar(4), app_assegnabili text, num_persone integer, cat_persone text, idprenota_compagna text, tariffa text, tariffesettimanali text, incompatibilita text, sconto float8, tariffa_tot float8, caparra float8, commissioni float8, tasseperc float4, pagato float8, valuta text, metodo_pagamento text, codice varchar(10), origine varchar(70), commento text, conferma varchar(4), checkin $DATETIME, checkout $DATETIME, id_anni_prec text, datainserimento $DATETIME, hostinserimento varchar(50), data_modifica $DATETIME, utente_inserimento integer )",$N_PHPR_DB_TYPE);
 if (substr($nome_tabella,0,12) == "costiprenota") {
-esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idcostiprenota integer primary key, idprenota integer, tipo varchar(2), nome varchar(40), valore float8, valore_perc float8, arrotonda float4, tasseperc float4, associasett varchar(1), settimane text, moltiplica text, categoria text, letto varchar(1), numlimite integer, idntariffe integer, variazione varchar(10), varmoltiplica text, varnumsett varchar(20), varperiodipermessi text, varbeniinv text, varappincompatibili text, vartariffeassociate varchar(10), vartariffeincomp text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer)",$N_PHPR_DB_TYPE);
+esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idcostiprenota integer primary key, idprenota integer, tipo varchar(2), nome varchar(40), valore float8, valore_perc float8, arrotonda float4, tasseperc float4, associasett varchar(1), settimane text, moltiplica text, categoria text, letto varchar(1), cat_persone text, numlimite integer, idntariffe integer, variazione varchar(10), varmoltiplica text, varnumsett varchar(20), varperiodipermessi text, varbeniinv text, varappincompatibili text, vartariffeassociate varchar(10), vartariffeincomp text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer)",$N_PHPR_DB_TYPE);
 crea_indice2($N_PHPR_TAB_PRE.$nome_tabella,"idprenota",$N_PHPR_TAB_PRE."iidp".$nome_tabella,$N_PHPR_DB_TYPE);
 } # fine if (substr($nome_tabella,0,12) == "costiprenota")
-else if (substr($nome_tabella,0,5) == "costi") esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idcosti integer unique,nome_costo text, val_costo float8, tipo_costo text, nome_cassa varchar(70), persona_costo text, provenienza_costo text, metodo_pagamento text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer)",$N_PHPR_DB_TYPE);
+else if (substr($nome_tabella,0,5) == "costi") esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idcosti integer unique,nome_costo text, val_costo float8, tipo_costo text, valuta text, costo_valuta float8, nome_cassa varchar(70), persona_costo text, provenienza_costo text, id_pagamento text, metodo_pagamento text, data_transazione $DATETIME, data_modifica $DATETIME, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer)",$N_PHPR_DB_TYPE);
 if (substr($nome_tabella,0,15) == "rclientiprenota") {
 esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idprenota integer, idclienti integer, num_ordine integer, parentela varchar(70), datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer )",$N_PHPR_DB_TYPE);
 crea_indice2($N_PHPR_TAB_PRE.$nome_tabella,"idprenota",$N_PHPR_TAB_PRE."iidp".$nome_tabella,$N_PHPR_DB_TYPE);
 } # fine if (substr($nome_tabella,0,15) == "rclientiprenota")
 if (substr($nome_tabella,0,6) == "regole") esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idregole integer, app_agenzia varchar(100), tariffa_chiusa text, tariffa_per_app text, tariffa_per_utente text, tariffa_per_persone text, tariffa_commissioni integer, iddatainizio integer, iddatafine integer, motivazione text, motivazione2 text, motivazione3 text )",$N_PHPR_DB_TYPE);
-if (substr($nome_tabella,0,5) == "soldi") esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idsoldi integer unique, motivazione text, id_pagamento text, metodo_pagamento text, saldo_prenota float8, saldo_cassa float8, soldi_prima float8, data_inserimento $DATETIME, utente_inserimento integer )",$N_PHPR_DB_TYPE);
+if (substr($nome_tabella,0,5) == "soldi") esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idsoldi integer unique, motivazione text, id_pagamento text, metodo_pagamento text, note text, saldo_prenota float8, saldo_cassa float8, soldi_prima float8, valuta text, saldo_valuta float8, data_transazione $DATETIME, data_modifica $DATETIME, data_inserimento $DATETIME, utente_inserimento integer )",$N_PHPR_DB_TYPE);
 if (substr($nome_tabella,0,7) == "periodi") esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idperiodi integer primary key, datainizio date not null, datafine date$lista_tariffe)",$N_PHPR_DB_TYPE);
 if (substr($nome_tabella,0,8) == "ntariffe") esegui_query2("create table ".$N_PHPR_TAB_PRE."$nome_tabella (idntariffe integer, nomecostoagg varchar(40), tipo_ca varchar(2), valore_ca float8, valore_perc_ca float8, arrotonda_ca float4, tasseperc_ca float4, associasett_ca varchar(1), numsett_ca varchar(20), moltiplica_ca text, periodipermessi_ca text, beniinv_ca text, appincompatibili_ca text, variazione_ca varchar(20), mostra_ca varchar(10), categoria_ca text, letto_ca varchar(1), numlimite_ca integer, regoleassegna_ca varchar(30), utente_inserimento integer$lista_tariffe)",$N_PHPR_DB_TYPE);
 } # fine if ($linea == "</colonnetabella>" and $leggendo_righe != "SI")
@@ -1147,24 +1200,31 @@ $riga = substr($riga,0,-13);
 $riga = explode("</cmp><cmp>",$riga);
 $lista_valori = "";
 $query = "insert into ".$N_PHPR_TAB_PRE."$nome_tabella (";
-for ($num2 = 0 ; $num2 < count($riga) ; $num2++) {
+$num_col =  count($riga);
+for ($num2 = 0 ; $num2 < $num_col ; $num2++) {
+if ($nome_tabella == "clienti" and $nome_colonna[($num2+1)] == "cognome" and (string) $riga[$num2] == "") $riga[$num2] = 'surname';
 aggslashdb2($riga[$num2],$N_PHPR_DB_TYPE);
-if ($riga[$num2] != "") $query .= $nome_colonna[($num2+1)].",";
+if ((string) $riga[$num2] != "") $query .= $nome_colonna[($num2+1)].",";
 } # fine for $num2
 $query = substr($query,0,-1).") values (";
-for ($num2 = 0 ; $num2 < count($riga) ; $num2++) {
-if ($riga[$num2] != "") {
+$virg = 0;
+for ($num2 = 0 ; $num2 < $num_col ; $num2++) {
+if ((string) $riga[$num2] != "") {
+if ($virg) $query .= ",";
+else $virg = 1;
 $riga[$num2] = str_replace("</righetabella@%&@>","</righetabella>",$riga[$num2]);
 $riga[$num2] = str_replace("</riga@%&@>","</riga>",$riga[$num2]);
 $riga[$num2] = str_replace("<riga@%&@>","<riga>",$riga[$num2]);
 $riga[$num2] = str_replace("</cmp@%&@>","</cmp>",$riga[$num2]);
 $riga[$num2] = str_replace("@%&@@%&@","@%&@",$riga[$num2]);
-$query .= "'".$riga[$num2]."',";
-} # fine if ($riga[$num2] != "")
+$query .= "'".$riga[$num2]."'";
+unset($riga[$num2]);
+} # fine if ((string) $riga[$num2] != "")
 } # fine for $num2
-$query = substr($query,0,-1).")";
-#echo $query<br>";
+$query = $query.")";
+#echo "$query<br>";
 esegui_query3($query,$N_PHPR_DB_TYPE);
+unset($query);
 } # fine if (substr($linea,-7) == "</riga>")
 } # fine if ($leggendo_righe == "SI")
 if ($linea == "<righetabella>") {
@@ -1205,8 +1265,11 @@ if ($linea == "<contenuto>") $leggendo_contenuto = "SI";
 if (substr($linea,0,10) == "<nomefile>") {
 $nome_file = substr($linea,10);
 $nome_file = substr($nome_file,0,-11);
+if (isset($salta_file_log) and $nome_file == "./dati/log_utenti.php") $nome_file = "";
+else {
 if (substr($nome_file,0,7) == "./dati/") $nome_file = C_DATI_PATH.substr($nome_file,6);
 if ($nome_file) $fileaperto = fopen("$nome_file","w+");
+} # fine else if (isset($salta_file_log) and $nome_file == "./dati/log_utenti.php")
 } # fine if (substr($linea,0,10) == "<nomefile>")
 
 } # fine if ($leggendo_file == "SI")
@@ -1227,8 +1290,9 @@ $nome_modello = "";
 
 if ($leggendo_modello == "SI") {
 
-if ($nome_modello) {
-if ($leggendo_contenuto_mod == "SI") {
+if (!empty($nome_modello)) {
+if (isset($leggendo_contenuto_mod) and $leggendo_contenuto_mod == "SI") {
+if (!isset($contenuto_mod[$dir_modello][$nome_modello])) $contenuto_mod[$dir_modello][$nome_modello] = "";
 if (substr($linea,-12) == "</contenuto>") {
 $leggendo_contenuto_mod = "NO";
 $linea = substr($linea,0,-12);
@@ -1240,10 +1304,10 @@ else {
 $contenuto_mod[$dir_modello][$nome_modello] .= $linea."
 ";
 } # fine else if (substr($linea,-12) == "</contenuto>")
-} # fine if ($leggendo_contenuto_mod == "SI")
+} # fine if (isset($leggendo_contenuto_mod) and $leggendo_contenuto_mod == "SI")
 
 if ($linea == "<contenuto>") $leggendo_contenuto_mod = "SI";
-} # fine if ($nome_modello)
+} # fine if (!empty($nome_modello))
 
 else {
 
@@ -1266,7 +1330,7 @@ if (substr($nome_modello,-4) != ".php") $nome_modello = "";
 if (str_replace(".php","",substr($nome_modello,0,-4)) != substr($nome_modello,0,-4)) $nome_modello = "";
 } # fine if (substr($linea,0,13) == "<nomemodello>" and $dir_modello)
 
-} # fine else if ($nome_modello)
+} # fine else if (!empty($nome_modello))
 
 } # fine if ($leggendo_modello == "SI")
 
@@ -1287,13 +1351,13 @@ echo "<br>";
 
 
 # Se si sono mantenuti gli anni non presenti nel backup, aggiorno i loro dati ed importo eventuali clienti mancanti
-if ($mantieni_anni and @is_array($anno_mantieni)) {
+if ($mantieni_anni and isset($anno_mantieni)) {
 
 for ($num1 = 0 ; $num1 < $num_anni_vecchi ; $num1++) {
 $anno_vecchio = risul_query($anni_vecchi,$num1,'idanni');
-if ($anno_mantieni[$anno_vecchio]) {
+if (!empty($anno_mantieni[$anno_vecchio])) {
 esegui_query("insert into ".$PHPR_TAB_PRE."anni (idanni,tipo_periodi) values ('$anno_vecchio','".risul_query($anni_vecchi,$num1,'tipo_periodi')."') ");
-} # fine if ($anno_mantieni[$anno_vecchio])
+} # fine if (!empty($anno_mantieni[$anno_vecchio]))
 } # fine for $num1
 
 unset($id_utenti_vecchi);
@@ -1305,7 +1369,7 @@ $datainserimento = risul_query($utenti_vecchi,$num1,'datainserimento');
 if (!$datainserimento) $cond_datainserimento = "datainserimento is NULL";
 else  $cond_datainserimento = "datainserimento = '".aggslashdb($datainserimento)."'";
 $hostinserimento = risul_query($utenti_vecchi,$num1,'hostinserimento');
-if (!strcmp($hostinserimento,"")) $cond_hostinserimento = "(hostinserimento is NULL or hostinserimento = '')";
+if (!strcmp((string) $hostinserimento,"")) $cond_hostinserimento = "(hostinserimento is NULL or hostinserimento = '')";
 else  $cond_hostinserimento = "hostinserimento = '".aggslashdb($hostinserimento)."'";
 $utente_esistente = esegui_query("select idutenti from ".$PHPR_TAB_PRE."utenti where idutenti = '$idutente_vecchio' and $cond_datainserimento and $cond_hostinserimento ");
 if (!numlin_query($utente_esistente)) {
@@ -1348,7 +1412,7 @@ $datainserimento = risul_query($clienti_vecchi,$num1,'datainserimento');
 if (!$datainserimento) $cond_datainserimento = "datainserimento is NULL";
 else  $cond_datainserimento = "datainserimento = '".aggslashdb($datainserimento)."'";
 $hostinserimento = risul_query($clienti_vecchi,$num1,'hostinserimento');
-if (!strcmp($hostinserimento,"")) $cond_hostinserimento = "(hostinserimento is NULL or hostinserimento = '')";
+if (!strcmp((string) $hostinserimento,"")) $cond_hostinserimento = "(hostinserimento is NULL or hostinserimento = '')";
 else  $cond_hostinserimento = "hostinserimento = '".aggslashdb($hostinserimento)."'";
 $cliente_esistente = esegui_query("select idclienti from ".$PHPR_TAB_PRE."clienti where idclienti = '$idcliente_vecchio' and $cond_datainserimento and $cond_hostinserimento ");
 if (!numlin_query($cliente_esistente)) {
@@ -1438,7 +1502,7 @@ if ($n_idclienti_compagni != $idclienti_compagni) esegui_query("update ".$PHPR_T
 
 for ($num1 = 0 ; $num1 < numlin_query($privilegi_vecchi) ; $num1++) {
 $anno_priv = risul_query($privilegi_vecchi,$num1,'anno');
-if ($anno_mantieni[$anno_priv]) {
+if (!empty($anno_mantieni[$anno_priv])) {
 $idutente_priv = risul_query($privilegi_vecchi,$num1,'idutente');
 if ($id_utenti_vecchi[$idutente_priv] != 1) {
 esegui_query("insert into ".$PHPR_TAB_PRE."privilegi (idutente,anno,regole1_consentite,tariffe_consentite,costi_agg_consentiti,contratti_consentiti,priv_ins_prenota,priv_mod_prenota,priv_mod_pers,priv_ins_clienti,prefisso_clienti,priv_ins_costi,priv_vedi_tab,priv_ins_tariffe,priv_ins_regole,priv_messaggi,priv_inventario) values ('$idutente_priv','$anno_priv',
@@ -1458,33 +1522,33 @@ esegui_query("insert into ".$PHPR_TAB_PRE."privilegi (idutente,anno,regole1_cons
 '".aggslashdb(risul_query($privilegi_vecchi,$num1,'priv_messaggi'))."',
 '".aggslashdb(risul_query($privilegi_vecchi,$num1,'priv_inventario'))."') ");
 } # fine if ($id_utenti_vecchi[$idutente_priv] != 1)
-} # fine if ($anno_mantieni[$anno_priv])
+} # fine if (!empty($anno_mantieni[$anno_priv]))
 } # fine for $num1
 
 for ($num1 = 0 ; $num1 < numlin_query($personalizza_vecchi) ; $num1++) {
 $idpersonalizza = risul_query($personalizza_vecchi,$num1,'idpersonalizza');
-if ($anno_mantieni[str_replace("giorno_vedi_ini_sett","",$idpersonalizza)]) {
+if (!empty($anno_mantieni[str_replace("giorno_vedi_ini_sett","",$idpersonalizza)])) {
 $idutente_pers = risul_query($personalizza_vecchi,$num1,'idutente');
 if ($id_utenti_vecchi[$idutente_pers] != 1) {
 esegui_query("insert into ".$PHPR_TAB_PRE."personalizza (idpersonalizza,idutente,valpersonalizza,valpersonalizza_num) values ('$idpersonalizza','$idutente_pers',
 '".aggslashdb(risul_query($personalizza_vecchi,$num1,'valpersonalizza'))."',
 '".aggslashdb(risul_query($personalizza_vecchi,$num1,'valpersonalizza_num'))."') ");
 } # fine if ($id_utenti_vecchi[$idutente_pers] != 1)
-} # fine if ($anno_mantieni[str_replace("giorno_vedi_ini_sett","",$idpersonalizza)])
+} # fine if (!empty($anno_mantieni[str_replace("giorno_vedi_ini_sett","",$idpersonalizza)]))
 } # fine for $num1
 
-} # fine if ($mantieni_anni and @is_array($anno_mantieni))
+} # fine if ($mantieni_anni and isset($anno_mantieni))
 
 
 if (defined('C_URL_MOD_EXT_CARTE_CREDITO') and C_URL_MOD_EXT_CARTE_CREDITO != "") {
-esegui_query("delete from ".$PHPR_TAB_PRE."personalizza where idpersonalizza = 'priv_key_cc' or idpersonalizza = 'cert_cc' or idpersonalizza = 'gest_cvc' ");
-esegui_query("delete from ".$PHPR_TAB_PRE."relclienti where tipo = 'cc' ");
+esegui_query2("delete from ".$N_PHPR_TAB_PRE."personalizza where idpersonalizza = 'priv_key_cc' or idpersonalizza = 'cert_cc' or idpersonalizza = 'gest_cvc' ",$N_PHPR_DB_TYPE);
+esegui_query2("delete from ".$N_PHPR_TAB_PRE."relclienti where tipo = 'cc' ",$N_PHPR_DB_TYPE);
 } # fine if (defined('C_URL_MOD_EXT_CARTE_CREDITO') and C_URL_MOD_EXT_CARTE_CREDITO != "")
 
 
 if ($silenzio != "SI") echo "".mex("Database creato",$pag)."<br>";
 $fatto = "SI";
-if (($nuovo_db != "SI" or $database_esistente == "SI") and $character_set_db and ($character_set_db != "utf8" or $collation_db != "utf8_general_ci")) esegui_query2("alter database $N_PHPR_DB_NAME default character set '$character_set_db' collate '$collation_db'",$N_PHPR_DB_TYPE);
+if (($nuovo_db != "SI" or $database_esistente == "SI") and $character_set_db_orig and ($character_set_db != $character_set_db_orig or $collation_db != $collation_db_orig)) @esegui_query2("alter database $N_PHPR_DB_NAME default character set '$character_set_db_orig' collate '$collation_db_orig'",$N_PHPR_DB_TYPE);
 
 
 if (@is_array($contenuto_mod) and ($N_PHPR_DB_TYPE == $PHPR_DB_TYPE)) {
@@ -1498,6 +1562,10 @@ include(C_DATI_PATH."/lingua.php");
 $lingua_mex = $lingua[1];
 $pag_orig = $pag;
 $pag = "crea_modelli.php";
+$anno_orig = fixset($anno);
+$anno = $anno_max;
+include("./includes/sett_gio.php");
+$anno = $anno_orig;
 function assegna_var_conn_mod ($N_PHPR_DB_TYPE,$N_PHPR_DB_NAME,$N_PHPR_DB_HOST,$N_PHPR_DB_PORT,$N_PHPR_DB_USER,$N_PHPR_DB_PASS,$N_PHPR_LOAD_EXT,$N_PHPR_TAB_PRE) {
 global $M_PHPR_DB_TYPE,$M_PHPR_DB_NAME,$M_PHPR_DB_HOST,$M_PHPR_DB_PORT,$M_PHPR_DB_USER,$M_PHPR_DB_PASS,$M_PHPR_LOAD_EXT,$M_PHPR_TAB_PRE;
 $M_PHPR_DB_TYPE = $N_PHPR_DB_TYPE;
@@ -1512,6 +1580,7 @@ $M_PHPR_TAB_PRE = $N_PHPR_TAB_PRE;
 $PHPR_TAB_PRE = $N_PHPR_TAB_PRE;
 $tablepersonalizza = $PHPR_TAB_PRE."personalizza";
 include("./includes/funzioni_costi_agg.php");
+include("./includes/funzioni_web.php");
 include("./includes/templates/funzioni_modelli.php");
 $modello_esistente = "SI";
 $cambia_frasi = "NO";
@@ -1519,24 +1588,25 @@ include("./includes/templates/frasi_mod_disp.php");
 include("./includes/templates/funzioni_mod_disp.php");
 for ($num_cart = 0 ; $num_cart < $num_perc_cart_mod_vett ; $num_cart++) {
 $percorso_cartella_modello = $perc_cart_mod_vett[$num_cart];
-if ($contenuto_mod[$percorso_cartella_modello]['mdl_disponibilita.php']) {
+if (!empty($contenuto_mod[$percorso_cartella_modello]['mdl_disponibilita.php'])) {
 $lingua_modello = "ita";
 $nome_file = mex2("mdl_disponibilita",$pag,$lingua_modello).".php";
 $nome_file_tmp = substr($nome_file,0,-4).".tmp";
 $num_periodi_date = "";
 $anno_modello = "";
 scrivi_file("<?php exit(); ?>
-".$contenuto_mod[$percorso_cartella_modello]["$nome_file"],"$percorso_cartella_modello/$nome_file_tmp");
-recupera_var_modello_disponibilita($nome_file_tmp,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+".$contenuto_mod[$percorso_cartella_modello][$nome_file],"$percorso_cartella_modello/$nome_file_tmp");
+recupera_var_modello_disponibilita($nome_file_tmp,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 $prima_parte_html = str_replace("<?php exit(); ?>
-","",$prima_parte_html);
+","",fixstr($prima_parte_html));
 if (substr($prima_parte_html,0,70) == "<?php if (!@\$framed and !@\$_GET['framed'] and !@\$_POST['framed']) { ?>") $prima_parte_html = substr($prima_parte_html,70);
 if (substr($prima_parte_html,0,74) == "<?php if (!@\$framed and !@\$_GET[\\'framed\\'] and !@\$_POST[\\'framed\\']) { ?>") $prima_parte_html = substr($prima_parte_html,74);
+if (substr($prima_parte_html,0,85) == "<?php if (empty(\$framed) and empty(\$_GET['framed']) and empty(\$_POST['framed'])) { ?>") $prima_parte_html = substr($prima_parte_html,85);
 unlink("$percorso_cartella_modello/$nome_file_tmp");
 assegna_var_conn_mod($N_PHPR_DB_TYPE,$N_PHPR_DB_NAME,$N_PHPR_DB_HOST,$N_PHPR_DB_PORT,$N_PHPR_DB_USER,$N_PHPR_DB_PASS,$N_PHPR_LOAD_EXT,$N_PHPR_TAB_PRE);
 $anno_modello = $anno_modello_presente;
 crea_modello_disponibilita($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,$silenzio_mod,$fr_frase,$frase,$num_frasi,$tipo_periodi);
-} # fine if ($contenuto_mod[$percorso_cartella_modello]["mdl_disponibilita.php"])
+} # fine if (!empty($contenuto_mod[$percorso_cartella_modello]["mdl_disponibilita.php"]))
 } # fine for $num_cart
 $lang_dir = opendir("./includes/lang/");
 include(C_DATI_PATH."/lingua.php");
@@ -1546,22 +1616,23 @@ $nome_file = mex2("mdl_disponibilita",$pag,$ini_lingua).".php";
 $nome_file_tmp = substr($nome_file,0,-4).".tmp";
 for ($num_cart = 0 ; $num_cart < $num_perc_cart_mod_vett ; $num_cart++) {
 $percorso_cartella_modello = $perc_cart_mod_vett[$num_cart];
-if ($contenuto_mod[$percorso_cartella_modello][$nome_file]) {
+if (!empty($contenuto_mod[$percorso_cartella_modello][$nome_file])) {
 $lingua_modello = $ini_lingua;
 $num_periodi_date = "";
 $anno_modello = "";
 scrivi_file("<?php exit(); ?>
 ".$contenuto_mod[$percorso_cartella_modello][$nome_file],"$percorso_cartella_modello/$nome_file_tmp");
-recupera_var_modello_disponibilita($nome_file_tmp,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+recupera_var_modello_disponibilita($nome_file_tmp,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 $prima_parte_html = str_replace("<?php exit(); ?>
-","",$prima_parte_html);
+","",fixstr($prima_parte_html));
 if (substr($prima_parte_html,0,70) == "<?php if (!@\$framed and !@\$_GET['framed'] and !@\$_POST['framed']) { ?>") $prima_parte_html = substr($prima_parte_html,70);
 if (substr($prima_parte_html,0,74) == "<?php if (!@\$framed and !@\$_GET[\\'framed\\'] and !@\$_POST[\\'framed\\']) { ?>") $prima_parte_html = substr($prima_parte_html,74);
+if (substr($prima_parte_html,0,85) == "<?php if (empty(\$framed) and empty(\$_GET['framed']) and empty(\$_POST['framed'])) { ?>") $prima_parte_html = substr($prima_parte_html,85);
 unlink("$percorso_cartella_modello/$nome_file_tmp");
 assegna_var_conn_mod($N_PHPR_DB_TYPE,$N_PHPR_DB_NAME,$N_PHPR_DB_HOST,$N_PHPR_DB_PORT,$N_PHPR_DB_USER,$N_PHPR_DB_PASS,$N_PHPR_LOAD_EXT,$N_PHPR_TAB_PRE);
 $anno_modello = $anno_modello_presente;
 crea_modello_disponibilita($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,$silenzio_mod,$fr_frase,$frase,$num_frasi,$tipo_periodi);
-} # fine if ($contenuto_mod[$percorso_cartella_modello][$nome_file])
+} # fine if (!empty($contenuto_mod[$percorso_cartella_modello][$nome_file]))
 } # fine for $num_cart
 } # fine if ($file != "." && $file != "..")
 } # fine while ($file = readdir($lang_dig))
@@ -1580,47 +1651,49 @@ else $nome_file = "ita_".$template_file_name["en"];
 $nome_file_tmp = substr($nome_file,0,-4).".tmp";
 for ($num_cart = 0 ; $num_cart < $num_perc_cart_mod_vett ; $num_cart++) {
 $percorso_cartella_modello = $perc_cart_mod_vett[$num_cart];
-if ($contenuto_mod[$percorso_cartella_modello][$nome_file]) {
+if (!empty($contenuto_mod[$percorso_cartella_modello][$nome_file])) {
 $lingua_modello = "ita";
 $num_periodi_date = "";
 $anno_modello = "";
 scrivi_file("<?php exit(); ?>
 ".$contenuto_mod[$percorso_cartella_modello][$nome_file],"$percorso_cartella_modello/$nome_file_tmp");
-$funz_recupera_var_modello($nome_file_tmp,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+$funz_recupera_var_modello($nome_file_tmp,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 $prima_parte_html = str_replace("<?php exit(); ?>
-","",$prima_parte_html);
+","",fixstr($prima_parte_html));
 if (substr($prima_parte_html,0,70) == "<?php if (!@\$framed and !@\$_GET['framed'] and !@\$_POST['framed']) { ?>") $prima_parte_html = substr($prima_parte_html,70);
 if (substr($prima_parte_html,0,74) == "<?php if (!@\$framed and !@\$_GET[\\'framed\\'] and !@\$_POST[\\'framed\\']) { ?>") $prima_parte_html = substr($prima_parte_html,74);
+if (substr($prima_parte_html,0,85) == "<?php if (empty(\$framed) and empty(\$_GET['framed']) and empty(\$_POST['framed'])) { ?>") $prima_parte_html = substr($prima_parte_html,85);
 unlink("$percorso_cartella_modello/$nome_file_tmp");
 assegna_var_conn_mod($N_PHPR_DB_TYPE,$N_PHPR_DB_NAME,$N_PHPR_DB_HOST,$N_PHPR_DB_PORT,$N_PHPR_DB_USER,$N_PHPR_DB_PASS,$N_PHPR_LOAD_EXT,$N_PHPR_TAB_PRE);
 $anno_modello = $anno_modello_presente;
 $funz_crea_modello($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,$silenzio_mod,$fr_frase,$frase,$num_frasi,$tipo_periodi);
-} # fine if ($contenuto_mod[$percorso_cartella_modello][$nome_file])
+} # fine if (!empty($contenuto_mod[$percorso_cartella_modello][$nome_file]))
 } # fine for $num_cart
 $lang_dir = opendir("./includes/lang/");
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != "..") {
-if ($template_file_name[$ini_lingua]) $nome_file = $template_file_name[$ini_lingua];
+if (!empty($template_file_name[$ini_lingua])) $nome_file = $template_file_name[$ini_lingua];
 else $nome_file = $ini_lingua."_".$template_file_name['en'];
 $nome_file_tmp = substr($nome_file,0,-4).".tmp";
 for ($num_cart = 0 ; $num_cart < $num_perc_cart_mod_vett ; $num_cart++) {
 $percorso_cartella_modello = $perc_cart_mod_vett[$num_cart];
-if ($contenuto_mod[$percorso_cartella_modello][$nome_file]) {
+if (!empty($contenuto_mod[$percorso_cartella_modello][$nome_file])) {
 $lingua_modello = $ini_lingua;
 $num_periodi_date = "";
 $anno_modello = "";
 scrivi_file("<?php exit(); ?>
-".$contenuto_mod[$percorso_cartella_modello]["$nome_file"],"$percorso_cartella_modello/$nome_file_tmp");
-$funz_recupera_var_modello($nome_file_tmp,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+".$contenuto_mod[$percorso_cartella_modello][$nome_file],"$percorso_cartella_modello/$nome_file_tmp");
+$funz_recupera_var_modello($nome_file_tmp,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 $prima_parte_html = str_replace("<?php exit(); ?>
-","",$prima_parte_html);
+","",fixstr($prima_parte_html));
 if (substr($prima_parte_html,0,70) == "<?php if (!@\$framed and !@\$_GET['framed'] and !@\$_POST['framed']) { ?>") $prima_parte_html = substr($prima_parte_html,70);
 if (substr($prima_parte_html,0,74) == "<?php if (!@\$framed and !@\$_GET[\\'framed\\'] and !@\$_POST[\\'framed\\']) { ?>") $prima_parte_html = substr($prima_parte_html,74);
+if (substr($prima_parte_html,0,85) == "<?php if (empty(\$framed) and empty(\$_GET['framed']) and empty(\$_POST['framed'])) { ?>") $prima_parte_html = substr($prima_parte_html,85);
 unlink("$percorso_cartella_modello/$nome_file_tmp");
 assegna_var_conn_mod($N_PHPR_DB_TYPE,$N_PHPR_DB_NAME,$N_PHPR_DB_HOST,$N_PHPR_DB_PORT,$N_PHPR_DB_USER,$N_PHPR_DB_PASS,$N_PHPR_LOAD_EXT,$N_PHPR_TAB_PRE);
 $anno_modello = $anno_modello_presente;
 $funz_crea_modello($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,$silenzio_mod,$fr_frase,$frase,$num_frasi,$tipo_periodi);
-} # fine if ($contenuto_mod[$percorso_cartella_modello][$nome_file])
+} # fine if (!empty($contenuto_mod[$percorso_cartella_modello][$nome_file]))
 } # fine for $num_cart
 } # fine if ($file != "." && $file != "..")
 } # fine while ($file = readdir($lang_dir))
@@ -1665,12 +1738,19 @@ $versione_file = substr($versione_file,0,-11);
 break;
 } # fine if (substr($linea,0,10) == "<versione>")
 } # fine for $num1
-if ($versione_file and ($versione_file <= $versione_corrente and $versione_file >= "2.22")) {
+if ($versione_file and ($versione_file <= $versione_corrente and $versione_file >= "3.05")) {
 
 if ($modalita != "aggiungi") $contr_agg = "";
 $contr_agg_var = $contr_agg;
 $contr_agg_all = "";
+$contr_agg_iim = "";
 $contr_agg_trovato = 0;
+$leggendo_backup = "NO";
+$leggendo_database = "NO";
+$leggendo_tabella = "NO";
+$leggendo_colonne = "NO";
+$min_var_vecchio = array();
+$var_vecchie = array();
 
 # Prima lettura di controllo del file contratti
 $file_coerente = "SI";
@@ -1729,12 +1809,18 @@ if ($nome_tabella == "contratti") {
 $tipo_contr = $riga[$num_colonna['tipo']];
 if (substr($tipo_contr,0,3) == "var") {
 $nome = $riga[$num_colonna['testo']];
-if ($var_riserv[$nome]) { $file_coerente = "NO"; $num_err .= "#2"; }
+if (!empty($var_riserv[$nome])) { $file_coerente = "NO"; $num_err .= "#2"; }
+$contr_cond = substr($tipo_contr,3);
+if (!$contr_cond) $contr_cond = 0;
+$vecchio_num = $riga[$num_colonna['numero']];
+if (!isset($min_var_vecchio[$contr_cond]) or $vecchio_num < $min_var_vecchio[$contr_cond]) $min_var_vecchio[$contr_cond] = $vecchio_num;
+if (!isset($min_var_vecchio[-1]) or $vecchio_num < $min_var_vecchio[-1]) $min_var_vecchio[-1] = $vecchio_num;
+$var_vecchie[$vecchio_num] = 1;
 } # fine if (substr($tipo_contr,0,3) == "var")
 if (substr($tipo_contr,0,4) == "vett") {
 $nome = explode(";",$riga[$num_colonna['testo']]);
-if ($var_riserv[$nome[0]]) { $file_coerente = "NO"; $num_err .= "#3"; }
-if ($var_riserv[$nome[1]]) { $file_coerente = "NO"; $num_err .= "#4"; }
+if (!empty($var_riserv[$nome[0]])) { $file_coerente = "NO"; $num_err .= "#3"; }
+if (!empty($var_riserv[$nome[1]])) { $file_coerente = "NO"; $num_err .= "#4"; }
 } # fine if (substr($tipo_contr,0,4) == "vett")
 if ($modalita == "info") {
 if ($riga[$num_colonna['tipo']] == "nomi_con" and $riga[$num_colonna['numero']] == "1") $info_contr['nomi_con'] = $riga[$num_colonna['testo']];
@@ -1743,15 +1829,18 @@ if (substr($riga[$num_colonna['tipo']],0,5) == "contr" and $riga[$num_colonna['n
 if ($contr_agg and $riga[$num_colonna['numero']] == $contr_agg) {
 if (substr($riga[$num_colonna['tipo']],0,5) == "contr") $contr_agg_trovato = 1;
 if ($riga[$num_colonna['tipo']] == "impor_vc") $contr_agg_var = $riga[$num_colonna['testo']];
-if ($riga[$num_colonna['tipo']] == "allegato") $contr_agg_all .= ",".$riga[$num_colonna['testo']].",";
+if ($riga[$num_colonna['tipo']] == "allegato") $contr_agg_all .= $riga[$num_colonna['testo']];
+if ($riga[$num_colonna['tipo']] == "img_inln") $contr_agg_iim .= $riga[$num_colonna['testo']];
 } # fine if ($contr_agg and $riga[$num_colonna['numero']] == $contr_agg)
 } # fine if ($nome_tabella == "contratti")
 
-$lista_valori = "";
+/*$lista_valori = "";
 $lista_colonne = "";
 unset($valore_colonna);
-for ($num2 = 0 ; $num2 < count($riga) ; $num2++) {
+$num_col = count($riga);
+for ($num2 = 0 ; $num2 < $num_col ; $num2++) {
 $valore = aggslashdb($riga[$num2]);
+unset($riga[$num2]);
 if ($valore != "") {
 $valore = str_replace("</righetabella@%&@>","</righetabella>",$valore);
 $valore = str_replace("</riga@%&@>","</riga>",$valore);
@@ -1759,8 +1848,9 @@ $valore = str_replace("<riga@%&@>","<riga>",$valore);
 $valore = str_replace("</cmp@%&@>","</cmp>",$valore);
 $valore = str_replace("@%&@@%&@","@%&@",$valore);
 $valore_colonna[$nome_colonna[($num2+1)]] = $valore;
+unset($valore);
 } # fine if ($valore != "")
-} # fine for $num2
+} # fine for $num2*/
 if (defined('C_MASSIMO_NUM_CONTRATTI') and C_MASSIMO_NUM_CONTRATTI != 0 and $nome_tabella == "contratti" and $linee_inserite_in_tabella[$nome_tabella] >= ((C_MASSIMO_NUM_CONTRATTI * 200) + 100)) { $file_coerente = "NO"; $num_err .= "#5"; }
 $linee_inserite_in_tabella[$nome_tabella]++;
 } # fine if (substr($linea,-7) == "</riga>")
@@ -1785,13 +1875,17 @@ if ($contr_agg and !$contr_agg_trovato) { $file_coerente = "NO"; $num_err .= "#7
 if ($file_coerente == "NO") {
 if ($silenzio != "SI") echo mex("Il formato del file è errato",$pag).".<br>";
 # debug backup DOCUMENTI
-#if ($num_err) echo $num_err.".<br>";
+if ($num_err and defined('C_DEBUG_HD') and C_DEBUG_HD == "on") echo $num_err.".<br>";
 } # fine if ($file_coerente == "NO")
 else {
 
 unset($var_riserv);
 if ($modalita == "info") return $info_contr;
+$tabelle_lock = array($PHPR_TAB_PRE."contratti");
+$tabelle_lock = lock_tabelle($tabelle_lock);
 
+
+include("./includes/funzioni_mod_contratti.php");
 if ($modalita == "rimpiazza") esegui_query("delete from ".$PHPR_TAB_PRE."contratti");
 $max_contr = esegui_query("select max(numero) from ".$PHPR_TAB_PRE."contratti where tipo $LIKE 'contr%'");
 if (numlin_query($max_contr) != 0) $max_contr = risul_query($max_contr,0,0);
@@ -1813,12 +1907,33 @@ $max_all = esegui_query("select max(numero) from ".$PHPR_TAB_PRE."contratti wher
 if (numlin_query($max_all) != 0) $max_all = risul_query($max_all,0,0);
 else $max_all = 0;
 if (!$max_all) $max_all = 0;
+$max_iim = esegui_query("select max(numero) from ".$PHPR_TAB_PRE."contratti where tipo = 'file_iim'");
+if (numlin_query($max_iim) != 0) $max_iim = risul_query($max_iim,0,0);
+else $max_iim = 0;
+if (!$max_iim) $max_iim = 0;
 unset($nuovo_num_contr);
 unset($nuovo_num_var);
 $nuovo_num_var['-1'] = '-1';
 $nuovo_num_var['-2'] = '-2';
-unset($nuovo_nome_var);
+$nuovo_num_var['-3'] = '-3';
+for ($num1 = 1 ; $num1 <= $num_allegati_max ; $num1++) $nuovo_num_var[(-100 - $num1)] = (-100 - $num1);
+$nuovo_nome_var = null;
 unset($nuovo_num_all);
+unset($nuovo_num_iim);
+
+ksort ($var_vecchie);
+reset ($var_vecchie);
+$num1 = 0;
+$var_vecchie_ord = array();
+foreach ($var_vecchie as $id_var_vecchia => $val) {
+$num1++;
+$var_vecchie_ord[$id_var_vecchia] = $num1;
+} # fine foreach ($var_vecchie as $id_var_vecchia => $val)
+unset($var_vecchie);
+if (!$contr_agg) $min_var_vecchio = fixset($var_vecchie_ord[$min_var_vecchio[-1]]);
+else $min_var_vecchio = fixset($var_vecchie_ord[fixstr($min_var_vecchio[$contr_agg_var])]);
+if (!$min_var_vecchio) $min_var_vecchio = 0;
+else $min_var_vecchio = $min_var_vecchio - 1;
 
 $leggendo_backup = "NO";
 $leggendo_database = "NO";
@@ -1828,7 +1943,10 @@ $leggendo_righe = "NO";
 $leggendo_file = "NO";
 $leggendo_contenuto = "NO";
 $nome_file = "";
-unset($linee_inserite_in_tabella);
+$linee_inserite_in_tabella = array();
+$numero_tariffe = array();
+$aggiorna_all = array();
+$aggiorna_iim = array();
 if (defined('C_CARTELLA_CREA_MODELLI') and C_CARTELLA_CREA_MODELLI != "") {
 if (defined('C_CARTELLA_DOC') and C_CARTELLA_DOC != "" and @is_dir(C_CARTELLA_CREA_MODELLI."/".C_CARTELLA_DOC)) $dir_salva_home = C_CARTELLA_CREA_MODELLI."/".C_CARTELLA_DOC;
 else $dir_salva_home = C_CARTELLA_CREA_MODELLI;
@@ -1837,6 +1955,7 @@ else $dir_salva_home = C_DATI_PATH;
 
 for ($num1 = 0 ; $num1 < $num_linee_backup ; $num1++) {
 $linea = togli_acapo($linee_backup[$num1]);
+unset($linee_backup[$num1]);
 
 if ($linea == "</backup>" and $leggendo_righe != "SI") $leggendo_backup = "NO";
 
@@ -1893,29 +2012,18 @@ $inserire_riga = "SI";
 $tipo_contr = $riga[$num_colonna['tipo']];
 $vecchio_num = $riga[$num_colonna['numero']];
 
-if (substr($tipo_contr,0,5) == "contr" or $tipo_contr == "opzeml" or $tipo_contr == "oggetto" or $tipo_contr == "allegato" or $tipo_contr == "headhtm" or $tipo_contr == "foothtm" or $tipo_contr == "est_txt" or $tipo_contr == "dir" or substr($tipo_contr,0,4) == "mln_" or $tipo_contr == "impor_vc" or $tipo_contr == "num_prog" or $tipo_contr == "nomefile" or $tipo_contr == "autosalv" or $tipo_contr == "compress" or $tipo_contr == "incr_np" or $tipo_contr == "api") {
+if (substr($tipo_contr,0,5) == "contr" or $tipo_contr == "opzeml" or $tipo_contr == "oggetto" or $tipo_contr == "allegato" or $tipo_contr == "img_inln" or $tipo_contr == "pag_esc" or $tipo_contr == "headhtm" or $tipo_contr == "foothtm" or $tipo_contr == "datdownl" or $tipo_contr == "dir" or substr($tipo_contr,0,4) == "mln_" or $tipo_contr == "impor_vc" or $tipo_contr == "num_prog" or $tipo_contr == "nomefile" or $tipo_contr == "autosalv" or $tipo_contr == "compress" or $tipo_contr == "incr_np" or $tipo_contr == "api" or $tipo_contr == "formati") {
 if (!$contr_agg or $vecchio_num == $contr_agg) {
-if (!$nuovo_num_contr[$vecchio_num]) {
+if (empty($nuovo_num_contr[$vecchio_num])) {
 if ($contr_agg) $nuovo_num_contr[$vecchio_num] = $max_contr + 1;
 else $nuovo_num_contr[$vecchio_num] = $max_contr + $vecchio_num;
-} # fine if (!$nuovo_num_contr[$vecchio_num])
+} # fine if (empty($nuovo_num_contr[$vecchio_num]))
 $riga[$num_colonna['numero']] = $nuovo_num_contr[$vecchio_num];
 if (substr($tipo_contr,0,5) == "contr" or substr($tipo_contr,0,4) == "mln_") {
 if (@is_array($nuovo_nome_var)) {
 reset($nuovo_nome_var);
 foreach ($nuovo_nome_var as $v_nome => $n_nome) {
-$riga[$num_colonna['testo']] = str_replace("[$v_nome]","[$n_nome]",$riga[$num_colonna['testo']]);
-$riga[$num_colonna['testo']] = str_replace("[c $v_nome=","[c $n_nome=",$riga[$num_colonna['testo']]);
-$riga[$num_colonna['testo']] = str_replace("[c $v_nome!=","[c $n_nome!=",$riga[$num_colonna['testo']]);
-if (substr($v_nome,-1) == ")") {
-$v_nome_arr = explode("(",$v_nome);
-$v_nome_arr = $v_nome_arr[0];
-$n_nome_arr = explode("(",$n_nome);
-$n_nome_arr = $n_nome_arr[0];
-$riga[$num_colonna['testo']] = str_replace("[r4 array=\"$v_nome_arr\"]","[r4 array=\"$n_nome_arr\"]",$riga[$num_colonna['testo']]);
-$riga[$num_colonna['testo']] = str_replace("[$v_nome_arr('","[$n_nome_arr('",$riga[$num_colonna['testo']]);
-$riga[$num_colonna['testo']] = str_replace("[c $v_nome_arr('","[c $n_nome_arr('",$riga[$num_colonna['testo']]);
-} # fine if (substr($v_nome,-1) == ")")
+$riga[$num_colonna['testo']] = rinomina_testo_variabile_pers($v_nome,$n_nome,$riga[$num_colonna['testo']]);
 } # fine foreach ($nuovo_nome_var as $v_nome => $n_nome)
 } # fine if (@is_array($nuovo_nome_var))
 } # fine if (substr($tipo_contr,0,5) == "contr" or substr($tipo_contr,0,4) == "mln_")
@@ -1935,9 +2043,40 @@ unlink("$dir_salva/prova.tmp");
 } # fine if ($tipo_contr == "dir")
 if ($tipo_contr == "allegato") {
 $vecchio_all = $riga[$num_colonna['testo']];
-if (!$nuovo_num_all[$vecchio_all]) $nuovo_num_all[$vecchio_all] = $max_all + $vecchio_all;
-$riga[$num_colonna['testo']] = $nuovo_num_all[$vecchio_all];
+if (strcmp((string) $vecchio_all,"")) {
+$allegati_esist = explode(",",$vecchio_all);
+$num_allegati = (count($allegati_esist) - 1);
+for ($num2 = 1 ; $num2 < $num_allegati ; $num2++) {
+if (strstr($allegati_esist[$num2],":")) {
+$all_vett = explode(">",$allegati_esist[$num2]);
+$num_ln = count($all_vett);
+} # fine if (strstr($allegati_esist[$num2],":"))
+else $num_ln = 1;
+for ($num3 = 0 ; $num3 < $num_ln ; $num3++) {
+if ($num3 > 0 or strstr($allegati_esist[$num2],":")) $num_all = substr(strstr($all_vett[$num3],":"),1);
+else $num_all = $allegati_esist[$num2];
+if (empty($nuovo_num_all[$num_all])) $nuovo_num_all[$num_all] = $max_all + $num_all;
+$vecchio_all = str_replace(",$num_all,",",".$nuovo_num_all[$num_all].",",$vecchio_all);
+$vecchio_all = str_replace(":$num_all,",":".$nuovo_num_all[$num_all].",",$vecchio_all);
+$vecchio_all = str_replace(":$num_all>",":".$nuovo_num_all[$num_all].">",$vecchio_all);
+} # fine for $num3
+} # fine for $num2
+$riga[$num_colonna['testo']] = $vecchio_all;
+} # fine if (strcmp((string) $vecchio_all,""))
 } # fine if ($tipo_contr == "allegato")
+if ($tipo_contr == "img_inln") {
+$vecchia_iim = $riga[$num_colonna['testo']];
+if (strcmp((string) $vecchia_iim,"")) {
+$iimg_esist = explode(",",$vecchia_iim);
+$d_num_iimg = (count($iimg_esist) - 1);
+for ($num2 = 1 ; $num2 < $d_num_iimg ; $num2++) {
+$num_iim = str_replace(strstr($iimg_esist[$num2],":"),"",$iimg_esist[$num2]);
+if (empty($nuovo_num_iim[$num_iim])) $nuovo_num_iim[$num_iim] = $max_iim + $num_iim;
+$vecchia_iim = str_replace(",$num_iim:",",".$nuovo_num_iim[$num_iim].":",$vecchia_iim);
+} # fine for $num2
+$riga[$num_colonna['testo']] = $vecchia_iim;
+} # fine if (strcmp((string) $vecchia_iim,""))
+} # fine if ($tipo_contr == "img_inln")
 if ($tipo_contr == "impor_vc") {
 if (!$contr_agg) {
 $vecchio_num_impor_vc = $riga[$num_colonna['testo']];
@@ -1956,8 +2095,8 @@ else $inserire_riga = "NO";
 } # fine if ($tipo_contr == "num_prog")
 if ($tipo_contr == "api") {
 $valori = "23456789ABCDEFGHJKLMNPQRSTUVWXZabcdefghijkmnpqrstuvwxyz";
-srand((double)microtime() * 1000000);
-unset($pass_generata);
+srand((float)microtime() * 1000000);
+$pass_generata = "";
 for ($num2 = 0 ; $num2 < 8 ; $num2++) $pass_generata .= substr($valori,rand(0,54),1);
 $riga[$num_colonna['testo']] .= $pass_generata;
 } # fine if ($tipo_contr == "api")
@@ -1968,16 +2107,16 @@ else $inserire_riga = "NO";
 if (substr($tipo_contr,0,3) == "var") {
 $contr_cond = substr($tipo_contr,3);
 if (!$contr_agg or $contr_agg_var == $contr_cond) {
-if (strcmp($contr_cond,"")) {
-if (!$nuovo_num_contr[$contr_cond]) {
+if (strcmp((string) $contr_cond,"")) {
+if (empty($nuovo_num_contr[$contr_cond])) {
 if ($contr_agg) $nuovo_num_contr[$contr_cond] = $max_contr + 1;
 else $nuovo_num_contr[$contr_cond] = $max_contr + $contr_cond;
-} # fine if (!$nuovo_num_contr[$contr_cond])
+} # fine if (empty($nuovo_num_contr[$contr_cond]))
 $contr_cond = $nuovo_num_contr[$contr_cond];
 $tipo_contr = "var$contr_cond";
 $riga[$num_colonna['tipo']] = $tipo_contr;
-} # fine if (strcmp($contr_cond,""))
-if (!$nuovo_num_var[$vecchio_num]) {
+} # fine if (strcmp((string) $contr_cond,""))
+if (empty($nuovo_num_var[$vecchio_num])) {
 $num_var_esistente = "";
 $testo = $riga[$num_colonna['testo']];
 $var_esistente = esegui_query("select * from ".$PHPR_TAB_PRE."contratti where (tipo $LIKE 'var%' and testo = '".aggslashdb($testo)."') or (tipo $LIKE 'vett%' and testo $LIKE '".aggslashdb($testo).";%') ");
@@ -1987,12 +2126,13 @@ $nuovo_num_var[$vecchio_num] = risul_query($var_esistente,($num_var_esistente - 
 $inserire_riga = "NO";
 } # fine if ($num_var_esistente)
 else {
-$nuovo_num_var[$vecchio_num] = $max_var + $vecchio_num;
+$nuovo_num_var[$vecchio_num] = $max_var + $var_vecchie_ord[$vecchio_num] - $min_var_vecchio;
 if (numlin_query($var_esistente)) {
 $nuovo_nome_trovato = "NO";
 $nuovo_nome = $testo;
 while ($nuovo_nome_trovato == "NO") {
-$nuovo_nome .= "_";
+if (substr($nuovo_nome,-2) == "_p") $nuovo_nome = substr($nuovo_nome,0,-2)."__p";
+else $nuovo_nome .= "_";
 $var_esistente = esegui_query("select * from ".$PHPR_TAB_PRE."contratti where (tipo $LIKE 'var%' and testo = '".aggslashdb($nuovo_nome)."') or (tipo $LIKE 'vett%' and testo $LIKE '".aggslashdb($nuovo_nome).";%') ");
 if (!numlin_query($var_esistente)) $nuovo_nome_trovato = "SI";
 } # fine while ($nuovo_nome_trovato == "NO")
@@ -2015,7 +2155,7 @@ esegui_query("update ".$PHPR_TAB_PRE."contratti set testo = '".aggslashdb($testo
 $riga[$num_colonna['testo']] = $nuovo_nome;
 } # fine if (numlin_query($var_esistente))
 } # fine else if ($num_var_esistente)
-} # fine if (!$nuovo_num_contr[$vecchio_num])
+} # fine if (empty($nuovo_num_contr[$vecchio_num]))
 $riga[$num_colonna['numero']] = $nuovo_num_var[$vecchio_num];
 } # fine if (!$contr_agg or $contr_agg_var == $contr_cond)
 else $inserire_riga = "NO";
@@ -2024,16 +2164,16 @@ else $inserire_riga = "NO";
 if (substr($tipo_contr,0,4) == "vett") {
 $contr_cond = substr($tipo_contr,4);
 if (!$contr_agg or $contr_agg_var == $contr_cond) {
-if (strcmp($contr_cond,"")) {
-if (!$nuovo_num_contr[$contr_cond]) {
+if (strcmp((string) $contr_cond,"")) {
+if (empty($nuovo_num_contr[$contr_cond])) {
 if ($contr_agg) $nuovo_num_contr[$contr_cond] = $max_contr + 1;
 else $nuovo_num_contr[$contr_cond] = $max_contr + $contr_cond;
-} # fine if (!$nuovo_num_contr[$contr_cond])
+} # fine if (empty($nuovo_num_contr[$contr_cond]))
 $contr_cond = $nuovo_num_contr[$contr_cond];
 $tipo_contr = "vett$contr_cond";
 $riga[$num_colonna['tipo']] = $tipo_contr;
-} # fine if (strcmp($contr_cond,""))
-if (!$nuovo_num_var["a$vecchio_num"]) {
+} # fine if (strcmp((string) $contr_cond,""))
+if (empty($nuovo_num_var["a$vecchio_num"])) {
 $num_arr_esistente = "";
 $testo = $riga[$num_colonna['testo']];
 $nome_arr = explode(";",$testo);
@@ -2051,7 +2191,8 @@ if (numlin_query($arr_esistente)) {
 $nuovo_nome_trovato = "NO";
 $nuovo_nome = $nome_arr;
 while ($nuovo_nome_trovato == "NO") {
-$nuovo_nome .= "_";
+if (substr($nuovo_nome,-2) == "_p") $nuovo_nome = substr($nuovo_nome,0,-2)."__p";
+else $nuovo_nome .= "_";
 $arr_esistente = esegui_query("select * from ".$PHPR_TAB_PRE."contratti where (tipo $LIKE 'var%' and testo = '".aggslashdb($nuovo_nome)."') or (tipo $LIKE 'vett%' and testo $LIKE '".aggslashdb($nuovo_nome).";%') ");
 if (!numlin_query($arr_esistente)) $nuovo_nome_trovato = "SI";
 } # fine while ($nuovo_nome_trovato == "NO")
@@ -2060,7 +2201,7 @@ $riga[$num_colonna["testo"]] = $nuovo_nome.substr($testo,strlen($nome_arr));
 } # fine if (numlin_query($arr_esistente))
 else $nuovo_nome_var["$nome_arr($var_arr)"] = "$nome_arr($var_arr)";
 } # fine else if ($num_arr_esistente)
-} # fine if (!$nuovo_num_contr["a$vecchio_num"])
+} # fine if (empty($nuovo_num_contr["a$vecchio_num"]))
 $riga[$num_colonna['numero']] = substr($nuovo_num_var["a$vecchio_num"],1);
 } # fine if (!$contr_agg or $contr_agg_var == $contr_cond)
 else $inserire_riga = "NO";
@@ -2069,7 +2210,7 @@ else $inserire_riga = "NO";
 if (substr($tipo_contr,0,4) == "cond") {
 $contr_cond = substr($tipo_contr,4);
 if (!$contr_agg or $contr_agg_var == $contr_cond) {
-if (!strcmp($contr_cond,"")) $riga[$num_colonna['numero']] = $max_cond + $vecchio_num;
+if (!strcmp((string) $contr_cond,"")) $riga[$num_colonna['numero']] = $max_cond + $vecchio_num;
 else {
 $vecchio_num = $contr_cond;
 if (!$nuovo_num_contr[$vecchio_num]) {
@@ -2078,7 +2219,7 @@ else $nuovo_num_contr[$vecchio_num] = $max_contr + $vecchio_num;
 } # fine if (!$nuovo_num_contr[$vecchio_num])
 $riga[$num_colonna['tipo']] = "cond".$nuovo_num_contr[$vecchio_num];
 $contr_cond = $nuovo_num_contr[$vecchio_num];
-} # fine else if (!strcmp($contr_cond,""))
+} # fine else if (!strcmp((string) $contr_cond,""))
 $cond_vecchia = $riga[$num_colonna['testo']];
 $cond_vecchia = explode("#@?",$cond_vecchia);
 $azione_vecchia = explode("#%?",$cond_vecchia[2]);
@@ -2099,29 +2240,29 @@ $cond_nuova = substr($cond_nuova,0,-3);
 } # fine ($cond_vecchia[1])
 $cond_nuova .= "#@?".$azione_vecchia[0];
 if ($azione_vecchia[0] == "set") {
-$azione_vecchia[1] = $nuovo_num_var[$azione_vecchia[1]];
+$azione_vecchia[1] = fixset($nuovo_num_var[$azione_vecchia[1]]);
 if ($azione_vecchia[3] == "var") ripristina_nome_var_cond(array(4),$azione_vecchia,$nuovo_nome_var);
 if ($azione_vecchia[5] == "var") ripristina_nome_var_cond(array(6),$azione_vecchia,$nuovo_nome_var);
 if ($azione_vecchia[7] == "var") ripristina_nome_var_cond(array(8),$azione_vecchia,$nuovo_nome_var);
 } # fine if ($azione_vecchia[0] == "set")
-if ($azione_vecchia[0] == "trunc") $azione_vecchia[1] = $nuovo_num_var[$azione_vecchia[1]];
+if ($azione_vecchia[0] == "trunc") $azione_vecchia[1] = fixset($nuovo_num_var[$azione_vecchia[1]]);
 if ($azione_vecchia[0] == "oper") {
-$azione_vecchia[1] = $nuovo_num_var[$azione_vecchia[1]];
+$azione_vecchia[1] = fixset($nuovo_num_var[$azione_vecchia[1]]);
 if ($azione_vecchia[4] == "var") ripristina_nome_var_cond(array(2,5),$azione_vecchia,$nuovo_nome_var);
 else ripristina_nome_var_cond(array(2),$azione_vecchia,$nuovo_nome_var);
 } # fine if ($azione_vecchia[0] == "oper")
 if ($azione_vecchia[0] == "date") {
-$azione_vecchia[1] = $nuovo_num_var[$azione_vecchia[1]];
+$azione_vecchia[1] = fixset($nuovo_num_var[$azione_vecchia[1]]);
 ripristina_nome_var_cond(array(2),$azione_vecchia,$nuovo_nome_var);
 } # fine if ($azione_vecchia[0] == "date")
 if ($azione_vecchia[0] == "opdat") {
-$azione_vecchia[1] = $nuovo_num_var[$azione_vecchia[1]];
+$azione_vecchia[1] = fixset($nuovo_num_var[$azione_vecchia[1]]);
 ripristina_nome_var_cond(array(3,4),$azione_vecchia,$nuovo_nome_var);
 } # fine if ($azione_vecchia[0] == "opdat")
-if ($azione_vecchia[0] == "unset") $azione_vecchia[1] = $nuovo_num_var[$azione_vecchia[1]];
+if ($azione_vecchia[0] == "unset") $azione_vecchia[1] = fixset($nuovo_num_var[$azione_vecchia[1]]);
 if ($azione_vecchia[0] == "array") {
-$azione_vecchia[1] = $nuovo_num_var[$azione_vecchia[1]];
-if ($azione_vecchia[2] == "cop") $azione_vecchia[3] = $nuovo_num_var[$azione_vecchia[3]];
+$azione_vecchia[1] = fixset($nuovo_num_var[$azione_vecchia[1]]);
+if ($azione_vecchia[2] == "cop") $azione_vecchia[3] = fixset($nuovo_num_var[$azione_vecchia[3]]);
 } # fine if ($azione_vecchia[0] == "array")
 for ($num2 = 1 ; $num2 < count($azione_vecchia) ; $num2++) $cond_nuova .= "#%?".$azione_vecchia[$num2];
 $riga[$num_colonna['testo']] = $cond_nuova;
@@ -2134,15 +2275,35 @@ else $inserire_riga = "NO";
 
 if ($tipo_contr == "file_all") {
 $vecchio_all = $riga[$num_colonna['numero']];
-if (!$contr_agg or str_replace(",$vecchio_all,","",$contr_agg_all) != $contr_agg_all) {
-if (!$nuovo_num_all[$vecchio_all]) $nuovo_num_all[$vecchio_all] = $max_all + $vecchio_all;
-$riga[$num_colonna['numero']] = $nuovo_num_all[$vecchio_all];
-} # fine if (!$contr_agg or str_replace(",$vecchio_all,","",$contr_agg_all) != $contr_agg_all)
+if (!$contr_agg or strstr($contr_agg_all,",$vecchio_all,") or strstr($contr_agg_all,":$vecchio_all,") or strstr($contr_agg_all,":$vecchio_all>")) {
+if (empty($nuovo_num_all[$vecchio_all])) $nuovo_num_all[$vecchio_all] = $max_all + $vecchio_all;
+$all_esist = esegui_query("select numero from ".$PHPR_TAB_PRE."contratti where tipo = 'file_all' and testo = '".aggslashdb($riga[$num_colonna['testo']])."'");
+if (numlin_query($all_esist)) {
+$inserire_riga = "NO";
+$aggiorna_all[$nuovo_num_all[$vecchio_all]] = risul_query($all_esist,0,'numero');
+} # fine if (numlin_query($all_esist))
+else $riga[$num_colonna['numero']] = $nuovo_num_all[$vecchio_all];
+} # fine if (!$contr_agg or strstr($contr_agg_all,",$vecchio_all,") or...
 else $inserire_riga = "NO";
 } # fine if ($tipo_contr == "file_all")
+if ($tipo_contr == "file_iim") {
+$vecchia_iim = $riga[$num_colonna['numero']];
+if (!$contr_agg or strstr($contr_agg_iim,",$vecchia_iim:")) {
+if (empty($nuovo_num_iim[$vecchia_iim])) $nuovo_num_iim[$vecchia_iim] = $max_iim + $vecchia_iim;
+$fiim_esist = esegui_query("select numero from ".$PHPR_TAB_PRE."contratti where tipo = 'file_iim' and testo = '".aggslashdb($riga[$num_colonna['testo']])."'");
+if (numlin_query($fiim_esist)) {
+$inserire_riga = "NO";
+$aggiorna_iim[$nuovo_num_iim[$vecchia_iim]] = risul_query($fiim_esist,0,'numero');
+} # fine if (numlin_query($fiim_esist))
+else $riga[$num_colonna['numero']] = $nuovo_num_iim[$vecchia_iim];
+} # fine if (!$contr_agg or strstr($contr_agg_iim,",$vecchia_iim:"))
+else $inserire_riga = "NO";
+} # fine if ($tipo_contr == "file_iim")
 
-for ($num2 = 0 ; $num2 < count($riga) ; $num2++) {
+$num_col = count($riga);
+for ($num2 = 0 ; $num2 < $num_col ; $num2++) {
 $valore = aggslashdb($riga[$num2]);
+unset($riga[$num2]);
 if ($valore != "") {
 $valore = str_replace("</righetabella@%&@>","</righetabella>",$valore);
 $valore = str_replace("</riga@%&@>","</riga>",$valore);
@@ -2150,6 +2311,7 @@ $valore = str_replace("<riga@%&@>","<riga>",$valore);
 $valore = str_replace("</cmp@%&@>","</cmp>",$valore);
 $valore = str_replace("@%&@@%&@","@%&@",$valore);
 $lista_valori .= ",'".$valore."'";
+unset($valore);
 $lista_colonne .= ",".$nome_colonna[($num2+1)];
 } # fine if ($valore != "")
 } # fine for $num2
@@ -2157,6 +2319,7 @@ $lista_valori = substr($lista_valori,1);
 $lista_colonne = substr($lista_colonne,1);
 #echo "insert into $nome_tabella ($lista_colonne) values ($lista_valori)<br>";
 if ($inserire_riga != "NO") esegui_query("insert into ".$PHPR_TAB_PRE."$nome_tabella ($lista_colonne) values ($lista_valori) ");
+unset($lista_valori);
 } # fine if (substr($linea,-7) == "</riga>")
 } # fine if ($leggendo_righe == "SI")
 if ($linea == "<righetabella>") {
@@ -2175,6 +2338,32 @@ if ($linea == "<database>") $leggendo_database = "SI";
 if ($linea == "<backup>") $leggendo_backup = "SI";
 } # fine for $num1
 
+
+reset($aggiorna_all);
+foreach ($aggiorna_all as $num_nuovo => $num_esistente) {
+$all_agg = esegui_query("select numero,testo from $PHPR_TAB_PRE"."contratti where tipo = 'allegato' and (testo $LIKE '%,".aggslashdb($num_nuovo).",%' or testo $LIKE '%:".aggslashdb($num_nuovo).",%' or testo $LIKE '%:".aggslashdb($num_nuovo).">%') ");
+$nl_all_agg = numlin_query($all_agg);
+for ($num1 = 0 ; $num1 < $nl_all_agg ; $num1++) {
+$num = risul_query($all_agg,$num1,'numero');
+$txt = (string) risul_query($all_agg,$num1,'testo');
+$txt = str_replace(",$num_nuovo,",",$num_esistente,",$txt);
+$txt = str_replace(":$num_nuovo,",":$num_esistente,",$txt);
+$txt = str_replace(":$num_nuovo>",":$num_esistente>",$txt);
+esegui_query("update $PHPR_TAB_PRE"."contratti set testo = '".aggslashdb($txt)."' where numero = '$num' and tipo = 'allegato' ");
+} # fine for $num1
+} # fine foreach ($aggiorna_all as $num_nuovo => $num_esistente)
+reset($aggiorna_iim);
+foreach ($aggiorna_iim as $num_nuovo => $num_esistente) {
+$iimg_agg = esegui_query("select numero,testo from $PHPR_TAB_PRE"."contratti where tipo = 'img_inln' and testo $LIKE '%,".aggslashdb($num_nuovo).":%' ");
+$nl_iimg_agg = numlin_query($iimg_agg);
+for ($num1 = 0 ; $num1 < $nl_iimg_agg ; $num1++) {
+$num = risul_query($iimg_agg,$num1,'numero');
+$txt = (string) risul_query($iimg_agg,$num1,'testo');
+esegui_query("update $PHPR_TAB_PRE"."contratti set testo = '".aggslashdb(str_replace(",$num_nuovo:",",$num_esistente:",$txt))."' where numero = '$num' and tipo = 'img_inln' ");
+} # fine for $num1
+} # fine foreach ($aggiorna_iim as $num_nuovo => $num_esistente)
+unlock_tabelle($tabelle_lock);
+
 $tabelle_lock = array($PHPR_TAB_PRE."contratti",$PHPR_TAB_PRE."personalizza");
 $altre_tab_lock = array($PHPR_TAB_PRE."versioni");
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
@@ -2186,7 +2375,7 @@ $nomi_contratti = explode("#@&",$nomi_contratti);
 $n_nomi_contratti = "";
 for ($num1 = 0 ; $num1 < count($nomi_contratti) ; $num1++) {
 $nome_contr = explode("#?&",$nomi_contratti[$num1]);
-if (!$contr_agg or $nome_contr[0] == $contr_agg) $n_nomi_contratti .= "#@&".$nuovo_num_contr[$nome_contr[0]]."#?&".$nome_contr[1];
+if ((!$contr_agg or $nome_contr[0] == $contr_agg) and isset($nuovo_num_contr[$nome_contr[0]])) $n_nomi_contratti .= "#@&".$nuovo_num_contr[$nome_contr[0]]."#?&".$nome_contr[1];
 } # fine for $num1
 $d_nomi_contr = esegui_query("select * from $PHPR_TAB_PRE"."personalizza where idpersonalizza = 'nomi_contratti' ");
 for ($num1 = 0 ; $num1 < numlin_query($d_nomi_contr) ; $num1++) {
@@ -2202,7 +2391,10 @@ if ($silenzio != "SI") echo mex("Documenti ripristinati",$pag).".<br>";
 } # fine else if ($file_coerente == "NO")
 
 } # fine if ($versione_file and ($versione_file <= $versione_corrente and...
-else if ($silenzio != "SI") echo mex("La versione attuale di hoteldruid e quella del file non coincidono",$pag).".<br>";
+elseif ($silenzio != "SI") {
+if (defined('C_NASCONDI_MARCA') and C_NASCONDI_MARCA == "SI") echo mex("La versione attuale e quella del file non coincidono",$pag).".<br>";
+else echo mex("La versione attuale di HotelDruid e quella del file non coincidono",$pag).".<br>";
+} # fine elseif ($silenzio != "SI")
 
 } # fine function ripristina_backup_contr
 

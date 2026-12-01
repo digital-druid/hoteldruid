@@ -26,6 +26,7 @@ global $template_theme_name,$template_theme_colors,$template_theme_values,$templ
 
 $template_theme_name = array();
 $template_theme_colors = array();
+$template_theme_values = array();
 $template_theme_html_pre = array();
 $template_theme_html_post = array();
 
@@ -37,21 +38,33 @@ $template_theme_colors[1][2]['default'] = "#ffffff";
 $template_theme_colors[1][3]['name'] = "background 2";
 $template_theme_colors[1][3]['default'] = "#ebebeb";
 $template_theme_values[1][1]['name'] = mex("URL della home",$pag);
-$template_theme_values[1][1]['default'] = $dati_struttura[4];
+$template_theme_values[1][1]['default'] = fixset($dati_struttura[4]);
 $template_theme_values[1][1]['replace'] = "<div class=\"homebox\"><a href=\"[theme_value_1]\" style=\"color: [theme_color_1];\" target=\"_top\">[theme_value_2]</a></div>";
 $template_theme_values[1][2]['name'] = mex("URL del logo",$pag);
-$template_theme_values[1][2]['default'] = $dati_struttura[15];
+$template_theme_values[1][2]['default'] = fixset($dati_struttura[15]);
 $template_theme_values[1][2]['replace'] = "<img style=\"text-decoration: none; border: 0px;\" src=\"[theme_value_2]\" alt=\"[theme_value_3]\">";
 $template_theme_values[1][2]['null'] = "[theme_value_3]";
+$template_theme_values[1][2]['img'] = 1;
 $template_theme_values[1][3]['name'] = mex("Torna alla HOME",$pag);
 $template_theme_values[1][3]['default'] = mex2("Torna alla HOME",$pag,$lingua_modello);
 $template_theme_values[1][4]['name'] = mex("URL file css",$pag);
 $template_theme_values[1][4]['default'] = "";
-$template_theme_values[1][4]['replace'] = "<link rel=\"stylesheet\" type=\"text/css\" href=\"[theme_value_4]\" media=\"all\">";
+$template_theme_values[1][4]['replace'] = "
+<link rel=\"stylesheet\" type=\"text/css\" href=\"[theme_value_4]\" media=\"all\">";
+$template_theme_values[1][4]['file'] = "css";
 $template_theme_values[1][5]['name'] = mex("titolo html",$pag);
-if ($dati_struttura[0]) $template_theme_values[1][5]['default'] = $dati_struttura[0]." - ".mex2("Quadro indicativo disponibilità",$pag,$lingua_modello);
+if (!empty($dati_struttura[0])) $template_theme_values[1][5]['default'] = $dati_struttura[0]." - ".mex2("Quadro indicativo disponibilità",$pag,$lingua_modello);
 else $template_theme_values[1][5]['default'] = mex2("Quadro indicativo disponibilità",$pag,$lingua_modello);
 $template_theme_values[1][5]['null'] =  mex2("Quadro indicativo disponibilità",$pag,$lingua_modello);
+$template_theme_values[1][6]['name'] = mex("URL file javascript",$pag);
+$template_theme_values[1][6]['default'] = "";
+$template_theme_values[1][6]['replace'] = "
+<script type=\"text/javascript\" src=\"[theme_value_6]\">
+</script>";
+$template_theme_values[1][6]['pattern'] = "^((?!php).)+\.js$";
+$template_theme_values[1][6]['comment'] = mex("non deve contenere \"php\" e deve terminare con \".js\"",$pag);
+$template_theme_values[1][6]['file'] = "js";
+
 $template_theme_html_pre[1] = "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\"
         \"http://www.w3.org/TR/html4/strict.dtd\">
 <html>
@@ -64,23 +77,45 @@ $template_theme_html_pre[1] = "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN
  div.homebox a { padding-left: 20px }
  div.mainbox { text-align: center; padding: 10px; }
  a { color: [theme_color_1]; }
- @media only screen and (max-width: 720px) {
-  .tab_disp_cont { overflow-x: scroll }
+ .t1top { position: -webkit-sticky; position: sticky; top: 0; background-clip: padding-box; }
+ .t1left { position: -webkit-sticky; position: sticky; left: 0; background-clip: padding-box; }
+ @media only screen and (max-width: 790px) {
+  .tab_cont { overflow-x: scroll; padding-bottom: 6px; }
  }
 </style>
-[theme_value_4]
+<script type=\"text/javascript\">
+var hd_webpage_type = 'calendar';
+var hd_webpage_lang = '".urlencode($lingua_modello)."';
+</script>[theme_value_4]
 </head>
 <body style=\"background-color: [theme_color_2]; color: [theme_color_1]; padding: 0; margin: 0;\">
+<div id=\"container01\">
+<div id=\"container02\">
+<div id=\"html_pre\"></div>
+<div id=\"container03\">
 [theme_value_1]
+<div id=\"container04\">
+<div id=\"logo_post\"></div>
+<div id=\"container05\">
+<div id=\"container06\">
 
 <div class=\"mainbox\">";
 $template_theme_html_post[1] = "
 ";
-if (!defined('C_NASCONDI_MARCA') or C_NASCONDI_MARCA != "SI") $template_theme_html_post[1] .= "<small><small>Powered by 
-<a href=\"http://www.hoteldruid.com\" style=\"color: [theme_color_1];\">
-HotelDruid management software</a></small></small>";
+if (!defined('C_NASCONDI_MARCA') or C_NASCONDI_MARCA != "SI") $template_theme_html_post[1] .= "<div id=\"powered_by_hd\"><small><small>Powered by 
+<a href=\"https://www.hoteldruid.com\" style=\"color: [theme_color_1];\">
+HotelDruid management software</a></small></small></div>";
 $template_theme_html_post[1] .= "</div>
 
+</div>
+</div>
+<div id=\"html_post\"></div>
+</div>
+</div>
+<div id=\"html_post2\"></div>
+</div>
+</div>
+[theme_value_6]
 </body>
 </html>";
 $framed_mode_extra_head[1] = "<style type=\"text/css\">

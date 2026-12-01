@@ -2,6 +2,8 @@
 
 switch ($messaggio) {
 
+# Space and 2 letters for days, 3 letters for months abbreviation
+
 case " Do":  					$messaggio = " Su"; break;
 case " Lu":  					$messaggio = " Mo"; break;
 case " Ma":  					$messaggio = " Tu"; break;

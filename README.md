@@ -1,2 +1,0 @@
-# hoteldruid
-Hotel management software

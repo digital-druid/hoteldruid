@@ -20,6 +20,14 @@ case "tentativi prima del blocco dei login": 	$messaggio = "attempts remaining b
 case "Manca solo":  				$messaggio = "Only"; break;
 case "tentativo prima del blocco dei login":	$messaggio = "attempt remaining before locking the login"; break;
 case "È possibile reimpostare la password dal proprio account di hosting":	$messaggio = "You can reset the password from your hosting account"; break;
+case "orario del server":  			$messaggio = "server time"; break;
+case "Avviso":  				$messaggio = "Warning"; break;
+case "Mancano meno di":  			$messaggio = "Less than"; break;
+case "giorni alla scadenza dell'account":  	$messaggio = "days left until the account expires"; break;
+case "Numero eccesivo di sessioni <span style=\"color: red;\">errate</span> originate dal tuo indirizzo IP negli ultimi":	$messaggio = "Excessive number of <span style=\"color: red;\">incorrect</span> sessions from your IP address in the last"; break;
+case "È possibile che qualcuno dalla tua stessa rete stia tentando di rubare il tuo accesso":	$messaggio = "It is possible that someone from your same network is trying to steal your access"; break;
+case "Non hai i privilegi per accedere a questa pagina":	$messaggio = "You do not have privileges to access this page"; break;
+case "Accedi come utente amministratore o altro utente abilitato":	$messaggio = "Log in as an administrator user or another authorized user"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

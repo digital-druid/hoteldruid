@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2017 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2025 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -69,6 +69,7 @@ for ($num1 = 1 ; $num1 < $num_files_sorgente ; $num1++) {
 $fsorg = str_replace("..","",$files_sorgente[$num1]);
 $file_esist[$fsorg] = 1;
 if (substr($fsorg,-1) != "/") {
+if ($fsorg != "includes/costanti.php") {
 if (substr($fsorg,-4) == ".png" or substr($fsorg,-4) == ".gif" or substr($fsorg,-4) == ".jpg" or substr($fsorg,-5) == ".jpeg" or substr($fsorg,-4) == ".ico") {
 copy($url_subordinazione.$fsorg,$fsorg);
 } # fine if (substr($fsorg,-4) == ".png" or...
@@ -80,6 +81,7 @@ fclose($punt_file);
 # keep alive
 echo " ";
 } # fine else if (substr($fsorg,-4) == ".png" or...
+} # fine if ($fsorg != "includes/costanti.php")
 } # fine if (substr($fsorg,-1) != "/")
 elseif (!@is_dir($fsorg)) mkdir($fsorg,0755);
 } # fine for $num1
@@ -108,6 +110,44 @@ return $aggiorna_files;
 
 
 
+function aggiorna_DB_character_set ($on,&$character_set_db_orig,&$collation_db_orig,$PHPR_DB_TYPE,$PHPR_DB_NAME) {
+if ($on) {
+$character_set_db_orig = "";
+$collation_db_orig = "";
+} # fine if ($on)
+if ($PHPR_DB_TYPE == "mysql" or $PHPR_DB_TYPE == "mysqli") {
+if ($on) {
+if ($PHPR_DB_TYPE == "mysql") {
+$character_set_db = "utf8";
+$collation_db = "utf8_general_ci";
+} # fine if ($PHPR_DB_TYPE == "mysql")
+if ($PHPR_DB_TYPE == "mysqli") {
+$character_set_db = "utf8mb4";
+$collation_db = "utf8mb4_unicode_520_ci";
+} # fine if ($PHPR_DB_TYPE == "mysqli")
+$character_set = esegui_query("SHOW VARIABLES LIKE 'character_set_database'");
+$collation = esegui_query("SHOW VARIABLES LIKE 'collation_database'");
+if (numlin_query($character_set) == 1 and numlin_query($collation) == 1) {
+$character_set_db_orig = risul_query($character_set,0,"Value");
+$collation_db_orig = risul_query($collation,0,"Value");
+if ($character_set_db != $character_set_db_orig or $collation_db != $collation_db_orig) {
+$disp_err_orig = ini_get('display_errors');
+if ($disp_err_orig) ini_set('display_errors','0');
+esegui_query("alter database $PHPR_DB_NAME default character set '$character_set_db' collate '$collation_db'");
+if ($disp_err_orig) ini_set('display_errors',$disp_err_orig);
+} # fine if ($character_set_db != $character_set_db_orig or $collation_db != $collation_db_orig)
+else $character_set_db_orig = "";
+} # fine if (numlin_query($character_set) == 1 and...
+} # fine if ($on)
+elseif ($character_set_db_orig) @esegui_query("alter database $PHPR_DB_NAME default character set '$character_set_db_orig' collate '$collation_db_orig'");
+} # fine if ($PHPR_DB_TYPE == "mysql" or $PHPR_DB_TYPE == "mysqli")
+} # fine function aggiorna_DB_character_set
+
+
+
+
+
+
 function aggiorna_versione_phpr ($numconnessione,$id_utente_orig,$id_sessione_orig,$nome_utente_phpr_orig,$password_phpr_orig,$anno_orig) {
 global $PHPR_TAB_PRE,$PHPR_DB_TYPE,$PHPR_DB_NAME,$PHPR_DB_HOST,$PHPR_DB_PORT,$PHPR_DB_USER,$PHPR_DB_PASS,$PHPR_LOAD_EXT;
 global $HOSTNAME,$ILIKE,$LIKE,$DATETIME,$MEDIUMTEXT,$pag,$lingua_mex;
@@ -119,13 +159,23 @@ flock($file_lock_update,2);
 
 allunga_tempo_limite();
 include_once("./includes/funzioni_costi_agg.php");
+include_once("./includes/funzioni_web.php");
 include(C_DATI_PATH."/lingua.php");
-if (@is_array($lingua)) $lingua_mex = $lingua[1];
+if (@is_array($lingua)) {
+$locale_mex = substr(strstr($lingua[1],"-"),1);
+$lingua_mex = str_replace("-$locale_mex","",$lingua[1]);
+} # fine if (@is_array($lingua))
 else $lingua_mex = $lingua;
 $aggiornato = "";
 
 
-if ($PHPR_DB_TYPE == "mysql" or $PHPR_DB_TYPE == "mysqli") @esegui_query("SET default_storage_engine=MYISAM",1);
+if ($PHPR_DB_TYPE == "mysql" or $PHPR_DB_TYPE == "mysqli") {
+$risul = @esegui_query("SET default_storage_engine=MYISAM",1);
+if (!$risul) {
+sleep(1);
+@esegui_query("SET default_storage_engine=MYISAM",1);
+} # fine if (!$risul)
+} # fine if ($PHPR_DB_TYPE == "mysql" or $PHPR_DB_TYPE == "mysqli")
 
 $anni = esegui_query("select * from ".$PHPR_TAB_PRE."anni order by idanni");
 $num_anni = numlin_query($anni);
@@ -630,28 +680,28 @@ $datainizio = date("Y-m-d" , mktime(0,0,0,$mese_ini,$numgiorno,$anno_cambia));
 $nome_giorno = date("D" , mktime(0,0,0,$mese_ini,$numgiorno,$anno_cambia));
 $numgiorno = $numgiorno + $aggiungi_giorni;
 if ($tipo_periodi == "g") {
-if ($nome_giorno == "Sun") $nome_giorno = mex(" Do",$pag);
-if ($nome_giorno == "Mon") $nome_giorno = mex(" Lu",$pag);
-if ($nome_giorno == "Tue") $nome_giorno = mex(" Ma",$pag);
-if ($nome_giorno == "Wed") $nome_giorno = mex(" Me",$pag);
-if ($nome_giorno == "Thu") $nome_giorno = mex(" Gi",$pag);
-if ($nome_giorno == "Fri") $nome_giorno = mex(" Ve",$pag);
-if ($nome_giorno == "Sat") $nome_giorno = mex(" Sa",$pag);
+if ($nome_giorno == "Sun") $nome_giorno = mex(" Do",'giorni_mesi.php');
+if ($nome_giorno == "Mon") $nome_giorno = mex(" Lu",'giorni_mesi.php');
+if ($nome_giorno == "Tue") $nome_giorno = mex(" Ma",'giorni_mesi.php');
+if ($nome_giorno == "Wed") $nome_giorno = mex(" Me",'giorni_mesi.php');
+if ($nome_giorno == "Thu") $nome_giorno = mex(" Gi",'giorni_mesi.php');
+if ($nome_giorno == "Fri") $nome_giorno = mex(" Ve",'giorni_mesi.php');
+if ($nome_giorno == "Sat") $nome_giorno = mex(" Sa",'giorni_mesi.php');
 } # fine if ($tipo_periodi == "g")
 else $nome_giorno = "";
 $nome_mese = substr($datainizio,5,2);
-if ($nome_mese == "01") $nome_mese = mex("Gen",$pag);
-if ($nome_mese == "02") $nome_mese = mex("Feb",$pag);
-if ($nome_mese == "03") $nome_mese = mex("Mar",$pag);
-if ($nome_mese == "04") $nome_mese = mex("Apr",$pag);
-if ($nome_mese == "05") $nome_mese = mex("Mag",$pag);
-if ($nome_mese == "06") $nome_mese = mex("Giu",$pag);
-if ($nome_mese == "07") $nome_mese = mex("Lug",$pag);
-if ($nome_mese == "08") $nome_mese = mex("Ago",$pag);
-if ($nome_mese == "09") $nome_mese = mex("Set",$pag);
-if ($nome_mese == "10") $nome_mese = mex("Ott",$pag);
-if ($nome_mese == "11") $nome_mese = mex("Nov",$pag);
-if ($nome_mese == "12") $nome_mese = mex("Dic",$pag);
+if ($nome_mese == "01") $nome_mese = mex("Gen",'giorni_mesi.php');
+if ($nome_mese == "02") $nome_mese = mex("Feb",'giorni_mesi.php');
+if ($nome_mese == "03") $nome_mese = mex("Mar",'giorni_mesi.php');
+if ($nome_mese == "04") $nome_mese = mex("Apr",'giorni_mesi.php');
+if ($nome_mese == "05") $nome_mese = mex("Mag",'giorni_mesi.php');
+if ($nome_mese == "06") $nome_mese = mex("Giu",'giorni_mesi.php');
+if ($nome_mese == "07") $nome_mese = mex("Lug",'giorni_mesi.php');
+if ($nome_mese == "08") $nome_mese = mex("Ago",'giorni_mesi.php');
+if ($nome_mese == "09") $nome_mese = mex("Set",'giorni_mesi.php');
+if ($nome_mese == "10") $nome_mese = mex("Ott",'giorni_mesi.php');
+if ($nome_mese == "11") $nome_mese = mex("Nov",'giorni_mesi.php');
+if ($nome_mese == "12") $nome_mese = mex("Dic",'giorni_mesi.php');
 $numero_giorno = substr($datainizio,8,2);
 $numero_anno = substr($datainizio,0,4);
 fwrite($fileaperto,"<option value=\\\"$datainizio\\\">$nome_mese $numero_giorno$nome_giorno, $numero_anno</option>
@@ -659,18 +709,18 @@ fwrite($fileaperto,"<option value=\\\"$datainizio\\\">$nome_mese $numero_giorno$
 } # fine for $num1
 $datafine = date("Y-m-d" , mktime(0,0,0,$mese_ini,$numgiorno,$anno_cambia));
 $nome_mese = substr($datafine,5,2);
-if ($nome_mese == "01") $nome_mese = mex("Gen",$pag);
-if ($nome_mese == "02") $nome_mese = mex("Feb",$pag);
-if ($nome_mese == "03") $nome_mese = mex("Mar",$pag);
-if ($nome_mese == "04") $nome_mese = mex("Apr",$pag);
-if ($nome_mese == "05") $nome_mese = mex("Mag",$pag);
-if ($nome_mese == "06") $nome_mese = mex("Giu",$pag);
-if ($nome_mese == "07") $nome_mese = mex("Lug",$pag);
-if ($nome_mese == "08") $nome_mese = mex("Ago",$pag);
-if ($nome_mese == "09") $nome_mese = mex("Set",$pag);
-if ($nome_mese == "10") $nome_mese = mex("Ott",$pag);
-if ($nome_mese == "11") $nome_mese = mex("Nov",$pag);
-if ($nome_mese == "12") $nome_mese = mex("Dic",$pag);
+if ($nome_mese == "01") $nome_mese = mex("Gen",'giorni_mesi.php');
+if ($nome_mese == "02") $nome_mese = mex("Feb",'giorni_mesi.php');
+if ($nome_mese == "03") $nome_mese = mex("Mar",'giorni_mesi.php');
+if ($nome_mese == "04") $nome_mese = mex("Apr",'giorni_mesi.php');
+if ($nome_mese == "05") $nome_mese = mex("Mag",'giorni_mesi.php');
+if ($nome_mese == "06") $nome_mese = mex("Giu",'giorni_mesi.php');
+if ($nome_mese == "07") $nome_mese = mex("Lug",'giorni_mesi.php');
+if ($nome_mese == "08") $nome_mese = mex("Ago",'giorni_mesi.php');
+if ($nome_mese == "09") $nome_mese = mex("Set",'giorni_mesi.php');
+if ($nome_mese == "10") $nome_mese = mex("Ott",'giorni_mesi.php');
+if ($nome_mese == "11") $nome_mese = mex("Nov",'giorni_mesi.php');
+if ($nome_mese == "12") $nome_mese = mex("Dic",'giorni_mesi.php');
 $numero_giorno = substr($datafine,8,2);
 $numero_anno = substr($datafine,0,4);
 fwrite($fileaperto,"<option value=\\\"$datafine\\\">$nome_mese $numero_giorno, $numero_anno</option>
@@ -1094,7 +1144,7 @@ $val_pers =  risul_query($col_tab,$num1,'valpersonalizza');
 if ($val_pers) esegui_query("update ".$PHPR_TAB_PRE."personalizza set valpersonalizza = 'nu#@&cg#@&in#@&fi#@&".$val_pers."' where idutente = '$idutente_pers' and idpersonalizza = 'col_tab_tutte_prenota' ");
 else esegui_query("update ".$PHPR_TAB_PRE."personalizza set valpersonalizza = 'nu#@&cg#@&in#@&fi' where idutente = '$idutente_pers' and idpersonalizza = 'col_tab_tutte_prenota' ");
 } # fine for $num1
-define(C_DIFF_ORE,0);
+define('C_DIFF_ORE',0);
 } # fine if ($versione_corrente < "0.51")
 
 if ($versione_corrente < "0.52") {
@@ -1155,8 +1205,8 @@ fwrite($fileaperto,"<?php
 \$d_ini_menu[0] = \"$g_ini_menu\";
 \$n_dates_menu[0] = \"$n_date_menu\";
 \$d_increment[0] = \"$aggiungi_giorni\";
-\$d_names = \"\\\"".mex(" Do","inizio.php")."\\\",\\\"".mex(" Lu","inizio.php")."\\\",\\\"".mex(" Ma","inizio.php")."\\\",\\\"".mex(" Me","inizio.php")."\\\",\\\"".mex(" Gi","inizio.php")."\\\",\\\"".mex(" Ve","inizio.php")."\\\",\\\"".mex(" Sa","inizio.php")."\\\"\";
-\$m_names = \"\\\"".mex("Gen","inizio.php")."\\\",\\\"".mex("Feb","inizio.php")."\\\",\\\"".mex("Mar","inizio.php")."\\\",\\\"".mex("Apr","inizio.php")."\\\",\\\"".mex("Mag","inizio.php")."\\\",\\\"".mex("Giu","inizio.php")."\\\",\\\"".mex("Lug","inizio.php")."\\\",\\\"".mex("Ago","inizio.php")."\\\",\\\"".mex("Set","inizio.php")."\\\",\\\"".mex("Ott","inizio.php")."\\\",\\\"".mex("Nov","inizio.php")."\\\",\\\"".mex("Dic","inizio.php")."\\\"\";
+\$d_names = \"\\\"".mex(" Do","giorni_mesi.php")."\\\",\\\"".mex(" Lu","giorni_mesi.php")."\\\",\\\"".mex(" Ma","giorni_mesi.php")."\\\",\\\"".mex(" Me","giorni_mesi.php")."\\\",\\\"".mex(" Gi","giorni_mesi.php")."\\\",\\\"".mex(" Ve","giorni_mesi.php")."\\\",\\\"".mex(" Sa","giorni_mesi.php")."\\\"\";
+\$m_names = \"\\\"".mex("Gen","giorni_mesi.php")."\\\",\\\"".mex("Feb","giorni_mesi.php")."\\\",\\\"".mex("Mar","giorni_mesi.php")."\\\",\\\"".mex("Apr","giorni_mesi.php")."\\\",\\\"".mex("Mag","giorni_mesi.php")."\\\",\\\"".mex("Giu","giorni_mesi.php")."\\\",\\\"".mex("Lug","giorni_mesi.php")."\\\",\\\"".mex("Ago","giorni_mesi.php")."\\\",\\\"".mex("Set","giorni_mesi.php")."\\\",\\\"".mex("Ott","giorni_mesi.php")."\\\",\\\"".mex("Nov","giorni_mesi.php")."\\\",\\\"".mex("Dic","giorni_mesi.php")."\\\"\";
 
 \$dates_options_list = \"
 
@@ -1210,7 +1260,7 @@ if ($versione_corrente < "0.60") {
 $aggiornato = "SI";
 esegui_query("create table ".$PHPR_TAB_PRE."messaggi (idmessaggi integer primary key, tipo_messaggio varchar(8), idutenti text, idutenti_visto text, datavisione $DATETIME, mittente text, testo text, dati_messaggio1 text, dati_messaggio2 text, dati_messaggio3 text, dati_messaggio4 text, dati_messaggio5 text, dati_messaggio6 text, dati_messaggio7 text, dati_messaggio8 text, dati_messaggio9 text, dati_messaggio10 text, dati_messaggio11 text, dati_messaggio12 text, dati_messaggio13 text, dati_messaggio14 text, dati_messaggio15 text, dati_messaggio16 text, dati_messaggio17 text, dati_messaggio18 text, datainserimento $DATETIME )");
 function contr_utf8 ($testo) {
-if (utf8_encode(utf8_decode($testo)) == $testo) $risul = 1;
+if (!function_exists('utf8_encode') or @utf8_encode(@utf8_decode($testo)) == $testo) $risul = 1;
 else $risul = 0;
 return $risul;
 } # fine function contr_utf8
@@ -1224,14 +1274,14 @@ $contenuto_col = esegui_query("select distinct $nome_colonna from ".$PHPR_TAB_PR
 $num_righe = numlin_query($contenuto_col);
 for ($num2 = 0 ; $num2 < $num_righe ; $num2++) {
 $val = risul_query($contenuto_col,$num2,$nome_colonna);
-if (!contr_utf8($val)) esegui_query("update ".$PHPR_TAB_PRE."$tabella set $nome_colonna = '".addslashes(utf8_encode($val))."' where $nome_colonna = '".addslashes($val)."'");
+if (!contr_utf8($val)) esegui_query("update ".$PHPR_TAB_PRE."$tabella set $nome_colonna = '".addslashes(@utf8_encode($val))."' where $nome_colonna = '".addslashes($val)."'");
 } # fine for $num2
 } # fine for $num1
 } # fine function converti_encode_tabella
 function converti_encode_file ($file) {
 $contenuto_file = implode("",file($file));
 if (!contr_utf8($contenuto_file)) {
-$contenuto_file = utf8_encode($contenuto_file);
+$contenuto_file = @utf8_encode($contenuto_file);
 scrivi_file($contenuto_file,$file);
 } # fine if (!contr_utf8($contenuto_file))
 } # fine function converti_encode_file
@@ -1288,7 +1338,7 @@ for ($num1 = 1 ; $num1 <= 18 ; $num1++) {
 if (strlen($num1) == 1) $num_contr = "0".$num1;
 else $num_contr = $num1;
 $contratto = implode("",file("./contr/contr".$num_contr.".php"));
-if (!contr_utf8($contratto)) $contratto = utf8_encode($contratto);
+if (!contr_utf8($contratto)) $contratto = @utf8_encode($contratto);
 $contratto = preg_split("/[$]contratto *= *\"/",$contratto);
 $contratto = $contratto[1];
 $contratto_exp = explode("\"",$contratto);
@@ -1466,7 +1516,7 @@ $tableprenota = $PHPR_TAB_PRE."prenota".$anno_mostra;
 esegui_query("alter table $tableprenota add column codice varchar(10)");
 $prenota = esegui_query("select idprenota from $tableprenota");
 $num_prenota = numlin_query($prenota);
-srand((double)microtime() * 1000000);
+srand((float)microtime() * 1000000);
 for ($num2 = 0 ; $num2 < $num_prenota ; $num2++) {
 $id_prenota = risul_query($prenota,$num2,'idprenota');
 $valori = "abcdefghijkmnpqrstuvwxz";
@@ -1716,7 +1766,7 @@ $linee[$num_lin] = "\$PHPR_LOG = \"NO\";
 ";
 $num_lin++;
 $linee[$num_lin] = $file_dati_conn[$num1];
-} # fine if (substr($file_lingua[$num1],0,2) ==..
+} # fine if (substr($file_dati_conn[$num1],0,2) ==..
 else $linee[$num_lin] = $file_dati_conn[$num1];
 $num_lin++;
 } # fine for $num1
@@ -2243,10 +2293,10 @@ if ($molt_tariffa == "p") {
 $prezzi = esegui_query("select idperiodi,tariffa$num2 from $tableperiodi order by idperiodi ");
 for ($num3 = 0 ; $num3 < numlin_query($prezzi) ; $num3++) {
 $prezzo = risul_query($prezzi,$num3,'tariffa'.$num2);
-if (strcmp($prezzo,"")) {
+if (strcmp((string) $prezzo,"")) {
 $idper = risul_query($prezzi,$num3,'idperiodi');
 esegui_query("update $tableperiodi set tariffa$num2 = NULL, tariffa$num2"."p = '$prezzo' where idperiodi = '$idper' ");
-} # fine if (strcmp($prezzo,""))
+} # fine if (strcmp((string) $prezzo,""))
 } # fine for $num3
 } # fine if ($molt_tariffa == "p")
 } # fine for $num2
@@ -2317,7 +2367,7 @@ esegui_query("create table $tableutenti (idutenti integer primary key, nome_uten
 esegui_query("insert into $tableutenti select idutenti,nome_utente,password,salt,tipo_pass,datainserimento,hostinserimento from $tableutenti_temp ");
 esegui_query("drop table $tableutenti_temp ");
 $utenti = esegui_query("select * from $tableutenti order by idutenti");
-srand((double) microtime() * 1000000);
+srand((float) microtime() * 1000000);
 $valori = "=?#@%abcdefghijkmnpqrstuvwxzABCDEFGHJKLMNPQRSTUVWXZ1234567890";
 for ($num1 = 0 ; $num1 < numlin_query($utenti) ; $num1++) {
 $tipo_pass = risul_query($utenti,$num1,'tipo_pass');
@@ -2612,6 +2662,794 @@ distruggi_lock_file($filelock,$file);
 } # fine for $num1
 } # fine if ($versione_corrente < "2.23")
 
+if ($versione_corrente < "2.24") {
+$aggiornato = "SI";
+$privilegi_anni = esegui_query("select * from ".$PHPR_TAB_PRE."privilegi where anno != '1' ");
+for ($num1 = 0 ; $num1 < numlin_query($privilegi_anni) ; $num1++) {
+$anno_priv =  risul_query($privilegi_anni,$num1,'anno');
+$idutente_priv =  risul_query($privilegi_anni,$num1,'idutente');
+$priv_mod_prec = risul_query($privilegi_anni,$num1,'priv_mod_prenota');
+$priv_mod_tariffa = substr($priv_mod_prec,3,1);
+if ($priv_mod_tariffa == "n") $priv_mod_tariffa = "v";
+$priv_mod_sconto = substr($priv_mod_prec,6,1);
+if ($priv_mod_sconto == "n") $priv_mod_sconto = "v";
+$priv_mod_caparra = substr($priv_mod_prec,7,1);
+if ($priv_mod_caparra == "n") $priv_mod_caparra = "v";
+$priv_mod_ca = substr($priv_mod_prec,8,1);
+if ($priv_mod_ca == "n") $priv_mod_ca = "v";
+$priv_mod_pagato = substr($priv_mod_prec,10,1);
+if ($priv_mod_pagato == "n") $priv_mod_pagato = "v";
+$priv_mod = substr($priv_mod_prec,0,3).$priv_mod_tariffa.substr($priv_mod_prec,4,2).$priv_mod_sconto.$priv_mod_caparra.$priv_mod_ca."n".$priv_mod_pagato.substr($priv_mod_prec,11);
+if ($priv_mod != $priv_mod_prec) esegui_query("update ".$PHPR_TAB_PRE."privilegi set priv_mod_prenota = '$priv_mod' where idutente = '$idutente_priv' and anno = '$anno_priv' ");
+} # fine for $num1
+} # fine if ($versione_corrente < "2.24")
+
+if ($versione_corrente < "2.30") {
+$aggiornato = "SI";
+esegui_query("insert into ".$PHPR_TAB_PRE."personalizza (idpersonalizza,idutente,valpersonalizza_num) values ('num_categorie_persone','1','1')");
+for ($num1 = 0 ; $num1 < numlin_query($utenti) ; $num1++) {
+$idutente_mostra = risul_query($utenti,$num1,'idutenti');
+esegui_query("insert into ".$PHPR_TAB_PRE."personalizza (idpersonalizza,idutente,valpersonalizza_num) values ('num_categorie_persone','$idutente_mostra','1')");
+} # fine for $num1
+$tabletransazioni = $PHPR_TAB_PRE."transazioni";
+$tabletransazioni_temp = $PHPR_TAB_PRE."transaz";
+esegui_query("alter table $tabletransazioni add column dati_transazione21 text");
+esegui_query("alter table $tabletransazioni add column dati_transazione22 text");
+esegui_query("alter table $tabletransazioni rename to $tabletransazioni_temp ");
+esegui_query("create table $tabletransazioni (idtransazioni varchar(30) primary key, idsessione varchar(30), tipo_transazione varchar(5), anno integer, spostamenti text, dati_transazione1 text, dati_transazione2 text, dati_transazione3 text, dati_transazione4 text, dati_transazione5 text, dati_transazione6 text, dati_transazione7 text, dati_transazione8 text, dati_transazione9 text, dati_transazione10 text, dati_transazione11 text, dati_transazione12 text, dati_transazione13 text, dati_transazione14 text, dati_transazione15 text, dati_transazione16 text, dati_transazione17 text, dati_transazione18 text, dati_transazione19 text, dati_transazione20 text, dati_transazione21 text, dati_transazione22 text, ultimo_accesso $DATETIME)");
+esegui_query("insert into $tabletransazioni select idtransazioni,idsessione,tipo_transazione,anno,spostamenti,dati_transazione1,dati_transazione2,dati_transazione3,dati_transazione4,dati_transazione5,dati_transazione6,dati_transazione7,dati_transazione8,dati_transazione9,dati_transazione10,dati_transazione11,dati_transazione12,dati_transazione13,dati_transazione14,dati_transazione15,dati_transazione16,dati_transazione17,dati_transazione18,dati_transazione19,dati_transazione20,dati_transazione21,dati_transazione22,ultimo_accesso from $tabletransazioni_temp ");
+esegui_query("drop table $tabletransazioni_temp ");
+$tabletransazioniweb = $PHPR_TAB_PRE."transazioniweb";
+$tabletransazioniweb_temp = $PHPR_TAB_PRE."transazweb";
+esegui_query("alter table $tabletransazioniweb add column dati_transazione21 text");
+esegui_query("alter table $tabletransazioniweb add column dati_transazione22 text");
+esegui_query("alter table $tabletransazioniweb rename to $tabletransazioniweb_temp ");
+esegui_query("create table $tabletransazioniweb (idtransazioni varchar(30) primary key, idsessione varchar(30), tipo_transazione varchar(5), anno integer, spostamenti text, dati_transazione1 text, dati_transazione2 text, dati_transazione3 text, dati_transazione4 text, dati_transazione5 text, dati_transazione6 text, dati_transazione7 text, dati_transazione8 text, dati_transazione9 text, dati_transazione10 text, dati_transazione11 text, dati_transazione12 text, dati_transazione13 text, dati_transazione14 text, dati_transazione15 text, dati_transazione16 text, dati_transazione17 text, dati_transazione18 text, dati_transazione19 text, dati_transazione20 text, dati_transazione21 text, dati_transazione22 text, ultimo_accesso $DATETIME)");
+esegui_query("insert into $tabletransazioniweb select idtransazioni,idsessione,tipo_transazione,anno,spostamenti,dati_transazione1,dati_transazione2,dati_transazione3,dati_transazione4,dati_transazione5,dati_transazione6,dati_transazione7,dati_transazione8,dati_transazione9,dati_transazione10,dati_transazione11,dati_transazione12,dati_transazione13,dati_transazione14,dati_transazione15,dati_transazione16,dati_transazione17,dati_transazione18,dati_transazione19,dati_transazione20,dati_transazione21,dati_transazione22,ultimo_accesso from $tabletransazioniweb_temp ");
+esegui_query("drop table $tabletransazioniweb_temp ");
+$tablemessaggi = $PHPR_TAB_PRE."messaggi";
+$tablemessaggi_temp = $PHPR_TAB_PRE."messag";
+esegui_query("alter table $tablemessaggi add column dati_messaggio21 text");
+esegui_query("alter table $tablemessaggi add column dati_messaggio22 text");
+esegui_query("alter table $tablemessaggi rename to $tablemessaggi_temp ");
+esegui_query("create table $tablemessaggi (idmessaggi integer primary key, tipo_messaggio varchar(8), stato varchar(8), idutenti text, idutenti_visto text, datavisione $DATETIME, mittente text, testo text, dati_messaggio1 text, dati_messaggio2 text, dati_messaggio3 text, dati_messaggio4 text, dati_messaggio5 text, dati_messaggio6 text, dati_messaggio7 text, dati_messaggio8 text, dati_messaggio9 text, dati_messaggio10 text, dati_messaggio11 text, dati_messaggio12 text, dati_messaggio13 text, dati_messaggio14 text, dati_messaggio15 text, dati_messaggio16 text, dati_messaggio17 text, dati_messaggio18 text, dati_messaggio19 text, dati_messaggio20 text, dati_messaggio21 text, dati_messaggio22 text, datainserimento $DATETIME )");
+esegui_query("insert into $tablemessaggi select idmessaggi,tipo_messaggio,stato,idutenti,idutenti_visto,datavisione,mittente,testo,dati_messaggio1,dati_messaggio2,dati_messaggio3,dati_messaggio4,dati_messaggio5,dati_messaggio6,dati_messaggio7,dati_messaggio8,dati_messaggio9,dati_messaggio10,dati_messaggio11,dati_messaggio12,dati_messaggio13,dati_messaggio14,dati_messaggio15,dati_messaggio16,dati_messaggio17,dati_messaggio18,dati_messaggio19,dati_messaggio20,dati_messaggio21,dati_messaggio22,datainserimento from $tablemessaggi_temp ");
+esegui_query("drop table $tablemessaggi_temp ");
+for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
+$anno_mostra = risul_query($anni,$num1,'idanni');
+#$tableperiodi = $PHPR_TAB_PRE."periodi".$anno_mostra;
+#$tableperiodi_temp = $PHPR_TAB_PRE."perio".$anno_mostra;
+#$tablenometariffe = $PHPR_TAB_PRE."ntariffe".$anno_mostra;
+#$rigatariffe = esegui_query("select * from $tablenometariffe where idntariffe < 6 order by idntariffe ");
+#$num_tariffe_tab = risul_query($rigatariffe,0,'nomecostoagg');
+#$query = "create table $tableperiodi (idperiodi integer primary key, datainizio date not null, datafine date";
+#$colonne = "idperiodi,datainizio,datafine";
+#for ($num2 = 1 ; $num2 <= $num_tariffe_tab ; $num2++) {
+#$query .= ", tariffa$num2 float8, tariffa$num2"."p text";
+#$colonne .= ",tariffa$num2,tariffa$num2"."p";
+#} # fine for $num2
+#esegui_query("alter table $tableperiodi rename to $tableperiodi_temp ");
+#esegui_query($query.")");
+## Provati mysql, postgresql e sqlite per l'importazione dat tipi di dati diversi (da float8 a text)
+#esegui_query("insert into $tableperiodi select $colonne from $tableperiodi_temp ");
+#esegui_query("drop table $tableperiodi_temp ");
+$tableprenota = $PHPR_TAB_PRE."prenota".$anno_mostra;
+$tableprenota_temp = $PHPR_TAB_PRE."pren".$anno_mostra;
+esegui_query("alter table $tableprenota add column cat_persone text ");
+esegui_query("alter table $tableprenota rename to $tableprenota_temp ");
+esegui_query("create table $tableprenota (idprenota integer primary key, idclienti integer, idappartamenti varchar(100), iddatainizio integer, iddatafine integer, assegnazioneapp varchar(4), app_assegnabili text, num_persone integer, cat_persone text, idprenota_compagna text, tariffa text, tariffesettimanali text, incompatibilita text, sconto float8, tariffa_tot float8, caparra float8, commissioni float8, tasseperc float4, pagato float8, metodo_pagamento text, codice varchar(10), origine varchar(70), commento text, conferma varchar(4), checkin $DATETIME, checkout $DATETIME, id_anni_prec text, datainserimento $DATETIME, hostinserimento varchar(50), data_modifica $DATETIME, utente_inserimento integer) ");
+esegui_query("insert into $tableprenota select idprenota,idclienti,idappartamenti,iddatainizio,iddatafine,assegnazioneapp,app_assegnabili,num_persone,cat_persone,idprenota_compagna,tariffa,tariffesettimanali,incompatibilita,sconto,tariffa_tot,caparra,commissioni,tasseperc,pagato,metodo_pagamento,codice,origine,commento,conferma,checkin,checkout,id_anni_prec,datainserimento,hostinserimento,data_modifica,utente_inserimento from $tableprenota_temp ");
+esegui_query("drop table $tableprenota_temp ");
+$prenota_tariffe_pers = esegui_query("select * from $tableprenota where tariffesettimanali $LIKE '%;%' ");
+for ($num2 = 0 ; $num2 < numlin_query($prenota_tariffe_pers) ; $num2++) {
+$numpers = risul_query($prenota_tariffe_pers,$num2,'num_persone');
+if ($numpers) {
+$idprenota = risul_query($prenota_tariffe_pers,$num2,'idprenota');
+$tariffesett_orig = risul_query($prenota_tariffe_pers,$num2,'tariffesettimanali');
+$tariffesett = explode(";",risul_query($prenota_tariffe_pers,$num2,'tariffesettimanali'));
+$tariffesett = explode(",",$tariffesett[1]);
+$n_tariffesett = "";
+for ($num3 = 0 ; $num3 < count($tariffesett); $num3++) $n_tariffesett .= ",".round(((float) $tariffesett[$num3] / (float) $numpers),2);
+esegui_query("update $tableprenota set tariffesettimanali = '$tariffesett_orig;".substr($n_tariffesett,1)."' where idprenota = '$idprenota' ");
+} # fine if ($numpers)
+} # fine for $num2
+$tablecostiprenota = $PHPR_TAB_PRE."costiprenota".$anno_mostra;
+$tablecostiprenota_temp = $PHPR_TAB_PRE."costipren".$anno_mostra;
+esegui_query("alter table $tablecostiprenota add column cat_persone text ");
+esegui_query("alter table $tablecostiprenota rename to $tablecostiprenota_temp ");
+esegui_query("create table $tablecostiprenota (idcostiprenota integer primary key, idprenota integer, tipo varchar(2), nome varchar(40), valore float8, valore_perc float8, arrotonda float4, tasseperc float4, associasett varchar(1), settimane text, moltiplica text, categoria text, letto varchar(1), cat_persone text, numlimite integer, idntariffe integer, variazione varchar(10), varmoltiplica text, varnumsett varchar(20), varperiodipermessi text, varbeniinv text, varappincompatibili text, vartariffeassociate varchar(10), vartariffeincomp text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer) ");
+esegui_query("insert into $tablecostiprenota select idcostiprenota,idprenota,tipo,nome,valore,valore_perc,arrotonda,tasseperc,associasett,settimane,moltiplica,categoria,letto,cat_persone,numlimite,idntariffe,variazione,varmoltiplica,varnumsett,varperiodipermessi,varbeniinv,varappincompatibili,vartariffeassociate,vartariffeincomp,datainserimento,hostinserimento,utente_inserimento from $tablecostiprenota_temp ");
+esegui_query("drop table $tablecostiprenota_temp ");
+} # fine for $num1
+$priv_glob = esegui_query("select * from ".$PHPR_TAB_PRE."privilegi where anno = '1' ");
+for ($num1 = 0 ; $num1 < numlin_query($priv_glob) ; $num1++) {
+$id_ut = risul_query($priv_glob,$num1,'idutente');
+$priv_mod_pers = risul_query($priv_glob,$num1,'priv_mod_pers');
+esegui_query("update ".$PHPR_TAB_PRE."privilegi set priv_mod_pers = '$priv_mod_pers"."n' where anno = '1' and idutente = '$id_ut' ");
+} # fine for $num1
+} # fine if ($versione_corrente < "2.30")
+
+if ($versione_corrente < "2.31") {
+$aggiornato = "SI";
+} # fine if ($versione_corrente < "2.31")
+
+if ($versione_corrente < "2.32") {
+$aggiornato = "SI";
+} # fine if ($versione_corrente < "2.32")
+
+if ($versione_corrente < "3.00") {
+$aggiornato = "SI";
+#
+# Ricordarsi nelle versioni successive a 3.01 di passare qui db mysql a utf8mb4 se non lo è (funzione aggiorna_DB_character_set con 1)
+#
+for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
+$anno_mostra = risul_query($anni,$num1,'idanni');
+$tablecosti = $PHPR_TAB_PRE."costi".$anno_mostra;
+$tablecosti_temp = $PHPR_TAB_PRE."cost".$anno_mostra;
+esegui_query("alter table $tablecosti add column valuta text ");
+esegui_query("alter table $tablecosti add column costo_valuta float8 ");
+esegui_query("alter table $tablecosti rename to $tablecosti_temp ");
+esegui_query("create table $tablecosti (idcosti integer unique,nome_costo text, val_costo float8, tipo_costo text, valuta text, costo_valuta float8, nome_cassa varchar(70), persona_costo text, provenienza_costo text, metodo_pagamento text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer) ");
+esegui_query("insert into $tablecosti select idcosti,nome_costo,val_costo,tipo_costo,valuta,costo_valuta,nome_cassa,persona_costo,provenienza_costo,metodo_pagamento,datainserimento,hostinserimento,utente_inserimento from $tablecosti_temp ");
+esegui_query("drop table $tablecosti_temp ");
+$tablesoldi = $PHPR_TAB_PRE."soldi".$anno_mostra;
+$tablesoldi_temp = $PHPR_TAB_PRE."sold".$anno_mostra;
+esegui_query("alter table $tablesoldi add column valuta text ");
+esegui_query("alter table $tablesoldi add column saldo_valuta float8 ");
+esegui_query("alter table $tablesoldi rename to $tablesoldi_temp ");
+esegui_query("create table $tablesoldi (idsoldi integer unique, motivazione text, id_pagamento text, metodo_pagamento text, saldo_prenota float8, saldo_cassa float8, soldi_prima float8, valuta text, saldo_valuta float8, data_inserimento $DATETIME, utente_inserimento integer) ");
+esegui_query("insert into $tablesoldi select idsoldi,motivazione,id_pagamento,metodo_pagamento,saldo_prenota,saldo_cassa,soldi_prima,valuta,saldo_valuta,data_inserimento,utente_inserimento from $tablesoldi_temp ");
+esegui_query("drop table $tablesoldi_temp ");
+$tableprenota = $PHPR_TAB_PRE."prenota".$anno_mostra;
+$tableprenota_temp = $PHPR_TAB_PRE."pren".$anno_mostra;
+esegui_query("alter table $tableprenota add column valuta text ");
+esegui_query("alter table $tableprenota rename to $tableprenota_temp ");
+esegui_query("create table $tableprenota (idprenota integer primary key, idclienti integer, idappartamenti varchar(100), iddatainizio integer, iddatafine integer, assegnazioneapp varchar(4), app_assegnabili text, num_persone integer, cat_persone text, idprenota_compagna text, tariffa text, tariffesettimanali text, incompatibilita text, sconto float8, tariffa_tot float8, caparra float8, commissioni float8, tasseperc float4, pagato float8, valuta text, metodo_pagamento text, codice varchar(10), origine varchar(70), commento text, conferma varchar(4), checkin $DATETIME, checkout $DATETIME, id_anni_prec text, datainserimento $DATETIME, hostinserimento varchar(50), data_modifica $DATETIME, utente_inserimento integer) ");
+esegui_query("insert into $tableprenota select idprenota,idclienti,idappartamenti,iddatainizio,iddatafine,assegnazioneapp,app_assegnabili,num_persone,cat_persone,idprenota_compagna,tariffa,tariffesettimanali,incompatibilita,sconto,tariffa_tot,caparra,commissioni,tasseperc,pagato,valuta,metodo_pagamento,codice,origine,commento,conferma,checkin,checkout,id_anni_prec,datainserimento,hostinserimento,data_modifica,utente_inserimento from $tableprenota_temp ");
+esegui_query("drop table $tableprenota_temp ");
+$tableprenotacanc = $PHPR_TAB_PRE."prenotacanc".$anno_mostra;
+esegui_query("create table $tableprenotacanc (idprenota integer primary key, idclienti integer, idappartamenti varchar(100), iddatainizio integer, iddatafine integer, assegnazioneapp varchar(4), app_assegnabili text, num_persone integer, cat_persone text, idprenota_compagna text, tariffa text, tariffesettimanali text, incompatibilita text, sconto float8, tariffa_tot float8, caparra float8, commissioni float8, tasseperc float4, pagato float8, valuta text, metodo_pagamento text, codice varchar(10), origine varchar(70), commento text, conferma varchar(4), checkin $DATETIME, checkout $DATETIME, id_anni_prec text, datainserimento $DATETIME, hostinserimento varchar(50), data_modifica $DATETIME, utente_inserimento integer )");
+} # fine for $num1
+$tableclienti = $PHPR_TAB_PRE."clienti";
+$tableclienti_temp = $PHPR_TAB_PRE."clien";
+esegui_query("alter table $tableclienti add column email2 text ");
+esegui_query("alter table $tableclienti add column email3 text ");
+esegui_query("alter table $tableclienti rename to $tableclienti_temp ");
+esegui_query("create table $tableclienti (idclienti integer primary key, cognome varchar(70) not null, nome varchar(70), soprannome varchar(70), sesso char, titolo varchar(30), lingua varchar(14), datanascita date, cittanascita varchar(70), regionenascita varchar(70), nazionenascita varchar(70), documento varchar(70), scadenzadoc date, tipodoc varchar(70), cittadoc varchar(70), regionedoc varchar(70), nazionedoc  varchar(70), nazionalita varchar(70), nazione varchar(70), regione varchar(70), citta varchar(70), via varchar(70), numcivico varchar(30), cap varchar(30), telefono varchar(50), telefono2 varchar(50), telefono3 varchar(50), fax varchar(50), email text, email2 text, email3 text, cod_fiscale varchar(50), partita_iva varchar(50), commento text, max_num_ordine integer, idclienti_compagni text, doc_inviati text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer )");
+esegui_query("insert into $tableclienti select idclienti,cognome,nome,soprannome,sesso,titolo,lingua,datanascita,cittanascita,regionenascita,nazionenascita,documento,scadenzadoc,tipodoc,cittadoc,regionedoc,nazionedoc,nazionalita,nazione,regione,citta,via,numcivico,cap,telefono,telefono2,telefono3,fax,email,email2,email3,cod_fiscale,partita_iva,commento,max_num_ordine,idclienti_compagni,doc_inviati,datainserimento,hostinserimento,utente_inserimento from $tableclienti_temp ");
+esegui_query("drop table $tableclienti_temp ");
+#
+# Ricordarsi nelle versioni successive a 3.01 di passare qui il db mysql a character set originale se lo si è cambiato (funzione aggiorna_DB_character_set con 0)
+#
+$priv_glob = esegui_query("select * from ".$PHPR_TAB_PRE."privilegi where anno = '1' ");
+for ($num1 = 0 ; $num1 < numlin_query($priv_glob) ; $num1++) {
+$id_ut = risul_query($priv_glob,$num1,'idutente');
+$priv_mod_pers = risul_query($priv_glob,$num1,'priv_mod_pers');
+esegui_query("update ".$PHPR_TAB_PRE."privilegi set priv_mod_pers = '$priv_mod_pers"."sn' where anno = '1' and idutente = '$id_ut' ");
+} # fine for $num1
+$privilegi_anni = esegui_query("select * from ".$PHPR_TAB_PRE."privilegi where anno != '1' ");
+for ($num1 = 0 ; $num1 < numlin_query($privilegi_anni) ; $num1++) {
+$anno_priv =  risul_query($privilegi_anni,$num1,'anno');
+$idutente_priv =  risul_query($privilegi_anni,$num1,'idutente');
+$priv_mod_prec = risul_query($privilegi_anni,$num1,'priv_mod_prenota');
+$priv_ins_tar_prec = risul_query($privilegi_anni,$num1,'priv_ins_tariffe');
+esegui_query("update ".$PHPR_TAB_PRE."privilegi set priv_mod_prenota = '".$priv_mod_prec."s', priv_ins_tariffe = '".$priv_ins_tar_prec."nn' where idutente = '$idutente_priv' and anno = '$anno_priv' ");
+} # fine for $num1
+} # fine if ($versione_corrente < "3.00")
+
+if ($versione_corrente < "3.01") {
+$aggiornato = "SI";
+if ($PHPR_DB_TYPE == "mysqli") {
+$disp_err_orig = ini_get('display_errors');
+if ($disp_err_orig) ini_set('display_errors','0');
+#esegui_query("ALTER DATABASE `$PHPR_DB_NAME` CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."anni` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."appartamenti` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."beniinventario` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."cache` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."casse` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."citta` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."contratti` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."descrizioni` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."documentiid` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."gruppi` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."interconnessioni` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."magazzini` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."nazioni` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."parentele` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."personalizza` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regioni` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relgruppi` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relinventario` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relutenti` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."sessioni` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."utenti` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."versioni` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `idtransazioni` `idtransazioni` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `idsessione` `idsessione` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `tipo_transazione` `tipo_transazione` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` CHANGE `tipo` `tipo` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `tipo_messaggio` `tipo_messaggio` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `stato` `stato` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."beniinventario` CHANGE `nome_bene` `nome_bene` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."beniinventario` CHANGE `codice_bene` `codice_bene` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."beniinventario` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."personalizza` CHANGE `idpersonalizza` `idpersonalizza` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regioni` CHANGE `nome_regione` `nome_regione` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regioni` CHANGE `codice_regione` `codice_regione` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regioni` CHANGE `codice2_regione` `codice2_regione` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regioni` CHANGE `codice3_regione` `codice3_regione` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regioni` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."descrizioni` CHANGE `tipo` `tipo` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."descrizioni` CHANGE `lingua` `lingua` varchar(3) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."parentele` CHANGE `nome_parentela` `nome_parentela` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."parentele` CHANGE `codice_parentela` `codice_parentela` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."parentele` CHANGE `codice2_parentela` `codice2_parentela` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."parentele` CHANGE `codice3_parentela` `codice3_parentela` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."parentele` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relgruppi` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."casse` CHANGE `nome_cassa` `nome_cassa` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."casse` CHANGE `stato` `stato` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."casse` CHANGE `codice_cassa` `codice_cassa` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."casse` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."nazioni` CHANGE `nome_nazione` `nome_nazione` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."nazioni` CHANGE `codice_nazione` `codice_nazione` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."nazioni` CHANGE `codice2_nazione` `codice2_nazione` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."nazioni` CHANGE `codice3_nazione` `codice3_nazione` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."nazioni` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."utenti` CHANGE `tipo_pass` `tipo_pass` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."utenti` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `idtransazioni` `idtransazioni` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `idsessione` `idsessione` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `tipo_transazione` `tipo_transazione` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."sessioni` CHANGE `idsessioni` `idsessioni` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."sessioni` CHANGE `tipo_conn` `tipo_conn` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."magazzini` CHANGE `nome_magazzino` `nome_magazzino` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."magazzini` CHANGE `codice_magazzino` `codice_magazzino` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."magazzini` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `cassa_pagamenti` `cassa_pagamenti` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `priv_ins_prenota` `priv_ins_prenota` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `priv_mod_prenota` `priv_mod_prenota` varchar(35) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `priv_mod_pers` `priv_mod_pers` varchar(15) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `priv_ins_clienti` `priv_ins_clienti` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `priv_ins_costi` `priv_ins_costi` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `priv_vedi_tab` `priv_vedi_tab` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `priv_ins_tariffe` `priv_ins_tariffe` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `priv_ins_regole` `priv_ins_regole` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `priv_messaggi` `priv_messaggi` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `priv_inventario` `priv_inventario` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `cognome` `cognome` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `nome` `nome` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `soprannome` `soprannome` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `sesso` `sesso` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `titolo` `titolo` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `lingua` `lingua` varchar(14) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `cittanascita` `cittanascita` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `regionenascita` `regionenascita` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `nazionenascita` `nazionenascita` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `documento` `documento` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `tipodoc` `tipodoc` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `cittadoc` `cittadoc` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `regionedoc` `regionedoc` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `nazionedoc` `nazionedoc` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `nazionalita` `nazionalita` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `nazione` `nazione` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `regione` `regione` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `citta` `citta` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `via` `via` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `numcivico` `numcivico` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `cap` `cap` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `telefono` `telefono` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `telefono2` `telefono2` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `telefono3` `telefono3` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `fax` `fax` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `cod_fiscale` `cod_fiscale` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `partita_iva` `partita_iva` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."documentiid` CHANGE `nome_documentoid` `nome_documentoid` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."documentiid` CHANGE `codice_documentoid` `codice_documentoid` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."documentiid` CHANGE `codice2_documentoid` `codice2_documentoid` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."documentiid` CHANGE `codice3_documentoid` `codice3_documentoid` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."documentiid` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."cache` CHANGE `tipo` `tipo` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."appartamenti` CHANGE `idappartamenti` `idappartamenti` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."appartamenti` CHANGE `letto` `letto` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relutenti` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."interconnessioni` CHANGE `tipoid` `tipoid` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."interconnessioni` CHANGE `nome_ic` `nome_ic` varchar(24) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."interconnessioni` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."citta` CHANGE `nome_citta` `nome_citta` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."citta` CHANGE `codice_citta` `codice_citta` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."citta` CHANGE `codice2_citta` `codice2_citta` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."citta` CHANGE `codice3_citta` `codice3_citta` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."citta` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."contratti` CHANGE `tipo` `tipo` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."contratti` CHANGE `testo` `testo` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relinventario` CHANGE `idappartamento` `idappartamento` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relinventario` CHANGE `richiesto_checkin` `richiesto_checkin` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relinventario` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `spostamenti` `spostamenti` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione1` `dati_transazione1` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione2` `dati_transazione2` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione3` `dati_transazione3` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione4` `dati_transazione4` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione5` `dati_transazione5` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione6` `dati_transazione6` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione7` `dati_transazione7` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione8` `dati_transazione8` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione9` `dati_transazione9` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione10` `dati_transazione10` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione11` `dati_transazione11` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione12` `dati_transazione12` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione13` `dati_transazione13` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione14` `dati_transazione14` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione15` `dati_transazione15` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione16` `dati_transazione16` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione17` `dati_transazione17` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione18` `dati_transazione18` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione19` `dati_transazione19` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione20` `dati_transazione20` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione21` `dati_transazione21` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` CHANGE `dati_transazione22` `dati_transazione22` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` CHANGE `testo1` `testo1` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` CHANGE `testo2` `testo2` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` CHANGE `testo3` `testo3` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` CHANGE `testo4` `testo4` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` CHANGE `testo5` `testo5` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` CHANGE `testo6` `testo6` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` CHANGE `testo7` `testo7` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` CHANGE `testo8` `testo8` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `idutenti` `idutenti` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `idutenti_visto` `idutenti_visto` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `mittente` `mittente` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `testo` `testo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio1` `dati_messaggio1` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio2` `dati_messaggio2` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio3` `dati_messaggio3` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio4` `dati_messaggio4` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio5` `dati_messaggio5` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio6` `dati_messaggio6` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio7` `dati_messaggio7` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio8` `dati_messaggio8` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio9` `dati_messaggio9` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio10` `dati_messaggio10` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio11` `dati_messaggio11` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio12` `dati_messaggio12` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio13` `dati_messaggio13` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio14` `dati_messaggio14` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio15` `dati_messaggio15` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio16` `dati_messaggio16` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio17` `dati_messaggio17` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio18` `dati_messaggio18` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio19` `dati_messaggio19` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio20` `dati_messaggio20` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio21` `dati_messaggio21` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` CHANGE `dati_messaggio22` `dati_messaggio22` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."beniinventario` CHANGE `descrizione_bene` `descrizione_bene` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."personalizza` CHANGE `valpersonalizza` `valpersonalizza` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."descrizioni` CHANGE `nome` `nome` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."descrizioni` CHANGE `testo` `testo` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."gruppi` CHANGE `nome_gruppo` `nome_gruppo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."casse` CHANGE `descrizione_cassa` `descrizione_cassa` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."utenti` CHANGE `nome_utente` `nome_utente` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."utenti` CHANGE `password` `password` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."utenti` CHANGE `salt` `salt` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `spostamenti` `spostamenti` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione1` `dati_transazione1` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione2` `dati_transazione2` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione3` `dati_transazione3` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione4` `dati_transazione4` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione5` `dati_transazione5` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione6` `dati_transazione6` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione7` `dati_transazione7` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione8` `dati_transazione8` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione9` `dati_transazione9` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione10` `dati_transazione10` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione11` `dati_transazione11` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione12` `dati_transazione12` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione13` `dati_transazione13` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione14` `dati_transazione14` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione15` `dati_transazione15` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione16` `dati_transazione16` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione17` `dati_transazione17` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione18` `dati_transazione18` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione19` `dati_transazione19` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione20` `dati_transazione20` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione21` `dati_transazione21` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` CHANGE `dati_transazione22` `dati_transazione22` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."sessioni` CHANGE `indirizzo_ip` `indirizzo_ip` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."sessioni` CHANGE `user_agent` `user_agent` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."magazzini` CHANGE `descrizione_magazzino` `descrizione_magazzino` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."magazzini` CHANGE `numpiano` `numpiano` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."magazzini` CHANGE `numcasa` `numcasa` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `regole1_consentite` `regole1_consentite` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `tariffe_consentite` `tariffe_consentite` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `costi_agg_consentiti` `costi_agg_consentiti` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `contratti_consentiti` `contratti_consentiti` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `casse_consentite` `casse_consentite` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` CHANGE `prefisso_clienti` `prefisso_clienti` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `email` `email` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `email2` `email2` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `email3` `email3` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `commento` `commento` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `idclienti_compagni` `idclienti_compagni` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` CHANGE `doc_inviati` `doc_inviati` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."cache` CHANGE `testo` `testo` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."appartamenti` CHANGE `numpiano` `numpiano` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."appartamenti` CHANGE `numcasa` `numcasa` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."appartamenti` CHANGE `app_vicini` `app_vicini` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."appartamenti` CHANGE `commento` `commento` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."anni` CHANGE `tipo_periodi` `tipo_periodi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."interconnessioni` CHANGE `idremoto1` `idremoto1` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."interconnessioni` CHANGE `idremoto2` `idremoto2` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."anni` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."appartamenti` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."beniinventario` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."cache` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."casse` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."citta` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."clienti` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."contratti` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."descrizioni` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."documentiid` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."gruppi` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."interconnessioni` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."magazzini` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."messaggi` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."nazioni` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."parentele` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."personalizza` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."privilegi` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regioni` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relclienti` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relgruppi` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relinventario` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."relutenti` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."sessioni` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioni` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."transazioniweb` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."utenti` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."versioni` ENGINE = MyISAM");
+for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
+$anno_mostra = risul_query($anni,$num1,'idanni');
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costi$anno_mostra` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."periodi$anno_mostra` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."rclientiprenota$anno_mostra` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regole$anno_mostra` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."soldi$anno_mostra` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `idappartamenti` `idappartamenti` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `assegnazioneapp` `assegnazioneapp` varchar(4) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `codice` `codice` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `origine` `origine` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `conferma` `conferma` varchar(4) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `idappartamenti` `idappartamenti` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `assegnazioneapp` `assegnazioneapp` varchar(4) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `codice` `codice` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `origine` `origine` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `conferma` `conferma` varchar(4) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regole$anno_mostra` CHANGE `app_agenzia` `app_agenzia` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."rclientiprenota$anno_mostra` CHANGE `parentela` `parentela` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."rclientiprenota$anno_mostra` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `nomecostoagg` `nomecostoagg` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `tipo_ca` `tipo_ca` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `associasett_ca` `associasett_ca` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `numsett_ca` `numsett_ca` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `variazione_ca` `variazione_ca` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `mostra_ca` `mostra_ca` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `letto_ca` `letto_ca` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `regoleassegna_ca` `regoleassegna_ca` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costi$anno_mostra` CHANGE `nome_cassa` `nome_cassa` varchar(70) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costi$anno_mostra` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `tipo` `tipo` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `nome` `nome` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `associasett` `associasett` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `letto` `letto` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `variazione` `variazione` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `varnumsett` `varnumsett` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `vartariffeassociate` `vartariffeassociate` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `hostinserimento` `hostinserimento` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `app_assegnabili` `app_assegnabili` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `cat_persone` `cat_persone` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `idprenota_compagna` `idprenota_compagna` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `tariffa` `tariffa` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `tariffesettimanali` `tariffesettimanali` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `incompatibilita` `incompatibilita` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `valuta` `valuta` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `metodo_pagamento` `metodo_pagamento` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `commento` `commento` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` CHANGE `id_anni_prec` `id_anni_prec` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."soldi$anno_mostra` CHANGE `motivazione` `motivazione` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."soldi$anno_mostra` CHANGE `id_pagamento` `id_pagamento` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."soldi$anno_mostra` CHANGE `metodo_pagamento` `metodo_pagamento` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."soldi$anno_mostra` CHANGE `valuta` `valuta` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `app_assegnabili` `app_assegnabili` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `cat_persone` `cat_persone` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `idprenota_compagna` `idprenota_compagna` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `tariffa` `tariffa` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `tariffesettimanali` `tariffesettimanali` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `incompatibilita` `incompatibilita` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `valuta` `valuta` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `metodo_pagamento` `metodo_pagamento` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `commento` `commento` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` CHANGE `id_anni_prec` `id_anni_prec` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regole$anno_mostra` CHANGE `tariffa_chiusa` `tariffa_chiusa` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regole$anno_mostra` CHANGE `tariffa_per_app` `tariffa_per_app` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regole$anno_mostra` CHANGE `tariffa_per_utente` `tariffa_per_utente` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regole$anno_mostra` CHANGE `tariffa_per_persone` `tariffa_per_persone` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regole$anno_mostra` CHANGE `motivazione` `motivazione` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regole$anno_mostra` CHANGE `motivazione2` `motivazione2` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regole$anno_mostra` CHANGE `motivazione3` `motivazione3` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `moltiplica_ca` `moltiplica_ca` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `periodipermessi_ca` `periodipermessi_ca` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `beniinv_ca` `beniinv_ca` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `appincompatibili_ca` `appincompatibili_ca` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `categoria_ca` `categoria_ca` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+$num_tariffe_tab = esegui_query("select nomecostoagg from $PHPR_TAB_PRE"."ntariffe$anno_mostra where idntariffe = 1");
+$num_tariffe_tab = risul_query($num_tariffe_tab,0,'nomecostoagg');
+for ($num2 = 1 ; $num2 <= $num_tariffe_tab ; $num2++) {
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` CHANGE `tariffa$num2` `tariffa$num2` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+} # fine for $num2
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costi$anno_mostra` CHANGE `nome_costo` `nome_costo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costi$anno_mostra` CHANGE `tipo_costo` `tipo_costo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costi$anno_mostra` CHANGE `valuta` `valuta` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costi$anno_mostra` CHANGE `persona_costo` `persona_costo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costi$anno_mostra` CHANGE `provenienza_costo` `provenienza_costo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costi$anno_mostra` CHANGE `metodo_pagamento` `metodo_pagamento` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `settimane` `settimane` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `moltiplica` `moltiplica` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `categoria` `categoria` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `cat_persone` `cat_persone` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `varmoltiplica` `varmoltiplica` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `varperiodipermessi` `varperiodipermessi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `varbeniinv` `varbeniinv` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `varappincompatibili` `varappincompatibili` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` CHANGE `vartariffeincomp` `vartariffeincomp` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NULL");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costi$anno_mostra` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."costiprenota$anno_mostra` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."ntariffe$anno_mostra` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."periodi$anno_mostra` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenota$anno_mostra` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."prenotacanc$anno_mostra` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."rclientiprenota$anno_mostra` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."regole$anno_mostra` ENGINE = MyISAM");
+esegui_query("ALTER TABLE `$PHPR_DB_NAME`.`$PHPR_TAB_PRE"."soldi$anno_mostra` ENGINE = MyISAM");
+} # fine for $num1
+if ($disp_err_orig) ini_set('display_errors',$disp_err_orig);
+} # fine if ($PHPR_DB_TYPE == "mysqli")
+} # fine if ($versione_corrente < "3.01")
+
+if ($versione_corrente < "3.02") {
+$aggiornato = "SI";
+$tableclienti = $PHPR_TAB_PRE."clienti";
+$clienti_di = esegui_query("select idclienti,doc_inviati from $tableclienti where doc_inviati is not NULL and doc_inviati != '' ");
+$num_clienti_di = numlin_query($clienti_di);
+$oggi = date("Y-m-d",(time() + (C_DIFF_ORE * 3600)));
+for ($num1 = 0 ; $num1 < $num_clienti_di ; $num1++) {
+$doc_inviati = risul_query($clienti_di,$num1,'doc_inviati');
+if (substr($doc_inviati,0,3) == "#@?") {
+$idclienti = risul_query($clienti_di,$num1,'idclienti');
+$doc_inviati = "#@?".str_replace("#@?","#|?$oggi#@?",substr($doc_inviati,3));
+esegui_query("update $tableclienti set doc_inviati = '".aggslashdb($doc_inviati)."' where idclienti = '$idclienti' ");
+} # fine if (substr($doc_inviati,0,3) == "#@?")
+} # fine for $num1
+} # fine if ($versione_corrente < "3.02")
+
+if ($versione_corrente < "3.03") {
+$aggiornato = "SI";
+} # fine if ($versione_corrente < "3.03")
+
+if ($versione_corrente < "3.04") {
+$aggiornato = "SI";
+$colore_sfondo_quadro_disponibilita = "";
+aggiorna_DB_character_set(1,$character_set_db_orig,$collation_db_orig,$PHPR_DB_TYPE,$PHPR_DB_NAME);
+$tablesessioni = $PHPR_TAB_PRE."sessioni";
+$tablesessioni_temp = $PHPR_TAB_PRE."sessio";
+esegui_query("alter table $tablesessioni add column idcliente varchar(42) ");
+esegui_query("alter table $tablesessioni rename to $tablesessioni_temp ");
+esegui_query("create table $tablesessioni (idsessioni varchar(42) primary key, idcliente varchar(42), idutente integer, indirizzo_ip text, tipo_conn varchar(12), user_agent text, ultimo_accesso $DATETIME)");
+esegui_query("insert into $tablesessioni select idsessioni,idcliente,idutente,indirizzo_ip,tipo_conn,user_agent,ultimo_accesso from $tablesessioni_temp ");
+esegui_query("drop table $tablesessioni_temp ");
+$tabletransazioni = $PHPR_TAB_PRE."transazioni";
+$tabletransazioni_temp = $PHPR_TAB_PRE."transaz";
+esegui_query("alter table $tabletransazioni add column idcliente varchar(42) ");
+esegui_query("alter table $tabletransazioni rename to $tabletransazioni_temp ");
+esegui_query("create table $tabletransazioni (idtransazioni varchar(42) primary key, idcliente varchar(42), idsessione varchar(42), tipo_transazione varchar(5), anno integer, spostamenti text, dati_transazione1 text, dati_transazione2 text, dati_transazione3 text, dati_transazione4 text, dati_transazione5 text, dati_transazione6 text, dati_transazione7 text, dati_transazione8 text, dati_transazione9 text, dati_transazione10 text, dati_transazione11 text, dati_transazione12 text, dati_transazione13 text, dati_transazione14 text, dati_transazione15 text, dati_transazione16 text, dati_transazione17 text, dati_transazione18 text, dati_transazione19 text, dati_transazione20 text, dati_transazione21 text, dati_transazione22 text, ultimo_accesso $DATETIME)");
+esegui_query("insert into $tabletransazioni select idtransazioni,idcliente,idsessione,tipo_transazione,anno,spostamenti,dati_transazione1,dati_transazione2,dati_transazione3,dati_transazione4,dati_transazione5,dati_transazione6,dati_transazione7,dati_transazione8,dati_transazione9,dati_transazione10,dati_transazione11,dati_transazione12,dati_transazione13,dati_transazione14,dati_transazione15,dati_transazione16,dati_transazione17,dati_transazione18,dati_transazione19,dati_transazione20,dati_transazione21,dati_transazione22,ultimo_accesso from $tabletransazioni_temp ");
+esegui_query("drop table $tabletransazioni_temp ");
+$tabletransazioniweb = $PHPR_TAB_PRE."transazioniweb";
+$tabletransazioniweb_temp = $PHPR_TAB_PRE."transazw";
+esegui_query("alter table $tabletransazioniweb add column idcliente varchar(42) ");
+esegui_query("alter table $tabletransazioniweb rename to $tabletransazioniweb_temp ");
+esegui_query("create table $tabletransazioniweb (idtransazioni varchar(42) primary key, idcliente varchar(42), idsessione varchar(42), tipo_transazione varchar(5), anno integer, spostamenti text, dati_transazione1 text, dati_transazione2 text, dati_transazione3 text, dati_transazione4 text, dati_transazione5 text, dati_transazione6 text, dati_transazione7 text, dati_transazione8 text, dati_transazione9 text, dati_transazione10 text, dati_transazione11 text, dati_transazione12 text, dati_transazione13 text, dati_transazione14 text, dati_transazione15 text, dati_transazione16 text, dati_transazione17 text, dati_transazione18 text, dati_transazione19 text, dati_transazione20 text, dati_transazione21 text, dati_transazione22 text, ultimo_accesso $DATETIME)");
+esegui_query("insert into $tabletransazioniweb select idtransazioni,idcliente,idsessione,tipo_transazione,anno,spostamenti,dati_transazione1,dati_transazione2,dati_transazione3,dati_transazione4,dati_transazione5,dati_transazione6,dati_transazione7,dati_transazione8,dati_transazione9,dati_transazione10,dati_transazione11,dati_transazione12,dati_transazione13,dati_transazione14,dati_transazione15,dati_transazione16,dati_transazione17,dati_transazione18,dati_transazione19,dati_transazione20,dati_transazione21,dati_transazione22,ultimo_accesso from $tabletransazioniweb_temp ");
+esegui_query("drop table $tabletransazioniweb_temp ");
+aggiorna_DB_character_set(0,$character_set_db_orig,$collation_db_orig,$PHPR_DB_TYPE,$PHPR_DB_NAME);
+$minuti_durata_sessione = esegui_query("select valpersonalizza_num from ".$PHPR_TAB_PRE."personalizza where idpersonalizza = 'minuti_durata_sessione' and idutente = '1'");
+$minuti_durata_sessione = risul_query($minuti_durata_sessione,0,'valpersonalizza_num');
+if (!defined('C_MIN_SESSIONE')) define('C_MIN_SESSIONE',$minuti_durata_sessione);
+if (!defined('C_USA_COOKIES')) define('C_USA_COOKIES',0);
+esegui_query("insert into ".$PHPR_TAB_PRE."personalizza (idpersonalizza,idutente,valpersonalizza_num) values ('usa_cookies','1','0')");
+esegui_query("insert into ".$PHPR_TAB_PRE."personalizza (idpersonalizza,idutente,valpersonalizza) values ('modo_invio_email','1','locale')");
+$id_appartamenti = esegui_query("select idappartamenti from ".$PHPR_TAB_PRE."appartamenti order by idappartamenti ");
+$num_appartamenti = numlin_query($id_appartamenti);
+$fileaperto = fopen(C_DATI_PATH."/selectappartamenti.php","w+");
+flock($fileaperto,2);
+fwrite($fileaperto,"<?php \necho '\n");
+for ( $num = 0; $num < $num_appartamenti; $num = $num + 1) {
+$numapp = risul_query($id_appartamenti,$num,'idappartamenti');
+fwrite($fileaperto,"<option value=\"$numapp\">$numapp</option>
+");
+} # fine for $num
+fwrite($fileaperto,"';\n?>");
+flock($fileaperto,3);
+fclose($fileaperto);
+} # fine if ($versione_corrente < "3.04")
+
+if ($versione_corrente < "3.05") {
+$aggiornato = "SI";
+$mostra_bottone_payadv = "";
+esegui_query("delete from ".$PHPR_TAB_PRE."personalizza where idpersonalizza = '' ");
+esegui_query("delete from ".$PHPR_TAB_PRE."privilegi where idutente = '0' ");
+aggiorna_DB_character_set(1,$character_set_db_orig,$collation_db_orig,$PHPR_DB_TYPE,$PHPR_DB_NAME);
+for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
+$anno_mostra = risul_query($anni,$num1,'idanni');
+$tablecosti = $PHPR_TAB_PRE."costi".$anno_mostra;
+$tablecosti_temp = $PHPR_TAB_PRE."cost".$anno_mostra;
+esegui_query("alter table $tablecosti add column id_pagamento text ");
+esegui_query("alter table $tablecosti add column data_transazione $DATETIME ");
+esegui_query("alter table $tablecosti add column data_modifica $DATETIME ");
+esegui_query("alter table $tablecosti rename to $tablecosti_temp ");
+esegui_query("create table $tablecosti (idcosti integer unique, nome_costo text, val_costo float8, tipo_costo text, valuta text, costo_valuta float8, nome_cassa varchar(70), persona_costo text, provenienza_costo text, id_pagamento text, metodo_pagamento text, data_transazione $DATETIME, data_modifica $DATETIME, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer)");
+esegui_query("insert into $tablecosti select idcosti,nome_costo,val_costo,tipo_costo,valuta,costo_valuta,nome_cassa,persona_costo,provenienza_costo,id_pagamento,metodo_pagamento,data_transazione,data_modifica,datainserimento,hostinserimento,utente_inserimento from $tablecosti_temp ");
+esegui_query("drop table $tablecosti_temp ");
+$tablesoldi = $PHPR_TAB_PRE."soldi".$anno_mostra;
+$tablesoldi_temp = $PHPR_TAB_PRE."sold".$anno_mostra;
+esegui_query("alter table $tablesoldi add column note text ");
+esegui_query("alter table $tablesoldi add column data_transazione $DATETIME ");
+esegui_query("alter table $tablesoldi add column data_modifica $DATETIME ");
+esegui_query("alter table $tablesoldi rename to $tablesoldi_temp ");
+esegui_query("create table $tablesoldi (idsoldi integer unique, motivazione text, id_pagamento text, metodo_pagamento text, note text, saldo_prenota float8, saldo_cassa float8, soldi_prima float8, valuta text, saldo_valuta float8, data_transazione $DATETIME, data_modifica $DATETIME, data_inserimento $DATETIME, utente_inserimento integer)");
+esegui_query("insert into $tablesoldi select idsoldi,motivazione,id_pagamento,metodo_pagamento,note,saldo_prenota,saldo_cassa,soldi_prima,valuta,saldo_valuta,data_transazione,data_modifica,data_inserimento,utente_inserimento from $tablesoldi_temp ");
+esegui_query("drop table $tablesoldi_temp ");
+esegui_query("update $tablecosti set data_transazione = datainserimento ");
+esegui_query("update $tablesoldi set data_transazione = data_inserimento ");
+} # fine for $num1
+aggiorna_DB_character_set(0,$character_set_db_orig,$collation_db_orig,$PHPR_DB_TYPE,$PHPR_DB_NAME);
+$contr_eml_ml = esegui_query("select * from ".$PHPR_TAB_PRE."contratti where tipo = 'contreml' and testo $LIKE '#!mln!#%' ");
+$num_contr_eml_ml = numlin_query($contr_eml_ml);
+for ($num1 = 0 ; $num1 < $num_contr_eml_ml ; $num1++) {
+$ln_def = substr(risul_query($contr_eml_ml,$num1,'testo'),7);
+$numc = risul_query($contr_eml_ml,$num1,'numero');
+$oggetto = esegui_query("select testo from ".$PHPR_TAB_PRE."contratti where numero = '$numc' and tipo = 'oggetto' ");
+$oggetto = risul_query($oggetto,0,'testo');
+esegui_query("update ".$PHPR_TAB_PRE."contratti set testo = '".aggslashdb("mln_$ln_def:$oggetto")."' where numero = '$numc' and tipo = 'oggetto' ");
+$allegato = esegui_query("select testo from ".$PHPR_TAB_PRE."contratti where numero = '$numc' and tipo = 'allegato' ");
+$allegato = risul_query($allegato,0,'testo');
+if ($allegato) esegui_query("update ".$PHPR_TAB_PRE."contratti set testo = '".aggslashdb("mln_$ln_def:$allegato")."' where numero = '$numc' and tipo = 'allegato' ");
+} # fine for $num1
+$allegati = esegui_query("select * from ".$PHPR_TAB_PRE."contratti where tipo = 'allegato' ");
+$num_allegati = numlin_query($allegati);
+for ($num1 = 0 ; $num1 < $num_allegati ; $num1++) {
+$numc = risul_query($allegati,$num1,'numero');
+$allegato = risul_query($allegati,$num1,'testo');
+if ($allegato) esegui_query("update ".$PHPR_TAB_PRE."contratti set testo = '".aggslashdb(",$allegato,")."' where numero = '$numc' and tipo = 'allegato' ");
+} # fine for $num1
+$api = esegui_query("select * from ".$PHPR_TAB_PRE."contratti where tipo = 'api' ");
+$num_api = numlin_query($api);
+for ($num1 = 0 ; $num1 < $num_api ; $num1++) {
+$numc = risul_query($api,$num1,'numero');
+$api_corr = risul_query($api,$num1,'testo');
+$pass_corr = strstr($api_corr,";");
+$api_corr = str_replace($pass_corr,";",$api_corr).$pass_corr;
+esegui_query("update ".$PHPR_TAB_PRE."contratti set testo = '".aggslashdb($api_corr)."' where numero = '$numc' and tipo = 'api' ");
+} # fine for $num1
+$contr_est_txt = esegui_query("select * from ".$PHPR_TAB_PRE."contratti where tipo = 'est_txt' ");
+$num_contr_est_txt = numlin_query($contr_est_txt);
+for ($num1 = 0 ; $num1 < $num_contr_est_txt ; $num1++) {
+$numc = risul_query($contr_est_txt,$num1,'numero');
+$est_txt = risul_query($contr_est_txt,$num1,'testo');
+esegui_query("update ".$PHPR_TAB_PRE."contratti set tipo = 'datdownl', testo = '".aggslashdb("$est_txt>")."' where numero = '$numc' and tipo = 'est_txt' ");
+} # fine for $num1
+} # fine if ($versione_corrente < "3.05")
+
+if ($versione_corrente < "3.06") {
+$aggiornato = "SI";
+for ($num1 = 0 ; $num1 < numlin_query($utenti) ; $num1++) {
+$idutente_mostra = risul_query($utenti,$num1,'idutenti');
+esegui_query("insert into ".$PHPR_TAB_PRE."personalizza (idpersonalizza,idutente,valpersonalizza) values ('stile_nomi','$idutente_mostra','ma1or')");
+} # fine for $num1
+$priv_glob = esegui_query("select * from ".$PHPR_TAB_PRE."privilegi where anno = '1' ");
+for ($num1 = 0 ; $num1 < numlin_query($priv_glob) ; $num1++) {
+$id_ut = risul_query($priv_glob,$num1,'idutente');
+$priv_mod_pers = risul_query($priv_glob,$num1,'priv_mod_pers');
+esegui_query("update ".$PHPR_TAB_PRE."privilegi set priv_mod_pers = '$priv_mod_pers"."sn' where anno = '1' and idutente = '$id_ut' ");
+} # fine for $num1
+} # fine if ($versione_corrente < "3.06")
+
+if ($versione_corrente < "3.07") {
+$aggiornato = "SI";
+for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
+$anno_mostra = risul_query($anni,$num1,'idanni');
+$tablenometariffe = $PHPR_TAB_PRE."ntariffe".$anno_mostra;
+$num_tariffe = esegui_query("select * from $tablenometariffe where idntariffe = '1' ");
+$num_tariffe = risul_query($num_tariffe,0,'nomecostoagg');
+$rigaimp = esegui_query("select * from $tablenometariffe where idntariffe = '6' ");
+if (numlin_query($rigaimp)) {
+for ($num2 = 1 ; $num2 <= $num_tariffe ; $num2++) {
+$imp_prezzi_int = risul_query($rigaimp,0,'tariffa'.$num2);
+if ($imp_prezzi_int) {
+$imp_prezzi_per = explode(">",$imp_prezzi_int);
+$num_per_importa = count($imp_prezzi_per);
+$imp_prezzi_int = "";
+for ($num3 = 0 ; $num3 < $num_per_importa ; $num3++) {
+$imp_prezzi = explode(";",$imp_prezzi_per[$num3]);
+$imp_prezzi_int .= $imp_prezzi[0].";".fixset($imp_prezzi[1]);
+$tipo_imp = fixset($imp_prezzi[2]);
+if ($tipo_imp == "p") $imp_prezzi_int .= ";g;0;".fixset($imp_prezzi[3]).";".fixset($imp_prezzi[4]);
+else $imp_prezzi_int .= ";$tipo_imp;".fixset($imp_prezzi[3]).";0;".fixset($imp_prezzi[4]);
+if (isset($imp_prezzi[5])) $imp_prezzi_int .= ";".$imp_prezzi[5];
+$imp_prezzi_int .= ">";
+} # fine for $num3
+$imp_prezzi_int = substr($imp_prezzi_int,0,-1);
+esegui_query("update $tablenometariffe set tariffa$num2 = '".aggslashdb($imp_prezzi_int)."' where idntariffe = '6' ");
+} # fine if ($imp_prezzi_int)
+} # fine for $num2
+} # fine if (numlin_query($rigaimp))
+} # fine for $num1
+} # fine if ($versione_corrente < "3.07")
+
+if ($versione_corrente < "3.08") {
+$aggiornato = "SI";
+$tableclienti = $PHPR_TAB_PRE."clienti";
+$tableclienti_temp = $PHPR_TAB_PRE."clien";
+esegui_query("alter table $tableclienti add column cognome2 varchar(70) ");
+esegui_query("alter table $tableclienti rename to $tableclienti_temp ");
+esegui_query("create table $tableclienti (idclienti integer primary key, cognome varchar(70) not null, cognome2 varchar(70), nome varchar(70), soprannome varchar(70), sesso char, titolo varchar(30), lingua varchar(14), datanascita date, cittanascita varchar(70), regionenascita varchar(70), nazionenascita varchar(70), documento varchar(70), scadenzadoc date, tipodoc varchar(70), cittadoc varchar(70), regionedoc varchar(70), nazionedoc  varchar(70), nazionalita varchar(70), nazione varchar(70), regione varchar(70), citta varchar(70), via varchar(70), numcivico varchar(30), cap varchar(30), telefono varchar(50), telefono2 varchar(50), telefono3 varchar(50), fax varchar(50), email text, email2 text, email3 text, cod_fiscale varchar(50), partita_iva varchar(50), commento text, max_num_ordine integer, idclienti_compagni text, doc_inviati text, datainserimento $DATETIME, hostinserimento varchar(50), utente_inserimento integer )");
+esegui_query("insert into $tableclienti select idclienti,cognome,cognome2,nome,soprannome,sesso,titolo,lingua,datanascita,cittanascita,regionenascita,nazionenascita,documento,scadenzadoc,tipodoc,cittadoc,regionedoc,nazionedoc,nazionalita,nazione,regione,citta,via,numcivico,cap,telefono,telefono2,telefono3,fax,email,email2,email3,cod_fiscale,partita_iva,commento,max_num_ordine,idclienti_compagni,doc_inviati,datainserimento,hostinserimento,utente_inserimento from $tableclienti_temp ");
+esegui_query("drop table $tableclienti_temp ");
+for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
+$anno_mostra = risul_query($anni,$num1,'idanni');
+$tableprenotacanc = $PHPR_TAB_PRE."prenotacanc".$anno_mostra;
+$prenotazioni = esegui_query("select idprenota,commento from $tableprenotacanc");
+$num_prenotazioni = numlin_query($prenotazioni);
+for ($num2 = 0 ; $num2 < $num_prenotazioni ; $num2++) {
+$commento = (string) risul_query($prenotazioni,$num2,'commento');
+if (strstr($commento,">")) {
+$commento = explode(">",$commento);
+if (substr($commento[(count($commento) - 1)],0,11) == "hd_del_res<") {
+$data_cancellazione = explode("|",substr($commento[(count($commento) - 1)],11));
+if (!empty($data_cancellazione[1])) {
+$data_cancellazione = $data_cancellazione[1].":00";
+$idprenota = risul_query($prenotazioni,$num2,'idprenota');
+esegui_query("update $tableprenotacanc set data_modifica = '$data_cancellazione' where idprenota = '$idprenota' ");
+} # fine if (!empty($data_cancellazione[1]))
+} # fine if (substr($commento[(count($commento) - 1)],0,11) == "hd_del_res<")
+} # fine if (strstr($commento,">"))
+} # fine for $num2
+} # fine for $num1
+$opz_eml = esegui_query("select * from ".$PHPR_TAB_PRE."contratti where tipo = 'opzeml' and testo $LIKE 'html;%' ");
+$num_opz = numlin_query($opz_eml);
+for ($num1 = 0 ; $num1 < $num_opz ; $num1++) {
+$numc = risul_query($opz_eml,$num1,'numero');
+$opz_corr = (string) risul_query($opz_eml,$num1,'testo');
+esegui_query("update ".$PHPR_TAB_PRE."contratti set testo = '".aggslashdb($opz_corr.";+pt")."' where numero = '$numc' and tipo = 'opzeml' ");
+} # fine for $num1
+} # fine if ($versione_corrente < "3.08")
+
+
 
 
 
@@ -2622,7 +3460,7 @@ if (!defined('C_NASCONDI_MARCA') or C_NASCONDI_MARCA != "SI") {
 if (@is_file("./COPYING")) $file_copying = "file <a href=\"COPYING\">COPYING</a>";
 else $file_copying = "<a href=\"http://www.gnu.org/licenses/agpl-3.0.html\">AGPLv3</a> License";
 echo "<div style=\"text-align: center;\">
-HOTELDRUID version ".C_PHPR_VERSIONE_TXT.", Copyright (C) 2001-2018 Marco M. F. De Santis<br>
+HOTELDRUID version ".C_PHPR_VERSIONE_TXT.", Copyright (C) 2001-2025 Marco M. F. De Santis<br>
 HotelDruid comes with ABSOLUTELY NO WARRANTY; <br>
 for details see the $file_copying.<br>
 This is free software, and you are welcome to redistribute it<br>
@@ -2633,17 +3471,28 @@ under certain conditions; see the $file_copying for details.<br>
 
 if ($aggiornato == "SI") {
 esegui_query("update ".$PHPR_TAB_PRE."versioni set num_versione = '".C_PHPR_VERSIONE_NUM."' where idversioni = 1");
-scrivi_file("<?php
+$file_vers = "<?php
 define('C_VERSIONE_ATTUALE',".C_PHPR_VERSIONE_NUM.");
 define('C_DIFF_ORE',".C_DIFF_ORE.");
-?>",C_DATI_PATH."/versione.php");
+";
+if (defined('C_DIFF_TZ') and C_DIFF_TZ != "") $file_vers .= "define('C_DIFF_TZ','".C_DIFF_TZ."');
+";
+$file_vers .= "define('C_MIN_SESSIONE',".C_MIN_SESSIONE.");
+define('C_USA_COOKIES',".C_USA_COOKIES.");
+?>";
+scrivi_file($file_vers,C_DATI_PATH."/versione.php");
 $testo_mess = "<big><big>".mex("Database aggiornato alla versione","aggiorna.php")." <b>".C_PHPR_VERSIONE_TXT."</b>!<br></big></big><br>";
 echo $testo_mess;
 
 # ricreo i modelli internet anche con eventuali nuove frasi
+$locale_mex_orig = $locale_mex;
 $lingua_mex_orig = $lingua_mex;
 include(C_DATI_PATH."/lingua.php");
-$lingua_mex = $lingua[1];
+$locale_mex = substr(strstr($lingua[1],"-"),1);
+$lingua_mex = str_replace("-$locale_mex","",$lingua[1]);
+$anno = risul_query($anni,($num_anni - 1),'idanni');
+include("./includes/sett_gio.php");
+unset($anno);
 if ($id_utente != 1 and function_exists("ob_start")) ob_start();
 global $anno_modello_presente,$num_periodi_date,$modello_esistente,$cambia_frasi,$lingua_modello,$percorso_cartella_modello,$nome_file;
 $pag_orig = $pag;
@@ -2668,14 +3517,16 @@ ${$fr_frase[$num_fr]} = mex2($frase[$num_fr],$pag,$lingua_modello);
 } # fine if (!$frasi_ripristinate)
 $num_periodi_date = "";
 $anno_modello = "";
-recupera_var_modello_disponibilita($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+$id_utente = 1;
+recupera_var_modello_disponibilita($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 $anno_modello = $anno_modello_presente;
 if (function_exists('aggiorna_var_modelli')) aggiorna_var_modelli($nome_file,$percorso_cartella_modello,$lingua_modello,$anno_modello,$PHPR_TAB_PRE,$tipo_periodi,$pag);
 crea_modello_disponibilita($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi);
+$id_utente = $id_utente_vero;
 } # fine if (@is_file("$percorso_cartella_modello/mdl_disponibilita.php"))
 } # fine for $num_cart
 $lang_dir = opendir("./includes/lang/");
-include(C_DATI_PATH."/lingua.php");
+#include(C_DATI_PATH."/lingua.php");
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != "..") {
 $nome_file = mex2("mdl_disponibilita",$pag,$ini_lingua).".php";
@@ -2693,10 +3544,12 @@ ${$fr_frase[$num_fr]} = mex2($frase[$num_fr],$pag,$lingua_modello);
 } # fine if (!$frasi_ripristinate)
 $num_periodi_date = "";
 $anno_modello = "";
-recupera_var_modello_disponibilita($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+$id_utente = 1;
+recupera_var_modello_disponibilita($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 $anno_modello = $anno_modello_presente;
 if (function_exists('aggiorna_var_modelli')) aggiorna_var_modelli($nome_file,$percorso_cartella_modello,$lingua_modello,$anno_modello,$PHPR_TAB_PRE,$tipo_periodi,$pag);
 crea_modello_disponibilita($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi);
+$id_utente = $id_utente_vero;
 } # fine if (@is_file("$percorso_cartella_modello/$nome_file"))
 } # fine for $num_cart
 } # fine if ($file != "." && $file != "..")
@@ -2727,21 +3580,23 @@ ${$fr_frase[$num_fr]} = $funz_mext($frase[$num_fr],$pag,$lingua_modello);
 } # fine if (!$frasi_ripristinate)
 $num_periodi_date = "";
 $anno_modello = "";
-$funz_recupera_var_modello($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+$id_utente = 1;
+$funz_recupera_var_modello($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 $anno_modello = $anno_modello_presente;
 if (function_exists('aggiorna_var_modelli')) aggiorna_var_modelli($nome_file,$percorso_cartella_modello,$lingua_modello,$anno_modello,$PHPR_TAB_PRE,$tipo_periodi,$pag);
 $funz_crea_modello($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi);
+$id_utente = $id_utente_vero;
 } # fine if (@is_file("$percorso_cartella_modello/$nome_file"))
 } # fine for $num_cart
 $lang_dir = opendir("./includes/lang/");
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != "..") {
-if ($template_file_name[$ini_lingua]) $nome_file = $template_file_name[$ini_lingua];
+if (!empty($template_file_name[$ini_lingua])) $nome_file = $template_file_name[$ini_lingua];
 else {
 $n_file = $funz_mext($template_file_name['ita'],$pag,$ini_lingua);
 if ($n_file and $n_file != $template_file_name['ita'] and $n_file != $template_file_name['en']) $nome_file = $n_file;
 else $nome_file = $ini_lingua."_".$template_file_name['en'];
-} # fine else if ($template_file_name[$ini_lingua])
+} # fine else if (!empty($template_file_name[$ini_lingua]))
 $frasi_ripristinate = 0;
 for ($num_cart = 0 ; $num_cart < $num_perc_cart_mod_vett ; $num_cart++) {
 $percorso_cartella_modello = $perc_cart_mod_vett[$num_cart];
@@ -2756,10 +3611,12 @@ ${$fr_frase[$num_fr]} = $funz_mext($frase[$num_fr],$pag,$lingua_modello);
 } # fine if (!$frasi_ripristinate)
 $num_periodi_date = "";
 $anno_modello = "";
-$funz_recupera_var_modello($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+$id_utente = 1;
+$funz_recupera_var_modello($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 $anno_modello = $anno_modello_presente;
 if (function_exists('aggiorna_var_modelli')) aggiorna_var_modelli($nome_file,$percorso_cartella_modello,$lingua_modello,$anno_modello,$PHPR_TAB_PRE,$tipo_periodi,$pag);
 $funz_crea_modello($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi);
+$id_utente = $id_utente_vero;
 } # fine if (@is_file("$percorso_cartella_modello/$nome_file"))
 } # fine for $num_cart
 } # fine if ($file != "." && $file != "..")
@@ -2771,6 +3628,7 @@ closedir($templates_dir);
 $pag = $pag_orig;
 if ($id_utente != 1 and function_exists("ob_get_contents")) $testo_mess .= ob_get_contents();
 if ($id_utente != 1 and function_exists("ob_end_clean")) ob_end_clean();
+$locale_mex = $locale_mex_orig;
 $lingua_mex = $lingua_mex_orig;
 echo "<br>";
 
@@ -2799,7 +3657,7 @@ echo "<div style=\"text-align: center;\"><br><form accept-charset=\"utf-8\" meth
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione_orig\">
 <input type=\"hidden\" name=\"anno\" value=\"$anno_orig\">
 <input type=\"hidden\" name=\"vers_hinc\" value=\"1\">
-<input class=\"sbutton\" type=\"submit\" name=\"indietro\" value=\"".mex("Vai al menù principale","aggiorna.php")."\">
+<input class=\"sbutton\" type=\"submit\" value=\"".mex("Vai al menù principale","aggiorna.php")."\">
 </div></form></div>";
 
 
@@ -2810,6 +3668,7 @@ fclose($file_lock_update);
 } # fine if ($file_lock_update)
 else echo mex("Non ho i permessi di scrittura sulla cartella dati",'inizio.php').".<br>";
 @unlink(C_DATI_PATH."/update.lock");
+if (function_exists('opcache_reset')) opcache_reset();
 
 } # fine function aggiorna_versione_phpr
 

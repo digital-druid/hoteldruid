@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Tabella Mese":  				$messaggio = "Month Table"; break;
 case "situazione alle":  			$messaggio = "situation at"; break;
 case "del":  					$messaggio = "of"; break;
 case "Tabella prenotazioni del":  		$messaggio = "Reservations table of"; break;

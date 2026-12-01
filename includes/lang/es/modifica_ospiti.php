@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Modifica Ospiti":  			$messaggio = "Modificar Huéspedes"; break;
 case "Modifica gli ospiti della prenotazione":	$messaggio = "Modificar los huéspedes de la reserva"; break;
 case "Cliente titolare":  			$messaggio = "Cliente titular"; break;
 case "Ospite della prenotazione":  		$messaggio = "Huésped de la reserva"; break;
@@ -47,6 +48,10 @@ case "Modifica gli ospiti delle prenotazioni":	$messaggio = "Modificar los hués
 case "della prenotazione":  			$messaggio = "de la reserva"; break;
 case "Gli ospiti delle prenotazioni":  		$messaggio = "Los huéspedes de las reservas"; break;
 case "ln.":  					$messaggio = "id."; break;
+case "email":  					$messaggio = "email"; break;
+case "2ª email":  				$messaggio = "2º email"; break;
+case "PEC/codice":  				$messaggio = "email certificado"; break;
+case "2° cognome":  				$messaggio = "2° apellido"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

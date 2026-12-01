@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Modifica Variabili Documenti":  		$messaggio = "Modificar Variables Documentos"; break;
 case "Torna indietro":  			$messaggio = "Volver atrás"; break;
 case "Variabili personalizzate dei documenti":  $messaggio = "Variables personalizadas de los documentos"; break;
 case "Variabili personalizzate":  		$messaggio = "Variables personalizadas"; break;
@@ -66,7 +67,7 @@ case "nuova condizione":  			$messaggio = "nueva condición"; break;
 case "da applicare":  				$messaggio = "a aplicar"; break;
 case "solo all'inizio del documento":  		$messaggio = "solo al principio del codumento"; break;
 case "sempre":  				$messaggio = "siempre"; break;
-case "azione":  				$messaggio = "ación"; break;
+case "azione":  				$messaggio = "acción"; break;
 case "aggiungi un altro &quot;se&quot;":  	$messaggio = "añadir otro &quot;si&quot;"; break;
 case "azzera l'array":  			$messaggio = "anular el array"; break;
 case "assegna all'array":  			$messaggio = "asignar al array"; break;
@@ -91,6 +92,7 @@ case "l'anno":  				$messaggio = "el año"; break;
 case "il giorno della settimana":  		$messaggio = "el día de la semana"; break;
 case "della data":  				$messaggio = "de la fecha"; break;
 case "contiene":  				$messaggio = "contiene"; break;
+case "non contiene":  				$messaggio = "no contiene"; break;
 case "maiusc./minusc.":  			$messaggio = "maiúsc./minúsc."; break;
 case "la data":  				$messaggio = "la fecha"; break;
 case "formato ISO":  				$messaggio = "formato ISO"; break;
@@ -119,6 +121,23 @@ case "codificato per URL":  			$messaggio = "codificado para URL"; break;
 case "codificato in ASCII":  			$messaggio = "codificado en ASCII"; break;
 case "in ASCII esteso":  			$messaggio = "en ASCII extendido"; break;
 case "codificato con MD5":  			$messaggio = "codificado con MD5"; break;
+case "solo nelle ripetizioni dei documenti salvati":	$messaggio = "solo en las repeticiones de los documentos salvados"; break;
+case "Condizioni eliminate":  			$messaggio = "Condiciones eliminadas"; break;
+case "tutti i documenti":  			$messaggio = "todos los documentos"; break;
+case "documento":  				$messaggio = "documento"; break;
+case "anche condizioni":  			$messaggio = "también condiciones"; break;
+case "codif. in base64":  			$messaggio = "codif. a base64"; break;
+case "decodif. da base64":  			$messaggio = "decod. desde base64"; break;
+case "codif. in HTML":  			$messaggio = "codif. a HTML"; break;
+case "decodif. da HTML":  			$messaggio = "decod. desde HTML"; break;
+case "da base":  				$messaggio = "desde base"; break;
+case "a":  					$messaggio = "a"; break;
+case "codificato in MIME base64":  		$messaggio = "codificado a base64"; break;
+case "decodificato da MIME base64":  		$messaggio = "decodificado desde MIME base64"; break;
+case "codificato in HTML":  			$messaggio = "codificado a HTML"; break;
+case "decodificato da HTML":  			$messaggio = "decodificado desde HTML"; break;
+case "convertito da base":  			$messaggio = "convertido desde base"; break;
+case "a base":  				$messaggio = "a base"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

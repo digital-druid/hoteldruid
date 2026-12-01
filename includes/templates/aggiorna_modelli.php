@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2018 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2019 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -25,8 +25,18 @@
 if (function_exists('aggiorna_var_modello')) {
 
 
+$lingua_orig = $lingua_mex;
+if ($id_utente != 1) {
+include(C_DATI_PATH."/lingua.php");
+$lingua_mex_1 = str_replace(strstr($lingua[1],"-"),"",$lingua[1]);
+} # fine if ($id_utente != 1)
+else $lingua_mex_1 = $lingua_mex;
+$lingua_mex = $lingua_mex_1;
+
 $pag_orig = $pag;
 $pag = "crea_modelli.php";
+$id_utente_orig = $id_utente;
+$id_utente = 1;
 include("./includes/templates/funzioni_modelli.php");
 $modello_esistente = "SI";
 $cambia_frasi = "NO";
@@ -39,17 +49,17 @@ $lingua_modello = "ita";
 $nome_file = mex2("mdl_disponibilita",$pag,$lingua_modello).".php";
 $num_periodi_date = "";
 $anno_modello = "";
-recupera_var_modello_disponibilita($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+recupera_var_modello_disponibilita($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 if ($anno_modello_presente == $anno) {
 $anno_modello = $anno_modello_presente;
 $crea_modello = 1;
 aggiorna_var_modello();
-if ($crea_modello) crea_modello_disponibilita($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi);
+if ($crea_modello) crea_modello_disponibilita($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi,$lingua_orig);
 } # fine if ($anno_modello_presente == $anno)
 } # fine if (@is_file("$percorso_cartella_modello/mdl_disponibilita.php"))
 } # fine for $num_cart
 $lang_dir = opendir("./includes/lang/");
-include(C_DATI_PATH."/lingua.php");
+#include(C_DATI_PATH."/lingua.php");
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != "..") {
 $nome_file = mex2("mdl_disponibilita",$pag,$ini_lingua).".php";
@@ -59,12 +69,12 @@ if (@is_file("$percorso_cartella_modello/$nome_file")) {
 $lingua_modello = $ini_lingua;
 $num_periodi_date = "";
 $anno_modello = "";
-recupera_var_modello_disponibilita($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+recupera_var_modello_disponibilita($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 if ($anno_modello_presente == $anno) {
 $anno_modello = $anno_modello_presente;
 $crea_modello = 1;
 aggiorna_var_modello();
-if ($crea_modello) crea_modello_disponibilita($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi);
+if ($crea_modello) crea_modello_disponibilita($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi,$lingua_orig);
 } # fine if ($anno_modello_presente == $anno)
 } # fine if (@is_file("$percorso_cartella_modello/$nome_file"))
 } # fine for $num_cart
@@ -88,19 +98,19 @@ if (@is_file("$percorso_cartella_modello/$nome_file")) {
 $lingua_modello = "ita";
 $num_periodi_date = "";
 $anno_modello = "";
-$funz_recupera_var_modello($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+$funz_recupera_var_modello($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 if ($anno_modello_presente == $anno) {
 $anno_modello = $anno_modello_presente;
 $crea_modello = 1;
 aggiorna_var_modello();
-if ($crea_modello) $funz_crea_modello($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi);
+if ($crea_modello) $funz_crea_modello($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi,$lingua_orig);
 } # fine if ($anno_modello_presente == $anno)
 } # fine if (@is_file("$percorso_cartella_modello/$nome_file"))
 } # fine for $num_cart
 $lang_dir = opendir("./includes/lang/");
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != "..") {
-if ($template_file_name[$ini_lingua]) $nome_file = $template_file_name[$ini_lingua];
+if (!empty($template_file_name[$ini_lingua])) $nome_file = $template_file_name[$ini_lingua];
 else $nome_file = $ini_lingua."_".$template_file_name['en'];
 for ($num_cart = 0 ; $num_cart < $num_perc_cart_mod_vett ; $num_cart++) {
 $percorso_cartella_modello = $perc_cart_mod_vett[$num_cart];
@@ -108,12 +118,12 @@ if (@is_file("$percorso_cartella_modello/$nome_file")) {
 $lingua_modello = $ini_lingua;
 $num_periodi_date = "";
 $anno_modello = "";
-$funz_recupera_var_modello($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$PHPR_TAB_PRE);
+$funz_recupera_var_modello($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,"SI",$anno_modello,$lingua_modello,$PHPR_TAB_PRE);
 if ($anno_modello_presente == $anno) {
 $anno_modello = $anno_modello_presente;
 $crea_modello = 1;
 aggiorna_var_modello();
-if ($crea_modello) $funz_crea_modello($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi);
+if ($crea_modello) $funz_crea_modello($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,"SI",$fr_frase,$frase,$num_frasi,$tipo_periodi,$lingua_orig);
 } # fine if ($anno_modello_presente == $anno)
 } # fine if (@is_file("$percorso_cartella_modello/$nome_file"))
 } # fine for $num_cart
@@ -124,6 +134,8 @@ closedir($lang_dir);
 } # fine while ($modello_ext = readdir($templates_dir))
 closedir($templates_dir);
 $pag = $pag_orig;
+$id_utente = $id_utente_orig;
+$lingua_mex = $lingua_orig;
 
 
 } # fine if (function_exists('aggiorna_var_modello'))

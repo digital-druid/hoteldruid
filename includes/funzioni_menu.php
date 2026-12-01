@@ -103,6 +103,7 @@ fwrite($fileaperto,"\$y_ini_menu = array();
 \$n_dates_menu = array();
 \$d_increment = array();
 ");
+if (!isset($d_increment) or !is_array($d_increment)) $d_increment = array();
 for ($num1 = 0 ; $num1 < count($d_increment) ; $num1++) {
 fwrite($fileaperto,"\$y_ini_menu[$num1] = \"".$y_ini_menu[$num1]."\";
 \$m_ini_menu[$num1] = \"".$m_ini_menu[$num1]."\";
@@ -111,10 +112,10 @@ fwrite($fileaperto,"\$y_ini_menu[$num1] = \"".$y_ini_menu[$num1]."\";
 \$d_increment[$num1] = \"".$d_increment[$num1]."\";
 ");
 } # fine for $num1
-if ($partial_dates) fwrite($fileaperto,"\$partial_dates = 1;
+if (!empty($partial_dates)) fwrite($fileaperto,"\$partial_dates = 1;
 ");
-fwrite($fileaperto,"\$d_names = \"\\\"".mex(" Do","inizio.php")."\\\",\\\"".mex(" Lu","inizio.php")."\\\",\\\"".mex(" Ma","inizio.php")."\\\",\\\"".mex(" Me","inizio.php")."\\\",\\\"".mex(" Gi","inizio.php")."\\\",\\\"".mex(" Ve","inizio.php")."\\\",\\\"".mex(" Sa","inizio.php")."\\\"\";
-\$m_names = \"\\\"".mex("Gen","inizio.php")."\\\",\\\"".mex("Feb","inizio.php")."\\\",\\\"".mex("Mar","inizio.php")."\\\",\\\"".mex("Apr","inizio.php")."\\\",\\\"".mex("Mag","inizio.php")."\\\",\\\"".mex("Giu","inizio.php")."\\\",\\\"".mex("Lug","inizio.php")."\\\",\\\"".mex("Ago","inizio.php")."\\\",\\\"".mex("Set","inizio.php")."\\\",\\\"".mex("Ott","inizio.php")."\\\",\\\"".mex("Nov","inizio.php")."\\\",\\\"".mex("Dic","inizio.php")."\\\"\";
+fwrite($fileaperto,"\$d_names = \"\\\"".mex(" Do","giorni_mesi.php")."\\\",\\\"".mex(" Lu","giorni_mesi.php")."\\\",\\\"".mex(" Ma","giorni_mesi.php")."\\\",\\\"".mex(" Me","giorni_mesi.php")."\\\",\\\"".mex(" Gi","giorni_mesi.php")."\\\",\\\"".mex(" Ve","giorni_mesi.php")."\\\",\\\"".mex(" Sa","giorni_mesi.php")."\\\"\";
+\$m_names = \"\\\"".mex("Gen","giorni_mesi.php")."\\\",\\\"".mex("Feb","giorni_mesi.php")."\\\",\\\"".mex("Mar","giorni_mesi.php")."\\\",\\\"".mex("Apr","giorni_mesi.php")."\\\",\\\"".mex("Mag","giorni_mesi.php")."\\\",\\\"".mex("Giu","giorni_mesi.php")."\\\",\\\"".mex("Lug","giorni_mesi.php")."\\\",\\\"".mex("Ago","giorni_mesi.php")."\\\",\\\"".mex("Set","giorni_mesi.php")."\\\",\\\"".mex("Ott","giorni_mesi.php")."\\\",\\\"".mex("Nov","giorni_mesi.php")."\\\",\\\"".mex("Dic","giorni_mesi.php")."\\\"\";
 
 \$dates_options_list = \"
 
@@ -188,6 +189,7 @@ fwrite($fileaperto,"\$y_ini_menu = array();
 \$n_dates_menu = array();
 \$d_increment = array();
 ");
+if (!isset($d_increment) or !is_array($d_increment)) $d_increment = array();
 for ($num1 = 0 ; $num1 < count($d_increment) ; $num1++) {
 fwrite($fileaperto,"\$y_ini_menu[$num1] = \"".$y_ini_menu[$num1]."\";
 \$m_ini_menu[$num1] = \"".$m_ini_menu[$num1]."\";
@@ -196,10 +198,10 @@ fwrite($fileaperto,"\$y_ini_menu[$num1] = \"".$y_ini_menu[$num1]."\";
 \$d_increment[$num1] = \"".$d_increment[$num1]."\";
 ");
 } # fine for $num1
-if ($partial_dates) fwrite($fileaperto,"\$partial_dates = 1;
+if (!empty($partial_dates)) fwrite($fileaperto,"\$partial_dates = 1;
 ");
-fwrite($fileaperto,"\$d_names = \"\\\"".mex(" Do","inizio.php")."\\\",\\\"".mex(" Lu","inizio.php")."\\\",\\\"".mex(" Ma","inizio.php")."\\\",\\\"".mex(" Me","inizio.php")."\\\",\\\"".mex(" Gi","inizio.php")."\\\",\\\"".mex(" Ve","inizio.php")."\\\",\\\"".mex(" Sa","inizio.php")."\\\"\";
-\$m_names = \"\\\"".mex("Gen","inizio.php")."\\\",\\\"".mex("Feb","inizio.php")."\\\",\\\"".mex("Mar","inizio.php")."\\\",\\\"".mex("Apr","inizio.php")."\\\",\\\"".mex("Mag","inizio.php")."\\\",\\\"".mex("Giu","inizio.php")."\\\",\\\"".mex("Lug","inizio.php")."\\\",\\\"".mex("Ago","inizio.php")."\\\",\\\"".mex("Set","inizio.php")."\\\",\\\"".mex("Ott","inizio.php")."\\\",\\\"".mex("Nov","inizio.php")."\\\",\\\"".mex("Dic","inizio.php")."\\\"\";
+fwrite($fileaperto,"\$d_names = \"\\\"".mex(" Do","giorni_mesi.php")."\\\",\\\"".mex(" Lu","giorni_mesi.php")."\\\",\\\"".mex(" Ma","giorni_mesi.php")."\\\",\\\"".mex(" Me","giorni_mesi.php")."\\\",\\\"".mex(" Gi","giorni_mesi.php")."\\\",\\\"".mex(" Ve","giorni_mesi.php")."\\\",\\\"".mex(" Sa","giorni_mesi.php")."\\\"\";
+\$m_names = \"\\\"".mex("Gen","giorni_mesi.php")."\\\",\\\"".mex("Feb","giorni_mesi.php")."\\\",\\\"".mex("Mar","giorni_mesi.php")."\\\",\\\"".mex("Apr","giorni_mesi.php")."\\\",\\\"".mex("Mag","giorni_mesi.php")."\\\",\\\"".mex("Giu","giorni_mesi.php")."\\\",\\\"".mex("Lug","giorni_mesi.php")."\\\",\\\"".mex("Ago","giorni_mesi.php")."\\\",\\\"".mex("Set","giorni_mesi.php")."\\\",\\\"".mex("Ott","giorni_mesi.php")."\\\",\\\"".mex("Nov","giorni_mesi.php")."\\\",\\\"".mex("Dic","giorni_mesi.php")."\\\"\";
 
 \$dates_options_list = \"
 
@@ -219,7 +221,7 @@ function estendi_menu_date ($file_menu,$nuovo_file_menu,$tipo_periodi,$data_ini,
 $mese_fine = substr($data_fine,5,2);
 $anno_fine = substr($data_fine,0,4);
 $giorno_fine = substr($data_fine,8,2);
-if ((integer) substr($data_fine,8,2) == 1) $mese_fine--;
+if ((int) substr($data_fine,8,2) == 1) $mese_fine--;
 if ($anno_fine > $anno) {
 $diff = $anno_fine - $anno;
 $mese_fine = ($diff * 12) + $mese_fine;
@@ -266,26 +268,26 @@ $date_option_agg .= "<option value=\\\"$datafine\\\">[$nome_mese] $numero_giorno
 
 
 if ($tipo_periodi == "g") {
-$date_option_agg = str_replace("[Sun]",mex(" Do","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[Mon]",mex(" Lu","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[Tue]",mex(" Ma","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[Wed]",mex(" Me","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[Thu]",mex(" Gi","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[Fri]",mex(" Ve","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[Sat]",mex(" Sa","inizio.php"),$date_option_agg);
+$date_option_agg = str_replace("[Sun]",mex(" Do","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[Mon]",mex(" Lu","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[Tue]",mex(" Ma","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[Wed]",mex(" Me","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[Thu]",mex(" Gi","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[Fri]",mex(" Ve","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[Sat]",mex(" Sa","giorni_mesi.php"),$date_option_agg);
 } # fine if ($tipo_periodi == "g")
-$date_option_agg = str_replace("[01]",mex("Gen","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[02]",mex("Feb","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[03]",mex("Mar","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[04]",mex("Apr","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[05]",mex("Mag","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[06]",mex("Giu","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[07]",mex("Lug","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[08]",mex("Ago","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[09]",mex("Set","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[10]",mex("Ott","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[11]",mex("Nov","inizio.php"),$date_option_agg);
-$date_option_agg = str_replace("[12]",mex("Dic","inizio.php"),$date_option_agg);
+$date_option_agg = str_replace("[01]",mex("Gen","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[02]",mex("Feb","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[03]",mex("Mar","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[04]",mex("Apr","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[05]",mex("Mag","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[06]",mex("Giu","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[07]",mex("Lug","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[08]",mex("Ago","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[09]",mex("Set","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[10]",mex("Ott","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[11]",mex("Nov","giorni_mesi.php"),$date_option_agg);
+$date_option_agg = str_replace("[12]",mex("Dic","giorni_mesi.php"),$date_option_agg);
 unset($y_ini_menu);
 unset($m_ini_menu);
 unset($d_ini_menu);
@@ -335,6 +337,7 @@ $num_menu++;
 } # fine for $num1
 $dates_options_list_vett = explode("<option value=\"",$dates_options_list);
 $num_dates_options_list = count($dates_options_list_vett);
+$n_dates_options_list = "";
 for ($num1 = 1 ; $num1 < $num_dates_options_list ; $num1++) {
 $data_corr = substr($dates_options_list_vett[$num1],0,10);
 if ($data_corr >= $data_ini and ($data_corr != $data_ini_agg or !$date_option_agg)) $n_dates_options_list .= "<option value=\"".$dates_options_list_vett[$num1];
@@ -347,10 +350,10 @@ fwrite($fileaperto,"\$y_ini_menu[$num_menu] = \"$a_ini_menu_agg\";
 \$d_increment[$num_menu] = \"$aggiungi_giorni\";
 ");
 } # fine if ($n_date_menu_agg)
-if ($partial_dates) fwrite($fileaperto,"\$partial_dates = 1;
+if (!empty($partial_dates)) fwrite($fileaperto,"\$partial_dates = 1;
 ");
-fwrite($fileaperto,"\$d_names = \"\\\"".mex(" Do","inizio.php")."\\\",\\\"".mex(" Lu","inizio.php")."\\\",\\\"".mex(" Ma","inizio.php")."\\\",\\\"".mex(" Me","inizio.php")."\\\",\\\"".mex(" Gi","inizio.php")."\\\",\\\"".mex(" Ve","inizio.php")."\\\",\\\"".mex(" Sa","inizio.php")."\\\"\";
-\$m_names = \"\\\"".mex("Gen","inizio.php")."\\\",\\\"".mex("Feb","inizio.php")."\\\",\\\"".mex("Mar","inizio.php")."\\\",\\\"".mex("Apr","inizio.php")."\\\",\\\"".mex("Mag","inizio.php")."\\\",\\\"".mex("Giu","inizio.php")."\\\",\\\"".mex("Lug","inizio.php")."\\\",\\\"".mex("Ago","inizio.php")."\\\",\\\"".mex("Set","inizio.php")."\\\",\\\"".mex("Ott","inizio.php")."\\\",\\\"".mex("Nov","inizio.php")."\\\",\\\"".mex("Dic","inizio.php")."\\\"\";
+fwrite($fileaperto,"\$d_names = \"\\\"".mex(" Do","giorni_mesi.php")."\\\",\\\"".mex(" Lu","giorni_mesi.php")."\\\",\\\"".mex(" Ma","giorni_mesi.php")."\\\",\\\"".mex(" Me","giorni_mesi.php")."\\\",\\\"".mex(" Gi","giorni_mesi.php")."\\\",\\\"".mex(" Ve","giorni_mesi.php")."\\\",\\\"".mex(" Sa","giorni_mesi.php")."\\\"\";
+\$m_names = \"\\\"".mex("Gen","giorni_mesi.php")."\\\",\\\"".mex("Feb","giorni_mesi.php")."\\\",\\\"".mex("Mar","giorni_mesi.php")."\\\",\\\"".mex("Apr","giorni_mesi.php")."\\\",\\\"".mex("Mag","giorni_mesi.php")."\\\",\\\"".mex("Giu","giorni_mesi.php")."\\\",\\\"".mex("Lug","giorni_mesi.php")."\\\",\\\"".mex("Ago","giorni_mesi.php")."\\\",\\\"".mex("Set","giorni_mesi.php")."\\\",\\\"".mex("Ott","giorni_mesi.php")."\\\",\\\"".mex("Nov","giorni_mesi.php")."\\\",\\\"".mex("Dic","giorni_mesi.php")."\\\"\";
 
 \$dates_options_list = \"
 

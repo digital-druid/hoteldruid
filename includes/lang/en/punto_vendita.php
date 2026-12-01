@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Punto Vendita":  				$messaggio = "Point of Sale"; break;
 case "Torna al menù principale":  		$messaggio = "Back to main menu"; break;
 case "Altri costi prenotazione":  		$messaggio = "Other reservation costs"; break;
 case "TOTALE":  				$messaggio = "TOTAL"; break;

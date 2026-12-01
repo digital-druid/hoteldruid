@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Clienti":  				$messaggio = "Clients"; break;
 case "Le date sono sbagliate":  		$messaggio = "The dates are wrong"; break;
 case "Si deve inserire il tipo di tariffa":  	$messaggio = "You must insert the rate type"; break;
 case "tariffa":  				$messaggio = "rate"; break;
@@ -127,6 +128,19 @@ case "ln.":  					$messaggio = "ln."; break;
 case "non può essere moltiplicato per più di":	$messaggio = "can not be multiplied by more than"; break;
 case "La tariffa richiesta è chiusa in questo periodo":	$messaggio = "The requested rate is closed in this period"; break;
 case "Commento":  				$messaggio = "Comment"; break;
+case "Si deve inserire almeno una persona che possa essere ospite principale":	$messaggio = "You must insert at least one person that can be main guest"; break;
+case "non si sono potuti usare":  		$messaggio = "It was not possible to use"; break;
+case "letti aggiuntivi perchè non c'era nessuna tipologia di persone con quel numero":	$messaggio = "extra beds as there was no people type with that number"; break;
+case "E-mail":  				$messaggio = "E-mail"; break;
+case "Seconda e-mail":  			$messaggio = "Second e-mail"; break;
+case "E-mail certificata (PEC) o codice destinatario":	$messaggio = "Certified e-mail"; break;
+case "email":  					$messaggio = "email"; break;
+case "2ª email":  				$messaggio = "2nd email"; break;
+case "PEC/codice":  				$messaggio = "certified email"; break;
+case "Per questa tariffa si deve inserire un numero minimo di":	$messaggio = "For this rate you have to insert at least"; break;
+case "persona":  				$messaggio = "person"; break;
+case "Usa il cliente della prenotazione originale":	$messaggio = "Use the client from the original reservation"; break;
+case "2° cognome":  				$messaggio = "2nd surname"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

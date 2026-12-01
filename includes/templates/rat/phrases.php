@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2011 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2021 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -22,6 +22,7 @@
 
 
 
+if (!function_exists('mext_rat')) {
 function mext_rat ($messaggio,$pag,$lingua="") {
 if ($lingua) $lingua_mex = $lingua;
 else global $lingua_mex;
@@ -30,7 +31,7 @@ if ($lingua_mex != "en" and $lingua_mex != "ita" and $lingua_mex != "es") {
 if (@is_file("./includes/lang/$lingua_mex/modt_rat.php")) include("./includes/lang/$lingua_mex/modt_rat.php");
 } # fine if ($lingua_mex != "en" and...
 
-if ($tr != 1) {
+if (!isset($tr)) {
 
 # messaggi in inglese di default
 if ($lingua_mex != "es" and $lingua_mex != "ita") {
@@ -115,15 +116,16 @@ case "var_fr_":  			$messaggio = "var_fr_"; $tr = 1; break;
 } # fine switch ($messaggio)
 } # fine if ($lingua_mex == "es")
 
-if ($tr != 1) {
+if (!isset($tr)) {
 if ($lingua) $messaggio = mex2($messaggio,$pag,$lingua);
 else $messaggio = mex($messaggio,$pag);
-} # fine if ($tr != 1)
+} # fine if (!isset($tr))
 
-} # fine if ($tr != 1)
+} # fine if (!isset($tr))
 
 return $messaggio;
 } # fine function mext_rat
+} # fine if (!function_exists('mext_rat'))
 
 
 

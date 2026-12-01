@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2018 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2023 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -23,6 +23,24 @@
 $pag = "storia_soldi.php";
 $titolo = "HotelDruid: Storico Entrate";
 
+$var_pag = array();
+$var_pag[0] = 'senza_colori';
+$var_pag[1] = 'metodo_selezionato';
+$var_pag[2] = 'cerca_prenota';
+$var_pag[3] = 'cerca_inizioperiodo';
+$var_pag[4] = 'cerca_anno_inizioperiodo';
+$var_pag[5] = 'cerca_fineperiodo';
+$var_pag[6] = 'cerca_anno_fineperiodo';
+$var_pag[7] = 'azzera_soldi';
+$var_pag[8] = 'continua';
+$var_pag[9] = 'id_transazione';
+$var_pag[10] = 'pagina_prenota';
+$var_pag[11] = 'cambia_colori';
+$var_pag[12] = 'tipo_tabella';
+$var_pag[13] = 'torna_indietro';
+$var_pag[14] = 'show_bar';
+$n_var_pag = 15;
+
 include("./costanti.php");
 include(C_DATI_PATH."/dati_connessione.php");
 include("./includes/funzioni_$PHPR_DB_TYPE.php");
@@ -30,6 +48,7 @@ $numconnessione = connetti_db($PHPR_DB_NAME,$PHPR_DB_HOST,$PHPR_DB_PORT,$PHPR_DB
 include("./includes/funzioni.php");
 $tablenometariffe = $PHPR_TAB_PRE."ntariffe".$anno;
 $tableprenota = $PHPR_TAB_PRE."prenota".$anno;
+$tableprenotacanc = $PHPR_TAB_PRE."prenotacanc".$anno;
 $tableperiodi = $PHPR_TAB_PRE."periodi".$anno;
 $tablecosti = $PHPR_TAB_PRE."costi".$anno;
 $tablesoldi = $PHPR_TAB_PRE."soldi".$anno;
@@ -46,6 +65,7 @@ if ($id_utente) {
 if ($id_utente != 1) {
 $tableprivilegi = $PHPR_TAB_PRE."privilegi";
 $tablerelgruppi = $PHPR_TAB_PRE."relgruppi";
+$prendi_gruppi = "";
 $privilegi_annuali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '$anno'");
 if (numlin_query($privilegi_annuali_utente) == 0) $anno_utente_attivato = "NO";
 else {
@@ -103,29 +123,30 @@ $priv_ins_costi_agg = "n";
 } # fine if (@is_file(C_DATI_PATH."/dati_subordinazione.php"))
 
 
+$titolo = "HotelDruid: ".mex("Storico Entrate",$pag);
 if ($tema[$id_utente] and $tema[$id_utente] != "base" and @is_dir("./themes/".$tema[$id_utente]."/php")) include("./themes/".$tema[$id_utente]."/php/head.php");
 else include("./includes/head.php");
 
 
 $stile_soldi = stile_soldi();
 $stile_data = stile_data();
+$Euro = nome_valuta();
+
+if (!empty($senza_colori)) $senza_colori = "SI";
+else $senza_colori = "";
+if (!empty($pagina_prenota) and controlla_num_pos($pagina_prenota) != "SI") $pagina_prenota = "";
 
 
-if ($azzera_soldi == "SI" and $id_utente == 1) {
-if (!$continua) {
+if (isset($azzera_soldi) and $azzera_soldi == "SI" and $id_utente == 1) {
+if (empty($continua)) {
 $mostra_tabella = "NO";
-$tabelle_lock = array("$tableversioni","$tabletransazioni");
-$altre_tab_lock = array("$tablepersonalizza");
+$tabelle_lock = array($tableversioni,$tabletransazioni);
+$altre_tab_lock = array($tablepersonalizza);
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
-$versione_transazione = prendi_numero_versione($tableversioni);
-$adesso = date("YmdHis",(time() + (C_DIFF_ORE * 3600)));
-list($usec, $sec) = explode(' ', microtime());
-mt_srand((float) $sec + ((float) $usec * 100000));
-$val_casuale = mt_rand(100000,999999);
+$id_transazione = crea_id_sessione("",$tableversioni,8);
 $ultimo_accesso = date("Y-m-d H:i:s",(time() + (C_DIFF_ORE * 3600)));
 global $REMOTE_ADDR;
 $REMOTE_ADDR = aggslashdb($REMOTE_ADDR);
-$id_transazione = $adesso.$val_casuale.$versione_transazione;
 esegui_query("insert into $tabletransazioni (idtransazioni,idsessione,tipo_transazione,ultimo_accesso) values ('$id_transazione','$id_sessione','can_s','$ultimo_accesso')");
 unlock_tabelle($tabelle_lock);
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"storia_soldi.php\"><div>
@@ -145,7 +166,7 @@ echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"storia_soldi.php\"
 <input type=\"hidden\" name=\"senza_colori\" value=\"$senza_colori\">
 <button class=\"gobk\" type=\"submit\"><div>".mex("NO",$pag)."</div></button>
 </div></form></tr></td></table>";
-} # fine if (!$continua)
+} # fine if (empty($continua))
 else {
 $tabelle_lock = array($tablecosti,$tablesoldi,$tabletransazioni);
 $tabelle_lock = lock_tabelle($tabelle_lock);
@@ -156,16 +177,18 @@ esegui_query("update $tablecosti set val_costo = '0' where idcosti = '0'");
 esegui_query("delete from $tabletransazioni where idtransazioni = '".aggslashdb($id_transazione)."' and idsessione = '".aggslashdb($id_sessione)."' and tipo_transazione = 'can_s'");
 } # fine if (numlin_query($transazione_presente) == 1)
 unlock_tabelle($tabelle_lock);
-} # fine else if (!$continua)
-} # fine if ($azzera_soldi == "SI" and $id_utente == 1)
+} # fine else if (empty($continua))
+} # fine if (isset($azzera_soldi) and $azzera_soldi == "SI" and $id_utente == 1)
 
 
 
-if ($mostra_tabella != "NO") {
+if (!isset($mostra_tabella) or $mostra_tabella != "NO") {
 
 
-unset($periodo_query);
-unset($cond_metodo);
+$periodo_query = "";
+$cond_metodo = "";
+$frase_periodo = "";
+if (!isset($cerca_prenota)) $cerca_prenota = null;
 if ($priv_mod_prenota_iniziate != "s") $id_periodo_corrente = calcola_id_periodo_corrente($anno);
 
 if (!$cerca_prenota) {
@@ -174,7 +197,7 @@ echo "<table class=\"buttonbar\"><tr><td align=\"left\">
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"senza_colori\" value=\"$senza_colori\">
-<input type=\"hidden\" name=\"metodo_selezionato\" value=\"$metodo_selezionato\">
+<input type=\"hidden\" name=\"metodo_selezionato\" value=\"".htmlspecialchars(fixstr($metodo_selezionato))."\">
 <input class=\"sbutton\" type=\"submit\" name=\"cerca_prenota\" value=\"".mex("Vedi le modifiche",$pag)."\">
  ".mex("dal",$pag)." <select name=\"cerca_inizioperiodo\">
 <option value=\"\">----</option>";
@@ -230,8 +253,8 @@ echo "<td align=\"right\">
 <form accept-charset=\"utf-8\" method=\"post\" action=\"storia_soldi.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"pagina_prenota\" value=\"$pagina_prenota\">
-<input type=\"hidden\" name=\"metodo_selezionato\" value=\"$metodo_selezionato\">";
+<input type=\"hidden\" name=\"pagina_prenota\" value=\"".htmlspecialchars(fixstr($pagina_prenota))."\">
+<input type=\"hidden\" name=\"metodo_selezionato\" value=\"".htmlspecialchars(fixstr($metodo_selezionato))."\">";
 if (!$senza_colori) {
 echo "<input type=\"hidden\" name=\"senza_colori\" value=\"SI\">
 <input class=\"sbutton\" type=\"submit\" name=\"cambia_colori\" value=\"".mex("Senza colori",$pag)."\">";
@@ -258,22 +281,23 @@ echo "</td></tr></table>";
 
 else {
 if ($cerca_inizioperiodo) {
-$cerca_inizioperiodo = $cerca_anno_inizioperiodo.$cerca_inizioperiodo;
+$cerca_inizioperiodo = htmlspecialchars($cerca_anno_inizioperiodo.$cerca_inizioperiodo,ENT_COMPAT);
 $cerca_inizioperiodo_f = formatta_data($cerca_inizioperiodo,$stile_data);
-$periodo_query = " and data_inserimento >= '$cerca_inizioperiodo'";
+$periodo_query = " and data_inserimento >= '".aggslashdb($cerca_inizioperiodo)."'";
 $frase_periodo = " ".mex("dal",$pag)." $cerca_inizioperiodo_f";
 } # fine if ($cerca_inizioperiodo)
 if ($cerca_fineperiodo) {
-$cerca_fineperiodo = $cerca_anno_fineperiodo.$cerca_fineperiodo;
+$cerca_fineperiodo = htmlspecialchars($cerca_anno_fineperiodo.$cerca_fineperiodo,ENT_COMPAT);
 $cerca_fineperiodo_f = formatta_data($cerca_fineperiodo,$stile_data);
-$periodo_query .= " and data_inserimento <= '$cerca_fineperiodo'";
+$periodo_query .= " and data_inserimento <= '".aggslashdb($cerca_fineperiodo)."'";
 $frase_periodo .= " ".mex("fino al",$pag)." $cerca_fineperiodo_f";
 } # fine if ($cerca_fineperiodo)
 } # fine else if (!$cerca_prenota)
 
 $saldo_prenota_TOT = 0;
-if (!$senza_colori) $colore = "$t1color";
-else $colore = "#ffffff";
+$saldo_valuta_TOT = array();
+if (!$senza_colori) $class = "t1 t1color";
+else $class = "t1wc";
 
 $tutti_utenti = esegui_query("select * from $tableutenti order by idutenti");
 $num_tutti_utenti = numlin_query($tutti_utenti);
@@ -293,17 +317,21 @@ $condizione_variazioni_proprie .= " )";
 else $condizione_variazioni_proprie = "";
 
 if ($metodo_selezionato) {
-if (get_magic_quotes_gpc()) $metodo_selezionato = stripslashes($metodo_selezionato);
+if (@get_magic_quotes_gpc()) $metodo_selezionato = stripslashes($metodo_selezionato);
 $cond_metodo = "and metodo_pagamento = '".aggslashdb($metodo_selezionato)."'";
 } # fine if ($metodo_selezionato)
 
 echo "<h3 id=\"h_resp\"><span>".mex("Storia delle entate e uscite delle prenotazioni inserite nel",$pag)." $anno$frase_periodo</span></h3>";
-if ($metodo_selezionato) echo "<div style=\"text-align: center;\">($metodo_selezionato)</div>";
+if ($metodo_selezionato) {
+$metodo_selezionato = html_decod($metodo_selezionato);
+echo "<div style=\"text-align: center;\">(".htmlspecialchars($metodo_selezionato).")</div>";
+} # fine if ($metodo_selezionato)
 echo "<br>";
 
 $storia_soldi_prenota = esegui_query("select * from $tablesoldi where saldo_prenota is not NULL$periodo_query $cond_metodo $condizione_variazioni_proprie order by idsoldi");
 $num_storia_soldi_prenota = numlin_query($storia_soldi_prenota);
 
+$stringa_pagine = "";
 if (!$cerca_prenota) {
 $num_vedi_in_tab = esegui_query("select valpersonalizza_num from $tablepersonalizza where idpersonalizza = 'num_righe_tab_storia_soldi' and idutente = '$id_utente'");
 $num_vedi_in_tab = risul_query($num_vedi_in_tab,0,'valpersonalizza_num');
@@ -323,7 +351,7 @@ else $stringa_pagine .= "</b>";
 } # fine for $num1
 $stringa_pagine .= "</div>";
 echo $stringa_pagine;
-$colonne = 10;
+$colonne = 11;
 if ($num_tutti_utenti > 1) $colonne++;
 $stringa_puntini_tab = "<tr><td colspan=\"$colonne\">...</td></tr>";
 } # fine if ($num_storia_soldi_prenota > $num_vedi_in_tab)
@@ -331,28 +359,28 @@ else $pagina_prenota = 1;
 } # fine if (!$cerca_prenota)
 
 echo "<div class=\"tab_cont\">
-<table class=\"t1\" style=\"background-color: $colore; margin-left: auto; margin-right: auto;\" width=200 border=\"$t1border\" cellspacing=\"$t1cellspacing\" cellpadding=\"$t1cellpadding\">
+<table class=\"$class\" style=\"margin-left: auto; margin-right: auto;\" width=200 border=\"$t1border\" cellspacing=\"$t1cellspacing\" cellpadding=\"$t1cellpadding\">
 <tr><td colspan=4>".mex("Dati della prenotazione",$pag)."</td>
-<td rowspan=2>".mex("Pagato prima",$pag)."</td>
-<td rowspan=2>".mex("Pagato dopo",$pag)."</td>
-<td rowspan=2>".mex("Saldo",$pag)."</td>
-<td rowspan=2>".mex("Id",$pag)."</td>
-<td rowspan=2>".mex("Metodo",$pag)."</td>";
-if ($num_tutti_utenti > 1) echo "<td rowspan=2>".mex("Utente",$pag)."</td>";
-echo "<td rowspan=2>".mex("Data_della modifica",$pag)."</td></tr>
+<td class=\"t1top\" rowspan=2>".mex("Pagato prima",$pag)."</td>
+<td class=\"t1top\" rowspan=2>".mex("Pagato dopo",$pag)."</td>
+<td class=\"t1top\" rowspan=2>".mex("Saldo",$pag)."</td>
+<td class=\"t1top\" rowspan=2>".mex("Metodo",$pag)."</td>
+<td class=\"t1top\" rowspan=2>".mex("Id",$pag)."</td>
+<td class=\"t1top\" rowspan=2>".mex("Note",$pag)."</td>";
+if ($num_tutti_utenti > 1) echo "<td class=\"t1top\" rowspan=2>".mex("Utente",$pag)."</td>";
+echo "<td class=\"t1top\" rowspan=2>".str_replace("_","&nbsp;",mex("Data_della modifica",$pag))."</td></tr>
 <tr><td>".mex("N°",$pag)."</td>
 <td>".str_replace("_","&nbsp;",mex("Cognome_cliente",$pag))."</td>
-<td>".str_replace("_","&nbsp;",mex("Data_iniziale",$pag))."</td>
-<td>".str_replace("_","&nbsp;",mex("Data_finale",$pag))."</td></tr>";
+<td class=\"t1top\">".str_replace("_","&nbsp;",mex("Data_iniziale",$pag))."</td>
+<td class=\"t1top\">".str_replace("_","&nbsp;",mex("Data_finale",$pag))."</td></tr>";
 
 if (!$cerca_prenota and $num_storia_soldi_prenota > $num_vedi_in_tab and $pagina_prenota != 1) echo $stringa_puntini_tab;
 
 for ($num1 = 0 ; $num1 < $num_storia_soldi_prenota ; $num1 = $num1 + 1) {
-$data_inserimento = risul_query($storia_soldi_prenota,$num1,'data_inserimento');
-$data_inserimento = substr($data_inserimento, 0, 10);
+$data_inserimento = substr(risul_query($storia_soldi_prenota,$num1,'data_inserimento'),0,10);
 $data_inserimento_f = formatta_data($data_inserimento,$stile_data);
-#$string = substr($data_inserimento, 6, 9);
-#$data_inserimento = preg_replace("/$string/","",$data_inserimento);
+$data_transazione = substr(risul_query($storia_soldi_prenota,$num1,'data_transazione'),0,10);
+if ($data_inserimento != $data_transazione) $data_inserimento_f .= " <small>(".formatta_data($data_transazione,$stile_data).")</small>";
 $motivazione = risul_query($storia_soldi_prenota,$num1,'motivazione');
 $motivazione = explode(";",$motivazione);
 $cognome = esegui_query("select cognome,utente_inserimento from $tableclienti where idclienti = '".$motivazione[0]."'");
@@ -381,21 +409,30 @@ else $data_fine_f = "&nbsp;";
 if ($motivazione[3]) {
 $num_prenota = $motivazione[3];
 if ($priv_mod_prenotazioni != "n") {
+$stilebarrato = "";
+$pcanc = "";
 $prenota_esist = esegui_query("select iddatainizio,datainserimento,utente_inserimento from $tableprenota where idprenota = '$num_prenota' ");
+if (!numlin_query($prenota_esist)) {
+$prenota_esist = esegui_query("select iddatainizio,datainserimento,utente_inserimento from $tableprenotacanc where idprenota = '$num_prenota' ");
+if (numlin_query($prenota_esist)) {
+$stilebarrato = " style=\"text-decoration: line-through\"";
+$pcanc = "&amp;pcanc=1";
+} # fine if (numlin_query($prenota_esist))
+} # fine if (!numlin_query($prenota_esist))
 if (numlin_query($prenota_esist)) {
 $link_modifica = 1;
 $utente_ins_pren = risul_query($prenota_esist,0,'utente_inserimento');
 $iddatainizio = risul_query($prenota_esist,0,'iddatainizio');
 if ($priv_mod_prenotazioni == "p" and $utente_ins_pren != $id_utente) $link_modifica = 0;
-if ($priv_mod_prenotazioni == "g" and !$utenti_gruppi[$utente_ins_pren]) $link_modifica = 0;
+if ($priv_mod_prenotazioni == "g" and empty($utenti_gruppi[$utente_ins_pren])) $link_modifica = 0;
 if ($priv_mod_prenota_iniziate != "s" and $id_periodo_corrente >= $iddatainizio) $link_modifica = 0;
 if ($priv_mod_prenota_ore != "000") {
 $adesso = date("YmdHis",(time() + (C_DIFF_ORE * 3600)));
 $data_ins = risul_query($prenota_esist,0,'datainserimento');
-$limite = date("YmdHis",mktime((substr($data_ins,11,2) + $priv_mod_prenota_ore),substr($data_ins,14,2),substr($data_ins,17,2),substr($data_ins,5,2),substr($data_ins,8,2),substr($data_ins,0,4)));
+$limite = date("YmdHis",mktime((substr($data_ins,11,2) + (int) $priv_mod_prenota_ore),substr($data_ins,14,2),substr($data_ins,17,2),substr($data_ins,5,2),substr($data_ins,8,2),substr($data_ins,0,4)));
 if ($adesso > $limite) $link_modifica = 0;
 } # fine if ($priv_mod_prenota_ore != "000")
-if ($link_modifica) $num_prenota = "<a href=\"modifica_prenota.php?id_prenota=$num_prenota&amp;anno=$anno&amp;id_sessione=$id_sessione&amp;origine=storia_soldi.php\">$num_prenota</a>";
+if ($link_modifica) $num_prenota = "<a$stilebarrato href=\"modifica_prenota.php?id_prenota=$num_prenota$pcanc&amp;anno=$anno&amp;id_sessione=$id_sessione&amp;origine=storia_soldi.php\">$num_prenota</a>";
 } # fine if (numlin_query($prenota_esist))
 } # fine if ($priv_mod_prenotazioni != "n")
 } # fine if ($motivazione[3])
@@ -407,28 +444,53 @@ $soldi_dopo = $soldi_prima + $saldo_prenota;
 $saldo_prenota_TOT = $saldo_prenota_TOT + $saldo_prenota;
 $id_pagamento = risul_query($storia_soldi_prenota,$num1,'id_pagamento');
 if (!$id_pagamento) $id_pagamento = "&nbsp;";
+else {
+if (strlen($id_pagamento) > 36) $id_pagamento = "<small><small>$id_pagamento</small></small>";
+elseif (strlen($id_pagamento) > 24) $id_pagamento = "<small>$id_pagamento</small>";
+} # fine else if (!$id_pagamento)
 $metodo_pagamento = risul_query($storia_soldi_prenota,$num1,'metodo_pagamento');
 if (!$metodo_pagamento) $metodo_pagamento = "&nbsp;";
+$note_pagamento = risul_query($storia_soldi_prenota,$num1,'note');
+if (!$note_pagamento) $note_pagamento = "&nbsp;";
+else {
+if (strlen($note_pagamento) > 36) $note_pagamento = "<small><small>$note_pagamento</small></small>";
+elseif (strlen($note_pagamento) > 24) $note_pagamento = "<small>$note_pagamento</small>";
+} # fine else if (!$note_pagamento)
 $utente_inserimento = risul_query($storia_soldi_prenota,$num1,'utente_inserimento');
 $nome_utente_inserimento = $nome_utente_id[$utente_inserimento];
 
 $soldi_prima_p = punti_in_num($soldi_prima,$stile_soldi);
 $soldi_dopo_p = punti_in_num($soldi_dopo,$stile_soldi);
-$saldo_prenota_p = punti_in_num($saldo_prenota,$stile_soldi);
+$saldo_prenota_vedi = punti_in_num($saldo_prenota,$stile_soldi);
+
+$valuta = risul_query($storia_soldi_prenota,$num1,'valuta');
+if ($valuta) {
+$valuta = explode(">",$valuta);
+$saldo_valuta = risul_query($storia_soldi_prenota,$num1,'saldo_valuta');
+if (!isset($saldo_valuta_TOT[$valuta[0]])) $saldo_valuta_TOT[$valuta[0]] = 0;
+$saldo_valuta_TOT[$valuta[0]] += $saldo_valuta;
+$saldo_valuta_p = punti_in_num($saldo_valuta,$stile_soldi);
+$saldo_prenota_vedi .= "<small> ($saldo_valuta_p&nbsp;".$valuta[0].")</small>";
+} # fine if ($valuta)
+else {
+if (!isset($saldo_valuta_TOT[$Euro])) $saldo_valuta_TOT[$Euro] = 0;
+$saldo_valuta_TOT[$Euro] += $saldo_prenota;
+} # fine else if ($valuta)
 
 if ($cerca_prenota or (($num1+1) > (($pagina_prenota - 1)*$num_vedi_in_tab) and ($num1+1) <= (($pagina_prenota)*$num_vedi_in_tab)) ) {
 
 echo "<tr><td>$num_prenota</td>
-<td>$cognome</td>
+<td class=\"t1left\">$cognome</td>
 <td>$data_inizio_f</td>
 <td>$data_fine_f</td>
 <td>$soldi_prima_p</td>
 <td>$soldi_dopo_p</td>
-<td>$saldo_prenota_p</td>
+<td>$saldo_prenota_vedi</td>
+<td>$metodo_pagamento</td>
 <td>$id_pagamento</td>
-<td>$metodo_pagamento</td>";
+<td>$note_pagamento</td>";
 if ($num_tutti_utenti > 1) echo "<td><small>$nome_utente_inserimento</small></td>";
-echo "<td><small>$data_inserimento_f</small></td></tr>";
+echo "<td>$data_inserimento_f</td></tr>";
 
 } # fine if ($cerca_prenota or (...
 
@@ -436,11 +498,21 @@ echo "<td><small>$data_inserimento_f</small></td></tr>";
 
 if (!$cerca_prenota and $num_storia_soldi_prenota > $num_vedi_in_tab and $pagina_prenota != $num_pagine_prenota) echo $stringa_puntini_tab;
 
-$saldo_prenota_TOT_p = punti_in_num($saldo_prenota_TOT,$stile_soldi);
+$saldo_prenota_TOT_vedi = punti_in_num($saldo_prenota_TOT,$stile_soldi);
+$altre_valute_TOT = "";
+reset($saldo_valuta_TOT);
+foreach ($saldo_valuta_TOT as $valuta_corr => $saldo_corr) if ($valuta_corr != $Euro) $altre_valute_TOT .= "$saldo_corr&nbsp;$valuta_corr + ";
+if ($altre_valute_TOT) {
+$saldo_prenota_TOT_vedi .= "<small> (";
+if ($saldo_valuta_TOT[$Euro]) $saldo_prenota_TOT_vedi .= $saldo_valuta_TOT[$Euro]."&nbsp;".$Euro." + ";
+$saldo_prenota_TOT_vedi .= substr($altre_valute_TOT,0,-3).")</small>";
+} # fine if ($altre_valute_TOT)
+
 echo "<tr><td colspan=6><b>".mex("TOTALE",$pag)."</b></td>
-<td>$saldo_prenota_TOT_p</td>";
+<td>$saldo_prenota_TOT_vedi</td>";
 if ($num_tutti_utenti > 1) echo "<td>&nbsp;</td>";
 echo "<td>&nbsp;</td>
+<td>&nbsp;</td>
 <td>&nbsp;</td>
 <td>&nbsp;</td></tr>";
 
@@ -455,11 +527,13 @@ echo "<tr><td colspan=\"6\"><b><i>".mex("Trasferito in cassa",$pag).":</i></b></
 if ($num_tutti_utenti > 1) echo "<td>&nbsp;</td>";
 echo "<td>&nbsp;</td>
 <td>&nbsp;</td>
+<td>&nbsp;</td>
 <td>&nbsp;</td></tr>
 <tr><td colspan=\"6\"><b><i>".mex("RESTO",$pag)."</i></b></td>
 <td>$resto_tot_p</td>";
 if ($num_tutti_utenti > 1) echo "<td>&nbsp;</td>";
 echo "<td>&nbsp;</td>
+<td>&nbsp;</td>
 <td>&nbsp;</td>
 <td>&nbsp;</td></tr>";
 } # fine if ($costo_cassa and !$cerca_prenota)
@@ -476,7 +550,7 @@ $stringa_pagine
 </div></form><table><tr><td style=\"height: 20px;\"></td></tr></table>";
 
 
-} # fine if ($mostra_tabella != "NO")
+} # fine if (!isset($mostra_tabella) or $mostra_tabella != "NO")
 
 
 

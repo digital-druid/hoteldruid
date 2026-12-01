@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2012 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2025 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -26,7 +26,10 @@ global $id_select_dates_menu;
 if (!$id_select_dates_menu) $id_select_dates_menu = 0;
 if (!$js) $id_select_dates_menu++;
 if (!$standalone_dates_menu) $events = " onChange=\\\"update_selected_dates('$id_select_dates_menu')\\\"";
-elseif (!$js) $id_select_dates_menu++;
+else {
+$events = "";
+if (!$js) $id_select_dates_menu++;
+} # fine else if (!$standalone_dates_menu)
 
 
 
@@ -99,7 +102,7 @@ giorno = giorno + ".$d_increment[$num1].";
 } # fine if ($last_dates_menu != $file)
 
 
-if ($date_selected) echo $doc_write_parentesis."opz.replace(\"$date_selected\\\">\",\"$date_selected\\\" selected>\")$close_parentesis;";
+if (!empty($date_selected)) echo $doc_write_parentesis."opz.replace(\"".htmlspecialchars((string) $date_selected)."\\\">\",\"".htmlspecialchars((string) $date_selected)."\\\" selected>\")$close_parentesis;";
 else echo $doc_write_parentesis."opz$close_parentesis;";
 
 echo "

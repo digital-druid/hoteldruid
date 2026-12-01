@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Modifica Costi Aggiuntivi":  		$messaggio = "Modify Extra Costs"; break;
 case "Modifica il costo aggiuntivo":  		$messaggio = "Modify extra cost"; break;
 case "Torna indietro":  			$messaggio = "Go back"; break;
 case "tariffa":  				$messaggio = "rate"; break;

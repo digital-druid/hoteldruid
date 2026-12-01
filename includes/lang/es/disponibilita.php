@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Disponibilità":  				$messaggio = "Disponibilidad"; break;
 case "Le date sono sbagliate":  		$messaggio = "Las fechas están equivocadas"; break;
 case "persone":  				$messaggio = "personas"; break;
 case "La settimana dal":  			$messaggio = "La semana desde"; break;
@@ -55,6 +56,7 @@ case "Mostra le tariffe non disponibili":  	$messaggio = "Enseñar tarifas no di
 case "Scegliere le settimane in cui applicare il costo aggiuntivo":	$messaggio = "Escoger las semanas en las que aplicar el coste añadido"; break;
 case "Scegliere i giorni in cui applicare il costo aggiuntivo":	$messaggio = "Escoger los días en las que aplicar el coste añadido"; break;
 case "costo aggiuntivo":  			$messaggio = "coste añadido"; break;
+case "non disponibile":  			$messaggio = "no disponible"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

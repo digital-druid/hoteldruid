@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2018 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2025 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -24,6 +24,53 @@
 $pag = "crea_backup.php";
 $titolo = "HotelDruid: Backup";
 
+$var_pag = array();
+$var_pag[0] = 'MAX_FILE_SIZE';
+$var_pag[1] = 'backup_contratti';
+$var_pag[2] = 'azione';
+$var_pag[3] = 'upload_backup';
+$var_pag[4] = 'compresso';
+$var_pag[5] = 'ripristina_backup';
+$var_pag[6] = 'modalita';
+$var_pag[7] = 'contr_agg';
+$var_pag[8] = 'crea_backup';
+$var_pag[9] = 'anni_backup';
+$var_pag[10] = 'dati_conn';
+$var_pag[11] = 'mantieni_anni';
+$var_pag[12] = 'continua';
+$var_pag[13] = 'copia_def_backup';
+$var_pag[14] = 'lingua';
+$var_pag[15] = 'torna_a_contr';
+$var_pag[16] = 'mostra_header';
+$var_pag[17] = 'salva_backup';
+$var_pag[18] = 'includi_modelli';
+$var_pag[19] = 'cancella_backup';
+$var_pag[20] = 'utente_backup';
+$var_pag[21] = 'lista_anni_passa';
+$var_pag[22] = 'pass_demo_admin';
+$var_pag[23] = 'N_PHPR_DB_TYPE';
+$var_pag[24] = 'N_PHPR_DB_NAME';
+$var_pag[25] = 'database_esistente';
+$var_pag[26] = 'N_PHPR_DB_HOST';
+$var_pag[27] = 'N_PHPR_DB_PORT';
+$var_pag[28] = 'N_PHPR_DB_USER';
+$var_pag[29] = 'N_PHPR_DB_PASS';
+$var_pag[30] = 'N_PHPR_LOAD_EXT';
+$var_pag[31] = 'tempdatabase';
+$var_pag[32] = 'N_PHPR_TAB_PRE';
+$n_var_pag = 33;
+if (isset($_REQUEST['lista_anni_passa'])) $num2 = $_REQUEST['lista_anni_passa'];
+else $num2 = 0;
+if ($num2) {
+$num2 = explode(",",$num2);
+$num3 = count($num2);
+for ($num1 = 1 ; $num1 < $num3 ; $num1++) {
+$num4 = (int) $num2[$num1];
+$var_pag[$n_var_pag++] = "anno_sel$num4";
+} # fine for $num1
+} # fine if ($num2)
+
+
 include("./costanti.php");
 include(C_DATI_PATH."/dati_connessione.php");
 include("./includes/funzioni_$PHPR_DB_TYPE.php");
@@ -38,11 +85,12 @@ $tableprivilegi = $PHPR_TAB_PRE."privilegi";
 $tablepersonalizza = $PHPR_TAB_PRE."personalizza";
 $tablecache = $PHPR_TAB_PRE."cache";
 
-
-if (defined("C_UTENTE_BACKUP_ESTERNO") and C_UTENTE_BACKUP_ESTERNO != "" and $utente_backup == C_UTENTE_BACKUP_ESTERNO) $id_utente = "b";
+if (defined("C_UTENTE_BACKUP_ESTERNO") and C_UTENTE_BACKUP_ESTERNO != "" and isset($utente_backup) and $utente_backup == C_UTENTE_BACKUP_ESTERNO and (!defined('C_VERSIONE_ATTUALE') or !defined('C_PHPR_VERSIONE_NUM') or (float) C_VERSIONE_ATTUALE == (float) C_PHPR_VERSIONE_NUM)) $id_utente = "b";
 else $id_utente = controlla_login($numconnessione,$PHPR_TAB_PRE,$id_sessione,$nome_utente_phpr,$password_phpr,$anno);
 if ($id_utente) {
 
+$privilegi_annuali_utente = null;
+$privilegi_globali_utente = null;
 if ($id_utente != 1 and $id_utente != "b") {
 $privilegi_annuali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '$anno'");
 if (numlin_query($privilegi_annuali_utente) == 0) $anno_utente_attivato = "NO";
@@ -50,8 +98,6 @@ else $anno_utente_attivato = "SI";
 $privilegi_globali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '1'");
 $priv_mod_pers = risul_query($privilegi_globali_utente,0,'priv_mod_pers');
 $priv_crea_backup = substr($priv_mod_pers,1,1);
-chiudi_query($privilegi_annuali_utente);
-chiudi_query($privilegi_globali_utente);
 } # fine if ($id_utente != 1 and $id_utente != "b")
 else {
 $priv_crea_backup = "s";
@@ -60,30 +106,37 @@ $anno_utente_attivato = "SI";
 
 if ($priv_crea_backup == "s") {
 
-if ($mostra_header != "NO") {
-if ($tema[$id_utente] and $tema[$id_utente] != "base" and @is_dir("./themes/".$tema[$id_utente]."/php")) include("./themes/".$tema[$id_utente]."/php/head.php");
-else include("./includes/head.php");
-} # fine if ($mostra_header != "NO")
-
-
 if ($id_utente == "b") {
 $azione = "SI";
 $upload_backup = "";
 $cancella_backup = "";
 $ripristina_backup = "";
 $lingua_mex = "ita";
+if (!empty($crea_backup) and defined("C_MAX_ANNI_BACKUP_ESTERNO") and C_MAX_ANNI_BACKUP_ESTERNO != "") {
+$anni_backup = "sel";
+for ($num1 = 0 ; $num1 < C_MAX_ANNI_BACKUP_ESTERNO ; $num1++) ${'anno_sel'.($anno - $num1)} = 1;
+} # fine (!empty($crea_backup) and defined("C_MAX_ANNI_BACKUP_ESTERNO") and...
 } # fine if ($id_utente == "b")
 
 
+if (fixset($mostra_header) != "NO") {
+$titolo = "HotelDruid: ".mex("Backup",$pag);
+if (!empty($tema[$id_utente]) and $tema[$id_utente] != "base" and @is_dir("./themes/".$tema[$id_utente]."/php")) include("./themes/".$tema[$id_utente]."/php/head.php");
+else include("./includes/head.php");
+} # fine if (fixset($mostra_header) != "NO")
+if ($privilegi_annuali_utente) chiudi_query($privilegi_annuali_utente);
+if ($privilegi_globali_utente) chiudi_query($privilegi_globali_utente);
 
-if ($azione == "SI") {
+
+
+if (fixset($azione) == "SI") {
 
 
 
-if ($crea_backup) {
+if (!empty($crea_backup)) {
 include_once("./includes/funzioni_$PHPR_DB_TYPE"."_extra.php");
 
-if ($backup_contratti != "SI") {
+if (!isset($backup_contratti) or $backup_contratti != "SI") {
 $raggiunto_limite = 0;
 if (defined('C_LIMITE_BACKUP_GIORNALIERI') and C_LIMITE_BACKUP_GIORNALIERI > 0 and $id_utente != "b") {
 $tabelle_lock = array($tablecache);
@@ -109,14 +162,14 @@ $num_anni = numlin_query($anni);
 $cond_anni = "";
 $cond_personalizza = "";
 $cond_ic_e_priv = "";
-if ($anni_backup) {
+if (!empty($anni_backup)) {
 for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
 $anno_reg = risul_query($anni,$num1,'idanni');
-if (${'anno_sel'.$anno_reg}) {
+if (!empty(${'anno_sel'.$anno_reg})) {
 if (!$cond_anni) $cond_anni = "where ";
 else $cond_anni .= " or ";
 $cond_anni .= "idanni = '$anno_reg'";
-} # fine if (${'anno_sel'.$anno_reg})
+} # fine if (!empty(${'anno_sel'.$anno_reg}))
 else {
 if (!$cond_personalizza) $cond_personalizza = "where ";
 else $cond_personalizza .= " and ";
@@ -124,11 +177,10 @@ $cond_personalizza .= "idpersonalizza != 'giorno_vedi_ini_sett$anno_reg'";
 if (!$cond_ic_e_priv) $cond_ic_e_priv = "where ";
 else $cond_ic_e_priv .= " and ";
 $cond_ic_e_priv .= "anno != '$anno_reg'";
-
-} # fine else if (${'anno_sel'.$anno_reg})
+} # fine else if (!empty(${'anno_sel'.$anno_reg}))
 } # fine for $num1
 if (!$cond_anni) $anni_backup = "";
-} # fine if ($anni_backup)
+} # fine if (!empty($anni_backup))
 
 $tabelle_lock = "";
 $altre_tab_lock = array($tableanni);
@@ -136,6 +188,10 @@ $num_lock = 1;
 $anno_trovato = 0;
 for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
 $altre_tab_lock[$num_lock] = $PHPR_TAB_PRE."prenota".risul_query($anni,$num1,'idanni');
+$num_lock++;
+} # fine for $num1
+for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
+$altre_tab_lock[$num_lock] = $PHPR_TAB_PRE."prenotacanc".risul_query($anni,$num1,'idanni');
 $num_lock++;
 } # fine for $num1
 for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
@@ -251,13 +307,13 @@ if (@is_file(C_DATI_PATH."/dati_interconnessioni.php")) dump_testo("/dati_interc
 if (@is_file(C_DATI_PATH."/log_utenti.php")) dump_testo("/log_utenti.php",$file);
 for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
 $anno_reg = risul_query($anni,$num1,'idanni');
-if (!$anni_backup or ${'anno_sel'.$anno_reg}) {
+if (empty($anni_backup) or !empty(${'anno_sel'.$anno_reg})) {
 for ($num2 = 0 ; $num2 < numlin_query($utenti) ; $num2++) {
 $idutente_reg = risul_query($utenti,$num2,'idutenti');
 if (@is_file(C_DATI_PATH."/selectperiodi$anno_reg.$idutente_reg.php")) dump_testo("/selectperiodi$anno_reg.$idutente_reg.php",$file);
 if (@is_file(C_DATI_PATH."/selperiodimenu$anno_reg.$idutente_reg.php")) dump_testo("/selperiodimenu$anno_reg.$idutente_reg.php",$file);
 } # fine for $num2
-} # fine if (!$anni_backup or ${'anno_sel'.$anno_reg})
+} # fine if (empty($anni_backup) or !empty(${'anno_sel'.$anno_reg}))
 } # fine for $num1
 
 fwrite($file,"<database>
@@ -292,8 +348,9 @@ dump_tabella("interconnessioni",$file,$cond_ic_e_priv);
 dump_tabella("messaggi",$file);
 for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
 $anno_reg = risul_query($anni,$num1,'idanni');
-if (!$anni_backup or ${'anno_sel'.$anno_reg}) {
+if (empty($anni_backup) or !empty(${'anno_sel'.$anno_reg})) {
 dump_tabella("prenota$anno_reg",$file);
+dump_tabella("prenotacanc$anno_reg",$file);
 dump_tabella("costiprenota$anno_reg",$file);
 dump_tabella("rclientiprenota$anno_reg",$file);
 dump_tabella("periodi$anno_reg",$file);
@@ -301,13 +358,26 @@ dump_tabella("ntariffe$anno_reg",$file);
 dump_tabella("regole$anno_reg",$file);
 dump_tabella("soldi$anno_reg",$file);
 dump_tabella("costi$anno_reg",$file);
-} # fine if (!$anni_backup or ${'anno_sel'.$anno_reg})
+} # fine if (empty($anni_backup) or !empty(${'anno_sel'.$anno_reg}))
 } # fine for $num1
 fwrite($file,"</database>
 ");
 echo "<br>";
 
-if ($includi_modelli == "SI") {
+if (isset($includi_modelli) and $includi_modelli == "SI") {
+$locale_orig = $locale_mex;
+$lingua_orig = $lingua_mex;
+if ($id_utente != 1) {
+include(C_DATI_PATH."/lingua.php");
+$locale_mex_1 = substr(strstr($lingua[1],"-"),1);
+$lingua_mex_1 = str_replace("-$locale_mex_1","",$lingua[1]);
+} # fine if ($id_utente != 1)
+else {
+$locale_mex_1 = $locale_mex;
+$lingua_mex_1 = $lingua_mex;
+} # fine else if ($id_utente != 1)
+$locale_mex = $locale_mex_1;
+$lingua_mex = $lingua_mex_1;
 include("./includes/templates/funzioni_modelli.php");
 for ($num_cart = 0 ; $num_cart < $num_perc_cart_mod_vett ; $num_cart++) {
 $percorso_cartella_modello = $perc_cart_mod_vett[$num_cart];
@@ -330,7 +400,7 @@ if (@is_file("$percorso_cartella_modello/$nome_file")) dump_modello($nome_file,$
 $lang_dir = opendir("./includes/lang/");
 while ($ini_lingua = readdir($lang_dir)) {
 if ($ini_lingua != "." && $ini_lingua != "..") {
-if ($template_file_name[$ini_lingua]) $nome_file = $template_file_name[$ini_lingua];
+if (!empty($template_file_name[$ini_lingua])) $nome_file = $template_file_name[$ini_lingua];
 else $nome_file = $ini_lingua."_".$template_file_name['en'];
 if (@is_file("$percorso_cartella_modello/$nome_file")) dump_modello($nome_file,$percorso_cartella_modello,$file);
 } # fine if ($ini_lingua != "." && $ini_lingua != "..")
@@ -340,7 +410,9 @@ closedir($lang_dir);
 } # fine while ($modello_ext = readdir($templates_dir))
 closedir($templates_dir);
 } # fine for $num_cart
-} # fine if ($includi_modelli == "SI")
+$locale_mex = $locale_orig;
+$lingua_mex = $lingua_orig;
+} # fine if (isset($includi_modelli) and $includi_modelli == "SI")
 
 fwrite($file,"</backup>");
 flock($file,3);
@@ -352,7 +424,7 @@ echo mex("File creato",$pag).".<br>
 else echo mex("Non ho il permesso di scrittura sul file",$pag).".<br>";
 unlock_tabelle($tabelle_lock);
 } # fine else if ($raggiunto_limite)
-} # fine if ($backup_contratti != "SI")
+} # fine if (!isset($backup_contratti) or $backup_contratti != "SI")
 
 
 else {
@@ -394,29 +466,30 @@ unlock_tabelle($tabelle_lock);
 echo mex("File creato",$pag).".<br>";
 } # fine if ($file)
 else echo mex("Non ho il permesso di scrittura sul file",$pag)." dati/hoteld_doc_backup.php.<br>";
-} # fine else if ($backup_contratti != "SI")
-} # fine if ($crea_backup)
+} # fine else if (!isset($backup_contratti) or $backup_contratti != "SI")
+} # fine if (!empty($crea_backup))
 
 
 
-if ($upload_backup and $id_utente == 1) {
+if (!empty($upload_backup) and $id_utente == 1) {
 $errore = "NO";
-if ($backup_contratti != "SI") {
+if (!isset($backup_contratti) or $backup_contratti != "SI") {
 $file_tmp = C_DATI_PATH."/hoteld_backup.php.tmp";
 $file_backup = C_DATI_PATH."/hoteld_backup.php";
-} # fine if ($backup_contratti != "SI")
+} # fine if (!isset($backup_contratti) or $backup_contratti != "SI")
 else {
 $file_tmp = C_DATI_PATH."/hoteld_doc_backup.php.tmp";
 $file_backup = C_DATI_PATH."/hoteld_doc_backup.php";
-} # fine else if ($backup_contratti != "SI")
-if (!$file_backup_upload) {
-if ($HTTP_POST_FILES['file_backup_upload']['tmp_name']) $file_backup_upload = $HTTP_POST_FILES['file_backup_upload']['tmp_name'];
-else if ($_FILES['file_backup_upload']['tmp_name']) $file_backup_upload = $_FILES['file_backup_upload']['tmp_name'];
-} # fine if (!$file_backup_upload)
+} # fine else if (!isset($backup_contratti) or $backup_contratti != "SI")
+if (empty($file_backup_upload)) {
+$file_backup_upload = fixstr($file_backup_upload);
+if (!empty($HTTP_POST_FILES['file_backup_upload']['tmp_name'])) $file_backup_upload = $HTTP_POST_FILES['file_backup_upload']['tmp_name'];
+else if (!empty($_FILES['file_backup_upload']['tmp_name'])) $file_backup_upload = $_FILES['file_backup_upload']['tmp_name'];
+} # fine if (empty($file_backup_upload))
 if (!move_uploaded_file($file_backup_upload,$file_tmp)) $errore = "SI";
 if ($errore == "NO") {
 if (defined("C_MASSIMO_NUM_BYTE_UPLOAD") and C_MASSIMO_NUM_BYTE_UPLOAD != 0 and filesize($file_tmp) > C_MASSIMO_NUM_BYTE_UPLOAD) $errore = "SI";
-if ($compresso == "SI") {
+if (isset($compresso) and $compresso == "SI") {
 if (rename($file_tmp,"$file_tmp.gz")) {
 if ($cfp = gzopen("$file_tmp.gz","r") and $fileaperto = fopen($file_tmp,"w")) {
 flock($fileaperto,2);
@@ -430,7 +503,7 @@ gzclose($cfp);
 } # fine if ($cfp = gzopen("$file_tmp.gz","r") and...
 unlink("$file_tmp.gz");
 } # fine if (rename($file_tmp,"$file_tmp.gz"))
-} # fine if ($compresso == "SI")
+} # fine if (isset($compresso) and $compresso == "SI")
 unset($linee_file);
 $fileaperto = fopen($file_tmp,"r");
 $linee_file = trim(fread($fileaperto,25));
@@ -444,27 +517,29 @@ else if (!rename($file_tmp,$file_backup)) $errore = "SI";
 } # fine if ($errore == "NO")
 if ($errore == "NO") echo mex("Ho fatto l'upload del file",$pag)." $file_backup.<br>";
 else echo mex("Non ho potuto fare l'upload del file",$pag).".<br>";
-} # fine if ($upload_backup and $id_utente == 1)
+} # fine if (!empty($upload_backup) and $id_utente == 1)
 
 
 
-if ($salva_backup) {
+if (!empty($salva_backup)) {
 $tasto_torna_indietro = "NO";
-if ($backup_contratti != "SI") {
+if (!isset($backup_contratti) or $backup_contratti != "SI") {
 $nome_file = "hoteld_backup.php";
 $nome_file_compresso = "hoteld_backup.php.gz";
 if ($id_utente == "b") $file = C_DATI_PATH."/backup_ext.php";
 else $file = C_DATI_PATH."/hoteld_backup.php";
-} # fine if ($backup_contratti != "SI")
+} # fine if (!isset($backup_contratti) or $backup_contratti != "SI")
 else {
 $nome_file = "hoteld_doc_backup.php";
 $nome_file_compresso = "hoteld_doc_backup.php.gz";
 $file = C_DATI_PATH."/hoteld_doc_backup.php";
-} # fine else if ($backup_contratti != "SI")
+} # fine else if (!isset($backup_contratti) or $backup_contratti != "SI")
 $filelock = @crea_lock_file($file);
 if ($filelock) {
-if ($compresso == "SI") {
-mt_srand((float) $sec + ((float) $usec * 100000));
+if (@is_file($file)) {
+if (isset($compresso) and $compresso == "SI") {
+list($usec,$sec) = explode(' ',microtime());
+mt_srand((float) $sec + (int) ((float) $usec * 1000000.0));
 $file_compresso = C_DATI_PATH."/backup".mt_rand(10000,99999).".php.gz";
 $cfp = gzopen($file_compresso,"wb9");
 $fbackup = fopen($file,"r");
@@ -478,14 +553,14 @@ fclose ($fbackup);
 gzclose($cfp);
 $file = $file_compresso;
 $nome_file = $nome_file_compresso;
-} # fine if ($compresso == "SI")
+} # fine if (isset($compresso) and $compresso == "SI")
 $lunghezza_file = (int) filesize($file);
 header("Pragma: public");
 header("Last-Modified: ".gmdate("D, d M Y H:i:s")." GMT");
 header("Cache-Control: no-store, no-cache, must-revalidate");
 header("Cache-Control: pre-check=0, post-check=0, max-age=0");
 header("Content-Transfer-Encoding: none");
-if ($compresso == "SI") header("Content-Type: application/x-gzip; name=\"$nome_file\"");
+if (isset($compresso) and $compresso == "SI") header("Content-Type: application/x-gzip; name=\"$nome_file\"");
 else {
 header("Content-Type: application/octetstream; name=\"$nome_file\"");
 header("Content-Type: application/octet-stream; name=\"$nome_file\"");
@@ -500,37 +575,47 @@ echo $linee;
 } # fine while (!feof($fbackup))
 fclose ($fbackup);
 } # fine if ($fbackup)
-if ($compresso == "SI") unlink($file_compresso);
+if (isset($compresso) and $compresso == "SI" and @is_file($file_compresso)) unlink($file_compresso);
 distruggi_lock_file($filelock,$file);
 if ($id_utente == "b") unlink(C_DATI_PATH."/backup_ext.php");
+} # fine if (@is_file($file))
 } # fine if ($filelock)
-} # fine if ($salva_backup)
+} # fine if (!empty($salva_backup))
 
 
 
-if ($cancella_backup) {
-if ($backup_contratti != "SI") $file_backup = C_DATI_PATH."/hoteld_backup.php";
+if (!empty($cancella_backup)) {
+if (!isset($backup_contratti) or $backup_contratti != "SI") $file_backup = C_DATI_PATH."/hoteld_backup.php";
 else $file_backup = C_DATI_PATH."/hoteld_doc_backup.php";
 if (!@unlink($file_backup)) echo mex("Si è verificato un errore cancellando il file",$pag).".<br>";
 else echo mex("File cancellato",$pag).".<br>";
-} # fine if ($cancella_backup)
+} # fine if (!empty($cancella_backup))
 
 
 
-if ($copia_def_backup and $backup_contratti == "SI" and $id_utente == 1) {
+if (!empty($copia_def_backup) and $backup_contratti == "SI" and $id_utente == 1) {
 $file_backup = C_DATI_PATH."/hoteld_doc_backup.php";
+if (strstr($lingua,"-")) {
+$locale_lingua = substr(strstr($lingua,"-"),1);
+$lingua = str_replace("-$locale_lingua","",$lingua);
+if (!is_dir("./includes/lang/$lingua/locales/$locale_lingua") or strlen($locale_lingua) > 3 or str_replace("/","",$locale_lingua) != $lingua) $locale_lingua = "";
+} # fine if (strstr($lingua,"-"))
+else $locale_lingua = "";
 if (($lingua != "ita" and !is_dir("./includes/lang/$lingua")) or strlen($lingua) > 3 or str_replace("/","",$lingua) != $lingua) $lingua = "en";
 if ($lingua != "ita" and !is_dir("./includes/lang/$lingua")) $lingua = "ita";
 if ($lingua == "ita") $file_copia = "./includes/hoteld_doc_backup.php";
+else {
+if ($locale_lingua) $file_copia = "./includes/lang/$lingua/locales/$locale_lingua/hoteld_doc_backup.php";
 else $file_copia = "./includes/lang/$lingua/hoteld_doc_backup.php";
+} # fine else if ($lingua == "ita")
 if (defined("C_CARTELLA_FILES_REALI")) $file_copia = C_CARTELLA_FILES_REALI.$file_copia;
 if (!@copy($file_copia,$file_backup)) echo ucfirst(mex("si è verificato un errore copiando il file",$pag)).".<br>";
 else echo ucfirst(mex("file copiato",$pag)).".<br>";
-} # fine if ($copia_def_backup and $backup_contratti == "SI" and $id_utente == 1)
+} # fine if (!empty($copia_def_backup) and $backup_contratti == "SI" and $id_utente == 1)
 
 
 
-#if ($guarda_backup) {
+#if (!empty($guarda_backup)) {
 #if ($linee_backup = @file(C_DATI_PATH."/hoteld_backup.php")) {
 #for ($num1 = 0 ; $num1 < count($linee_backup) ; $num1++) {
 #echo $linee_backup[$num1];
@@ -540,12 +625,12 @@ else echo ucfirst(mex("file copiato",$pag)).".<br>";
 #echo mex("Non ho potuto leggere il file",$pag).".<br>";
 #$tasto_torna_indietro = "SI";
 #} # fine else if ($linee_backup = @file(C_DATI_PATH."/hoteld_backup.php"))
-#} # fine if ($guarda_backup)
+#} # fine if (!empty($guarda_backup))
 
 
 
-if ($ripristina_backup and $id_utente == 1) {
-if ($backup_contratti != "SI") {
+if (!empty($ripristina_backup) and $id_utente == 1) {
+if (!isset($backup_contratti) or $backup_contratti != "SI") {
 if (defined('C_BACKUP_E_MODELLI_CON_NUOVI_DATI') and C_BACKUP_E_MODELLI_CON_NUOVI_DATI == "NO") $dati_conn = "attuali";
 $file = C_DATI_PATH."/hoteld_backup.php";
 if (@is_file($file)) {
@@ -567,16 +652,16 @@ fclose($prova);
 @unlink(C_DATI_PATH."/prova");
 } # fine if ($prova = @fopen(C_DATI_PATH."/prova","w"))
 else $dati_scrivibile = "NO";
-if ($versione_file and $versione_file == $versione_corrente) {
-if ($dati_scrivibile != "NO") {
+if (!empty($versione_file) and $versione_file == $versione_corrente) {
+if (!isset($dati_scrivibile) or $dati_scrivibile != "NO") {
 
-if ($continua != "SI") {
+if (!isset($continua) or $continua != "SI") {
 echo "<br><big>".mex("<b style=\"color: red;\">ATTENZIONE</b>: premendo su <b>\"<i>Continua</i>\"</b>, prima di ripristinare i dati dal <i>file</i>, tutti i dati del <i>database attuale</i> verranno <b>cancellati</b>",$pag)."!</big><br><br>";
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"./crea_backup.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
-<input type=\"hidden\" name=\"ripristina_backup\" value=\"$ripristina_backup\">
-<input type=\"hidden\" name=\"mantieni_anni\" value=\"$mantieni_anni\">
+<input type=\"hidden\" name=\"ripristina_backup\" value=\"1\">
+<input type=\"hidden\" name=\"mantieni_anni\" value=\"".htmlspecialchars(fixstr($mantieni_anni))."\">
 <input type=\"hidden\" name=\"azione\" value=\"SI\">
 <input type=\"hidden\" name=\"continua\" value=\"SI\">";
 
@@ -609,11 +694,11 @@ echo "".mex("Database già esistente",$pag)."?
 (".mex("Se già esistente e non vuoto usare un prefisso non presente nel database per il nome delle tabelle",$pag).")</small><br>";
 if (!$HOTELD_DB_HOST) echo "".mex("Nome del computer a cui collegarsi",$pag).":
 <input type=\"text\" name=\"N_PHPR_DB_HOST\" value=\"localhost\"><br>";
-if (!strcmp($HOTELD_DB_PORT,"")) echo "".mex("Numero della porta a cui collegarsi",$pag).": 
+if (!strcmp((string) $HOTELD_DB_PORT,"")) echo "".mex("Numero della porta a cui collegarsi",$pag).": 
 <input type=\"text\" name=\"N_PHPR_DB_PORT\" value=\"5432\">(".mex("Normalmete 5432 o 5433 per Postgresql o 3306 per Mysql",$pag).")<br>";
 if (!$HOTELD_DB_USER) echo "".mex("Nome per l'autenticazione al database",$pag).": 
 <input type=\"text\" name=\"N_PHPR_DB_USER\"><br>";
-if (!strcmp($HOTELD_DB_PASS,"")) echo "".mex("Parola segreta per l'autenticazione al database",$pag).": 
+if (!strcmp((string) $HOTELD_DB_PASS,"")) echo "".mex("Parola segreta per l'autenticazione al database",$pag).": 
 <input type=\"text\" name=\"N_PHPR_DB_PASS\"><br>";
 echo "".mex("Caricare la libreria dinamica \"pgsql.so\" o \"mysql.so\"",$pag)."?
 <select name=\"N_PHPR_LOAD_EXT\">
@@ -632,9 +717,9 @@ echo "<div style=\"text-align: center;\">
 <button class=\"rbkp\" type=\"submit\"><div>".mex("Continua",$pag)."</div></button>
 </div></div></form><br>";
 
-} # fine if ($continua != "SI")
+} # fine if (!isset($continua) or $continua != "SI")
 
-if ($dati_conn == "attuali") {
+if (isset($dati_conn) and $dati_conn == "attuali") {
 $N_PHPR_DB_TYPE = $PHPR_DB_TYPE;
 $N_PHPR_DB_NAME = $PHPR_DB_NAME;
 $N_PHPR_DB_HOST = $PHPR_DB_HOST;
@@ -643,56 +728,61 @@ $N_PHPR_DB_USER = $PHPR_DB_USER;
 $N_PHPR_DB_PASS = $PHPR_DB_PASS;
 $N_PHPR_LOAD_EXT = $PHPR_LOAD_EXT;
 $N_PHPR_TAB_PRE = $PHPR_TAB_PRE;
-} # fine if ($dati_conn == "attuali")
+} # fine if (isset($dati_conn) and $dati_conn == "attuali")
 
-if ($continua == "SI" and ((!defined('C_RESTRIZIONI_DEMO_ADMIN') or C_RESTRIZIONI_DEMO_ADMIN != "SI") or (defined('C_PASS_DEMO_ADMIN') and C_PASS_DEMO_ADMIN == $pass_demo_admin))) ripristina_backup($file,"NO",$pag,$numconnessione,$database_esistente,$tempdatabase,$PHPR_DB_TYPE,$PHPR_DB_NAME,$PHPR_DB_HOST,$PHPR_DB_PORT,$PHPR_DB_USER,$PHPR_DB_PASS,$PHPR_LOAD_EXT,$PHPR_TAB_PRE,$N_PHPR_DB_TYPE,$N_PHPR_DB_NAME,$N_PHPR_DB_HOST,$N_PHPR_DB_PORT,$N_PHPR_DB_USER,$N_PHPR_DB_PASS,$N_PHPR_LOAD_EXT,$N_PHPR_TAB_PRE,$ext_pgsql_caricata,$ext_mysql_caricata,$mantieni_anni);
+if (isset($continua) and $continua == "SI" and ((!defined('C_RESTRIZIONI_DEMO_ADMIN') or C_RESTRIZIONI_DEMO_ADMIN != "SI") or (defined('C_PASS_DEMO_ADMIN') and C_PASS_DEMO_ADMIN == fixset($pass_demo_admin)))) ripristina_backup($file,"NO",$pag,$numconnessione,fixset($database_esistente),fixset($tempdatabase),$PHPR_DB_TYPE,$PHPR_DB_NAME,$PHPR_DB_HOST,$PHPR_DB_PORT,$PHPR_DB_USER,$PHPR_DB_PASS,$PHPR_LOAD_EXT,$PHPR_TAB_PRE,$N_PHPR_DB_TYPE,$N_PHPR_DB_NAME,$N_PHPR_DB_HOST,$N_PHPR_DB_PORT,$N_PHPR_DB_USER,$N_PHPR_DB_PASS,$N_PHPR_LOAD_EXT,$N_PHPR_TAB_PRE,$ext_pgsql_caricata,$ext_mysql_caricata,fixset($mantieni_anni));
 
-} # fine if ($dati_scrivibile != "NO")
+} # fine if (!isset($dati_scrivibile) or $dati_scrivibile != "NO")
 else echo mex("Non ho i permessi di scrittura sulla cartella dati",$pag).".<br>";
 } # fine if ($versione_file and $versione_file == $versione_corrente)
+else {
+if (defined('C_NASCONDI_MARCA') and C_NASCONDI_MARCA == "SI") echo mex("La versione attuale e quella del file non coincidono",$pag).".<br>";
 else echo mex("La versione attuale di HotelDruid e quella del file non coincidono",$pag).".<br>";
+} # fine else if ($versione_file and $versione_file == $versione_corrente)
 } # fine if ($fbackup = fopen($file,"r"))
 else echo mex("Non ho potuto leggere il file",$pag).".<br>";
 } # fine if (@is_file($file))
 else echo mex("Non ho potuto leggere il file",$pag).".<br>";
-} # fine if ($backup_contratti != "SI")
+} # fine if (!isset($backup_contratti) or $backup_contratti != "SI")
 
 
 else {
 if (@is_file(C_DATI_PATH."/hoteld_doc_backup.php")) {
 if ($linee_backup = file(C_DATI_PATH."/hoteld_doc_backup.php")) {
 
-if (!defined('C_RESTRIZIONI_DEMO_ADMIN') or C_RESTRIZIONI_DEMO_ADMIN != "SI") ripristina_backup_contr($linee_backup,"NO",$pag,$PHPR_TAB_PRE,$modalita,$contr_agg);
+if (!defined('C_RESTRIZIONI_DEMO_ADMIN') or C_RESTRIZIONI_DEMO_ADMIN != "SI") ripristina_backup_contr($linee_backup,"NO",$pag,$PHPR_TAB_PRE,$modalita,fixset($contr_agg));
 
 } # fine if ($linee_backup = file(C_DATI_PATH."/hoteld_doc_backup.php"))
 else echo mex("Non ho potuto leggere il file",$pag).".<br>";
 } # fine if (@is_file(C_DATI_PATH."/hoteld_doc_backup.php"))
 else echo mex("Non ho potuto leggere il file",$pag).".<br>";
 
-} # fine else if ($backup_contratti != "SI")
-} # fine if ($ripristina_backup and $id_utente == 1)
+} # fine else if (!isset($backup_contratti) or $backup_contratti != "SI")
+} # fine if (!empty($ripristina_backup) and $id_utente == 1)
 
 
 
-if ($tasto_torna_indietro != "NO") {
+if (!isset($tasto_torna_indietro) or $tasto_torna_indietro != "NO") {
 echo "<div style=\"text-align: center;\">
 <form accept-charset=\"utf-8\" method=\"post\" action=\"./crea_backup.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">";
-if ($backup_contratti == "SI") echo "<input type=\"hidden\" name=\"backup_contratti\" value=\"SI\">";
+if (isset($backup_contratti) and $backup_contratti == "SI") echo "<input type=\"hidden\" name=\"backup_contratti\" value=\"SI\">";
 echo "<button class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
 </div></form></div>";
-} # fine if ($tasto_torna_indietro != "NO")
+} # fine if (!isset($tasto_torna_indietro) or $tasto_torna_indietro != "NO")
 
 
-} # fine if ($azione == "SI")
+} # fine if (fixset($azione) == "SI")
 
 
 elseif ($anno_utente_attivato == "SI") {
 
+$stile_data = stile_data();
 
 
-if ($backup_contratti == "SI") {
+
+if (fixset($backup_contratti) == "SI") {
 echo "<h3 id=\"h_dcbk\"><span>".mex("Backup dei documenti",$pag).".</span></h3>
 <hr style=\"width: 95%\">";
 
@@ -753,21 +843,44 @@ echo "<hr style=\"width: 95%\"><table><tr><td style=\"height: 4px;\"></td></tr><
 <input type=\"hidden\" name=\"azione\" value=\"SI\">
 <button class=\"ubkp\" type=\"submit\" name=\"copia_def_backup\" value=\"1\"><div>".ucfirst(mex("copia",$pag))."</div></button>
  ".mex("il file di backup dai documenti predefiniti in",$pag)."
- <select name=\"lingua\">
-<option value=\"ita\">italiano</option>";
+ <select name=\"lingua\">";
+if ($lingua_mex == "ita") include("./includes/locale.php");
+else {
+if ($locale_mex and is_file("./includes/lang/$lingua_mex/locales/$locale_mex/locale.php")) include("./includes/lang/$lingua_mex/locales/$locale_mex/locale.php");
+else include("./includes/lang/$lingua_mex/locale.php");
+} # fine else if ($lingua_mex == "ita")
+if (!empty($locale['language_capitalization'])) $nome_lingua = "Italiano";
+else $nome_lingua = "italiano";
+echo "<option value=\"ita\">$nome_lingua</option>";
 $lang_dir = opendir("./includes/lang/");
 while ($ini_lingua = readdir($lang_dir)) {
-if ($ini_lingua != "." && $ini_lingua != "..") {
-$file_doc_backup = "./includes/lang/$ini_lingua/hoteld_doc_backup.php";
-if (defined("C_CARTELLA_FILES_REALI")) $file_doc_backup = C_CARTELLA_FILES_REALI.$file_doc_backup;
-if (@is_file($file_doc_backup)) {
+if (preg_replace("/[a-z]*/i","",$ini_lingua) == "" and strlen($ini_lingua) < 4 and is_dir("./includes/lang/$ini_lingua")) {
 $nome_lingua = file("./includes/lang/$ini_lingua/l_n");
 $nome_lingua = togli_acapo($nome_lingua[0]);
-if ($ini_lingua == $lingua_mex) $selected = " selected";
+if (!empty($locale['language_capitalization'])) {
+if (function_exists('mb_convert_case')) $nome_lingua = mb_convert_case($nome_lingua,MB_CASE_TITLE,'UTF-8');
+else $nome_lingua = ucwords($nome_lingua);
+} # fine if (!empty($locale['language_capitalization']))
+if ($ini_lingua == $lingua_mex and !$locale_mex) $selected = " selected";
 else $selected = "";
-echo "<option value=\"$ini_lingua\"$selected>$nome_lingua</option>";
-} # fine if (@is_file($file_doc_backup))
-} # fine if ($file != "." && $file != "..")
+$file_doc_backup = "./includes/lang/$ini_lingua/hoteld_doc_backup.php";
+if (defined("C_CARTELLA_FILES_REALI")) $file_doc_backup = C_CARTELLA_FILES_REALI.$file_doc_backup;
+if (is_file($file_doc_backup)) echo "<option value=\"$ini_lingua\"$selected>$nome_lingua</option>";
+if (@is_dir("./includes/lang/$ini_lingua/locales")) {
+$locale_dir = opendir("./includes/lang/$ini_lingua/locales");
+while ($ini_locale = readdir($locale_dir)) {
+if (preg_replace("/[a-z]*/i","",$ini_locale) == "" and strlen($ini_locale) < 4 and is_file("./includes/lang/$ini_lingua/locales/$ini_locale/hoteld_doc_backup.php")) {
+$nome_locale = file("./includes/lang/$ini_lingua/locales/$ini_locale/l_n");
+$nome_locale = togli_acapo($nome_locale[0]);
+if (function_exists('mb_convert_case')) $nome_locale = mb_convert_case($nome_locale,MB_CASE_TITLE,'UTF-8');
+else $nome_locale = ucwords($nome_locale);
+if ("$ini_lingua-$ini_locale" == "$lingua_mex-$locale_mex") $selected = " selected";
+else $selected = "";
+echo "<option value=\"$ini_lingua-$ini_locale\"$selected>$nome_lingua - $nome_locale</option>";
+} # fine if ($ini_locale != "." && $ini_locale != ".." and...
+} # fine while ($ini_locale = readdir($locale_dir))
+} # fine if (@is_dir("./includes/lang/$ini_lingua/locales"))
+} # fine if (preg_replace("/[a-z]*/i","",$ini_lingua) == "" and strlen($ini_lingua) < 4 and...
 } # fine while ($file = readdir($lang_dig))
 closedir($lang_dir);
 echo "</select>";
@@ -798,7 +911,7 @@ echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"./crea_backup.php\
 <button class=\"rdbk\" type=\"submit\" name=\"ripristina_backup\" value=\"1\"><div>".mex("Ripristina i documenti dal file",$pag)."</div></button><br>
 <table><tr><td style=\"width: 30px;\"></td><td>
 <label><input type=\"radio\" name=\"modalita\" value=\"aggiungi\" checked>".mex("aggiungi ai documenti attuali",$pag)."</label>";
-if ($info_contr['max_contr'] > 1) {
+if (fixset($info_contr['max_contr']) > 1) {
 echo " <select name=\"contr_agg\">
 <option value=\"\" selected>".mex("tutti i documenti contenuti nel file",$pag)."</option>";
 unset($nomi_contratti);
@@ -810,11 +923,11 @@ $nomi_contratti[$nome_con[0]] = $nome_con[1];
 } # fine for $num1
 for ($num1 = 1 ; $num1 <= $info_contr['max_contr'] ; $num1++) {
 echo "<option value=\"$num1\">".mex("solo il documento",$pag)." $num1";
-if (strcmp($nomi_contratti[$num1],"")) echo " (".$nomi_contratti[$num1].")";
+if (isset($nomi_contratti[$num1]) and strcmp((string) $nomi_contratti[$num1],"")) echo " (".$nomi_contratti[$num1].")";
 echo "</option>";
 } # fine for $num1
 echo "</select>";
-} # fine if ($info_contr['max_contr'] > 1)
+} # fine if (fixset($info_contr['max_contr'] > 1))
 echo "<br><label><input type=\"radio\" name=\"modalita\" value=\"rimpiazza\">".mex("rimpiazza i documenti attuali",$pag)."</label> (".mex("i documenti attuali verranno cancellati",$pag).")<br>";
 echo "</td></tr></table></div></form><table><tr><td style=\"height: 1px;\"></td></tr></table>";
 } # fine if ($file_esistente == "SI")
@@ -827,7 +940,7 @@ echo "<hr style=\"width: 95%\"><div style=\"text-align: center;\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <button class=\"bkup\" type=\"submit\"><div>".mex("Backup completo",$pag)."</div></button>
 </div></form><br>";
-} # fine if ($backup_contratti == "SI")
+} # fine if (fixset($backup_contratti) == "SI")
 
 else {
 
@@ -850,7 +963,8 @@ if ($file_esistente == "NO") echo mex("Crea il file di backup",$pag);
 else echo mex("Crea un nuovo file di backup",$pag);
 echo "</div></button>";
 if ($file_esistente == "SI") {
-$fbackup = fopen(C_DATI_PATH."/hoteld_backup.php","r");
+$fbackup = @fopen(C_DATI_PATH."/hoteld_backup.php","r");
+if ($fbackup) {
 $data_creazione = fread($fbackup,200);
 fclose($fbackup);
 $data_creazione = explode("<!--",$data_creazione);
@@ -858,10 +972,12 @@ $data_creazione = explode("-->",$data_creazione[1]);
 $data_creazione = formatta_data(trim($data_creazione[0]),$stile_data);
 $data_creazione = str_replace(" "," ".mex("alle",$pag)." ",$data_creazione);
 echo " (".mex("sovrascrivendo l'attuale",$pag)." ".mex("creato il",$pag)." $data_creazione)";
+} # fine if ($fbackup)
 } # fine if ($file_esistente == "SI")
 echo ".<br><table><tr><td style=\"width: 30px;\"></td><td>";
 $anni = esegui_query("select * from $tableanni order by idanni");
 $num_anni = numlin_query($anni);
+$lista_anni = "";
 if ($num_anni > 1) {
 echo "<div><label><input type=\"radio\" name=\"anni_backup\" value=\"\" checked>".mex("Includi tutti gli anni",$pag)."</label></div>
 <div onclick=\"document.getElementById('ab_sel').checked='1'\"><label><input type=\"radio\" name=\"anni_backup\" id=\"ab_sel\" value=\"sel\">".mex("Includi solo gli anni selezionati",$pag)."</label>: ";
@@ -869,10 +985,12 @@ for ($num1 = 0 ; $num1 < $num_anni ; $num1++) {
 $anno_corr = risul_query($anni,$num1,'idanni');
 echo "<label><input type=\"checkbox\" name=\"anno_sel$anno_corr\" value=\"1\"> $anno_corr</label>";
 if ($num1 != ($num_anni - 1)) echo "; ";
+$lista_anni .= ",$anno_corr";
 } # fine for $num1
 echo "</div>";
 } # fine if ($num_anni > 1)
-echo "<label><input type=\"checkbox\" name=\"includi_modelli\" value=\"SI\" checked> ".mex("Includi i modelli internet",$pag)."</label>
+echo "<input type=\"hidden\" name=\"lista_anni_passa\" value=\"$lista_anni\">
+<label><input type=\"checkbox\" name=\"includi_modelli\" value=\"SI\" checked> ".mex("Includi le pagine per il sito web",$pag)."</label>
 </td></tr></table></div></form>
 <table><tr><td style=\"height: 8px;\"></td></tr></table>";
 
@@ -962,7 +1080,7 @@ echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"$action\"><div>
 
 
 if ($mostra_header != "NO") {
-if ($tema[$id_utente] and $tema[$id_utente] != "base" and @is_dir("./themes/".$tema[$id_utente]."/php")) include("./themes/".$tema[$id_utente]."/php/foot.php");
+if (!empty($tema[$id_utente]) and $tema[$id_utente] != "base" and @is_dir("./themes/".$tema[$id_utente]."/php")) include("./themes/".$tema[$id_utente]."/php/foot.php");
 else include("./includes/foot.php");
 } # fine if ($mostra_header != "NO")
 

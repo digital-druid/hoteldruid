@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Inventario":  				$messaggio = "Inventory"; break;
 case "Inventario del magazzino":  		$messaggio = "Inventory of stockroom"; break;
 case "Nome bene":  				$messaggio = "Item name"; break;
 case "Quantità minima predefinita":  		$messaggio = "Default minimum quantity"; break;
@@ -47,6 +48,7 @@ case "costo già esistente":  			$messaggio = "already existing cost"; break;
 case "prezzo sbagliato":  			$messaggio = "wrong price"; break;
 case "Attenzione":  				$messaggio = "Warning"; break;
 case "esiste già un costo aggiuntivo associato a questo bene in questo magazzino":	$messaggio = "an extra cost linked to this item in this stockroom already exists"; break;
+case "Vai a fondo pagina":  			$messaggio = "Go to page bottom"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

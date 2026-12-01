@@ -1,11 +1,12 @@
 <?php
 
-if (substr($messaggio,0,4) != "var_") {
+if (substr((string) $messaggio,0,4) != "var_") {
 switch ($messaggio) {
 
 # translate YES and NO in upper case
 case "SI":  					$messaggio = "YES"; break;
 case "NO":  					$messaggio = "NO"; break;
+case "Crea Pagine Web":  			$messaggio = "Create Web Pages"; break;
 case "Torna indietro":  			$messaggio = "Go back"; break;
 case "Crea pagine per il sito web":  		$messaggio = "Create website pages"; break;
 case "Dati comuni":  				$messaggio = "Common data"; break;
@@ -66,8 +67,6 @@ case "Mostrare la caparra se presente?":  	$messaggio = "Show the deposit if pre
 case "Mostrare quali sono i giorni pieni all'interno dei periodi dove non c'è più disponibilità?":	$messaggio = "Show which days are full inside the periods where there is no more availability?"; break;
 case "Mostrare la form di richiesta prenotazione?":	$messaggio = "Show the request reservation form?"; break;
 case "Indirizzo email a cui inviare le richieste di prenotazione":	$messaggio = "Email address to which send the requests for reservation"; break;
-case "Mascherare la provenienza dell'email sull'envelope?":	$messaggio = "Masquerade sender on the email envelope?"; break;
-case "provare a cambiare se non si riescono a spedire le email":	$messaggio = "try to change this if you can't send the email"; break;
 case "Tag html di apertura per la formattazione delle font":	$messaggio = "Opening html tag for formatting fonts"; break;
 case "Tag html di chiusura per la formattazione delle font":	$messaggio = "Closing html tag for formatting fonts"; break;
 case "Tag html di apertura per la formattazione delle font rosse":	$messaggio = "Opening html tag for formatting red fonts"; break;
@@ -100,6 +99,8 @@ case "di":  					$messaggio = "of"; break;
 case "Nuovo controllo":  			$messaggio = "New check"; break;
 case "Nome":  					$messaggio = "Name"; break;
 case "Email":  					$messaggio = "Email"; break;
+case "Email alternativa":  			$messaggio = "Alternative email"; break;
+case "Email certificata (PEC) o codice destinatario":	$messaggio = "Certified email"; break;
 case "Commento":  				$messaggio = "Comment"; break;
 case "Invia la richiesta di prenotazione":  	$messaggio = "Send the request for reservation"; break;
 case "Richiesta di prenotazione inviata": 	$messaggio = "Request for reservation sent"; break;
@@ -203,6 +204,7 @@ case "non chiedere":  				$messaggio = "do not ask"; break;
 case "Inviare la richiesta di prenotazione come messaggio a":	$messaggio = "Send the request for reservation as a messagge to"; break;
 case "Campi della form da chiedere":  		$messaggio = "Form fields to be asked"; break;
 case "Cognome":  				$messaggio = "Surname"; break;
+case "Secondo cognome":  			$messaggio = "Second surname"; break;
 case "Genere":  				$messaggio = "Gender"; break;
 case "Data di nascita":  			$messaggio = "Birthdate"; break;
 case "Documento":  				$messaggio = "Document"; break;
@@ -262,8 +264,9 @@ case "eventuali pagine già presenti nella cartella":	$messaggio = "pages eventu
 case "verranno <b style=\"font-weight: normal; color: red;\">sovrascritte</b>":	$messaggio = "will be <b style=\"font-weight: normal; color: red;\">overwritten</b>"; break;
 case "Pagine importate":  			$messaggio = "Pages imported"; break;
 case "con i servizi opzionali selezionati":  	$messaggio = "with selected optional services"; break;
-case "Utilizzare le liste di nazioni, regioni, etc. dell'utente":	$messaggio = "Use lists of nations, regions, etc. from user"; break;
+case "Utilizzare le personalizzazioni (tipi di persone, liste di nazioni, regioni, ecc.) dell'utente":	$messaggio = "Use customizations (people types, lists of nations, regions, etc.) from user"; break;
 case "Url del file css per la modalità frame":	$messaggio = "Url of css file for framed mode"; break;
+case "Url del file javascript per la modalità frame":	$messaggio = "Url of javascript file for framed mode"; break;
 case "Utilizza per l'aspetto della pagina":  	$messaggio = "Use for page appearance"; break;
 case "html personalizzato":  			$messaggio = "custom html"; break;
 case "il tema chiamato":  			$messaggio = "the theme called"; break;
@@ -273,7 +276,7 @@ case "Data di partenza":  			$messaggio = "Departure date"; break;
 case "Tipologia":  				$messaggio = "Type"; break;
 case "default - frame orizzontale":  		$messaggio = "default - horizontal frame"; break;
 case "Condizioni da accettare nella form":  	$messaggio = "Agreements to be accepted in the form"; break;
-case "nomi dall'utente delle liste":		$messaggio = "names from lists user"; break;
+case "nomi dall'utente delle personalizzazioni":	$messaggio = "names from customizations user"; break;
 case "Accetto":  				$messaggio = "I accept"; break;
 case "documento":  				$messaggio = "document"; break;
 case "larghezza":  				$messaggio = "width"; break;
@@ -295,6 +298,7 @@ case "aggiunto al commento":  			$messaggio = "added to comment"; break;
 case "aggiunto al campo":  			$messaggio = "added to field"; break;
 case "del cliente":  				$messaggio = "in client data"; break;
 case "URL file css":  				$messaggio = "URL of css file"; break;
+case "URL file javascript":  			$messaggio = "URL of javascript file"; break;
 case "ci sono tariffe senza regola di assegnazione n. 2":	$messaggio = "there are rates without assignment rule n. 2"; break;
 case "Codice fiscale":  			$messaggio = "Fiscal code"; break;
 case "Partita iva":  				$messaggio = "VAT number"; break;
@@ -320,6 +324,19 @@ case "non sono associati a tariffe, alcune loro caratteristiche potrebbero venir
 case "Mostrare le date passate?":  		$messaggio = "Show past dates?"; break;
 case "titolo html":  				$messaggio = "html title"; break;
 case "titolo":  				$messaggio = "title"; break;
+case "Si deve inserire almeno una persona che possa essere legalmente responsabile":	$messaggio = "You must include at least one person who can be legally responsible"; break;
+case "Solo quando non c'è disponibilità":  	$messaggio = "Only when there is no availability"; break;
+case "Sempre":  				$messaggio = "Always"; break;
+case "Raggruppamento":  			$messaggio = "Grouping"; break;
+case "Valuta della caparra":  			$messaggio = "Deposit currency"; break;
+case "Seconda email":  				$messaggio = "Second email"; break;
+case "PEC o codice destinatario":  		$messaggio = "Certified email"; break;
+case "non deve contenere \"php\" e deve terminare con \".js\"":	$messaggio = "must not contain \"php\" and must end with \".js\""; break;
+case "notte":  					$messaggio = "night"; break;
+case "notti":  					$messaggio = "nights"; break;
+case "cambia date":  				$messaggio = "change dates"; break;
+case "Per questa tariffa si deve inserire un minimo di":	$messaggio = "For this rate you have to insert at least"; break;
+case "2° cognome":  				$messaggio = "2nd surname"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 
@@ -327,15 +344,15 @@ case "":  		$messaggio = ""; break;
 case "mdl_disponibilita":  			$messaggio = "availability_tpl"; break;
 
 } # fine switch ($messaggio)
-} # fine if (substr($messaggio,0,4) != "var_")
+} # fine if (substr((string) $messaggio,0,4) != "var_")
 
 
 else {
 switch ($messaggio) {
 
-# NAMES OF VARIABLES: for translation leave the beginning as var_ and use only a-z, A-Z, 
-# 0-9 and _ (underscore). No spaces, no accents! There must not be 2 with the same name.
-# NOTE: names of variables are only shown when editing files, actually they don't need to be translated
+# NAMES OF VARIABLES: for translation leave the beginning as var_ and use only ASCII a-z, A-Z, 0-9 
+# and _ (underscore). No spaces, no accents! No special characters! There must not be 2 with the same name.
+# NOTE: names of variables are only shown when editing files, actually *they don't need to be translated*
 case "var_nome_pagina":  			$messaggio = "var_page_name"; break;
 case "var_anno":  				$messaggio = "var_year"; break;
 case "var_tipo_db":  				$messaggio = "var_db_type"; break;
@@ -368,7 +385,6 @@ case "var_mostra_frase_alternativa_regola1":  	$messaggio = "var_show_alternativ
 case "var_mostra_caparra":  			$messaggio = "var_show_deposit"; break;
 case "var_mostra_richiesta_via_mail":  		$messaggio = "var_show_request_by_mail"; break;
 case "var_indirizzo_email":  			$messaggio = "var_email_address"; break;
-case "var_maschera_email":  			$messaggio = "var_masquerade_email_envelope"; break;
 case "var_mostra_giorni_pieni":  		$messaggio = "var_show_full_days"; break;
 case "var_mostra_bottone_paypal":  		$messaggio = "var_show_paypal_button"; break;
 case "var_nome_modello_paypal":  		$messaggio = "var_paypal_template_name"; break;
@@ -389,6 +405,7 @@ case "var_colore_data_attiva_calendario":  	$messaggio = "var_color_active_calen
 case "var_colore_data_selezionata_calendario":	$messaggio = "var_color_selected_calendar_date"; break;
 case "var_stile_tabella_prenotazione":  	$messaggio = "var_reservation_table_style"; break;
 case "var_file_css_frame":  			$messaggio = "var_framed_css_file"; break;
+case "var_file_js_frame":  			$messaggio = "var_framed_js_file"; break;
 case "var_apri_nuova_finestra_da_frame":  	$messaggio = "var_open_new_window_from_frame"; break;
 case "var_larghezza_finestra_da_frame":  	$messaggio = "var_window_from_frame_width"; break;
 case "var_altezza_finestra_da_frame":  		$messaggio = "var_window_from_frame_height"; break;
@@ -427,12 +444,16 @@ case "var_fr_di":  				$messaggio = "var_phr_of"; break;
 case "var_fr_Nuovo_controllo":  		$messaggio = "var_phr_New_check"; break;
 case "var_fr_Nome":  				$messaggio = "var_phr_Name"; break;
 case "var_fr_Email":  				$messaggio = "var_phr_Email"; break;
+case "var_fr_Email_alternativa":  		$messaggio = "var_phr_Alternative_email"; break;
+case "var_fr_Email_certificata_o_codice_destinatario":	$messaggio = "var_phr_Certified_email"; break;
 case "var_fr_Commento":  			$messaggio = "var_phr_Comment"; break;
 case "var_fr_Invia_la_richiesta_di_prenotazione":	$messaggio = "var_phr_Send_the_request_for_reservation"; break;
 case "var_fr_Richiesta_di_prenotazione_inviata":	$messaggio = "var_phr_Request_for_reservation_sent"; break;
 case "var_fr_Non_e_stato_possibile_inviare_la_richiesta":	$messaggio = "var_phr_It_was_not_possible_to_send_the_request"; break;
 case "var_fr_da":  				$messaggio = "var_phr_from2"; break;
 case "var_fre_Email":  				$messaggio = "var_phre_Email"; break;
+case "var_fre_Email_alternativa":  		$messaggio = "var_phre_Alternative_email"; break;
+case "var_fre_Email_certificata_o_codice_destinatario":	$messaggio = "var_phre_Certified_email"; break;
 case "var_fre_Nome":  				$messaggio = "var_phre_Name"; break;
 case "var_fre_Commento":  			$messaggio = "var_phre_Comment"; break;
 case "var_fre_Periodo":  			$messaggio = "var_phre_Period"; break;
@@ -445,6 +466,7 @@ case "var_fre_Prezzo_totale":  			$messaggio = "var_phre_Total_price"; break;
 case "var_fre_Riferimento":  			$messaggio = "var_phre_Reference"; break;
 case "var_fre_Caparra":  			$messaggio = "var_phre_Deposit"; break;
 case "var_fre_Richesta_prenotazione":  		$messaggio = "var_phre_Reservation_request"; break;
+case "var_fre_Valuta_della_caparra":  		$messaggio = "var_phre_Deposit_currency"; break;
 case "var_fr_Richesta_prenotazione":  		$messaggio = "var_phr_Reservation_request"; break;
 case "var_periodi_menu":  			$messaggio = "var_menu_periods"; break;
 case "var_fr_appartamenti":  			$messaggio = "var_phr_apartments"; break;
@@ -506,8 +528,11 @@ case "var_fr_Novembre":  			$messaggio = "var_phr_November"; break;
 case "var_fr_Dicembre":  			$messaggio = "var_phr_December"; break;
 case "var_utente_messaggio":  			$messaggio = "var_message_user"; break;
 case "var_chiedi_cognome":  			$messaggio = "var_ask_surname"; break;
+case "var_chiedi_cognome2":  			$messaggio = "var_ask_surname2"; break;
 case "var_chiedi_nome":  			$messaggio = "var_ask_name"; break;
 case "var_chiedi_email":  			$messaggio = "var_ask_email"; break;
+case "var_chiedi_email2":  			$messaggio = "var_ask_email2"; break;
+case "var_chiedi_email_cert":  			$messaggio = "var_ask_cert_email"; break;
 case "var_chiedi_sesso":  			$messaggio = "var_ask_sex"; break;
 case "var_chiedi_datanascita":  		$messaggio = "var_ask_birthdate"; break;
 case "var_chiedi_documento":  			$messaggio = "var_ask_document"; break;
@@ -525,6 +550,7 @@ case "var_chiedi_codfiscale":  			$messaggio = "var_ask_fiscalcode"; break;
 case "var_chiedi_partitaiva":  			$messaggio = "var_ask_vatnumber"; break;
 case "var_chiedi_commento":  			$messaggio = "var_ask_comment"; break;
 case "var_chiedi_oracheckin":  			$messaggio = "var_ask_checkintime"; break;
+case "var_chiedi_valutapagamento":  		$messaggio = "var_ask_paymentcurrency"; break;
 case "var_chiedi_metodopagamento":  		$messaggio = "var_ask_paymentmethod"; break;
 case "var_metodi_pagamento_da_chiedere":  	$messaggio = "var_payment_methods_to_ask"; break;
 case "var_nomi_metodi_pagamento_imposti":  	$messaggio = "var_imposed_payment_methods_names"; break;
@@ -534,6 +560,7 @@ case "var_ins_campi_form_personalizzati":  	$messaggio = "var_ins_custom_form_fi
 case "var_campi_form_doc_condizioni":  		$messaggio = "var_doc_conditions_form_fields"; break;
 case "var_chiedi_campi_form_doc_condizioni":  	$messaggio = "var_ask_doc_conditions_form_fields"; break;
 case "var_fr_Cognome":  			$messaggio = "var_phr_Surname"; break;
+case "var_fr_Secondo_cognome":  		$messaggio = "var_phr_Second_surname"; break;
 case "var_fr_Genere":  				$messaggio = "var_phr_Gender"; break;
 case "var_fr_Data_di_nascita":  		$messaggio = "var_phr_Birthdate"; break;
 case "var_fr_Documento":  			$messaggio = "var_phr_Document"; break;
@@ -550,6 +577,7 @@ case "var_fr_Fax":  				$messaggio = "var_phr_Fax"; break;
 case "var_fr_Codice_fiscale":  			$messaggio = "var_phr_Fiscal_code"; break;
 case "var_fr_Partita_iva":  			$messaggio = "var_phr_VAT_number"; break;
 case "var_fr_Orario_stimato_di_arrivo":  	$messaggio = "var_phr_Estimated_arrival_time"; break;
+case "var_fr_Valuta_della_caparra":		$messaggio = "var_phr_Deposit_currency"; break;
 case "var_fr_Metodo_di_pagamento_della_caparra":	$messaggio = "var_phr_Deposit_payment_method"; break;
 case "var_fre_Cognome":  			$messaggio = "var_phre_Surname"; break;
 case "var_fre_Genere":  			$messaggio = "var_phre_Gender"; break;
@@ -592,11 +620,16 @@ case "var_fr_posizioni_vicine":  		$messaggio = "var_phr_nearby_positions"; brea
 case "var_fr_con_posizioni_vicine":  		$messaggio = "var_phr_with_nearby_positions"; break;
 case "var_fr_Codice_promozionale":  		$messaggio = "var_phr_Promotional_code"; break;
 case "var_fr_Codice_promozionale_applicato":  	$messaggio = "var_phr_Promotional_code_applied"; break;
+case "var_fr_Si_deve_inserire_almeno_una_persona_che_possa_ecc":	$messaggio = "var_phr_You_must_include_at_least_one_person_who_can_etc"; break;
+case "var_fr_notte":  				$messaggio = "var_phr_night"; break;
+case "var_fr_notti":  				$messaggio = "var_phr_nights"; break;
+case "var_fr_cambia_date":  			$messaggio = "var_phr_change_dates"; break;
+case "var_fr_Per_questa_tariffa_si_deve_inserire_un_minimo_di":	$messaggio = "var_phr_For_this_rate_you_have_to_insert_at_least"; break;
 case "var_":  		$messaggio = "var_"; break;
 case "var_":  		$messaggio = "var_"; break;
 
 } # fine switch ($messaggio)
-} # fine else if (substr($messaggio,0,4) != "var_")
+} # fine else if (substr((string) $messaggio,0,4) != "var_")
 
 
 

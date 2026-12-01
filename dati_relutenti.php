@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2012 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2021 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -22,6 +22,17 @@
 
 $pag = "dati_relutenti.php";
 $titolo = "dati_rel";
+
+$var_pag = array();
+$var_pag[0] = 'id';
+$var_pag[1] = 'rel';
+$var_pag[2] = 'rel_sup';
+$var_pag[3] = 'id_ut_sel';
+$var_pag[4] = 'cmp';
+$var_pag[5] = 'mostra_cod';
+$var_pag[6] = 'pieno';
+$var_pag[7] = 'd';
+$n_var_pag = 8;
 
 include("./costanti.php");
 include(C_DATI_PATH."/dati_connessione.php");
@@ -50,6 +61,7 @@ $anno_utente_attivato = "SI";
 $privilegi_globali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '1'");
 $priv_mod_pers = risul_query($privilegi_globali_utente,0,'priv_mod_pers');
 if (substr($priv_mod_pers,0,1) != "s") $modifica_pers = "NO";
+else $modifica_pers = "SI";
 $priv_ins_clienti = risul_query($privilegi_globali_utente,0,'priv_ins_clienti');
 if (substr($priv_ins_clienti,0,1) == "s") $inserimento_nuovi_clienti = "SI";
 else $inserimento_nuovi_clienti = "NO";
@@ -72,7 +84,14 @@ if ($anno_utente_attivato == "SI" and ($modifica_pers != "NO" or $inserimento_nu
 
 
 if ($id_utente != 1) $id_ut_sel = $id_utente;
-else $id_ut_sel = aggslashdb($id_ut_sel);
+else $id_ut_sel = aggslashdb(fixset($id_ut_sel));
+
+if (!isset($id)) $id = "";
+if (!isset($rel)) $rel = "";
+if (!isset($rel_sup)) $rel_sup = "";
+if (!isset($cmp)) $cmp = "";
+if (!isset($mostra_cod)) $mostra_cod = "";
+if (!isset($pieno)) $pieno = "";
 
 
 

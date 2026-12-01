@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Storico Entrate":  			$messaggio = "Payments History"; break;
 case "Vedi le modifiche":  			$messaggio = "View the changes"; break;
 case "dal":  					$messaggio = "from"; break;
 case "al":  					$messaggio = "to"; break;
@@ -32,6 +33,8 @@ case "Metodo":  				$messaggio = "Method"; break;
 case "Vedi solo le entrate-uscite":  		$messaggio = "View only payments"; break;
 case "con metodo":  				$messaggio = "with method"; break;
 case "N°":  					$messaggio = "N."; break;
+case "Note":  					$messaggio = "Notes"; break;
+case "Id":  					$messaggio = "Id"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

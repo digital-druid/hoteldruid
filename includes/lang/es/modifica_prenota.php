@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Modifica Prenotazioni":  			$messaggio = "Modificar reservas"; break;
 case "Modifica o cancella la prenotazione":	$messaggio = "Modificar o borrar la reserva"; break;
 case "Prenotazione a nome di":  		$messaggio = "Reserva a nombre de"; break;
 case "nato il":  				$messaggio = "nacido el"; break;
@@ -15,6 +16,7 @@ case "Modifica i dati del cliente":  		$messaggio = "Modificar los datos del cli
 case "La prenotazione è dell'anno precedente, si potrà modificare solo la data finale":	$messaggio = "La reserva es del año anterior, se podrá modificar solo la fecha final"; break;
 case "settimane":  				$messaggio = "semanas"; break;
 case "giorni":  				$messaggio = "días"; break;
+case "giorno":  				$messaggio = "día"; break;
 case "dal":  					$messaggio = "desde"; break;
 case "al":  					$messaggio = "hasta"; break;
 case "cambia in":  				$messaggio = "cambiar a"; break;
@@ -63,7 +65,7 @@ case "visualizza":  				$messaggio = "ver"; break;
 case "visualizza il documento":  		$messaggio = "ver el documento"; break;
 case "Torna indietro":  			$messaggio = "Volver atrás"; break;
 case "SI":  					$messaggio = "SI"; break;
-case "cancella anche ciò che era stato pagato":	$messaggio = "borra también lo que ya había sido pagado"; break;
+case "cancella anche ciò che era stato pagato":	$messaggio = "borrar también lo que ya había sido pagado"; break;
 case "NO":  					$messaggio = "NO"; break;
 case "La prenotazione":  			$messaggio = "La reserva"; break;
 case "era già stata cancellata":  		$messaggio = "había sido ya borrada"; break;
@@ -252,6 +254,50 @@ case "La <b>tariffa</b> richiesta è <span class=\"colred\">chiusa</span> in que
 case "cambia il commento":  			$messaggio = "cambiar el comentario"; break;
 case "Il commento":  				$messaggio = "El comentario"; break;
 case "verrà cambiato":  			$messaggio = "será cambiado"; break;
+case "per ":  					$messaggio = "para "; break;
+case "Il numero di":  				$messaggio = "El número de"; break;
+case "Valuta":  				$messaggio = "Divisa"; break;
+case "Valuta caparra":  			$messaggio = "Divisa fianza"; break;
+case "Al cambio attuale":  			$messaggio = "Al cambio corriente"; break;
+case "email":  					$messaggio = "email"; break;
+case "2ª email":  				$messaggio = "2º email"; break;
+case "PEC/codice":  				$messaggio = "email certificado"; break;
+case "cancella in modo permanente":  		$messaggio = "borrar permanentemente"; break;
+case "in modo permanente":  			$messaggio = "permanentemente"; break;
+case "Prenotazione cancellata":  		$messaggio = "Reserva borrada"; break;
+case "Prenotazioni cancellate":  		$messaggio = "Reservas borradas"; break;
+case "Data o orario stimato di entrata <span class=\"colred\">errato</span>":	$messaggio = "Fecha o horario de entrada estimativo <span class=\"colred\">equivocado</span>"; break;
+case "Data cancellazione":  			$messaggio = "Fecha de cancelación"; break;
+case "Cancellata dall'utente":  		$messaggio = "Borrada por el usuario"; break;
+case "Per la tariffa selezionata si deve inserire un <span class=\"colred\">numero minimo</span> di":	$messaggio = "Para la tarifa seleccionada hay que insertar un <span class=\"colred\">número mínimo</span> de"; break;
+case "persona":  				$messaggio = "persona"; break;
+case "id operazione":  				$messaggio = "id operación"; break;
+case "id op.":  				$messaggio = "id op."; break;
+case "Data operazione":  			$messaggio = "Fecha de la operación"; break;
+case "Data":  					$messaggio = "Fecha"; break;
+case "Note":  					$messaggio = "Notas"; break;
+case "Informazioni extra":  			$messaggio = "Informaciones extra"; break;
+case "Inserisci una prenotazione uguale":  	$messaggio = "Insertar una reserva igual"; break;
+case "Inserisci prenotazioni uguali":  		$messaggio = "Insertar reservas iguales"; break;
+case "Cambia il cliente anche nei pagamenti effettuati":	$messaggio = "Cambiar el cliente también en los pagos realizados"; break;
+case "Ripristina la prenotazione":  		$messaggio = "Restaurar la reserva"; break;
+case "Ripristina le prenotazioni":  		$messaggio = "Restaurar las reservas"; break;
+case "Non si possono inserire prenotazioni nel passato":	$messaggio = "No se pueden insertar reservas en el pasado"; break;
+case "Si è sicuri di voler provare a <b>ripristinare</b> la prenotazione":	$messaggio = "Estás seguro de que quieres intentar <b>restaurar</b> la reserva"; break;
+case "Si è sicuri di voler provare a <b>ripristinare</b> le prenotazioni":	$messaggio = "Estás seguro de que quieres intentar <b>restaurar</b> las reservas"; break;
+case "ripristinata":  				$messaggio = "restaurada"; break;
+case "Le date della prenotazione":  		$messaggio = "Las fechas de la reserva"; break;
+case "non sono attualmente disponibili":  	$messaggio = "no están disponibles actualmente"; break;
+case "sono attualmente chiuse":  		$messaggio = "están actualmente cerradas"; break;
+case "Le date vanno liberate manualmente prima di poter ripristinare la prenotazione":	$messaggio = "Las fechas tienen que ser liberadas manualmente antes de que se pueda restaurar la reserva"; break;
+case "Le prenotazioni vicine alla prenotazione":	$messaggio = "Reservas cercanas a la reserva"; break;
+case "vanno ripristinate manualemnte":  	$messaggio = "tienen que ser restauradas manualmente"; break;
+case "cancellare manualmente una prenotazione proveniente dalle interconnessioni":	$messaggio = "borrar manualmente una reserva llegada desde las interconexiones"; break;
+case "senza aspettare che venga cancellata dall'interconnessione":	$messaggio = "sin esperar a que sea borrada por la interconexión"; break;
+case "può creare overbooking":  		$messaggio = "puede causar overbooking"; break;
+case "rimpicciolire manualmente una prenotazione proveniente dalle interconnessioni":	$messaggio = "reducir manualmente una reserva llegada desde las interconexiones"; break;
+case "senza aspettare che venga modificata dall'interconnessione":	$messaggio = "sin esperar a que sea modificada por la interconexión"; break;
+case "gli altri campi":  			$messaggio = "las otras opciones"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

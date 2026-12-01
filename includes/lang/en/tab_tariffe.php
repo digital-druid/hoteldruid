@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Tariffe":  				$messaggio = "Rates"; break;
 case "Tabella tariffe del":  			$messaggio = "Rates table of"; break;
 case "Torna indietro":  			$messaggio = "Go back"; break;
 case "tariffa":  				$messaggio = "rate"; break;
@@ -28,8 +29,13 @@ case "mostra permanenza minima":  		$messaggio = "show minimum stay"; break;
 case "raggruppa le date":  			$messaggio = "group dates"; break;
 case "in modo predefinito per la tariffa":  	$messaggio = "by default for rate"; break;
 case "Numero di persone predefinito per la tariffa":	$messaggio = "Default number of people for rate"; break;
+case "Numero di persone minimo per la tariffa":	$messaggio = "Minimum number of people for rate"; break;
 case "Modifica i valori":  			$messaggio = "Modify values"; break;
 case "non definito":  				$messaggio = "undefined"; break;
+case "Fai l'upload di":  			$messaggio = "Upload"; break;
+case "Eesiste già un file chiamato":  		$messaggio = "There is already a file called"; break;
+case "La dimensione del file eccede il limite":	$messaggio = "The dimension of the file exceeds the limit"; break;
+case "Attenzione: l'indirizzo usato potrà essere raggiungibile solo da questo computer":	$messaggio = "Warning: the address used will be reachable only from this computer"; break;
 case "":  		$messaggio = ""; break;
 case "":  		$messaggio = ""; break;
 

@@ -1,6 +1,6 @@
 <?php exit(); ?>
 
-<!--             2018-01-07 14:24:37             -->
+<!--             2025-10-07 09:28:56             -->
 
 <!--  **    SAVE THIS FILE AS hoteld_doc_backup.php     **  -->
 
@@ -8,7 +8,7 @@
 
 
 <backup>
-<versione>2.22</versione>
+<versione>3.07</versione>
 <database>
 <tabella>
 <nometabella>contratti</nometabella>
@@ -21,124 +21,155 @@
 <tipocolonna>252</tipocolonna>
 </colonnetabella>
 <righetabella>
-<riga><cmp>2322</cmp><cmp>vett8</cmp><cmp>situacion_limpieza;unidad_limpieza</cmp></riga>
-<riga><cmp>2323</cmp><cmp>vett8</cmp><cmp>personas_limpieza;unidad_limpieza</cmp></riga>
-<riga><cmp>2324</cmp><cmp>vett8</cmp><cmp>personas_salida_limpieza;unidad_limpieza</cmp></riga>
-<riga><cmp>2325</cmp><cmp>vett8</cmp><cmp>numero_personas_limpieza;unidad_limpieza</cmp></riga>
-<riga><cmp>2326</cmp><cmp>vett8</cmp><cmp>numero_personas_salida_limpieza;unidad_limpieza</cmp></riga>
-<riga><cmp>2327</cmp><cmp>vett8</cmp><cmp>numero_personas_llegada_limpieza;unidad_limpieza</cmp></riga>
-<riga><cmp>2328</cmp><cmp>vett8</cmp><cmp>horario_llegada_limpieza;unidad_limpieza</cmp></riga>
-<riga><cmp>2329</cmp><cmp>vett8</cmp><cmp>costes_agnadidos_limpieza;num_ca_limpieza</cmp></riga>
-<riga><cmp>2330</cmp><cmp>vett8</cmp><cmp>pos_ca_limpieza;nome_costo_agg</cmp></riga>
-<riga><cmp>2332</cmp><cmp>vett8</cmp><cmp>linea_unidad_ca_limpieza;unidad_limpieza</cmp></riga>
-<riga><cmp>2333</cmp><cmp>vett8</cmp><cmp>array_fechas_limpieza;dia_limpieza</cmp></riga>
-<riga><cmp>2334</cmp><cmp>vett8</cmp><cmp>total_ca_limpieza;num_ca_limpieza</cmp></riga>
+<riga><cmp>2322</cmp><cmp>vett9</cmp><cmp>situacion_limpieza;unidad_limpieza</cmp></riga>
+<riga><cmp>2323</cmp><cmp>vett9</cmp><cmp>personas_limpieza;unidad_limpieza</cmp></riga>
+<riga><cmp>2324</cmp><cmp>vett9</cmp><cmp>personas_salida_limpieza;unidad_limpieza</cmp></riga>
+<riga><cmp>2325</cmp><cmp>vett9</cmp><cmp>numero_personas_limpieza;unidad_limpieza</cmp></riga>
+<riga><cmp>2326</cmp><cmp>vett9</cmp><cmp>numero_personas_salida_limpieza;unidad_limpieza</cmp></riga>
+<riga><cmp>2327</cmp><cmp>vett9</cmp><cmp>numero_personas_llegada_limpieza;unidad_limpieza</cmp></riga>
+<riga><cmp>2328</cmp><cmp>vett9</cmp><cmp>horario_llegada_limpieza;unidad_limpieza</cmp></riga>
+<riga><cmp>2329</cmp><cmp>vett9</cmp><cmp>costes_agnadidos_limpieza;num_ca_limpieza</cmp></riga>
+<riga><cmp>2330</cmp><cmp>vett9</cmp><cmp>pos_ca_limpieza;nome_costo_agg</cmp></riga>
+<riga><cmp>2332</cmp><cmp>vett9</cmp><cmp>linea_unidad_ca_limpieza;unidad_limpieza</cmp></riga>
+<riga><cmp>2333</cmp><cmp>vett9</cmp><cmp>array_fechas_limpieza;dia_limpieza</cmp></riga>
+<riga><cmp>2334</cmp><cmp>vett9</cmp><cmp>total_ca_limpieza;num_ca_limpieza</cmp></riga>
+<riga><cmp>2340</cmp><cmp>vett8</cmp><cmp>arr_enlaces_eb;numero_cliente</cmp></riga>
+<riga><cmp>2341</cmp><cmp>vett8</cmp><cmp>arr_enlaces_en_eb;numero_cliente</cmp></riga>
+<riga><cmp>2336</cmp><cmp>vett7</cmp><cmp>arr_enlaces_ec;numero_cliente</cmp></riga>
+<riga><cmp>2337</cmp><cmp>vett7</cmp><cmp>arr_enlaces_en_ec;numero_cliente</cmp></riga>
+<riga><cmp>2338</cmp><cmp>vett7</cmp><cmp>arr_datos_acceso_ec;numero_cliente</cmp></riga>
+<riga><cmp>2339</cmp><cmp>vett7</cmp><cmp>arr_datos_acceso_en_ec;numero_cliente</cmp></riga>
 <riga><cmp>1</cmp><cmp>vett2</cmp><cmp>iva_porc_vect_fact;num_iva_fact</cmp></riga>
 <riga><cmp>2</cmp><cmp>vett2</cmp><cmp>iva_porc_exist_fact;var_tmp_fact</cmp></riga>
-<riga><cmp>428</cmp><cmp>var9</cmp><cmp>apellido_csv</cmp></riga>
-<riga><cmp>429</cmp><cmp>var9</cmp><cmp>nombre_csv</cmp></riga>
-<riga><cmp>430</cmp><cmp>var9</cmp><cmp>apodo_csv</cmp></riga>
-<riga><cmp>431</cmp><cmp>var9</cmp><cmp>titulo_csv</cmp></riga>
-<riga><cmp>432</cmp><cmp>var9</cmp><cmp>email_csv</cmp></riga>
-<riga><cmp>433</cmp><cmp>var9</cmp><cmp>telefono_csv</cmp></riga>
-<riga><cmp>434</cmp><cmp>var9</cmp><cmp>fax_csv</cmp></riga>
-<riga><cmp>435</cmp><cmp>var9</cmp><cmp>nacion_csv</cmp></riga>
-<riga><cmp>436</cmp><cmp>var9</cmp><cmp>region_csv</cmp></riga>
-<riga><cmp>437</cmp><cmp>var9</cmp><cmp>ciudad_csv</cmp></riga>
-<riga><cmp>438</cmp><cmp>var9</cmp><cmp>direccion_csv</cmp></riga>
-<riga><cmp>439</cmp><cmp>var9</cmp><cmp>codigo_postal_csv</cmp></riga>
-<riga><cmp>440</cmp><cmp>var9</cmp><cmp>nacionalidad_csv</cmp></riga>
-<riga><cmp>441</cmp><cmp>var9</cmp><cmp>fecha_nacimiento_csv</cmp></riga>
-<riga><cmp>442</cmp><cmp>var9</cmp><cmp>certificado_indentificacion_fiscal_csv</cmp></riga>
-<riga><cmp>443</cmp><cmp>var9</cmp><cmp>tmp_csv</cmp></riga>
-<riga><cmp>101282</cmp><cmp>var8</cmp><cmp>fecha_informe_limpieza</cmp></riga>
-<riga><cmp>101283</cmp><cmp>var8</cmp><cmp>llegada_limpieza</cmp></riga>
-<riga><cmp>101284</cmp><cmp>var8</cmp><cmp>salida_limpieza</cmp></riga>
-<riga><cmp>101285</cmp><cmp>var8</cmp><cmp>unidad_limpieza</cmp></riga>
-<riga><cmp>101286</cmp><cmp>var8</cmp><cmp>clase_linea_limpieza</cmp></riga>
-<riga><cmp>101287</cmp><cmp>var8</cmp><cmp>f_fecha_informe_limpieza</cmp></riga>
-<riga><cmp>101288</cmp><cmp>var8</cmp><cmp>tot_personas_limpieza</cmp></riga>
-<riga><cmp>101289</cmp><cmp>var8</cmp><cmp>tot_personas_llegada_limpieza</cmp></riga>
-<riga><cmp>101290</cmp><cmp>var8</cmp><cmp>tot_personas_salida_limpieza</cmp></riga>
-<riga><cmp>101291</cmp><cmp>var8</cmp><cmp>num_ca_limpieza</cmp></riga>
-<riga><cmp>101292</cmp><cmp>var8</cmp><cmp>numero_repeticion_limpieza</cmp></riga>
-<riga><cmp>101293</cmp><cmp>var8</cmp><cmp>var_tmp_limpieza</cmp></riga>
-<riga><cmp>101294</cmp><cmp>var8</cmp><cmp>cabezera_tabla_ca_limpieza</cmp></riga>
-<riga><cmp>101295</cmp><cmp>var8</cmp><cmp>linea_tabla_ca_limpieza</cmp></riga>
-<riga><cmp>101296</cmp><cmp>var8</cmp><cmp>dia_limpieza</cmp></riga>
-<riga><cmp>101297</cmp><cmp>var8</cmp><cmp>linea_cabezera_tabla_limpieza</cmp></riga>
-<riga><cmp>101298</cmp><cmp>var8</cmp><cmp>numero_repeticion_unidad_limpieza</cmp></riga>
-<riga><cmp>101299</cmp><cmp>var8</cmp><cmp>repeticion_linea_cabezera_limpieza</cmp></riga>
-<riga><cmp>101300</cmp><cmp>var8</cmp><cmp>numero_repeticion_cabezera_limpieza</cmp></riga>
-<riga><cmp>305</cmp><cmp>var7</cmp><cmp>apellido_ec</cmp></riga>
-<riga><cmp>306</cmp><cmp>var7</cmp><cmp>apel_no_esp_ec</cmp></riga>
-<riga><cmp>102</cmp><cmp>var6</cmp><cmp>apellido_eml_disp</cmp></riga>
-<riga><cmp>68</cmp><cmp>var4</cmp><cmp>linea_ciudad_recibo</cmp></riga>
-<riga><cmp>69</cmp><cmp>var4</cmp><cmp>linea_nacion_recibo</cmp></riga>
-<riga><cmp>73</cmp><cmp>var4</cmp><cmp>cod_fisc_estruc_recibo</cmp></riga>
-<riga><cmp>74</cmp><cmp>var4</cmp><cmp>nombre_recibo</cmp></riga>
-<riga><cmp>75</cmp><cmp>var4</cmp><cmp>apellido_recibo</cmp></riga>
-<riga><cmp>76</cmp><cmp>var4</cmp><cmp>telefono_estruc_recibo</cmp></riga>
-<riga><cmp>98</cmp><cmp>var4</cmp><cmp>numero_calle_recibo</cmp></riga>
-<riga><cmp>421</cmp><cmp>var4</cmp><cmp>mostrar_metodo_recibo</cmp></riga>
-<riga><cmp>101301</cmp><cmp>var4</cmp><cmp>logo_recibo</cmp></riga>
-<riga><cmp>325</cmp><cmp>var2</cmp><cmp>linea_ciudad_fact</cmp></riga>
-<riga><cmp>326</cmp><cmp>var2</cmp><cmp>linea_nacion_fact</cmp></riga>
-<riga><cmp>330</cmp><cmp>var2</cmp><cmp>cod_fisc_estruc_fact</cmp></riga>
-<riga><cmp>331</cmp><cmp>var2</cmp><cmp>nombre_fact</cmp></riga>
-<riga><cmp>332</cmp><cmp>var2</cmp><cmp>apellido_fact</cmp></riga>
-<riga><cmp>333</cmp><cmp>var2</cmp><cmp>telefono_estruc_fact</cmp></riga>
-<riga><cmp>336</cmp><cmp>var2</cmp><cmp>var_tmp_fact</cmp></riga>
-<riga><cmp>337</cmp><cmp>var2</cmp><cmp>tarifa_no_iva_fact</cmp></riga>
-<riga><cmp>339</cmp><cmp>var2</cmp><cmp>ultima_reserva_fact</cmp></riga>
-<riga><cmp>342</cmp><cmp>var2</cmp><cmp>nombre_coste_agn_fact</cmp></riga>
-<riga><cmp>343</cmp><cmp>var2</cmp><cmp>tot_no_iva_fact</cmp></riga>
-<riga><cmp>347</cmp><cmp>var2</cmp><cmp>coste_tot_fact</cmp></riga>
-<riga><cmp>348</cmp><cmp>var2</cmp><cmp>coste_tot_fact_p</cmp></riga>
-<riga><cmp>349</cmp><cmp>var2</cmp><cmp>iva_fact_p</cmp></riga>
-<riga><cmp>350</cmp><cmp>var2</cmp><cmp>tot_no_iva_fact_p</cmp></riga>
-<riga><cmp>351</cmp><cmp>var2</cmp><cmp>coste_agn_no_iva_fact_p</cmp></riga>
-<riga><cmp>352</cmp><cmp>var2</cmp><cmp>descuento_no_iva_fact_p</cmp></riga>
-<riga><cmp>353</cmp><cmp>var2</cmp><cmp>tarifa_no_iva_fact_p</cmp></riga>
-<riga><cmp>355</cmp><cmp>var2</cmp><cmp>numero_calle_fact</cmp></riga>
-<riga><cmp>405</cmp><cmp>var2</cmp><cmp>codigo_fiscal_fact</cmp></riga>
-<riga><cmp>406</cmp><cmp>var2</cmp><cmp>num_identificacion_fiscal_fact</cmp></riga>
-<riga><cmp>407</cmp><cmp>var2</cmp><cmp>calle_fact</cmp></riga>
-<riga><cmp>408</cmp><cmp>var2</cmp><cmp>num_iva_fact</cmp></riga>
-<riga><cmp>409</cmp><cmp>var2</cmp><cmp>ens_tarifa_fact</cmp></riga>
-<riga><cmp>410</cmp><cmp>var2</cmp><cmp>ens_descuento_fact</cmp></riga>
-<riga><cmp>411</cmp><cmp>var2</cmp><cmp>ens_coste_agn_fact</cmp></riga>
-<riga><cmp>412</cmp><cmp>var2</cmp><cmp>num_ripeticion_fact</cmp></riga>
-<riga><cmp>413</cmp><cmp>var2</cmp><cmp>tot_parc_no_iva_fact</cmp></riga>
-<riga><cmp>414</cmp><cmp>var2</cmp><cmp>tot_parc_iva_fact</cmp></riga>
-<riga><cmp>415</cmp><cmp>var2</cmp><cmp>tot_parc_no_iva_fact_p</cmp></riga>
-<riga><cmp>416</cmp><cmp>var2</cmp><cmp>tot_parc_iva_fact_p</cmp></riga>
-<riga><cmp>417</cmp><cmp>var2</cmp><cmp>max_num_iva_fact</cmp></riga>
-<riga><cmp>418</cmp><cmp>var2</cmp><cmp>frase_personas_fact</cmp></riga>
-<riga><cmp>419</cmp><cmp>var2</cmp><cmp>une_descuento_a_tarifa</cmp></riga>
-<riga><cmp>420</cmp><cmp>var2</cmp><cmp>logo_fact</cmp></riga>
-<riga><cmp>422</cmp><cmp>var2</cmp><cmp>nombre_coste_tasa_fact</cmp></riga>
-<riga><cmp>423</cmp><cmp>var2</cmp><cmp>ens_coste_tasa_fact</cmp></riga>
-<riga><cmp>424</cmp><cmp>var2</cmp><cmp>iva_fact</cmp></riga>
-<riga><cmp>425</cmp><cmp>var2</cmp><cmp>tot_costes_tasa_fact</cmp></riga>
-<riga><cmp>426</cmp><cmp>var2</cmp><cmp>ens_coste_como_tasas_fact</cmp></riga>
-<riga><cmp>427</cmp><cmp>var2</cmp><cmp>ens_subtotal_fact</cmp></riga>
+<riga><cmp>2335</cmp><cmp>vett10</cmp><cmp>cliente_visto_csv;numero_cliente</cmp></riga>
+<riga><cmp>84</cmp><cmp>var9</cmp><cmp>fecha_informe_limpieza</cmp></riga>
+<riga><cmp>85</cmp><cmp>var9</cmp><cmp>llegada_limpieza</cmp></riga>
+<riga><cmp>86</cmp><cmp>var9</cmp><cmp>salida_limpieza</cmp></riga>
+<riga><cmp>87</cmp><cmp>var9</cmp><cmp>unidad_limpieza</cmp></riga>
+<riga><cmp>88</cmp><cmp>var9</cmp><cmp>clase_linea_limpieza</cmp></riga>
+<riga><cmp>89</cmp><cmp>var9</cmp><cmp>f_fecha_informe_limpieza</cmp></riga>
+<riga><cmp>90</cmp><cmp>var9</cmp><cmp>tot_personas_limpieza</cmp></riga>
+<riga><cmp>91</cmp><cmp>var9</cmp><cmp>tot_personas_llegada_limpieza</cmp></riga>
+<riga><cmp>92</cmp><cmp>var9</cmp><cmp>tot_personas_salida_limpieza</cmp></riga>
+<riga><cmp>93</cmp><cmp>var9</cmp><cmp>num_ca_limpieza</cmp></riga>
+<riga><cmp>94</cmp><cmp>var9</cmp><cmp>numero_repeticion_limpieza</cmp></riga>
+<riga><cmp>95</cmp><cmp>var9</cmp><cmp>var_tmp_limpieza</cmp></riga>
+<riga><cmp>96</cmp><cmp>var9</cmp><cmp>cabezera_tabla_ca_limpieza</cmp></riga>
+<riga><cmp>97</cmp><cmp>var9</cmp><cmp>linea_tabla_ca_limpieza</cmp></riga>
+<riga><cmp>98</cmp><cmp>var9</cmp><cmp>dia_limpieza</cmp></riga>
+<riga><cmp>99</cmp><cmp>var9</cmp><cmp>linea_cabezera_tabla_limpieza</cmp></riga>
+<riga><cmp>100</cmp><cmp>var9</cmp><cmp>numero_repeticion_unidad_limpieza</cmp></riga>
+<riga><cmp>101</cmp><cmp>var9</cmp><cmp>repeticion_linea_cabezera_limpieza</cmp></riga>
+<riga><cmp>102</cmp><cmp>var9</cmp><cmp>numero_repeticion_cabezera_limpieza</cmp></riga>
+<riga><cmp>104</cmp><cmp>var8</cmp><cmp>apellido_eb</cmp></riga>
+<riga><cmp>105</cmp><cmp>var8</cmp><cmp>apel_no_esp_eb</cmp></riga>
+<riga><cmp>20</cmp><cmp>var7</cmp><cmp>apellido_ec</cmp></riga>
+<riga><cmp>21</cmp><cmp>var7</cmp><cmp>apel_no_esp_ec</cmp></riga>
+<riga><cmp>19</cmp><cmp>var6</cmp><cmp>apellido_eml_disp</cmp></riga>
+<riga><cmp>12</cmp><cmp>var4</cmp><cmp>linea_ciudad_recibo</cmp></riga>
+<riga><cmp>13</cmp><cmp>var4</cmp><cmp>linea_nacion_recibo</cmp></riga>
+<riga><cmp>14</cmp><cmp>var4</cmp><cmp>cod_fisc_estruc_recibo</cmp></riga>
+<riga><cmp>15</cmp><cmp>var4</cmp><cmp>nombre_recibo</cmp></riga>
+<riga><cmp>16</cmp><cmp>var4</cmp><cmp>apellido_recibo</cmp></riga>
+<riga><cmp>17</cmp><cmp>var4</cmp><cmp>telefono_estruc_recibo</cmp></riga>
+<riga><cmp>18</cmp><cmp>var4</cmp><cmp>numero_calle_recibo</cmp></riga>
+<riga><cmp>57</cmp><cmp>var4</cmp><cmp>mostrar_metodo_recibo</cmp></riga>
+<riga><cmp>103</cmp><cmp>var4</cmp><cmp>logo_recibo</cmp></riga>
+<riga><cmp>22</cmp><cmp>var2</cmp><cmp>linea_ciudad_fact</cmp></riga>
+<riga><cmp>23</cmp><cmp>var2</cmp><cmp>linea_nacion_fact</cmp></riga>
+<riga><cmp>24</cmp><cmp>var2</cmp><cmp>cod_fisc_estruc_fact</cmp></riga>
+<riga><cmp>25</cmp><cmp>var2</cmp><cmp>nombre_fact</cmp></riga>
+<riga><cmp>26</cmp><cmp>var2</cmp><cmp>apellido_fact</cmp></riga>
+<riga><cmp>27</cmp><cmp>var2</cmp><cmp>telefono_estruc_fact</cmp></riga>
+<riga><cmp>28</cmp><cmp>var2</cmp><cmp>var_tmp_fact</cmp></riga>
+<riga><cmp>29</cmp><cmp>var2</cmp><cmp>tarifa_no_iva_fact</cmp></riga>
+<riga><cmp>30</cmp><cmp>var2</cmp><cmp>ultima_reserva_fact</cmp></riga>
+<riga><cmp>31</cmp><cmp>var2</cmp><cmp>nombre_coste_agn_fact</cmp></riga>
+<riga><cmp>32</cmp><cmp>var2</cmp><cmp>tot_no_iva_fact</cmp></riga>
+<riga><cmp>33</cmp><cmp>var2</cmp><cmp>coste_tot_fact</cmp></riga>
+<riga><cmp>34</cmp><cmp>var2</cmp><cmp>coste_tot_fact_p</cmp></riga>
+<riga><cmp>35</cmp><cmp>var2</cmp><cmp>iva_fact_p</cmp></riga>
+<riga><cmp>36</cmp><cmp>var2</cmp><cmp>tot_no_iva_fact_p</cmp></riga>
+<riga><cmp>37</cmp><cmp>var2</cmp><cmp>coste_agn_no_iva_fact_p</cmp></riga>
+<riga><cmp>38</cmp><cmp>var2</cmp><cmp>descuento_no_iva_fact_p</cmp></riga>
+<riga><cmp>39</cmp><cmp>var2</cmp><cmp>tarifa_no_iva_fact_p</cmp></riga>
+<riga><cmp>40</cmp><cmp>var2</cmp><cmp>numero_calle_fact</cmp></riga>
+<riga><cmp>41</cmp><cmp>var2</cmp><cmp>codigo_fiscal_fact</cmp></riga>
+<riga><cmp>42</cmp><cmp>var2</cmp><cmp>num_identificacion_fiscal_fact</cmp></riga>
+<riga><cmp>43</cmp><cmp>var2</cmp><cmp>calle_fact</cmp></riga>
+<riga><cmp>44</cmp><cmp>var2</cmp><cmp>num_iva_fact</cmp></riga>
+<riga><cmp>45</cmp><cmp>var2</cmp><cmp>ens_tarifa_fact</cmp></riga>
+<riga><cmp>46</cmp><cmp>var2</cmp><cmp>ens_descuento_fact</cmp></riga>
+<riga><cmp>47</cmp><cmp>var2</cmp><cmp>ens_coste_agn_fact</cmp></riga>
+<riga><cmp>48</cmp><cmp>var2</cmp><cmp>num_ripeticion_fact</cmp></riga>
+<riga><cmp>49</cmp><cmp>var2</cmp><cmp>tot_parc_no_iva_fact</cmp></riga>
+<riga><cmp>50</cmp><cmp>var2</cmp><cmp>tot_parc_iva_fact</cmp></riga>
+<riga><cmp>51</cmp><cmp>var2</cmp><cmp>tot_parc_no_iva_fact_p</cmp></riga>
+<riga><cmp>52</cmp><cmp>var2</cmp><cmp>tot_parc_iva_fact_p</cmp></riga>
+<riga><cmp>53</cmp><cmp>var2</cmp><cmp>max_num_iva_fact</cmp></riga>
+<riga><cmp>54</cmp><cmp>var2</cmp><cmp>frase_personas_fact</cmp></riga>
+<riga><cmp>55</cmp><cmp>var2</cmp><cmp>une_descuento_a_tarifa</cmp></riga>
+<riga><cmp>56</cmp><cmp>var2</cmp><cmp>logo_fact</cmp></riga>
+<riga><cmp>58</cmp><cmp>var2</cmp><cmp>nombre_coste_tasa_fact</cmp></riga>
+<riga><cmp>59</cmp><cmp>var2</cmp><cmp>ens_coste_tasa_fact</cmp></riga>
+<riga><cmp>60</cmp><cmp>var2</cmp><cmp>iva_fact</cmp></riga>
+<riga><cmp>61</cmp><cmp>var2</cmp><cmp>tot_costes_tasa_fact</cmp></riga>
+<riga><cmp>62</cmp><cmp>var2</cmp><cmp>ens_coste_como_tasas_fact</cmp></riga>
+<riga><cmp>63</cmp><cmp>var2</cmp><cmp>ens_subtotal_fact</cmp></riga>
+<riga><cmp>119</cmp><cmp>var2</cmp><cmp>redondea_sobre_totales_fact</cmp></riga>
+<riga><cmp>120</cmp><cmp>var2</cmp><cmp>coste_tot_parc_fact</cmp></riga>
+<riga><cmp>121</cmp><cmp>var2</cmp><cmp>porc_tasas_tar_fact</cmp></riga>
+<riga><cmp>106</cmp><cmp>var11</cmp><cmp>apellido_rcsv</cmp></riga>
+<riga><cmp>107</cmp><cmp>var11</cmp><cmp>nombre_rcsv</cmp></riga>
+<riga><cmp>108</cmp><cmp>var11</cmp><cmp>unidad_rcsv</cmp></riga>
+<riga><cmp>109</cmp><cmp>var11</cmp><cmp>nombre_tarifa_rcsv</cmp></riga>
+<riga><cmp>110</cmp><cmp>var11</cmp><cmp>email_rcsv</cmp></riga>
+<riga><cmp>111</cmp><cmp>var11</cmp><cmp>telefono_rcsv</cmp></riga>
+<riga><cmp>112</cmp><cmp>var11</cmp><cmp>precio_tarifa_rcsv</cmp></riga>
+<riga><cmp>113</cmp><cmp>var11</cmp><cmp>precio_total_rcsv</cmp></riga>
+<riga><cmp>114</cmp><cmp>var11</cmp><cmp>pagado_rcsv</cmp></riga>
+<riga><cmp>115</cmp><cmp>var11</cmp><cmp>total_personas_rcsv</cmp></riga>
+<riga><cmp>116</cmp><cmp>var11</cmp><cmp>comentario_rcsv</cmp></riga>
+<riga><cmp>117</cmp><cmp>var11</cmp><cmp>llegada_rcsv</cmp></riga>
+<riga><cmp>118</cmp><cmp>var11</cmp><cmp>salida_rcsv</cmp></riga>
+<riga><cmp>64</cmp><cmp>var10</cmp><cmp>apellido_csv</cmp></riga>
+<riga><cmp>65</cmp><cmp>var10</cmp><cmp>nombre_csv</cmp></riga>
+<riga><cmp>66</cmp><cmp>var10</cmp><cmp>apodo_csv</cmp></riga>
+<riga><cmp>67</cmp><cmp>var10</cmp><cmp>titulo_csv</cmp></riga>
+<riga><cmp>68</cmp><cmp>var10</cmp><cmp>email_csv</cmp></riga>
+<riga><cmp>69</cmp><cmp>var10</cmp><cmp>telefono_csv</cmp></riga>
+<riga><cmp>70</cmp><cmp>var10</cmp><cmp>fax_csv</cmp></riga>
+<riga><cmp>71</cmp><cmp>var10</cmp><cmp>nacion_csv</cmp></riga>
+<riga><cmp>72</cmp><cmp>var10</cmp><cmp>region_csv</cmp></riga>
+<riga><cmp>73</cmp><cmp>var10</cmp><cmp>ciudad_csv</cmp></riga>
+<riga><cmp>74</cmp><cmp>var10</cmp><cmp>direccion_csv</cmp></riga>
+<riga><cmp>75</cmp><cmp>var10</cmp><cmp>codigo_postal_csv</cmp></riga>
+<riga><cmp>76</cmp><cmp>var10</cmp><cmp>nacionalidad_csv</cmp></riga>
+<riga><cmp>77</cmp><cmp>var10</cmp><cmp>fecha_nacimiento_csv</cmp></riga>
+<riga><cmp>78</cmp><cmp>var10</cmp><cmp>certificado_indentificacion_fiscal_csv</cmp></riga>
+<riga><cmp>79</cmp><cmp>var10</cmp><cmp>tmp_csv</cmp></riga>
+<riga><cmp>80</cmp><cmp>var10</cmp><cmp>email2_csv</cmp></riga>
+<riga><cmp>81</cmp><cmp>var10</cmp><cmp>email_certificado_csv</cmp></riga>
+<riga><cmp>82</cmp><cmp>var10</cmp><cmp>telefono2_csv</cmp></riga>
+<riga><cmp>83</cmp><cmp>var10</cmp><cmp>telefono3_csv</cmp></riga>
 <riga><cmp>1</cmp><cmp>var</cmp><cmp>Mr</cmp></riga>
-<riga><cmp>3</cmp><cmp>var</cmp><cmp>il</cmp></riga>
-<riga><cmp>4</cmp><cmp>var</cmp><cmp>Il_</cmp></riga>
-<riga><cmp>5</cmp><cmp>var</cmp><cmp>al</cmp></riga>
-<riga><cmp>6</cmp><cmp>var</cmp><cmp>e</cmp></riga>
-<riga><cmp>7</cmp><cmp>var</cmp><cmp>o</cmp></riga>
-<riga><cmp>13</cmp><cmp>var</cmp><cmp>el</cmp></riga>
-<riga><cmp>14</cmp><cmp>var</cmp><cmp>El_</cmp></riga>
-<riga><cmp>15</cmp><cmp>var</cmp><cmp>al3</cmp></riga>
-<riga><cmp>16</cmp><cmp>var</cmp><cmp>a</cmp></riga>
-<riga><cmp>17</cmp><cmp>var</cmp><cmp>o3</cmp></riga>
+<riga><cmp>2</cmp><cmp>var</cmp><cmp>il</cmp></riga>
+<riga><cmp>3</cmp><cmp>var</cmp><cmp>Il_</cmp></riga>
+<riga><cmp>4</cmp><cmp>var</cmp><cmp>al</cmp></riga>
+<riga><cmp>5</cmp><cmp>var</cmp><cmp>e</cmp></riga>
+<riga><cmp>6</cmp><cmp>var</cmp><cmp>o</cmp></riga>
+<riga><cmp>7</cmp><cmp>var</cmp><cmp>el</cmp></riga>
+<riga><cmp>8</cmp><cmp>var</cmp><cmp>El_</cmp></riga>
+<riga><cmp>9</cmp><cmp>var</cmp><cmp>al3</cmp></riga>
+<riga><cmp>10</cmp><cmp>var</cmp><cmp>a</cmp></riga>
+<riga><cmp>11</cmp><cmp>var</cmp><cmp>o3</cmp></riga>
 <riga><cmp>6</cmp><cmp>opzeml</cmp><cmp>;;</cmp></riga>
 <riga><cmp>7</cmp><cmp>opzeml</cmp><cmp>;SI;</cmp></riga>
-<riga><cmp>6</cmp><cmp>oggetto</cmp><cmp>Disponibilidad</cmp></riga>
-<riga><cmp>7</cmp><cmp>oggetto</cmp><cmp>Confirmación reserva</cmp></riga>
-<riga><cmp>1</cmp><cmp>nomi_con</cmp><cmp>1#?&Ejemplo#@&2#?&Factura#@&3#?&Factura - rtf#@&4#?&Recibo último pago#@&6#?&Email disponibilidad#@&7#?&Email confirmación#@&8#?&Informe limpieza#@&9#?&Exportar datos clientes#@&5#?&Recibo - rtf</cmp></riga>
+<riga><cmp>8</cmp><cmp>opzeml</cmp><cmp>;SI;</cmp></riga>
+<riga><cmp>6</cmp><cmp>oggetto</cmp><cmp>mln_es:Disponibilidad>mln_en:Availability</cmp></riga>
+<riga><cmp>7</cmp><cmp>oggetto</cmp><cmp>mln_es:Confirmación reserva>mln_en:Reservation confirmation</cmp></riga>
+<riga><cmp>8</cmp><cmp>oggetto</cmp><cmp>mln_es:Se acerca tu reserva>mln_en:Your reservation is approaching</cmp></riga>
+<riga><cmp>1</cmp><cmp>nomi_con</cmp><cmp>1#?&Ejemplo#@&2#?&Factura#@&3#?&Factura - rtf#@&4#?&Recibo último pago#@&5#?&Recibo - rtf#@&6#?&Email disponibilidad#@&7#?&Email confirmación#@&8#?&Email bienvenida#@&9#?&Informe limpieza#@&10#?&Exportar datos clientes#@&11#?&Exportar reservas</cmp></riga>
 <riga><cmp>3</cmp><cmp>nomefile</cmp><cmp>Factura</cmp></riga>
 <riga><cmp>6</cmp><cmp>mln_es</cmp><cmp>Estimad[o] Señor[a] [apellido_eml_disp],
 le confirmo la disponibilidad de un apartamento[c num_personas_tot!=""] para [num_personas_tot] personas[/c] para el período desde el [fecha_inicial] hasta el [fecha_final]. El precio para dicho período es de [coste_tot_p] [nombre_divisa] (incluyendo costes asociados).
@@ -157,22 +188,37 @@ Saludos,
 [texto_citado_email_pedido]
 </cmp></riga>
 <riga><cmp>7</cmp><cmp>mln_es</cmp><cmp>Estimad[o] Señor[a] [apellido_ec],
-le confirmo que he reservado a su nombre un apartamento[c num_personas_tot!=""] para [num_personas_tot] personas[/c] para el período desde el [fecha_inicial] hasta el [fecha_final]. El precio para dicho período es de [coste_tot_p] [nombre_divisa] (incluyendo costes asociados). Para completar la reserva es necesario pagar por adelantado [fianza_p] [nombre_divisa], puede efectuar este pago siguiendo este enlace:
+le confirmo que he reservado a su nombre un apartamento[c num_personas_tot!=""] para [num_personas_tot] personas[/c] para el período desde el [fecha_inicial] hasta el [fecha_final]. El precio para dicho período es de [coste_tot_p] [nombre_divisa] (incluyendo costes asociados). Para completar la reserva es necesario pagar por adelantado [fianza_p] [nombre_divisa], puede efectuar este pago siguiendo [c arr_enlaces_ec(numero_cliente)=""]este enlace[/c][c arr_enlaces_ec(numero_cliente)!=""]estos enlaces[/c]:
 
-[url_base_paginas_web]mdl_confirma_reserva.php?cn=[apel_no_esp_ec]&cp=[codigo_reserva]
+[arr_enlaces_ec(numero_cliente)][url_base_paginas_web]mdl_confirma_reserva.php?cn=[apel_no_esp_ec]&cp=[codigo_reserva]
 
-Si el enlace no funcionara correctamente puede intentar utilizar este otro:
+Si [c arr_enlaces_ec(numero_cliente)=""]el enlace no funcionara[/c][c arr_enlaces_ec(numero_cliente)!=""]los enlaces no funcionaran[/c] correctamente puede intentar utilizar este otro:
 
 [url_base_paginas_web]mdl_confirma_reserva.php
 
 e insertar después:
 
-Apellido: [apellido]
+[arr_datos_acceso_ec(numero_cliente)]Apellido: [apellido]
 Código reserva: [codigo_reserva]
 
 Estaré a su disposición para cualquier otra información que necesite.
 
 Saludos,
+[nombre_contacto_estructura]
+
+[nombre_estructura]
+[sitio_web_estructura]
+</cmp></riga>
+<riga><cmp>8</cmp><cmp>mln_es</cmp><cmp>Estimad[o] Señor[a] [apellido_eb],
+[c archivo_adjunto1!=""]he adjuntado a este correo electrónico un archivo con nuestros contactos y un mapa para ayudarles a encontrarnos, avíseme si tiene problemas para leerlo.
+
+[/c]Si desea ahorrar tiempo a su llegada, puede completar los datos necesarios para registrarse desde aquí:
+
+[arr_enlaces_eb(numero_cliente)][url_base_paginas_web]mdl_confirma_reserva.php?cn=[apel_no_esp_eb]&cp=[codigo_reserva]&fe=1
+
+[c horario_entrada_estimativo=""]¿Conoce su hora estimada de llegada? ¡Gracias! [/c]Estaré a su disposición para cualquier otra información que necesite.
+
+Cordiales saludos,
 [nombre_contacto_estructura]
 
 [nombre_estructura]
@@ -195,17 +241,17 @@ Best regards,
 [enquiry_email_quoted_text]
 </cmp></riga>
 <riga><cmp>7</cmp><cmp>mln_en</cmp><cmp>Dear Mr[Mr] [apellido_ec],
-I confirm you that I have reserved you an apartment[c people_num_tot!=""] for [people_num_tot] people[/c] in the period from [starting_date] to [ending_date]. The price for this period is [price_tot_p] [currency_name] (including cleaning and utilities). In order to complete the reservation you must send a down-payment of [deposit_p] [currency_name], you can pay it following this link:
+I confirm you that I have reserved you an apartment[c people_num_tot!=""] for [people_num_tot] people[/c] in the period from [starting_date] to [ending_date]. The price for this period is [price_tot_p] [currency_name] (including cleaning and utilities). In order to complete the reservation you must send a down-payment of [deposit_p] [currency_name], you can pay it following [c arr_enlaces_ec(numero_cliente)=""]this link[/c][c arr_enlaces_ec(numero_cliente)!=""]these links[/c]:
 
-[url_base_paginas_web]confirm_reservation_tpl.php?cn=[apel_no_esp_ec]&cp=[codigo_reserva]
+[arr_enlaces_en_ec(numero_cliente)][url_base_paginas_web]confirm_reservation_tpl.php?cn=[apel_no_esp_ec]&cp=[codigo_reserva]
 
-If the above link does not work properly for you, try this other one:
+If the above [c arr_enlaces_ec(numero_cliente)=""]link does not[/c][c arr_enlaces_ec(numero_cliente)!=""]links do not[/c] work properly for you, try this other one:
 
 [url_base_paginas_web]confirm_reservation_tpl.php
 
 and then insert:
 
-Surname: [apellido]
+[arr_datos_acceso_en_ec(numero_cliente)]Surname: [apellido]
 Reservation code: [codigo_reserva]
 
 Please let me know if you have any other question.
@@ -216,9 +262,24 @@ Best regards,
 [structure_name]
 [structure_website]
 </cmp></riga>
+<riga><cmp>8</cmp><cmp>mln_en</cmp><cmp>Dear Mr[Mr] [apellido_eb],
+[c archivo_adjunto1!=""]I’ve attached to this e-mail a file with our contacts and a map to help you find us, please let me know if you have problems reading it.
+
+[/c]If you want to save time at your arrival you can fill in the data required for check-in from here:
+
+[arr_enlaces_en_eb(numero_cliente)][base_url_for_webpages]confirm_reservation_tpl.php?cn=[apel_no_esp_eb]&cp=[reservation_code]&fe=1
+
+[c estimated_checkin_time=""]Do you know your estimated time of arrival? Thanks! [/c]Please let me know if you have any other question.
+
+Best regards,
+[structure_contact_name]
+
+[structure_name]
+[structure_website]
+</cmp></riga>
 <riga><cmp>3</cmp><cmp>impor_vc</cmp><cmp>2</cmp></riga>
 <riga><cmp>5</cmp><cmp>impor_vc</cmp><cmp>4</cmp></riga>
-<riga><cmp>8</cmp><cmp>headhtm</cmp><cmp><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<riga><cmp>9</cmp><cmp>headhtm</cmp><cmp><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" >
@@ -232,14 +293,19 @@ tr.bgclr { background-color: #eeeeee; }
 </head>
 <body style="background-color: #ffffff;">
 </cmp></riga>
-<riga><cmp>8</cmp><cmp>foothtm</cmp><cmp></body>
+<riga><cmp>18</cmp><cmp>formati</cmp><cmp>usa></cmp></riga>
+<riga><cmp>9</cmp><cmp>foothtm</cmp><cmp></body>
 </html>
 </cmp></riga>
-<riga><cmp>9</cmp><cmp>est_txt</cmp><cmp>csv</cmp></riga>
 <riga><cmp>2</cmp><cmp>dir</cmp><cmp>~</cmp></riga>
 <riga><cmp>3</cmp><cmp>dir</cmp><cmp>~</cmp></riga>
-<riga><cmp>9</cmp><cmp>contrtxt</cmp><cmp>Apellido,Nombre,Apodo,Título,Sexo,Email,Teléfono,Fax,Lingua,Nación de Residencia,Región de Residencia,Ciudad de Residencia,Dirección,Código Postal,Nacionalidad,Fecha de Nacimiento,CIF
-[r][apellido_csv],[nombre_csv],[apodo_csv],[titulo_csv],[sexo],[email_csv],[telefono_csv],[fax_csv],[codice_lingua],[nacion_csv],[region_csv],[ciudad_csv],[direccion_csv],[codigo_postal_csv],[nacionalidad_csv],[fecha_nacimiento_csv],[certificado_indentificacion_fiscal_csv]
+<riga><cmp>10</cmp><cmp>datdownl</cmp><cmp>csv></cmp></riga>
+<riga><cmp>11</cmp><cmp>datdownl</cmp><cmp>csv></cmp></riga>
+<riga><cmp>10</cmp><cmp>contrtxt</cmp><cmp>Apellido,Nombre,Apodo,Título,Sexo,Email,2do Email, Email Certificado,Teléfono,2do Teléfono,3er Teléfono,Fax,Idioma,Nación de Residencia,Región de Residencia,Ciudad de Residencia,Dirección,Código Postal,Nacionalidad,Fecha de Nacimiento,CIF
+[r][apellido_csv],[nombre_csv],[apodo_csv],[titulo_csv],[sexo],[email_csv],[email2_csv],[email_certificado_csv],[telefono_csv],[telefono2_csv],[telefono3_csv],[fax_csv],[codice_lingua],[nacion_csv],[region_csv],[ciudad_csv],[direccion_csv],[codigo_postal_csv],[nacionalidad_csv],[fecha_nacimiento_csv],[certificado_indentificacion_fiscal_csv]
+[/r]</cmp></riga>
+<riga><cmp>11</cmp><cmp>contrtxt</cmp><cmp>Llegada,Salida,Apellido,Nombre,Email,Telefono,Total Personas,Unidad Ocupada,Nombre Tarifa,Precio Tarifa,Precio Total,Pagado,Comentario
+[r][llegada_rcsv],[salida_rcsv],[apellido_rcsv],[nombre_rcsv],[email_rcsv],[telefono_rcsv],[total_personas_rcsv],[unidad_rcsv],[nombre_tarifa_rcsv],[precio_tarifa_rcsv],[precio_total_rcsv],[pagado_rcsv],[comentario_rcsv]
 [/r]</cmp></riga>
 <riga><cmp>3</cmp><cmp>contrrtf</cmp><cmp>{\rtf1\ansi\deff1\adeflang1025[r][r3][/r3] [/r]
 {\fonttbl{\f0\froman\fprq2\fcharset0 Times New Roman;}{\f1\froman\fprq2\fcharset0 Times New Roman;}{\f2\fswiss\fprq2\fcharset0 Arial;}{\f3\fswiss\fprq2\fcharset0 Arial;}{\f4\fswiss\fprq2\fcharset0 Bitstream Vera Sans;}{\f5\fswiss\fprq2\fcharset0 Tahoma;}{\f6\froman\fprq2\fcharset0 Garamond;}{\f7\froman\fprq2\fcharset0 Times New Roman;}{\f8\fnil\fprq2\fcharset0 Bitstream Vera Sans;}}
@@ -475,14 +541,14 @@ tr.bgclr { background-color: #eeeeee; }
 \pard\intbl\pard\plain \intbl\ltrpar\s1\cf0\cbpat3\ql\rtlch\afs12\lang255\ltrch\dbch\langfe255\hich\fs12\lang1040\loch\fs12\lang1040 
 \cell\pard\plain \intbl\ltrpar\s1\cf0\ql\rtlch\afs24\lang255\ltrch\dbch\langfe255\hich\fs24\lang1040\loch\fs24\lang1040 
 \cell\row\pard \trowd\trql\trleft276\trpaddft3\trpaddt55\trpaddfl3\trpaddl55\trpaddfb3\trpaddb55\trpaddfr3\trpaddr55\clbrdrl\brdrs\brdrw1\brdrcf1\clbrdrb\brdrs\brdrw1\brdrcf1\clcbpat2\cellx7792\clbrdrl\brdrs\brdrw1\brdrcf1\clbrdrb\brdrs\brdrw1\brdrcf1\clbrdrr\brdrs\brdrw1\brdrcf1\clcbpat2\clvertalb\cellx9637
-\pard\intbl\pard\plain \intbl\ltrpar\s1{\*\hyphen2\hyphlead2\hyphtrail2\hyphmax0}\ql\rtlch\af1\afs24\lang255\ltrch\dbch\af1\langfe255\hich\f1\fs24\lang1040\loch\f1\fs24\lang1040 {\rtlch \ltrch\loch\f1\fs24\lang1040\i0\b0 [c fecha_inicial!=""]Reserva desde [fecha_inicial] hasta [fecha_final][/c][c num_personas_tot!=""] para [num_personas_tot] personas[/c][c fecha_inicial=""][metodo_ultimo_pago][/c]}
-\cell\pard\plain \intbl\ltrpar\s1{\*\hyphen2\hyphlead2\hyphtrail2\hyphmax0}\qr\rtlch\af1\afs24\lang255\ltrch\dbch\af1\langfe255\hich\f1\fs24\lang1040\loch\f1\fs24\lang1040 {\rtlch \ltrch\loch\f1\fs24\lang1040\i0\b0 [c mostrar_metodo_recibo="1"][nombre_divisa] [valor_ultimo_pago_p][/c]}
+\pard\intbl\pard\plain \intbl\ltrpar\s1{\*\hyphen2\hyphlead2\hyphtrail2\hyphmax0}\ql\rtlch\af1\afs24\lang255\ltrch\dbch\af1\langfe255\hich\f1\fs24\lang1040\loch\f1\fs24\lang1040 {\rtlch \ltrch\loch\f1\fs24\lang1040\i0\b0 [c fecha_inicial!=""]Reserva desde [fecha_inicial] hasta [fecha_final][/c][c num_personas_tot!=""] para [num_personas_tot] personas[/c][r5][c fecha_inicial="" & ultimo_pago="1"][metodo_pago][/c][/r5]}
+\cell\pard\plain \intbl\ltrpar\s1{\*\hyphen2\hyphlead2\hyphtrail2\hyphmax0}\qr\rtlch\af1\afs24\lang255\ltrch\dbch\af1\langfe255\hich\f1\fs24\lang1040\loch\f1\fs24\lang1040 {\rtlch \ltrch\loch\f1\fs24\lang1040\i0\b0 [r5][c mostrar_metodo_recibo="1" & ultimo_pago="1"][nombre_divisa] [valor_pago_p][/c][/r5]}
 \cell\row\pard \trowd\trql\trleft276\trrh-119\trpaddft3\trpaddt55\trpaddfl3\trpaddl55\trpaddfb3\trpaddb55\trpaddfr3\trpaddr55\clbrdrt\brdrs\brdrw1\brdrcf1\clbrdrb\brdrs\brdrw1\brdrcf1\clcbpat3\cellx7792\clbrdrt\brdrs\brdrw1\brdrcf1\clbrdrb\brdrs\brdrw1\brdrcf1\clcbpat3\clvertalb\cellx9637
 \pard\intbl\pard\plain \intbl\ltrpar\s1{\*\hyphen2\hyphlead2\hyphtrail2\hyphmax0}\ql\rtlch\af1\afs12\lang255\ltrch\dbch\af1\langfe255\hich\f1\fs12\lang1040\loch\f1\fs12\lang1040 
 \cell\pard\plain \intbl\ltrpar\s1{\*\hyphen2\hyphlead2\hyphtrail2\hyphmax0}\qr\rtlch\af1\afs24\lang255\ltrch\dbch\af1\langfe255\hich\f1\fs24\lang1040\loch\f1\fs24\lang1040 
 \cell\row\pard \trowd\trql\trleft276\trpaddft3\trpaddt55\trpaddfl3\trpaddl55\trpaddfb3\trpaddb55\trpaddfr3\trpaddr55\clbrdrt\brdrs\brdrw1\brdrcf1\clbrdrl\brdrs\brdrw1\brdrcf1\clbrdrb\brdrs\brdrw1\brdrcf1\clbrdrr\brdrs\brdrw1\brdrcf1\clcbpat4\cellx7792\clbrdrt\brdrs\brdrw1\brdrcf1\clbrdrb\brdrs\brdrw1\brdrcf1\clbrdrr\brdrs\brdrw1\brdrcf1\clcbpat4\clvertalb\cellx9637
 \pard\intbl\pard\plain \intbl\ltrpar\s1\cf0\ql\rtlch\afs24\lang255\ltrch\dbch\langfe255\hich\fs24\lang1040\loch\fs24\lang1040 {\rtlch \ltrch\loch\f1\fs24\lang1040\i0\b0 Total Pago}
-\cell\pard\plain \intbl\ltrpar\s1\cf0\qr\rtlch\afs24\lang255\ab\ltrch\dbch\langfe255\hich\fs24\lang1040\b\loch\fs24\lang1040\b {\rtlch \ltrch\loch\f1\fs24\lang1040\i0\b [nombre_divisa] [valor_ultimo_pago_p]}
+\cell\pard\plain \intbl\ltrpar\s1\cf0\qr\rtlch\afs24\lang255\ab\ltrch\dbch\langfe255\hich\fs24\lang1040\b\loch\fs24\lang1040\b {\rtlch \ltrch\loch\f1\fs24\lang1040\i0\b [nombre_divisa] [r5][c ultimo_pago="1"][valor_pago_p][/c][/r5]}
 \cell\row\pard \pard\plain \ltrpar\s1\cf0\ql\rtlch\afs24\lang255\ltrch\dbch\langfe255\hich\fs24\lang1040\loch\fs24\lang1040 
 \par \pard\plain \ltrpar\s1{\*\hyphen2\hyphlead2\hyphtrail2\hyphmax0}\rtlch\af1\afs24\lang255\ltrch\dbch\af1\langfe255\hich\f1\fs24\lang1040\loch\f1\fs24\lang1040 
 \par \pard\plain \ltrpar\s1{\*\hyphen2\hyphlead2\hyphtrail2\hyphmax0}\brdrb\brdrs\brdrw20\brdrcf1\brsp20{\*\brdrb\brdlncol1\brdlnin0\brdlnout20\brdlndist0}\brsp20\ql\rtlch\af1\afs24\lang255\ltrch\dbch\af1\langfe255\hich\f1\fs24\lang1040\loch\f1\fs24\lang1040 
@@ -508,7 +574,8 @@ El proprietario</P>
 __________&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;____________</P>
 <P ALIGN="JUSTIFY"></P>
 </FONT></cmp></riga>
-<riga><cmp>2</cmp><cmp>contrhtm</cmp><cmp><div class="cuadro_factura" style="width: 780px; margin: 10px; border: solid 1px black; padding: 30px; font-size: 12px; page-break-after: always">
+<riga><cmp>2</cmp><cmp>contrhtm</cmp><cmp><div style="page-break-after: always;"><br>
+<div class="cuadro_factura" style="width: 780px; margin-left: 10px; margin-right: 10px; border: solid 1px black; padding: 30px; font-size: 12px;">
 [r][r3][/r3] [/r]
 
 <div class="datos_estructura">
@@ -583,6 +650,7 @@ Factura n. [numero_progresivo_documento] del [hoy]
 <br>
 
 
+</div>
 </div></cmp></riga>
 <riga><cmp>4</cmp><cmp>contrhtm</cmp><cmp><div class="cuadro_factura" style="width: 780px; margin: 10px; border: solid 1px black; padding: 30px; font-size: 12px; page-break-after: always">
 
@@ -614,13 +682,13 @@ Recibo[c numero_progresivo_documento!=""] n. [numero_progresivo_documento][/c] d
 
 
 <table class="lista_factura" border="1" cellpadding="5" style="border: 1px black solid; width: 740px; margin-left: auto; margin-right: 5px; margin-top: 8px; border-collapse: collapse; background-color: #e6e6e6;">
-<tr><td style="border-color: black;">[c fecha_inicial!=""]Reserva desde [fecha_inicial] hasta [fecha_final][/c][c num_personas_tot!=""] para [num_personas_tot] personas[/c][c fecha_inicial=""][metodo_ultimo_pago][/c]</td>
-<td style="width: 120px; text-align: right; border-color: black;">[c mostrar_metodo_recibo="1"][nombre_divisa] [valor_ultimo_pago_p][/c]</td></tr>
+<tr><td style="border-color: black;">[c fecha_inicial!=""]Reserva desde [fecha_inicial] hasta [fecha_final][/c][c num_personas_tot!=""] para [num_personas_tot] personas[/c][r5][c fecha_inicial="" & ultimo_pago="1"][metodo_pago][/c][/r5]</td>
+<td style="width: 120px; text-align: right; border-color: black;">[r5][c mostrar_metodo_recibo="1" & ultimo_pago="1"][nombre_divisa] [valor_pago_p][/c][/r5]</td></tr>
 </table>
 
 <table class="total_factura" border="1" cellpadding="5" style="border: 1px black solid; width: 740px; margin-left: auto; margin-right: 5px; margin-top: 8px; border-collapse: collapse; background-color: #cccccc;">
 <tr><td style="border-color: black;">Total Pago</td>
-<td style="width: 120px; text-align: right; border-color: black;">[nombre_divisa] [valor_ultimo_pago_p]</td></tr>
+<td style="width: 120px; text-align: right; border-color: black;">[nombre_divisa] [r5][c ultimo_pago="1"][valor_pago_p][/c][/r5]</td></tr>
 </table>
 
 
@@ -630,7 +698,7 @@ Recibo[c numero_progresivo_documento!=""] n. [numero_progresivo_documento][/c] d
 
 
 </div></cmp></riga>
-<riga><cmp>8</cmp><cmp>contrhtm</cmp><cmp>[r][valor_nulo][r3][valor_nulo][/r3][/r][r4 array="costes_agnadidos_limpieza"][valor_nulo][/r4][r4 array="array_fechas_limpieza"][r][r3][valor_nulo][/r3][/r][/r4]
+<riga><cmp>9</cmp><cmp>contrhtm</cmp><cmp>[r][valor_nulo][r3][valor_nulo][/r3][/r][r4 array="costes_agnadidos_limpieza"][valor_nulo][/r4][r4 array="array_fechas_limpieza"][r][r3][valor_nulo][/r3][/r][/r4]
 <h1>Informe limpieza del <em>[f_fecha_informe_limpieza]</em></h1>
 <table class="clrep">
 <tr class="headrow"><td>Habitación</td><td>Personas</td><td>Situación</td><td><small><small>Personas<br>en salida</small></small></td><td><small><small>Horario de<br>llegada</small></small></td>[cabezera_tabla_ca_limpieza]</tr>
@@ -643,307 +711,433 @@ Recibo[c numero_progresivo_documento!=""] n. [numero_progresivo_documento][/c] d
 <td>[total_ca_limpieza(num_ca_limpieza)]</td>
 [/r4]</tr>
 </table></cmp></riga>
-<riga><cmp>10</cmp><cmp>contrhtm</cmp><cmp></cmp></riga>
-<riga><cmp>11</cmp><cmp>contrhtm</cmp><cmp></cmp></riga>
 <riga><cmp>12</cmp><cmp>contrhtm</cmp><cmp></cmp></riga>
+<riga><cmp>13</cmp><cmp>contrhtm</cmp><cmp></cmp></riga>
+<riga><cmp>14</cmp><cmp>contrhtm</cmp><cmp></cmp></riga>
+<riga><cmp>15</cmp><cmp>contrhtm</cmp><cmp></cmp></riga>
 <riga><cmp>6</cmp><cmp>contreml</cmp><cmp>#!mln!#es</cmp></riga>
 <riga><cmp>7</cmp><cmp>contreml</cmp><cmp>#!mln!#es</cmp></riga>
-<riga><cmp>1</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?428#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>2</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?cognome#%?{}#%?txt#%?&quot;#$?cognome#%?{}#%?txt#%?,#@?set#%?428#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>3</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?428#%?.=#%?var#%?cognome#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>4</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?cognome#%?{}#%?txt#%?&quot;#$?cognome#%?{}#%?txt#%?,#@?set#%?428#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>5</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?429#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>6</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?nome#%?{}#%?txt#%?&quot;#$?nome#%?{}#%?txt#%?,#@?set#%?429#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>7</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?429#%?.=#%?var#%?nome#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>8</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?nome#%?{}#%?txt#%?&quot;#$?nome#%?{}#%?txt#%?,#@?set#%?429#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>9</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?430#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>10</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?soprannome#%?{}#%?txt#%?&quot;#$?soprannome#%?{}#%?txt#%?,#@?set#%?430#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>11</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?430#%?.=#%?var#%?soprannome#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>12</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?soprannome#%?{}#%?txt#%?&quot;#$?soprannome#%?{}#%?txt#%?,#@?set#%?430#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>13</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?431#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>14</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?titolo#%?{}#%?txt#%?&quot;#$?titolo#%?{}#%?txt#%?,#@?set#%?431#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>15</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?431#%?.=#%?var#%?titolo#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>16</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?titolo#%?{}#%?txt#%?&quot;#$?titolo#%?{}#%?txt#%?,#@?set#%?431#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>17</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?432#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>18</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?email#%?{}#%?txt#%?&quot;#$?email#%?{}#%?txt#%?,#@?set#%?432#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>19</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?432#%?.=#%?var#%?email#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>20</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?email#%?{}#%?txt#%?&quot;#$?email#%?{}#%?txt#%?,#@?set#%?432#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>21</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?433#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>22</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?telefono#%?{}#%?txt#%?&quot;#$?telefono#%?{}#%?txt#%?,#@?set#%?433#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>23</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?433#%?.=#%?var#%?telefono#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>24</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?telefono#%?{}#%?txt#%?&quot;#$?telefono#%?{}#%?txt#%?,#@?set#%?433#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>25</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?434#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>26</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?fax#%?{}#%?txt#%?&quot;#$?fax#%?{}#%?txt#%?,#@?set#%?434#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>27</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?434#%?.=#%?var#%?fax#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>28</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?fax#%?{}#%?txt#%?&quot;#$?fax#%?{}#%?txt#%?,#@?set#%?434#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>29</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?435#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>30</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?nazione#%?{}#%?txt#%?&quot;#$?nazione#%?{}#%?txt#%?,#@?set#%?435#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>31</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?435#%?.=#%?var#%?nazione#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>32</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?nazione#%?{}#%?txt#%?&quot;#$?nazione#%?{}#%?txt#%?,#@?set#%?435#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>33</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?436#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>34</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?regione#%?{}#%?txt#%?&quot;#$?regione#%?{}#%?txt#%?,#@?set#%?436#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>35</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?436#%?.=#%?var#%?regione#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>36</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?regione#%?{}#%?txt#%?&quot;#$?regione#%?{}#%?txt#%?,#@?set#%?436#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>37</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?437#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>38</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?citta#%?{}#%?txt#%?&quot;#$?citta#%?{}#%?txt#%?,#@?set#%?437#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>39</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?437#%?.=#%?var#%?citta#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>40</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?citta#%?{}#%?txt#%?&quot;#$?citta#%?{}#%?txt#%?,#@?set#%?437#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>41</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?443#%?=#%?var#%?via#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>42</cmp><cmp>cond9</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?443#%?.=#%?txt#%? #%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>43</cmp><cmp>cond9</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?443#%?.=#%?var#%?numcivico#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>44</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?438#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>45</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?tmp_csv#%?{}#%?txt#%?&quot;#$?tmp_csv#%?{}#%?txt#%?,#@?set#%?438#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>46</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?438#%?.=#%?var#%?tmp_csv#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>47</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?tmp_csv#%?{}#%?txt#%?&quot;#$?tmp_csv#%?{}#%?txt#%?,#@?set#%?438#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>48</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?439#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>49</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?cap#%?{}#%?txt#%?&quot;#$?cap#%?{}#%?txt#%?,#@?set#%?439#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>50</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?439#%?.=#%?var#%?cap#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>51</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?cap#%?{}#%?txt#%?&quot;#$?cap#%?{}#%?txt#%?,#@?set#%?439#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>52</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?440#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>53</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?cittadinanza#%?{}#%?txt#%?&quot;#$?cittadinanza#%?{}#%?txt#%?,#@?set#%?440#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>54</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?440#%?.=#%?var#%?cittadinanza#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>55</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?cittadinanza#%?{}#%?txt#%?&quot;#$?cittadinanza#%?{}#%?txt#%?,#@?set#%?440#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>56</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?441#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>57</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?date#%?441#%?data_nascita#%?da#%?0#%?g</cmp></riga>
-<riga><cmp>58</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?442#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>59</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?partita_iva#%?{}#%?txt#%?&quot;#$?partita_iva#%?{}#%?txt#%?,#@?set#%?442#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>60</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?442#%?.=#%?var#%?partita_iva#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
-<riga><cmp>61</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?partita_iva#%?{}#%?txt#%?&quot;#$?partita_iva#%?{}#%?txt#%?,#@?set#%?442#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>5</cmp><cmp>cond8</cmp><cmp>ind#@?#@?set#%?101300#%?=#%?txt#%?30#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>6</cmp><cmp>cond8</cmp><cmp>ind#@?#@?date#%?101293#%?data_inizio_selezione#%?is#%?2#%?g</cmp></riga>
-<riga><cmp>7</cmp><cmp>cond8</cmp><cmp>ind#@?or#$?data_inizio_selezione#%?=#%?txt#%?#$?var_tmp_limpieza#%?>#%?var#%?data_fine_selezione#@?set#%?-1#%?=#%?txt#%?Este documento se debe mirar desde la tabla con las salidas y las reservas corrientes (entrada "reservas" en el menú de arriba --&gt; "salidas y corrientes") o se deben seleccionar por lo menos 2 días.#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>8</cmp><cmp>cond8</cmp><cmp>ind#@?#@?date#%?101282#%?data_inizio_selezione#%?is#%?1#%?g</cmp></riga>
-<riga><cmp>9</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?101285#%?=#%?var#%?unita_occupata#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>10</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?101283#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>15</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?101284#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>16</cmp><cmp>cond8</cmp><cmp>rpt#@?#$?data_inizio#%?=#%?var#%?fecha_informe_limpieza#@?set#%?101283#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>17</cmp><cmp>cond8</cmp><cmp>rpt#@?#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#@?set#%?101284#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>18</cmp><cmp>cond8</cmp><cmp>run#@?#@?set#%?101285#%?=#%?var#%?nome_unita#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>19</cmp><cmp>cond8</cmp><cmp>rpt#@?and#$?llegada_limpieza#%?=#%?txt#%?1#$?situacion_limpieza(unidad_limpieza)#%?!=#%?txt#%?#@?set#%?a2322#%?=#%?txt#%?SAL+LLE#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>20</cmp><cmp>cond8</cmp><cmp>rpt#@?and#$?salida_limpieza#%?=#%?txt#%?1#$?situacion_limpieza(unidad_limpieza)#%?!=#%?txt#%?#@?set#%?a2322#%?=#%?txt#%?SAL+LLE#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>31</cmp><cmp>cond8</cmp><cmp>rpt#@?and#$?data_inizio#%?<#%?var#%?fecha_informe_limpieza#$?data_fine#%?>#%?var#%?fecha_informe_limpieza#@?set#%?a2322#%?=#%?txt#%?PERMANENCIA#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>33</cmp><cmp>cond8</cmp><cmp>rpt#@?and#$?llegada_limpieza#%?=#%?txt#%?1#$?situacion_limpieza(unidad_limpieza)#%?=#%?txt#%?#@?set#%?a2322#%?=#%?txt#%?LLEGADA#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>34</cmp><cmp>cond8</cmp><cmp>rpt#@?and#$?salida_limpieza#%?=#%?txt#%?1#$?situacion_limpieza(unidad_limpieza)#%?=#%?txt#%?#@?set#%?a2322#%?=#%?txt#%?SALIDA#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>35</cmp><cmp>cond8</cmp><cmp>ind#@?#@?date#%?101287#%?fecha_informe_limpieza#%?da#%?0#%?g</cmp></riga>
-<riga><cmp>36</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?101293#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>37</cmp><cmp>cond8</cmp><cmp>rpt#@?or#$?data_inizio#%?=#%?var#%?fecha_informe_limpieza#$?data_inizio#%?<#%?var#%?fecha_informe_limpieza#@?set#%?101293#%?=#%?var#%?num_persone#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>38</cmp><cmp>cond8</cmp><cmp>rpt#@?or#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#$?data_fine#%?<#%?var#%?fecha_informe_limpieza#@?set#%?101293#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>39</cmp><cmp>cond8</cmp><cmp>rpt#@?#$?var_tmp_limpieza#%?!=#%?txt#%?#@?set#%?a2323#%?=#%?var#%?var_tmp_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>40</cmp><cmp>cond8</cmp><cmp>rpt#@?and#$?var_tmp_limpieza#%?!=#%?txt#%?#$?n_letti_agg#%?!=#%?txt#%?#@?set#%?a2323#%?.=#%?txt#%?+#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>41</cmp><cmp>cond8</cmp><cmp>rpt#@?and#$?var_tmp_limpieza#%?!=#%?txt#%?#$?n_letti_agg#%?!=#%?txt#%?#@?set#%?a2323#%?.=#%?var#%?n_letti_agg#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>42</cmp><cmp>cond8</cmp><cmp>rpt#@?#$?var_tmp_limpieza#%?!=#%?txt#%?#@?set#%?a2325#%?=#%?var#%?num_persone_tot#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>43</cmp><cmp>cond8</cmp><cmp>rpt#@?#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#@?set#%?a2324#%?=#%?var#%?num_persone#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>44</cmp><cmp>cond8</cmp><cmp>rpt#@?and#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#$?n_letti_agg#%?!=#%?txt#%?#@?set#%?a2324#%?.=#%?txt#%?+#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>45</cmp><cmp>cond8</cmp><cmp>rpt#@?and#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#$?n_letti_agg#%?!=#%?txt#%?#@?set#%?a2324#%?.=#%?var#%?n_letti_agg#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>46</cmp><cmp>cond8</cmp><cmp>run#@?#@?oper#%?101288#%?tot_personas_limpieza#%?+#%?var#%?numero_personas_limpieza(unidad_limpieza)#%?</cmp></riga>
-<riga><cmp>47</cmp><cmp>cond8</cmp><cmp>rpt#@?#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#@?set#%?a2326#%?=#%?var#%?num_persone_tot#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>48</cmp><cmp>cond8</cmp><cmp>run#@?#@?oper#%?101289#%?tot_personas_llegada_limpieza#%?+#%?var#%?numero_personas_salida_limpieza(unidad_limpieza)#%?</cmp></riga>
-<riga><cmp>49</cmp><cmp>cond8</cmp><cmp>rpt#@?#$?data_inizio#%?=#%?var#%?fecha_informe_limpieza#@?set#%?a2327#%?=#%?var#%?num_persone_tot#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>50</cmp><cmp>cond8</cmp><cmp>run#@?#@?oper#%?101290#%?tot_personas_salida_limpieza#%?+#%?var#%?numero_personas_llegada_limpieza(unidad_limpieza)#%?</cmp></riga>
-<riga><cmp>51</cmp><cmp>cond8</cmp><cmp>rpt#@?#$?data_inizio#%?=#%?var#%?fecha_informe_limpieza#@?set#%?a2328#%?=#%?var#%?orario_entrata_stimato#%?var#%?fecha_informe_limpieza#%?txt#%?#%?</cmp></riga>
-<riga><cmp>52</cmp><cmp>cond8</cmp><cmp>ind#@?#@?set#%?101291#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>53</cmp><cmp>cond8</cmp><cmp>rca#@?#$?numero_repeticion_limpieza#%?!=#%?txt#%?1#@?break#%?cont</cmp></riga>
-<riga><cmp>54</cmp><cmp>cond8</cmp><cmp>rca#@?#$?giorni_costo_agg#%?=#%?txt#%?#@?break#%?cont</cmp></riga>
-<riga><cmp>55</cmp><cmp>cond8</cmp><cmp>rca#@?#$?pos_ca_limpieza(nome_costo_agg)#%?=#%?txt#%?#@?oper#%?101291#%?num_ca_limpieza#%?+#%?txt#%?1#%?</cmp></riga>
-<riga><cmp>56</cmp><cmp>cond8</cmp><cmp>rca#@?#$?pos_ca_limpieza(nome_costo_agg)#%?=#%?txt#%?#@?set#%?a2329#%?=#%?var#%?nome_costo_agg#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>57</cmp><cmp>cond8</cmp><cmp>ind#@?#@?set#%?101292#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>58</cmp><cmp>cond8</cmp><cmp>inr#@?#@?oper#%?101292#%?numero_repeticion_limpieza#%?+#%?txt#%?1#%?</cmp></riga>
-<riga><cmp>59</cmp><cmp>cond8</cmp><cmp>rca#@?#$?pos_ca_limpieza(nome_costo_agg)#%?=#%?txt#%?#@?set#%?a2330#%?=#%?var#%?num_ca_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>60</cmp><cmp>cond8</cmp><cmp>rca#@?#@?cont</cmp></riga>
-<riga><cmp>61</cmp><cmp>cond8</cmp><cmp>run#@?#@?set#%?101293#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>62</cmp><cmp>cond8</cmp><cmp>run#@?#$?clase_linea_limpieza#%?!=#%?txt#%?#@?set#%?101293#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>63</cmp><cmp>cond8</cmp><cmp>run#@?#$?var_tmp_limpieza#%?!=#%?txt#%?1#@?set#%?101286#%?=#%?txt#%? class="bgclr"#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>64</cmp><cmp>cond8</cmp><cmp>run#@?#$?var_tmp_limpieza#%?=#%?txt#%?1#@?set#%?101286#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>65</cmp><cmp>cond8</cmp><cmp>rar2329#@?#@?set#%?101294#%?.=#%?txt#%?<td><small><small>#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>66</cmp><cmp>cond8</cmp><cmp>rar2329#@?#@?set#%?101294#%?.=#%?var#%?costes_agnadidos_limpieza(num_ca_limpieza)#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>67</cmp><cmp>cond8</cmp><cmp>rar2329#@?#@?set#%?101294#%?.=#%?txt#%?</small></small></td>#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>68</cmp><cmp>cond8</cmp><cmp>rar2329#@?#@?set#%?101295#%?.=#%?txt#%?<td><!-- cost#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>69</cmp><cmp>cond8</cmp><cmp>rar2329#@?#@?set#%?101295#%?.=#%?var#%?num_ca_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>71</cmp><cmp>cond8</cmp><cmp>rar2329#@?#@?set#%?101295#%?.=#%?txt#%? --></td>#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>72</cmp><cmp>cond8</cmp><cmp>rca#@?#$?numero_repeticion_limpieza#%?<#%?txt#%?2#@?break#%?cont</cmp></riga>
-<riga><cmp>73</cmp><cmp>cond8</cmp><cmp>rca#@?#$?array_fechas_limpieza(dia_limpieza)#%?!=#%?var#%?fecha_informe_limpieza#@?break#%?cont</cmp></riga>
-<riga><cmp>74</cmp><cmp>cond8</cmp><cmp>rca#@?#$?pos_ca_limpieza(nome_costo_agg)#%?=#%?txt#%?#@?break#%?cont</cmp></riga>
-<riga><cmp>75</cmp><cmp>cond8</cmp><cmp>rca#@?#@?set#%?101285#%?=#%?var#%?unita_occupata#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>76</cmp><cmp>cond8</cmp><cmp>rca#@?#$?linea_unidad_ca_limpieza(unidad_limpieza)#%?=#%?txt#%?#@?set#%?a2332#%?=#%?var#%?linea_tabla_ca_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>77</cmp><cmp>cond8</cmp><cmp>ind#@?#@?array#%?a2333#%?dat#%?</cmp></riga>
-<riga><cmp>78</cmp><cmp>cond8</cmp><cmp>rca#@?#@?set#%?101293#%?=#%?txt#%?<!-- cost#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>79</cmp><cmp>cond8</cmp><cmp>rca#@?#@?set#%?101293#%?.=#%?var#%?pos_ca_limpieza(nome_costo_agg)#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>80</cmp><cmp>cond8</cmp><cmp>rca#@?#@?set#%?101293#%?.=#%?txt#%? -->#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>82</cmp><cmp>cond8</cmp><cmp>rca#@?#@?set#%?a2332#%?=#%?var#%?linea_unidad_ca_limpieza(unidad_limpieza)#%?var#%?var_tmp_limpieza#%?var#%?moltiplica_max_costo_agg#%?</cmp></riga>
-<riga><cmp>83</cmp><cmp>cond8</cmp><cmp>rca#@?#@?set#%?101291#%?=#%?var#%?pos_ca_limpieza(nome_costo_agg)#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>84</cmp><cmp>cond8</cmp><cmp>rca#@?#@?oper#%?a2334#%?total_ca_limpieza(num_ca_limpieza)#%?+#%?var#%?moltiplica_max_costo_agg#%?</cmp></riga>
-<riga><cmp>85</cmp><cmp>cond8</cmp><cmp>rca#@?#@?cont</cmp></riga>
-<riga><cmp>86</cmp><cmp>cond8</cmp><cmp>run#@?#$?linea_unidad_ca_limpieza(unidad_limpieza)#%?=#%?txt#%?#@?set#%?a2332#%?=#%?var#%?linea_tabla_ca_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>87</cmp><cmp>cond8</cmp><cmp>rpt#@?#$?data_inizio#%?=#%?var#%?fecha_informe_limpieza#@?trunc#%?a2328#%?-3#%?#%?ini</cmp></riga>
-<riga><cmp>88</cmp><cmp>cond8</cmp><cmp>rar2329#@?#@?set#%?a2334#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>89</cmp><cmp>cond8</cmp><cmp>ind#@?#@?set#%?101297#%?=#%?txt#%?<tr class="headrow"><td>Habitación</td><td>Personas</td><td>Situación</td><td><small><small>Personas<br>en salida</small></small></td><td><small><small>Horario de<br>llegada</small></small></td>#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>90</cmp><cmp>cond8</cmp><cmp>run#@?#@?oper#%?101298#%?numero_repeticion_unidad_limpieza#%?+#%?txt#%?1#%?</cmp></riga>
-<riga><cmp>91</cmp><cmp>cond8</cmp><cmp>run#@?#@?set#%?101299#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>92</cmp><cmp>cond8</cmp><cmp>run#@?#$?numero_repeticion_unidad_limpieza#%?=#%?var#%?numero_repeticion_cabezera_limpieza#@?set#%?101299#%?=#%?var#%?linea_cabezera_tabla_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>93</cmp><cmp>cond8</cmp><cmp>run#@?#$?numero_repeticion_unidad_limpieza#%?=#%?var#%?numero_repeticion_cabezera_limpieza#@?set#%?101299#%?.=#%?var#%?cabezera_tabla_ca_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>94</cmp><cmp>cond8</cmp><cmp>run#@?#$?numero_repeticion_unidad_limpieza#%?=#%?var#%?numero_repeticion_cabezera_limpieza#@?set#%?101299#%?.=#%?txt#%?</tr>#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>95</cmp><cmp>cond8</cmp><cmp>run#@?#$?numero_repeticion_unidad_limpieza#%?=#%?var#%?numero_repeticion_cabezera_limpieza#@?set#%?101298#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>1</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?305#%?=#%?var#%?cognome#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>2</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?306#%?=#%?var#%?cognome#%?txt#%? #%?txt#%?#%?</cmp></riga>
-<riga><cmp>3</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?trunc#%?306#%?6#%?#%?ini</cmp></riga>
-<riga><cmp>4</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?306#%?=#%?var#%?apel_no_esp_ec#%?txt#%?#%?txt#%?#%?url</cmp></riga>
-<riga><cmp>1</cmp><cmp>cond6</cmp><cmp>rpt#@?#@?set#%?102#%?=#%?var#%?cognome#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>87</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?codice_fiscale_struttura#%?!=#%?txt#%?#@?set#%?73#%?=#%?txt#%?- N.I.F. #%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>88</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?codice_fiscale_struttura#%?!=#%?txt#%?#@?set#%?73#%?.=#%?var#%?codice_fiscale_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>89</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?76#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>92</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?telefono_struttura#%?!=#%?txt#%?#@?set#%?76#%?=#%?txt#%?Tel. #%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>94</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?telefono_struttura#%?!=#%?txt#%?#@?set#%?76#%?.=#%?var#%?telefono_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>97</cmp><cmp>cond4</cmp><cmp>rpt#@?and#$?telefono_struttura#%?!=#%?txt#%?#$?sito_web_struttura#%?!=#%?txt#%?#@?set#%?76#%?.=#%?txt#%? - #%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>98</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?sito_web_struttura#%?!=#%?txt#%?#@?set#%?76#%?.=#%?var#%?sito_web_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>99</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?74#%?=#%?var#%?nome#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>100</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?75#%?=#%?var#%?cognome#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>101</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?98#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>102</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?98#%?=#%?txt#%?, #%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>103</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?98#%?.=#%?var#%?numcivico#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>104</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?68#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>105</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?citta#%?!=#%?txt#%?#@?set#%?68#%?.=#%?var#%?citta#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>107</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?68#%?.=#%?txt#%? (#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>108</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?68#%?.=#%?var#%?regione#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>109</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?68#%?.=#%?txt#%?)#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>110</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?69#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>111</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?cap#%?!=#%?txt#%?#@?set#%?69#%?.=#%?var#%?cap#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>112</cmp><cmp>cond4</cmp><cmp>rpt#@?and#$?cap#%?!=#%?txt#%?#$?nazione#%?!=#%?txt#%?#@?set#%?69#%?.=#%?txt#%? #%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>113</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?nazione#%?!=#%?txt#%?#@?set#%?69#%?.=#%?var#%?nazione#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>114</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?421#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>115</cmp><cmp>cond4</cmp><cmp>rpt#@?and#$?data_inizio#%?=#%?txt#%?#$?metodo_ultimo_pagamento#%?!=#%?txt#%?#@?set#%?421#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>116</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?101301#%?=#%?txt#%?<img src="#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>117</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?101301#%?.=#%?var#%?logo_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>118</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?101301#%?.=#%?txt#%?" alt="Logo" style="float: right;">#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>25</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?409#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>26</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?iva_porc_vect_fact(num_iva_fact)#%?=#%?var#%?percentuale_tasse_tariffa#$?num_ripeticion_fact#%?>#%?txt#%?1#@?set#%?409#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>27</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?410#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>30</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?ens_tarifa_fact#%?=#%?txt#%?1#$?sconto#%?!=#%?txt#%?0#@?set#%?410#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>31</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?411#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>32</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?426#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>36</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?427#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>38</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?423#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>39</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?nome_costo_agg#%?=#%?var#%?nombre_coste_tasa_fact#@?set#%?423#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>40</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?iva_porc_vect_fact(num_iva_fact)#%?=#%?var#%?percentuale_tasse_costo_agg#$?valore_costo_agg#%?!=#%?txt#%?0#$?num_ripeticion_fact#%?>#%?txt#%?1#$?ens_coste_tasa_fact#%?!=#%?txt#%?1#@?set#%?411#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>42</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?336#%?=#%?var#%?percentuale_tasse_tariffa#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>43</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?var_tmp_fact#%?=#%?txt#%?#@?set#%?336#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>44</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?iva_porc_exist_fact(var_tmp_fact)#%?=#%?txt#%?1#@?break#%?cont</cmp></riga>
-<riga><cmp>46</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?408#%?num_iva_fact#%?+#%?txt#%?1#%?</cmp></riga>
-<riga><cmp>48</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?417#%?=#%?var#%?num_iva_fact#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>52</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?a1#%?=#%?var#%?var_tmp_fact#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>60</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?a2#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>61</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?cont</cmp></riga>
-<riga><cmp>65</cmp><cmp>cond2</cmp><cmp>rpt#@?or#$?valore_costo_agg#%?=#%?txt#%?0#$?valore_costo_agg#%?=#%?txt#%?#$?ens_coste_tasa_fact#%?=#%?txt#%?1#@?break#%?cont</cmp></riga>
-<riga><cmp>75</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?336#%?=#%?var#%?percentuale_tasse_costo_agg#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>76</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?var_tmp_fact#%?=#%?txt#%?#@?set#%?336#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>81</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?iva_porc_exist_fact(var_tmp_fact)#%?=#%?txt#%?1#@?break#%?cont</cmp></riga>
-<riga><cmp>83</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?408#%?num_iva_fact#%?+#%?txt#%?1#%?</cmp></riga>
-<riga><cmp>84</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?417#%?=#%?var#%?num_iva_fact#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>86</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?a1#%?=#%?var#%?var_tmp_fact#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>87</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?a2#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>88</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?cont</cmp></riga>
-<riga><cmp>89</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?351#%?valore_costo_agg_senza_tasse#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>90</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_coste_tasa_fact#%?=#%?txt#%?1#@?oper#%?351#%?valore_costo_agg#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>91</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?342#%?=#%?var#%?nome_costo_agg#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>95</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_coste_agn_fact#%?=#%?txt#%?1#@?oper#%?343#%?tot_no_iva_fact#%?+#%?var#%?valore_costo_agg_senza_tasse#%?</cmp></riga>
-<riga><cmp>100</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_coste_agn_fact#%?=#%?txt#%?1#@?oper#%?413#%?tot_parc_no_iva_fact#%?+#%?var#%?valore_costo_agg_senza_tasse#%?</cmp></riga>
-<riga><cmp>103</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_coste_agn_fact#%?=#%?txt#%?1#@?oper#%?414#%?tot_parc_iva_fact#%?+#%?var#%?tasse_costo_agg#%?</cmp></riga>
-<riga><cmp>105</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_coste_tasa_fact#%?=#%?txt#%?1#@?oper#%?425#%?tot_costes_tasa_fact#%?+#%?var#%?valore_costo_agg#%?</cmp></riga>
-<riga><cmp>106</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?350#%?tot_no_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>108</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?415#%?tot_parc_no_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>110</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?416#%?tot_parc_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>111</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?424#%?coste_tot_fact#%?-#%?var#%?tot_no_iva_fact#%?</cmp></riga>
-<riga><cmp>112</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?424#%?iva_fact#%?-#%?var#%?tot_costes_tasa_fact#%?</cmp></riga>
-<riga><cmp>113</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?349#%?iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>114</cmp><cmp>cond2</cmp><cmp>rpt#@?or#$?ens_coste_agn_fact#%?!=#%?txt#%?1#$?percentuale_tasse_costo_agg#%?!=#%?txt#%?-1#@?break#%?cont</cmp></riga>
-<riga><cmp>115</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?426#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>116</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?411#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>117</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?cont</cmp></riga>
-<riga><cmp>118</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?max_num_iva_fact#%?>#%?txt#%?1#@?set#%?427#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>119</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ultima_reserva_fact#%?=#%?var#%?numero_prenotazione#@?break#%?</cmp></riga>
-<riga><cmp>120</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?339#%?=#%?var#%?numero_prenotazione#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>121</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_tarifa_fact#%?=#%?txt#%?1#@?oper#%?343#%?tot_no_iva_fact#%?+#%?var#%?costo_tariffa_senza_tasse#%?</cmp></riga>
-<riga><cmp>122</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_tarifa_fact#%?=#%?txt#%?1#@?oper#%?413#%?tot_parc_no_iva_fact#%?+#%?var#%?costo_tariffa_senza_tasse#%?</cmp></riga>
-<riga><cmp>123</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_tarifa_fact#%?=#%?txt#%?1#@?oper#%?414#%?tot_parc_iva_fact#%?+#%?var#%?tasse_tariffa#%?</cmp></riga>
-<riga><cmp>124</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_descuento_fact#%?=#%?txt#%?1#@?oper#%?343#%?tot_no_iva_fact#%?-#%?var#%?sconto_senza_tasse#%?</cmp></riga>
-<riga><cmp>125</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_descuento_fact#%?=#%?txt#%?1#@?oper#%?413#%?tot_parc_no_iva_fact#%?-#%?var#%?sconto_senza_tasse#%?</cmp></riga>
-<riga><cmp>126</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_descuento_fact#%?=#%?txt#%?1#@?oper#%?414#%?tot_parc_iva_fact#%?-#%?var#%?tasse_sconto#%?</cmp></riga>
-<riga><cmp>128</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?353#%?costo_tariffa_senza_tasse#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>129</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?352#%?sconto_senza_tasse#%?*#%?txt#%?-1#%?</cmp></riga>
-<riga><cmp>130</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?350#%?tot_no_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>131</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?415#%?tot_parc_no_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>132</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?416#%?tot_parc_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>133</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?424#%?coste_tot_fact#%?-#%?var#%?tot_no_iva_fact#%?</cmp></riga>
-<riga><cmp>134</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?424#%?iva_fact#%?-#%?var#%?tot_costes_tasa_fact#%?</cmp></riga>
-<riga><cmp>135</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?349#%?iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>136</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?une_descuento_a_tarifa#%?=#%?txt#%?SI#@?oper#%?353#%?costo_tariffa_senza_tasse#%?-#%?var#%?sconto_senza_tasse#%?</cmp></riga>
-<riga><cmp>137</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?une_descuento_a_tarifa#%?=#%?txt#%?SI#@?set#%?410#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>138</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?418#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>139</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?num_persone_tot#%?!=#%?txt#%?#$?num_persone_tot#%?!=#%?txt#%?0#@?set#%?418#%?=#%?txt#%? para x personas#%?txt#%?x#%?var#%?num_persone_tot#%?</cmp></riga>
-<riga><cmp>140</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?num_ripeticion_fact#%?>#%?txt#%?1#@?break#%?</cmp></riga>
-<riga><cmp>141</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?347#%?coste_tot_fact#%?+#%?var#%?costo_tot#%?</cmp></riga>
-<riga><cmp>142</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?348#%?coste_tot_fact#%?+#%?txt#%?0#%?</cmp></riga>
-<riga><cmp>143</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?codice_fiscale_struttura#%?!=#%?txt#%?#@?set#%?330#%?=#%?txt#%?- N.I.F. #%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>144</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?codice_fiscale_struttura#%?!=#%?txt#%?#@?set#%?330#%?.=#%?var#%?codice_fiscale_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>145</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?telefono_struttura#%?!=#%?txt#%?#@?set#%?333#%?=#%?txt#%?Tel. #%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>146</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?telefono_struttura#%?!=#%?txt#%?#@?set#%?333#%?.=#%?var#%?telefono_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>147</cmp><cmp>cond2</cmp><cmp>inr#@?#@?set#%?339#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>148</cmp><cmp>cond2</cmp><cmp>inr#@?#@?oper#%?412#%?num_ripeticion_fact#%?+#%?txt#%?1#%?</cmp></riga>
-<riga><cmp>149</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?419#%?=#%?txt#%?SI#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>150</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?422#%?=#%?txt#%?nombre del coste a cosiderar como tasa#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>151</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?347#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>152</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?telefono_struttura#%?!=#%?txt#%?#$?sito_web_struttura#%?!=#%?txt#%?#@?set#%?333#%?.=#%?txt#%? - #%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>153</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?sito_web_struttura#%?!=#%?txt#%?#@?set#%?333#%?.=#%?var#%?sito_web_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>154</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?343#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>155</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?331#%?=#%?var#%?nome#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>156</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?332#%?=#%?var#%?cognome#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>157</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?355#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>158</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?355#%?=#%?txt#%?, #%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>159</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?355#%?.=#%?var#%?numcivico#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>160</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?325#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>161</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?citta#%?!=#%?txt#%?#@?set#%?325#%?.=#%?var#%?citta#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>162</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?325#%?.=#%?txt#%? (#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>163</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?325#%?.=#%?var#%?regione#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>164</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?325#%?.=#%?txt#%?)#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>165</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?326#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>166</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?cap#%?!=#%?txt#%?#@?set#%?326#%?.=#%?var#%?cap#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>167</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?cap#%?!=#%?txt#%?#$?nazione#%?!=#%?txt#%?#@?set#%?326#%?.=#%?txt#%? #%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>168</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?nazione#%?!=#%?txt#%?#@?set#%?326#%?.=#%?var#%?nazione#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>169</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?405#%?=#%?var#%?partita_iva#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>170</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?406#%?=#%?var#%?codice_fiscale#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>171</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?407#%?=#%?var#%?via#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>172</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?408#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>173</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?412#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>174</cmp><cmp>cond2</cmp><cmp>inr#@?#@?set#%?413#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>175</cmp><cmp>cond2</cmp><cmp>inr#@?#@?set#%?414#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>176</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?420#%?=#%?txt#%?<img src="#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>177</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?420#%?.=#%?var#%?logo_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>178</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?420#%?.=#%?txt#%?" alt="Logo" style="float: right;">#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>179</cmp><cmp>cond2</cmp><cmp>inr#@?#@?set#%?425#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>8</cmp><cmp>contreml</cmp><cmp>#!mln!#es</cmp></riga>
+<riga><cmp>5</cmp><cmp>cond9</cmp><cmp>ind#@?#@?set#%?102#%?=#%?txt#%?30#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>6</cmp><cmp>cond9</cmp><cmp>ind#@?#@?date#%?95#%?data_inizio_selezione#%?is#%?2#%?g</cmp></riga>
+<riga><cmp>7</cmp><cmp>cond9</cmp><cmp>ind#@?or#$?data_inizio_selezione#%?=#%?txt#%?#$?var_tmp_limpieza#%?>#%?var#%?data_fine_selezione#@?set#%?-1#%?=#%?txt#%?Este documento se debe mirar desde la tabla con las salidas y las reservas corrientes (entrada "reservas" en el menú de arriba --&gt; "salidas y corrientes") o se deben seleccionar por lo menos 2 días.#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>8</cmp><cmp>cond9</cmp><cmp>ind#@?#@?date#%?84#%?data_inizio_selezione#%?is#%?1#%?g</cmp></riga>
+<riga><cmp>9</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?87#%?=#%?var#%?unita_occupata#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>10</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?85#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>15</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?86#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>16</cmp><cmp>cond9</cmp><cmp>rpt#@?#$?data_inizio#%?=#%?var#%?fecha_informe_limpieza#@?set#%?85#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>17</cmp><cmp>cond9</cmp><cmp>rpt#@?#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#@?set#%?86#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>18</cmp><cmp>cond9</cmp><cmp>run#@?#@?set#%?87#%?=#%?var#%?nome_unita#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>19</cmp><cmp>cond9</cmp><cmp>rpt#@?and#$?llegada_limpieza#%?=#%?txt#%?1#$?situacion_limpieza(unidad_limpieza)#%?!=#%?txt#%?#@?set#%?a2322#%?=#%?txt#%?SAL+LLE#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>20</cmp><cmp>cond9</cmp><cmp>rpt#@?and#$?salida_limpieza#%?=#%?txt#%?1#$?situacion_limpieza(unidad_limpieza)#%?!=#%?txt#%?#@?set#%?a2322#%?=#%?txt#%?SAL+LLE#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>31</cmp><cmp>cond9</cmp><cmp>rpt#@?and#$?data_inizio#%?<#%?var#%?fecha_informe_limpieza#$?data_fine#%?>#%?var#%?fecha_informe_limpieza#@?set#%?a2322#%?=#%?txt#%?PERMANENCIA#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>33</cmp><cmp>cond9</cmp><cmp>rpt#@?and#$?llegada_limpieza#%?=#%?txt#%?1#$?situacion_limpieza(unidad_limpieza)#%?=#%?txt#%?#@?set#%?a2322#%?=#%?txt#%?LLEGADA#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>34</cmp><cmp>cond9</cmp><cmp>rpt#@?and#$?salida_limpieza#%?=#%?txt#%?1#$?situacion_limpieza(unidad_limpieza)#%?=#%?txt#%?#@?set#%?a2322#%?=#%?txt#%?SALIDA#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>35</cmp><cmp>cond9</cmp><cmp>ind#@?#@?date#%?89#%?fecha_informe_limpieza#%?da#%?0#%?g</cmp></riga>
+<riga><cmp>36</cmp><cmp>cond9</cmp><cmp>rpt#@?#@?set#%?95#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>37</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?data_inizio#%?=#%?var#%?fecha_informe_limpieza#$?data_inizio#%?<#%?var#%?fecha_informe_limpieza#@?set#%?95#%?=#%?var#%?num_persone#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>38</cmp><cmp>cond9</cmp><cmp>rpt#@?or#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#$?data_fine#%?<#%?var#%?fecha_informe_limpieza#@?set#%?95#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>39</cmp><cmp>cond9</cmp><cmp>rpt#@?#$?var_tmp_limpieza#%?!=#%?txt#%?#@?set#%?a2323#%?=#%?var#%?var_tmp_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>40</cmp><cmp>cond9</cmp><cmp>rpt#@?and#$?var_tmp_limpieza#%?!=#%?txt#%?#$?n_letti_agg#%?!=#%?txt#%?#@?set#%?a2323#%?.=#%?txt#%?+#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>41</cmp><cmp>cond9</cmp><cmp>rpt#@?and#$?var_tmp_limpieza#%?!=#%?txt#%?#$?n_letti_agg#%?!=#%?txt#%?#@?set#%?a2323#%?.=#%?var#%?n_letti_agg#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>42</cmp><cmp>cond9</cmp><cmp>rpt#@?#$?var_tmp_limpieza#%?!=#%?txt#%?#@?set#%?a2325#%?=#%?var#%?num_persone_tot#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>43</cmp><cmp>cond9</cmp><cmp>rpt#@?#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#@?set#%?a2324#%?=#%?var#%?num_persone#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>44</cmp><cmp>cond9</cmp><cmp>rpt#@?and#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#$?n_letti_agg#%?!=#%?txt#%?#@?set#%?a2324#%?.=#%?txt#%?+#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>45</cmp><cmp>cond9</cmp><cmp>rpt#@?and#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#$?n_letti_agg#%?!=#%?txt#%?#@?set#%?a2324#%?.=#%?var#%?n_letti_agg#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>46</cmp><cmp>cond9</cmp><cmp>run#@?#@?oper#%?90#%?tot_personas_limpieza#%?+#%?var#%?numero_personas_limpieza(unidad_limpieza)#%?</cmp></riga>
+<riga><cmp>47</cmp><cmp>cond9</cmp><cmp>rpt#@?#$?data_fine#%?=#%?var#%?fecha_informe_limpieza#@?set#%?a2326#%?=#%?var#%?num_persone_tot#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>48</cmp><cmp>cond9</cmp><cmp>run#@?#@?oper#%?91#%?tot_personas_llegada_limpieza#%?+#%?var#%?numero_personas_salida_limpieza(unidad_limpieza)#%?</cmp></riga>
+<riga><cmp>49</cmp><cmp>cond9</cmp><cmp>rpt#@?#$?data_inizio#%?=#%?var#%?fecha_informe_limpieza#@?set#%?a2327#%?=#%?var#%?num_persone_tot#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>50</cmp><cmp>cond9</cmp><cmp>run#@?#@?oper#%?92#%?tot_personas_salida_limpieza#%?+#%?var#%?numero_personas_llegada_limpieza(unidad_limpieza)#%?</cmp></riga>
+<riga><cmp>51</cmp><cmp>cond9</cmp><cmp>rpt#@?#$?data_inizio#%?=#%?var#%?fecha_informe_limpieza#@?set#%?a2328#%?=#%?var#%?orario_entrata_stimato#%?var#%?fecha_informe_limpieza#%?txt#%?#%?</cmp></riga>
+<riga><cmp>52</cmp><cmp>cond9</cmp><cmp>ind#@?#@?set#%?93#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>53</cmp><cmp>cond9</cmp><cmp>rca#@?#$?numero_repeticion_limpieza#%?!=#%?txt#%?1#@?break#%?cont</cmp></riga>
+<riga><cmp>54</cmp><cmp>cond9</cmp><cmp>rca#@?#@?set#%?95#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>55</cmp><cmp>cond9</cmp><cmp>rca#@?#$?giorni_costo_agg#%?{A}#%?txt#%?,#@?set#%?95#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>56</cmp><cmp>cond9</cmp><cmp>rca#@?#$?var_tmp_limpieza#%?=#%?txt#%?0#@?break#%?cont</cmp></riga>
+<riga><cmp>57</cmp><cmp>cond9</cmp><cmp>rca#@?#$?pos_ca_limpieza(nome_costo_agg)#%?=#%?txt#%?#@?oper#%?93#%?num_ca_limpieza#%?+#%?txt#%?1#%?</cmp></riga>
+<riga><cmp>58</cmp><cmp>cond9</cmp><cmp>rca#@?#$?pos_ca_limpieza(nome_costo_agg)#%?=#%?txt#%?#@?set#%?a2329#%?=#%?var#%?nome_costo_agg#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>59</cmp><cmp>cond9</cmp><cmp>ind#@?#@?set#%?94#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>60</cmp><cmp>cond9</cmp><cmp>inr#@?#@?oper#%?94#%?numero_repeticion_limpieza#%?+#%?txt#%?1#%?</cmp></riga>
+<riga><cmp>61</cmp><cmp>cond9</cmp><cmp>rca#@?#$?pos_ca_limpieza(nome_costo_agg)#%?=#%?txt#%?#@?set#%?a2330#%?=#%?var#%?num_ca_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>62</cmp><cmp>cond9</cmp><cmp>rca#@?#@?cont</cmp></riga>
+<riga><cmp>63</cmp><cmp>cond9</cmp><cmp>run#@?#@?set#%?95#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>64</cmp><cmp>cond9</cmp><cmp>run#@?#$?clase_linea_limpieza#%?!=#%?txt#%?#@?set#%?95#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>65</cmp><cmp>cond9</cmp><cmp>run#@?#$?var_tmp_limpieza#%?!=#%?txt#%?1#@?set#%?88#%?=#%?txt#%? class="bgclr"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>66</cmp><cmp>cond9</cmp><cmp>run#@?#$?var_tmp_limpieza#%?=#%?txt#%?1#@?set#%?88#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>67</cmp><cmp>cond9</cmp><cmp>rar2329#@?#@?set#%?96#%?.=#%?txt#%?<td><small><small>#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>68</cmp><cmp>cond9</cmp><cmp>rar2329#@?#@?set#%?96#%?.=#%?var#%?costes_agnadidos_limpieza(num_ca_limpieza)#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>69</cmp><cmp>cond9</cmp><cmp>rar2329#@?#@?set#%?96#%?.=#%?txt#%?</small></small></td>#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>71</cmp><cmp>cond9</cmp><cmp>rar2329#@?#@?set#%?97#%?.=#%?txt#%?<td><!-- cost#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>72</cmp><cmp>cond9</cmp><cmp>rar2329#@?#@?set#%?97#%?.=#%?var#%?num_ca_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>73</cmp><cmp>cond9</cmp><cmp>rar2329#@?#@?set#%?97#%?.=#%?txt#%? --></td>#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>74</cmp><cmp>cond9</cmp><cmp>rca#@?#$?numero_repeticion_limpieza#%?<#%?txt#%?2#@?break#%?cont</cmp></riga>
+<riga><cmp>75</cmp><cmp>cond9</cmp><cmp>rca#@?#$?array_fechas_limpieza(dia_limpieza)#%?!=#%?var#%?fecha_informe_limpieza#@?break#%?cont</cmp></riga>
+<riga><cmp>76</cmp><cmp>cond9</cmp><cmp>rca#@?#$?pos_ca_limpieza(nome_costo_agg)#%?=#%?txt#%?#@?break#%?cont</cmp></riga>
+<riga><cmp>77</cmp><cmp>cond9</cmp><cmp>rca#@?#@?set#%?87#%?=#%?var#%?unita_occupata#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>78</cmp><cmp>cond9</cmp><cmp>rca#@?#$?linea_unidad_ca_limpieza(unidad_limpieza)#%?=#%?txt#%?#@?set#%?a2332#%?=#%?var#%?linea_tabla_ca_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>79</cmp><cmp>cond9</cmp><cmp>ind#@?#@?array#%?a2333#%?dat#%?</cmp></riga>
+<riga><cmp>80</cmp><cmp>cond9</cmp><cmp>rca#@?#@?set#%?95#%?=#%?txt#%?<!-- cost#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>82</cmp><cmp>cond9</cmp><cmp>rca#@?#@?set#%?95#%?.=#%?var#%?pos_ca_limpieza(nome_costo_agg)#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>83</cmp><cmp>cond9</cmp><cmp>rca#@?#@?set#%?95#%?.=#%?txt#%? -->#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>84</cmp><cmp>cond9</cmp><cmp>rca#@?#@?set#%?a2332#%?=#%?var#%?linea_unidad_ca_limpieza(unidad_limpieza)#%?var#%?var_tmp_limpieza#%?var#%?moltiplica_max_costo_agg#%?</cmp></riga>
+<riga><cmp>85</cmp><cmp>cond9</cmp><cmp>rca#@?#@?set#%?93#%?=#%?var#%?pos_ca_limpieza(nome_costo_agg)#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>86</cmp><cmp>cond9</cmp><cmp>rca#@?#@?oper#%?a2334#%?total_ca_limpieza(num_ca_limpieza)#%?+#%?var#%?moltiplica_max_costo_agg#%?</cmp></riga>
+<riga><cmp>87</cmp><cmp>cond9</cmp><cmp>rca#@?#@?cont</cmp></riga>
+<riga><cmp>88</cmp><cmp>cond9</cmp><cmp>run#@?#$?linea_unidad_ca_limpieza(unidad_limpieza)#%?=#%?txt#%?#@?set#%?a2332#%?=#%?var#%?linea_tabla_ca_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>89</cmp><cmp>cond9</cmp><cmp>rpt#@?#$?data_inizio#%?=#%?var#%?fecha_informe_limpieza#@?trunc#%?a2328#%?-3#%?#%?ini</cmp></riga>
+<riga><cmp>90</cmp><cmp>cond9</cmp><cmp>rar2329#@?#@?set#%?a2334#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>91</cmp><cmp>cond9</cmp><cmp>ind#@?#@?set#%?99#%?=#%?txt#%?<tr class="headrow"><td>Habitación</td><td>Personas</td><td>Situación</td><td><small><small>Personas<br>en salida</small></small></td><td><small><small>Horario de<br>llegada</small></small></td>#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>92</cmp><cmp>cond9</cmp><cmp>run#@?#@?oper#%?100#%?numero_repeticion_unidad_limpieza#%?+#%?txt#%?1#%?</cmp></riga>
+<riga><cmp>93</cmp><cmp>cond9</cmp><cmp>run#@?#@?set#%?101#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>94</cmp><cmp>cond9</cmp><cmp>run#@?#$?numero_repeticion_unidad_limpieza#%?=#%?var#%?numero_repeticion_cabezera_limpieza#@?set#%?101#%?=#%?var#%?linea_cabezera_tabla_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>95</cmp><cmp>cond9</cmp><cmp>run#@?#$?numero_repeticion_unidad_limpieza#%?=#%?var#%?numero_repeticion_cabezera_limpieza#@?set#%?101#%?.=#%?var#%?cabezera_tabla_ca_limpieza#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>96</cmp><cmp>cond9</cmp><cmp>run#@?#$?numero_repeticion_unidad_limpieza#%?=#%?var#%?numero_repeticion_cabezera_limpieza#@?set#%?101#%?.=#%?txt#%?</tr>#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>97</cmp><cmp>cond9</cmp><cmp>run#@?#$?numero_repeticion_unidad_limpieza#%?=#%?var#%?numero_repeticion_cabezera_limpieza#@?set#%?100#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>1</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?104#%?=#%?var#%?cognome#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>2</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?105#%?=#%?var#%?cognome#%?txt#%? #%?txt#%?#%?</cmp></riga>
+<riga><cmp>3</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?trunc#%?105#%?6#%?#%?ini</cmp></riga>
+<riga><cmp>4</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?105#%?=#%?var#%?apel_no_esp_eb#%?txt#%?#%?txt#%?#%?url</cmp></riga>
+<riga><cmp>5</cmp><cmp>cond8</cmp><cmp>rpt#@?#$?ultima_prenotazione_per_cliente#%?=#%?txt#%?1#@?break#%?cont</cmp></riga>
+<riga><cmp>6</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?a2340#%?.=#%?var#%?url_base_pagine_web#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>7</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?a2340#%?.=#%?txt#%?mdl_confirma_reserva.php?cn=#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>8</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?a2340#%?.=#%?var#%?apel_no_esp_eb#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>9</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?a2340#%?.=#%?txt#%?&cp=#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>10</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?a2340#%?.=#%?var#%?codice_prenotazione#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>11</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?a2340#%?.=#%?txt#%?&fe=1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>12</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?a2340#%?.=#%?var#%?avanzamento_riga#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>13</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?a2340#%?.=#%?var#%?avanzamento_riga#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>14</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?set#%?a2341#%?=#%?var#%?arr_enlaces_eb(numero_cliente)#%?txt#%?mdl_confirma_reserva.php?cn=#%?txt#%?confirm_reservation_tpl.php?cn=#%?</cmp></riga>
+<riga><cmp>15</cmp><cmp>cond8</cmp><cmp>rpt#@?#@?cont</cmp></riga>
+<riga><cmp>16</cmp><cmp>cond8</cmp><cmp>rpt#@?#$?ultima_prenotazione_per_cliente#%?!=#%?txt#%?1#@?set#%?-2#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>1</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?20#%?=#%?var#%?cognome#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>2</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?21#%?=#%?var#%?cognome#%?txt#%? #%?txt#%?#%?</cmp></riga>
+<riga><cmp>3</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?trunc#%?21#%?6#%?#%?ini</cmp></riga>
+<riga><cmp>4</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?21#%?=#%?var#%?apel_no_esp_ec#%?txt#%?#%?txt#%?#%?url</cmp></riga>
+<riga><cmp>5</cmp><cmp>cond7</cmp><cmp>rpt#@?#$?ultima_prenotazione_per_cliente#%?=#%?txt#%?1#@?break#%?cont</cmp></riga>
+<riga><cmp>6</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2336#%?.=#%?var#%?url_base_pagine_web#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>7</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2336#%?.=#%?txt#%?mdl_confirma_reserva.php?cn=#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>8</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2336#%?.=#%?var#%?apel_no_esp_ec#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>9</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2336#%?.=#%?txt#%?&cp=#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>10</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2336#%?.=#%?var#%?codice_prenotazione#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>11</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2336#%?.=#%?var#%?avanzamento_riga#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>12</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2336#%?.=#%?var#%?avanzamento_riga#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>13</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2337#%?=#%?var#%?arr_enlaces_ec(numero_cliente)#%?txt#%?mdl_confirma_reserva.php?cn=#%?txt#%?confirm_reservation_tpl.php?cn=#%?</cmp></riga>
+<riga><cmp>14</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2338#%?.=#%?txt#%?Apellido: #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>15</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2338#%?.=#%?var#%?cognome#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>16</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2338#%?.=#%?var#%?avanzamento_riga#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>17</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2338#%?.=#%?txt#%?Código reserva: #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>18</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2338#%?.=#%?var#%?codice_prenotazione#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>19</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2338#%?.=#%?var#%?avanzamento_riga#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>20</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2338#%?.=#%?var#%?avanzamento_riga#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>21</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2339#%?=#%?var#%?arr_datos_acceso_ec(numero_cliente)#%?txt#%?Apellido:#%?txt#%?Surname:#%?</cmp></riga>
+<riga><cmp>22</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?set#%?a2339#%?=#%?var#%?arr_datos_acceso_en_ec(numero_cliente)#%?txt#%?Código reserva:#%?txt#%?Reservation code:#%?</cmp></riga>
+<riga><cmp>23</cmp><cmp>cond7</cmp><cmp>rpt#@?#@?cont</cmp></riga>
+<riga><cmp>24</cmp><cmp>cond7</cmp><cmp>rpt#@?#$?ultima_prenotazione_per_cliente#%?!=#%?txt#%?1#@?set#%?-2#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>1</cmp><cmp>cond6</cmp><cmp>rpt#@?#@?set#%?19#%?=#%?var#%?cognome#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>87</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?codice_fiscale_struttura#%?!=#%?txt#%?#@?set#%?14#%?=#%?txt#%?- N.I.F. #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>88</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?codice_fiscale_struttura#%?!=#%?txt#%?#@?set#%?14#%?.=#%?var#%?codice_fiscale_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>89</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?17#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>92</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?telefono_struttura#%?!=#%?txt#%?#@?set#%?17#%?=#%?txt#%?Tel. #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>94</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?telefono_struttura#%?!=#%?txt#%?#@?set#%?17#%?.=#%?var#%?telefono_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>97</cmp><cmp>cond4</cmp><cmp>rpt#@?and#$?telefono_struttura#%?!=#%?txt#%?#$?sito_web_struttura#%?!=#%?txt#%?#@?set#%?17#%?.=#%?txt#%? - #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>98</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?sito_web_struttura#%?!=#%?txt#%?#@?set#%?17#%?.=#%?var#%?sito_web_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>99</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?15#%?=#%?var#%?nome#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>100</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?16#%?=#%?var#%?cognome#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>101</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?18#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>102</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?18#%?=#%?txt#%?, #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>103</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?18#%?.=#%?var#%?numcivico#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>104</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?12#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>105</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?citta#%?!=#%?txt#%?#@?set#%?12#%?.=#%?var#%?citta#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>107</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?12#%?.=#%?txt#%? (#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>108</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?12#%?.=#%?var#%?regione#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>109</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?12#%?.=#%?txt#%?)#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>110</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?13#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>111</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?cap#%?!=#%?txt#%?#@?set#%?13#%?.=#%?var#%?cap#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>112</cmp><cmp>cond4</cmp><cmp>rpt#@?and#$?cap#%?!=#%?txt#%?#$?nazione#%?!=#%?txt#%?#@?set#%?13#%?.=#%?txt#%? #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>113</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?nazione#%?!=#%?txt#%?#@?set#%?13#%?.=#%?var#%?nazione#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>114</cmp><cmp>cond4</cmp><cmp>rpt#@?#@?set#%?57#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>115</cmp><cmp>cond4</cmp><cmp>rpa#@?and#$?data_inizio#%?=#%?txt#%?#$?ultimo_pagamento#%?=#%?txt#%?1#$?metodo_pagamento#%?!=#%?txt#%?#@?set#%?57#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>116</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?103#%?=#%?txt#%?<img src="#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>117</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?103#%?.=#%?var#%?logo_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>118</cmp><cmp>cond4</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?103#%?.=#%?txt#%?" alt="Logo" style="float: right;">#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>25</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?45#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>26</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?iva_porc_vect_fact(num_iva_fact)#%?=#%?var#%?percentuale_tasse_tariffa#$?num_ripeticion_fact#%?>#%?txt#%?1#@?set#%?45#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>27</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?46#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>30</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?ens_tarifa_fact#%?=#%?txt#%?1#$?sconto#%?!=#%?txt#%?0#@?set#%?46#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>31</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?47#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>32</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?62#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>36</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?63#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>38</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?59#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>39</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?nome_costo_agg#%?=#%?var#%?nombre_coste_tasa_fact#@?set#%?59#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>40</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?iva_porc_vect_fact(num_iva_fact)#%?=#%?var#%?percentuale_tasse_costo_agg#$?valore_costo_agg#%?!=#%?txt#%?0#$?num_ripeticion_fact#%?>#%?txt#%?1#$?ens_coste_tasa_fact#%?!=#%?txt#%?1#@?set#%?47#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>42</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?28#%?=#%?var#%?percentuale_tasse_tariffa#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>43</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?var_tmp_fact#%?=#%?txt#%?#@?set#%?28#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>44</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?121#%?=#%?var#%?var_tmp_fact#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>46</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?iva_porc_exist_fact(var_tmp_fact)#%?=#%?txt#%?1#@?break#%?cont</cmp></riga>
+<riga><cmp>48</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?44#%?num_iva_fact#%?+#%?txt#%?1#%?</cmp></riga>
+<riga><cmp>52</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?53#%?=#%?var#%?num_iva_fact#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>60</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?a1#%?=#%?var#%?var_tmp_fact#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>61</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?a2#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>65</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?cont</cmp></riga>
+<riga><cmp>75</cmp><cmp>cond2</cmp><cmp>rpt#@?or#$?valore_costo_agg#%?=#%?txt#%?0#$?valore_costo_agg#%?=#%?txt#%?#$?ens_coste_tasa_fact#%?=#%?txt#%?1#@?break#%?cont</cmp></riga>
+<riga><cmp>76</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?28#%?=#%?var#%?percentuale_tasse_costo_agg#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>81</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?var_tmp_fact#%?=#%?txt#%?#@?set#%?28#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>83</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?iva_porc_exist_fact(var_tmp_fact)#%?=#%?txt#%?1#@?break#%?cont</cmp></riga>
+<riga><cmp>84</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?44#%?num_iva_fact#%?+#%?txt#%?1#%?</cmp></riga>
+<riga><cmp>86</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?53#%?=#%?var#%?num_iva_fact#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>87</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?a1#%?=#%?var#%?var_tmp_fact#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>88</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?a2#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>89</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?cont</cmp></riga>
+<riga><cmp>90</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?37#%?valore_costo_agg_senza_tasse#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>91</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_coste_tasa_fact#%?=#%?txt#%?1#@?oper#%?37#%?valore_costo_agg#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>95</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?31#%?=#%?var#%?nome_costo_agg#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>100</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?32#%?tot_no_iva_fact#%?-#%?var#%?tot_parc_no_iva_fact#%?</cmp></riga>
+<riga><cmp>105</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_coste_agn_fact#%?=#%?txt#%?1#@?oper#%?49#%?tot_parc_no_iva_fact#%?+#%?var#%?valore_costo_agg_senza_tasse#%?</cmp></riga>
+<riga><cmp>106</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_coste_agn_fact#%?=#%?txt#%?1#@?oper#%?50#%?tot_parc_iva_fact#%?+#%?var#%?tasse_costo_agg#%?</cmp></riga>
+<riga><cmp>108</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_coste_agn_fact#%?=#%?txt#%?1#@?oper#%?120#%?coste_tot_parc_fact#%?+#%?var#%?valore_costo_agg#%?</cmp></riga>
+<riga><cmp>110</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_coste_tasa_fact#%?=#%?txt#%?1#@?oper#%?61#%?tot_costes_tasa_fact#%?+#%?var#%?valore_costo_agg#%?</cmp></riga>
+<riga><cmp>111</cmp><cmp>cond2</cmp><cmp>rpt#@?or#$?redondea_sobre_totales_fact#%?!=#%?txt#%?SI#$?ens_coste_agn_fact#%?!=#%?txt#%?1#@?break#%?cont</cmp></riga>
+<riga><cmp>112</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?28#%?var_tmp_fact#%?+#%?txt#%?100#%?</cmp></riga>
+<riga><cmp>113</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?49#%?coste_tot_parc_fact#%?*#%?txt#%?100#%?</cmp></riga>
+<riga><cmp>114</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?49#%?tot_parc_no_iva_fact#%?/#%?var#%?var_tmp_fact#%?0.01</cmp></riga>
+<riga><cmp>115</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?50#%?coste_tot_parc_fact#%?-#%?var#%?tot_parc_no_iva_fact#%?</cmp></riga>
+<riga><cmp>116</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?cont</cmp></riga>
+<riga><cmp>117</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?32#%?tot_no_iva_fact#%?+#%?var#%?tot_parc_no_iva_fact#%?</cmp></riga>
+<riga><cmp>118</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?36#%?tot_no_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>119</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?51#%?tot_parc_no_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>120</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?52#%?tot_parc_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>121</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?60#%?coste_tot_fact#%?-#%?var#%?tot_no_iva_fact#%?</cmp></riga>
+<riga><cmp>122</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?60#%?iva_fact#%?-#%?var#%?tot_costes_tasa_fact#%?</cmp></riga>
+<riga><cmp>123</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?35#%?iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>125</cmp><cmp>cond2</cmp><cmp>rpt#@?or#$?ens_coste_agn_fact#%?!=#%?txt#%?1#$?percentuale_tasse_costo_agg#%?!=#%?txt#%?-1#@?break#%?cont</cmp></riga>
+<riga><cmp>126</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?62#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>128</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?47#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>129</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?cont</cmp></riga>
+<riga><cmp>130</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?max_num_iva_fact#%?>#%?txt#%?1#@?set#%?63#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>132</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ultima_reserva_fact#%?=#%?var#%?numero_prenotazione#@?break#%?</cmp></riga>
+<riga><cmp>133</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?30#%?=#%?var#%?numero_prenotazione#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>134</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?32#%?tot_no_iva_fact#%?-#%?var#%?tot_parc_no_iva_fact#%?</cmp></riga>
+<riga><cmp>135</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_tarifa_fact#%?=#%?txt#%?1#@?oper#%?49#%?tot_parc_no_iva_fact#%?+#%?var#%?costo_tariffa_senza_tasse#%?</cmp></riga>
+<riga><cmp>136</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_tarifa_fact#%?=#%?txt#%?1#@?oper#%?50#%?tot_parc_iva_fact#%?+#%?var#%?tasse_tariffa#%?</cmp></riga>
+<riga><cmp>137</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_tarifa_fact#%?=#%?txt#%?1#@?oper#%?120#%?coste_tot_parc_fact#%?+#%?var#%?costo_tariffa#%?</cmp></riga>
+<riga><cmp>138</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_descuento_fact#%?=#%?txt#%?1#@?oper#%?49#%?tot_parc_no_iva_fact#%?-#%?var#%?sconto_senza_tasse#%?</cmp></riga>
+<riga><cmp>139</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_descuento_fact#%?=#%?txt#%?1#@?oper#%?50#%?tot_parc_iva_fact#%?-#%?var#%?tasse_sconto#%?</cmp></riga>
+<riga><cmp>140</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?ens_descuento_fact#%?=#%?txt#%?1#@?oper#%?120#%?coste_tot_parc_fact#%?-#%?var#%?sconto#%?</cmp></riga>
+<riga><cmp>141</cmp><cmp>cond2</cmp><cmp>rpt#@?or#$?redondea_sobre_totales_fact#%?!=#%?txt#%?SI#$?ens_tarifa_fact#%?!=#%?txt#%?1#@?break#%?cont</cmp></riga>
+<riga><cmp>142</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?28#%?porc_tasas_tar_fact#%?+#%?txt#%?100#%?</cmp></riga>
+<riga><cmp>143</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?49#%?coste_tot_parc_fact#%?*#%?txt#%?100#%?</cmp></riga>
+<riga><cmp>144</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?49#%?tot_parc_no_iva_fact#%?/#%?var#%?var_tmp_fact#%?0.01</cmp></riga>
+<riga><cmp>145</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?50#%?coste_tot_parc_fact#%?-#%?var#%?tot_parc_no_iva_fact#%?</cmp></riga>
+<riga><cmp>146</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?cont</cmp></riga>
+<riga><cmp>147</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?32#%?tot_no_iva_fact#%?+#%?var#%?tot_parc_no_iva_fact#%?</cmp></riga>
+<riga><cmp>148</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?39#%?costo_tariffa_senza_tasse#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>149</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?38#%?sconto_senza_tasse#%?*#%?txt#%?-1#%?</cmp></riga>
+<riga><cmp>150</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?36#%?tot_no_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>151</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?51#%?tot_parc_no_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>152</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?52#%?tot_parc_iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>153</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?60#%?coste_tot_fact#%?-#%?var#%?tot_no_iva_fact#%?</cmp></riga>
+<riga><cmp>154</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?60#%?iva_fact#%?-#%?var#%?tot_costes_tasa_fact#%?</cmp></riga>
+<riga><cmp>155</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?35#%?iva_fact#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>156</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?une_descuento_a_tarifa#%?=#%?txt#%?SI#@?oper#%?39#%?costo_tariffa_senza_tasse#%?-#%?var#%?sconto_senza_tasse#%?</cmp></riga>
+<riga><cmp>157</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?une_descuento_a_tarifa#%?=#%?txt#%?SI#@?set#%?46#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>158</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?54#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>159</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?num_persone_tot#%?!=#%?txt#%?#$?num_persone_tot#%?!=#%?txt#%?0#@?set#%?54#%?=#%?txt#%? para x personas#%?txt#%?x#%?var#%?num_persone_tot#%?</cmp></riga>
+<riga><cmp>160</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?num_ripeticion_fact#%?>#%?txt#%?1#@?break#%?</cmp></riga>
+<riga><cmp>161</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?33#%?coste_tot_fact#%?+#%?var#%?costo_tot#%?</cmp></riga>
+<riga><cmp>162</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?oper#%?34#%?coste_tot_fact#%?+#%?txt#%?0#%?</cmp></riga>
+<riga><cmp>163</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?codice_fiscale_struttura#%?!=#%?txt#%?#@?set#%?24#%?=#%?txt#%?- N.I.F. #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>164</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?codice_fiscale_struttura#%?!=#%?txt#%?#@?set#%?24#%?.=#%?var#%?codice_fiscale_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>165</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?telefono_struttura#%?!=#%?txt#%?#@?set#%?27#%?=#%?txt#%?Tel. #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>166</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?telefono_struttura#%?!=#%?txt#%?#@?set#%?27#%?.=#%?var#%?telefono_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>167</cmp><cmp>cond2</cmp><cmp>inr#@?#@?set#%?30#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>168</cmp><cmp>cond2</cmp><cmp>inr#@?#@?oper#%?48#%?num_ripeticion_fact#%?+#%?txt#%?1#%?</cmp></riga>
+<riga><cmp>169</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?55#%?=#%?txt#%?SI#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>170</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?119#%?=#%?txt#%?SI#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>171</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?58#%?=#%?txt#%?nombre del coste a cosiderar como tasa#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>172</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?33#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>173</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?telefono_struttura#%?!=#%?txt#%?#$?sito_web_struttura#%?!=#%?txt#%?#@?set#%?27#%?.=#%?txt#%? - #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>174</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?sito_web_struttura#%?!=#%?txt#%?#@?set#%?27#%?.=#%?var#%?sito_web_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>175</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?32#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>176</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?25#%?=#%?var#%?nome#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>177</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?26#%?=#%?var#%?cognome#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>178</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?40#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>179</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?40#%?=#%?txt#%?, #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>180</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?40#%?.=#%?var#%?numcivico#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>181</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?22#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>182</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?citta#%?!=#%?txt#%?#@?set#%?22#%?.=#%?var#%?citta#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>183</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?22#%?.=#%?txt#%? (#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>184</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?22#%?.=#%?var#%?regione#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>185</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?regione#%?!=#%?txt#%?#@?set#%?22#%?.=#%?txt#%?)#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>186</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?23#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>187</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?cap#%?!=#%?txt#%?#@?set#%?23#%?.=#%?var#%?cap#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>188</cmp><cmp>cond2</cmp><cmp>rpt#@?and#$?cap#%?!=#%?txt#%?#$?nazione#%?!=#%?txt#%?#@?set#%?23#%?.=#%?txt#%? #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>189</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?nazione#%?!=#%?txt#%?#@?set#%?23#%?.=#%?var#%?nazione#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>190</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?41#%?=#%?var#%?partita_iva#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>191</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?42#%?=#%?var#%?codice_fiscale#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>192</cmp><cmp>cond2</cmp><cmp>rpt#@?#@?set#%?43#%?=#%?var#%?via#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>193</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?44#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>194</cmp><cmp>cond2</cmp><cmp>ind#@?#@?set#%?48#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>195</cmp><cmp>cond2</cmp><cmp>inr#@?#@?set#%?49#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>196</cmp><cmp>cond2</cmp><cmp>inr#@?#@?set#%?50#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>197</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?56#%?=#%?txt#%?<img src="#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>198</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?56#%?.=#%?var#%?logo_struttura#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>199</cmp><cmp>cond2</cmp><cmp>rpt#@?#$?logo_struttura#%?!=#%?txt#%?#@?set#%?56#%?.=#%?txt#%?" alt="Logo" style="float: right;">#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>200</cmp><cmp>cond2</cmp><cmp>inr#@?#@?set#%?61#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>201</cmp><cmp>cond2</cmp><cmp>inr#@?#@?set#%?120#%?=#%?txt#%?0#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>1</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?106#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>2</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?cognome#%?{}#%?txt#%?&quot;#$?cognome#%?{}#%?txt#%?,#@?set#%?106#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>3</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?106#%?.=#%?var#%?cognome#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>4</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?cognome#%?{}#%?txt#%?&quot;#$?cognome#%?{}#%?txt#%?,#@?set#%?106#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>5</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?107#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>6</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?nome#%?{}#%?txt#%?&quot;#$?nome#%?{}#%?txt#%?,#@?set#%?107#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>7</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?107#%?.=#%?var#%?nome#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>8</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?nome#%?{}#%?txt#%?&quot;#$?nome#%?{}#%?txt#%?,#@?set#%?107#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>9</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?108#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>10</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?unita_occupata#%?{}#%?txt#%?&quot;#$?unita_occupata#%?{}#%?txt#%?,#@?set#%?108#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>11</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?108#%?.=#%?var#%?unita_occupata#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>12</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?unita_occupata#%?{}#%?txt#%?&quot;#$?unita_occupata#%?{}#%?txt#%?,#@?set#%?108#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>13</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?109#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>14</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?nome_tariffa#%?{}#%?txt#%?&quot;#$?nome_tariffa#%?{}#%?txt#%?,#@?set#%?109#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>15</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?109#%?.=#%?var#%?nome_tariffa#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>16</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?nome_tariffa#%?{}#%?txt#%?&quot;#$?nome_tariffa#%?{}#%?txt#%?,#@?set#%?109#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>17</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?110#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>18</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?email#%?{}#%?txt#%?&quot;#$?email#%?{}#%?txt#%?,#@?set#%?110#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>19</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?110#%?.=#%?var#%?email#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>20</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?email#%?{}#%?txt#%?&quot;#$?email#%?{}#%?txt#%?,#@?set#%?110#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>21</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?111#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>22</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?telefono#%?{}#%?txt#%?&quot;#$?telefono#%?{}#%?txt#%?,#@?set#%?111#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>23</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?111#%?.=#%?var#%?telefono#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>24</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?telefono#%?{}#%?txt#%?&quot;#$?telefono#%?{}#%?txt#%?,#@?set#%?111#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>25</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?112#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>26</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?costo_tariffa#%?{}#%?txt#%?&quot;#$?costo_tariffa#%?{}#%?txt#%?,#@?set#%?112#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>27</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?112#%?.=#%?var#%?costo_tariffa#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>28</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?costo_tariffa#%?{}#%?txt#%?&quot;#$?costo_tariffa#%?{}#%?txt#%?,#@?set#%?112#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>29</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?113#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>30</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?costo_tot#%?{}#%?txt#%?&quot;#$?costo_tot#%?{}#%?txt#%?,#@?set#%?113#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>31</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?113#%?.=#%?var#%?costo_tot#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>32</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?costo_tot#%?{}#%?txt#%?&quot;#$?costo_tot#%?{}#%?txt#%?,#@?set#%?113#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>33</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?114#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>34</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?pagato#%?{}#%?txt#%?&quot;#$?pagato#%?{}#%?txt#%?,#@?set#%?114#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>35</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?114#%?.=#%?var#%?pagato#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>36</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?pagato#%?{}#%?txt#%?&quot;#$?pagato#%?{}#%?txt#%?,#@?set#%?114#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>37</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?115#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>38</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?num_persone_tot#%?{}#%?txt#%?&quot;#$?num_persone_tot#%?{}#%?txt#%?,#@?set#%?115#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>39</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?115#%?.=#%?var#%?num_persone_tot#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>40</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?num_persone_tot#%?{}#%?txt#%?&quot;#$?num_persone_tot#%?{}#%?txt#%?,#@?set#%?115#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>48</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?116#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>49</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?commento#%?{}#%?txt#%?&quot;#$?commento#%?{}#%?txt#%?,#@?set#%?116#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>50</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?116#%?.=#%?var#%?commento#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>51</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?set#%?116#%?=#%?var#%?comentario_rcsv#%?var#%?avanzamento_riga#%?txt#%?#%?</cmp></riga>
+<riga><cmp>56</cmp><cmp>cond11</cmp><cmp>rpt#@?or#$?commento#%?{}#%?txt#%?&quot;#$?commento#%?{}#%?txt#%?,#@?set#%?116#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>79</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?date#%?117#%?data_inizio#%?is#%?0#%?g</cmp></riga>
+<riga><cmp>80</cmp><cmp>cond11</cmp><cmp>rpt#@?#@?date#%?118#%?data_fine#%?is#%?0#%?g</cmp></riga>
+<riga><cmp>1</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?64#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>2</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?cognome#%?{}#%?txt#%?&quot;#$?cognome#%?{}#%?txt#%?,#@?set#%?64#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>3</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?64#%?.=#%?var#%?cognome#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>4</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?cognome#%?{}#%?txt#%?&quot;#$?cognome#%?{}#%?txt#%?,#@?set#%?64#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>5</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?65#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>6</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?nome#%?{}#%?txt#%?&quot;#$?nome#%?{}#%?txt#%?,#@?set#%?65#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>7</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?65#%?.=#%?var#%?nome#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>8</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?nome#%?{}#%?txt#%?&quot;#$?nome#%?{}#%?txt#%?,#@?set#%?65#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>9</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?66#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>10</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?soprannome#%?{}#%?txt#%?&quot;#$?soprannome#%?{}#%?txt#%?,#@?set#%?66#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>11</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?66#%?.=#%?var#%?soprannome#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>12</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?soprannome#%?{}#%?txt#%?&quot;#$?soprannome#%?{}#%?txt#%?,#@?set#%?66#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>13</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?67#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>14</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?titolo#%?{}#%?txt#%?&quot;#$?titolo#%?{}#%?txt#%?,#@?set#%?67#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>15</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?67#%?.=#%?var#%?titolo#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>16</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?titolo#%?{}#%?txt#%?&quot;#$?titolo#%?{}#%?txt#%?,#@?set#%?67#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>17</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?68#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>18</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?email#%?{}#%?txt#%?&quot;#$?email#%?{}#%?txt#%?,#@?set#%?68#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>19</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?68#%?.=#%?var#%?email#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>20</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?email#%?{}#%?txt#%?&quot;#$?email#%?{}#%?txt#%?,#@?set#%?68#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>21</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?69#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>22</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?telefono#%?{}#%?txt#%?&quot;#$?telefono#%?{}#%?txt#%?,#@?set#%?69#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>23</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?69#%?.=#%?var#%?telefono#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>24</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?telefono#%?{}#%?txt#%?&quot;#$?telefono#%?{}#%?txt#%?,#@?set#%?69#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>25</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?70#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>26</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?fax#%?{}#%?txt#%?&quot;#$?fax#%?{}#%?txt#%?,#@?set#%?70#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>27</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?70#%?.=#%?var#%?fax#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>28</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?fax#%?{}#%?txt#%?&quot;#$?fax#%?{}#%?txt#%?,#@?set#%?70#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>29</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?71#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>30</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?nazione#%?{}#%?txt#%?&quot;#$?nazione#%?{}#%?txt#%?,#@?set#%?71#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>31</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?71#%?.=#%?var#%?nazione#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>32</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?nazione#%?{}#%?txt#%?&quot;#$?nazione#%?{}#%?txt#%?,#@?set#%?71#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>33</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?72#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>34</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?regione#%?{}#%?txt#%?&quot;#$?regione#%?{}#%?txt#%?,#@?set#%?72#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>35</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?72#%?.=#%?var#%?regione#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>36</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?regione#%?{}#%?txt#%?&quot;#$?regione#%?{}#%?txt#%?,#@?set#%?72#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>37</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?73#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>38</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?citta#%?{}#%?txt#%?&quot;#$?citta#%?{}#%?txt#%?,#@?set#%?73#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>39</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?73#%?.=#%?var#%?citta#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>40</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?citta#%?{}#%?txt#%?&quot;#$?citta#%?{}#%?txt#%?,#@?set#%?73#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>41</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?79#%?=#%?var#%?via#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>42</cmp><cmp>cond10</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?79#%?.=#%?txt#%? #%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>43</cmp><cmp>cond10</cmp><cmp>rpt#@?#$?numcivico#%?!=#%?txt#%?#@?set#%?79#%?.=#%?var#%?numcivico#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>44</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?74#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>45</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?tmp_csv#%?{}#%?txt#%?&quot;#$?tmp_csv#%?{}#%?txt#%?,#@?set#%?74#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>46</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?74#%?.=#%?var#%?tmp_csv#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>47</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?tmp_csv#%?{}#%?txt#%?&quot;#$?tmp_csv#%?{}#%?txt#%?,#@?set#%?74#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>48</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?75#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>49</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?cap#%?{}#%?txt#%?&quot;#$?cap#%?{}#%?txt#%?,#@?set#%?75#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>50</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?75#%?.=#%?var#%?cap#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>51</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?cap#%?{}#%?txt#%?&quot;#$?cap#%?{}#%?txt#%?,#@?set#%?75#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>52</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?76#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>53</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?cittadinanza#%?{}#%?txt#%?&quot;#$?cittadinanza#%?{}#%?txt#%?,#@?set#%?76#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>54</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?76#%?.=#%?var#%?cittadinanza#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>55</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?cittadinanza#%?{}#%?txt#%?&quot;#$?cittadinanza#%?{}#%?txt#%?,#@?set#%?76#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>56</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?77#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>57</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?date#%?77#%?data_nascita#%?da#%?0#%?g</cmp></riga>
+<riga><cmp>58</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?78#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>59</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?partita_iva#%?{}#%?txt#%?&quot;#$?partita_iva#%?{}#%?txt#%?,#@?set#%?78#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>60</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?78#%?.=#%?var#%?partita_iva#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>61</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?partita_iva#%?{}#%?txt#%?&quot;#$?partita_iva#%?{}#%?txt#%?,#@?set#%?78#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>62</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?80#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>63</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?email2#%?{}#%?txt#%?&quot;#$?email2#%?{}#%?txt#%?,#@?set#%?80#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>64</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?80#%?.=#%?var#%?email2#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>65</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?email2#%?{}#%?txt#%?&quot;#$?email2#%?{}#%?txt#%?,#@?set#%?80#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>66</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?81#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>67</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?email_certificata#%?{}#%?txt#%?&quot;#$?email_certificata#%?{}#%?txt#%?,#@?set#%?81#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>68</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?81#%?.=#%?var#%?email_certificata#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>69</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?email_certificata#%?{}#%?txt#%?&quot;#$?email_certificata#%?{}#%?txt#%?,#@?set#%?81#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>70</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?82#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>71</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?telefono2#%?{}#%?txt#%?&quot;#$?telefono2#%?{}#%?txt#%?,#@?set#%?82#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>72</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?82#%?.=#%?var#%?telefono2#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>73</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?telefono2#%?{}#%?txt#%?&quot;#$?telefono2#%?{}#%?txt#%?,#@?set#%?82#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>74</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?83#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>75</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?telefono3#%?{}#%?txt#%?&quot;#$?telefono3#%?{}#%?txt#%?,#@?set#%?83#%?=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>76</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?83#%?.=#%?var#%?telefono3#%?txt#%?&quot;#%?txt#%?""#%?</cmp></riga>
+<riga><cmp>77</cmp><cmp>cond10</cmp><cmp>rpt#@?or#$?telefono3#%?{}#%?txt#%?&quot;#$?telefono3#%?{}#%?txt#%?,#@?set#%?83#%?.=#%?txt#%?"#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>78</cmp><cmp>cond10</cmp><cmp>rpt#@?#$?cliente_visto_csv(numero_cliente)#%?=#%?txt#%?1#@?set#%?-2#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>79</cmp><cmp>cond10</cmp><cmp>rpt#@?#@?set#%?a2335#%?=#%?txt#%?1#%?txt#%?#%?txt#%?#%?</cmp></riga>
 <riga><cmp>1</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?1#%?=#%?txt#%?s#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>3</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?3#%?=#%?txt#%?il#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>4</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?3#%?=#%?txt#%?la#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>5</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?4#%?=#%?txt#%?Il#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>6</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?4#%?=#%?txt#%?La#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>7</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?5#%?=#%?txt#%?al#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>8</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?5#%?=#%?txt#%?alla#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>9</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?6#%?=#%?txt#%?e#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>10</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?6#%?=#%?txt#%?a#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>11</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?7#%?=#%?txt#%?o#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>12</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?7#%?=#%?txt#%?a#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>23</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?13#%?=#%?txt#%?el#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>24</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?13#%?=#%?txt#%?la#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>25</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?14#%?=#%?txt#%?El#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>26</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?14#%?=#%?txt#%?La#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>27</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?15#%?=#%?txt#%?al#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>28</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?15#%?=#%?txt#%?a la#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>29</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?16#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>30</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?16#%?=#%?txt#%?a#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>31</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?17#%?=#%?txt#%?o#%?txt#%?#%?txt#%?#%?</cmp></riga>
-<riga><cmp>32</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?17#%?=#%?txt#%?a#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>3</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?2#%?=#%?txt#%?il#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>4</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?2#%?=#%?txt#%?la#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>5</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?3#%?=#%?txt#%?Il#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>6</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?3#%?=#%?txt#%?La#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>7</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?4#%?=#%?txt#%?al#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>8</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?4#%?=#%?txt#%?alla#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>9</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?5#%?=#%?txt#%?e#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>10</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?5#%?=#%?txt#%?a#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>11</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?6#%?=#%?txt#%?o#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>12</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?6#%?=#%?txt#%?a#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>23</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?7#%?=#%?txt#%?el#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>24</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?7#%?=#%?txt#%?la#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>25</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?8#%?=#%?txt#%?El#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>26</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?8#%?=#%?txt#%?La#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>27</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?9#%?=#%?txt#%?al#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>28</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?9#%?=#%?txt#%?a la#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>29</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?10#%?=#%?txt#%?#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>30</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?10#%?=#%?txt#%?a#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>31</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?!=#%?txt#%?f#@?set#%?11#%?=#%?txt#%?o#%?txt#%?#%?txt#%?#%?</cmp></riga>
+<riga><cmp>32</cmp><cmp>cond</cmp><cmp>rpt#@?#$?sesso#%?=#%?txt#%?f#@?set#%?11#%?=#%?txt#%?a#%?txt#%?#%?txt#%?#%?</cmp></riga>
 <riga><cmp>2</cmp><cmp>compress</cmp><cmp>gz</cmp></riga>
 <riga><cmp>3</cmp><cmp>compress</cmp><cmp>gz</cmp></riga>
+<riga><cmp>16</cmp><cmp>api</cmp><cmp>1;;</cmp></riga>
 <riga><cmp>6</cmp><cmp>allegato</cmp><cmp>0</cmp></riga>
 <riga><cmp>7</cmp><cmp>allegato</cmp><cmp>0</cmp></riga>
+<riga><cmp>8</cmp><cmp>allegato</cmp><cmp>0</cmp></riga>
 </righetabella>
 </tabella>
 </database>

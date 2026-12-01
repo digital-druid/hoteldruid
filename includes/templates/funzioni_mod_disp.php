@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2017 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2023 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -68,76 +68,147 @@ $var_mod[39] = "nome_modello_paypal";
 $var_mod[40] = "mostra_richiesta_via_mail";
 $var_mod[41] = "indirizzo_email";
 $var_mod[42] = "manda_copia_richiesta_email";
-$var_mod[43] = "maschera_email";
-$var_mod[44] = "mostra_quadro_disponibilita";
-$var_mod[45] = "raggruppa_quadro_disponibilita_con_regola_2";
-$var_mod[46] = "raggruppa_quadro_disponibilita_con_persone";
-$var_mod[47] = "colore_sfondo_quadro_disponibilita";
-$var_mod[48] = "colore_inizio_settimana_quadro_disponibilita";
-$var_mod[49] = "colore_libero_quadro_disponibilita";
-$var_mod[50] = "colore_occupato_quadro_disponibilita";
-$var_mod[51] = "apertura_font_quadro_disponibilita";
-$var_mod[52] = "chiusura_font_quadro_disponibilita";
-$var_mod[53] = "mostra_numero_liberi_quadro_disponibilita";
-$var_mod[54] = "allinea_disponibilita_con_arrivo";
-$var_mod[55] = "utente_messaggio";
-$var_mod[56] = "origine_prenotazione";
-$var_mod[57] = "chiedi_cognome";
+$var_mod[43] = "mostra_quadro_disponibilita";
+$var_mod[44] = "raggruppa_quadro_disponibilita_con_regola_2";
+$var_mod[45] = "raggruppa_quadro_disponibilita_con_persone";
+$var_mod[46] = "colore_sfondo_quadro_disponibilita";
+$var_mod[47] = "colore_inizio_settimana_quadro_disponibilita";
+$var_mod[48] = "colore_libero_quadro_disponibilita";
+$var_mod[49] = "colore_occupato_quadro_disponibilita";
+$var_mod[50] = "apertura_font_quadro_disponibilita";
+$var_mod[51] = "chiusura_font_quadro_disponibilita";
+$var_mod[52] = "mostra_numero_liberi_quadro_disponibilita";
+$var_mod[53] = "allinea_disponibilita_con_arrivo";
+$var_mod[54] = "utente_messaggio";
+$var_mod[55] = "origine_prenotazione";
+$var_mod[56] = "chiedi_cognome";
+$var_mod[57] = "chiedi_cognome2";
 $var_mod[58] = "chiedi_nome";
 $var_mod[59] = "chiedi_email";
-$var_mod[60] = "chiedi_sesso";
-$var_mod[61] = "chiedi_datanascita";
-$var_mod[62] = "chiedi_documento";
-$var_mod[63] = "chiedi_nazione";
-$var_mod[64] = "chiedi_citta";
-$var_mod[65] = "chiedi_regione";
-$var_mod[66] = "chiedi_via";
-$var_mod[67] = "chiedi_numcivico";
-$var_mod[68] = "chiedi_cap";
-$var_mod[69] = "chiedi_telefono";
-$var_mod[70] = "chiedi_telefono2";
-$var_mod[71] = "chiedi_telefono3";
-$var_mod[72] = "chiedi_fax";
-$var_mod[73] = "chiedi_codfiscale";
-$var_mod[74] = "chiedi_partitaiva";
-$var_mod[75] = "chiedi_commento";
-$var_mod[76] = "chiedi_oracheckin";
-$var_mod[77] = "chiedi_metodopagamento";
-$var_mod[78] = "metodi_pagamento_da_chiedere";
-$var_mod[79] = "nomi_metodi_pagamento_imposti";
-$var_mod[80] = "campi_form_personalizzati";
-$var_mod[81] = "chiedi_campi_form_personalizzati";
-$var_mod[82] = "ins_campi_form_personalizzati";
-$var_mod[83] = "campi_form_doc_condizioni";
-$var_mod[84] = "chiedi_campi_form_doc_condizioni";
-$var_mod[85] = "apertura_tag_font_rosse";
-$var_mod[86] = "chiusura_tag_font_rosse";
-$var_mod[87] = "stile_tabella_prenotazione";
-$var_mod[88] = "mostra_calendario_scelta_date";
-$var_mod[89] = "stile_riquadro_calendario";
-$var_mod[90] = "stile_tabella_calendario";
-$var_mod[91] = "stile_bottoni_calendario";
-$var_mod[92] = "stile_bottone_apertura_calendario";
-$var_mod[93] = "spostamento_orizzontale_calendario";
-$var_mod[94] = "colore_data_attiva_calendario";
-$var_mod[95] = "colore_data_selezionata_calendario";
-$var_mod[96] = "file_css_frame";
-$var_mod[97] = "apri_nuova_finestra_da_frame";
-$var_mod[98] = "larghezza_finestra_da_frame";
-$var_mod[99] = "altezza_finestra_da_frame";
-$var_mod[100] = "tema_modello";
+$var_mod[60] = "chiedi_email2";
+$var_mod[61] = "chiedi_email_cert";
+$var_mod[62] = "chiedi_sesso";
+$var_mod[63] = "chiedi_datanascita";
+$var_mod[64] = "chiedi_documento";
+$var_mod[65] = "chiedi_nazione";
+$var_mod[66] = "chiedi_citta";
+$var_mod[67] = "chiedi_regione";
+$var_mod[68] = "chiedi_via";
+$var_mod[69] = "chiedi_numcivico";
+$var_mod[70] = "chiedi_cap";
+$var_mod[71] = "chiedi_telefono";
+$var_mod[72] = "chiedi_telefono2";
+$var_mod[73] = "chiedi_telefono3";
+$var_mod[74] = "chiedi_fax";
+$var_mod[75] = "chiedi_codfiscale";
+$var_mod[76] = "chiedi_partitaiva";
+$var_mod[77] = "chiedi_commento";
+$var_mod[78] = "chiedi_oracheckin";
+$var_mod[79] = "chiedi_valutapagamento";
+$var_mod[80] = "chiedi_metodopagamento";
+$var_mod[81] = "metodi_pagamento_da_chiedere";
+$var_mod[82] = "nomi_metodi_pagamento_imposti";
+$var_mod[83] = "campi_form_personalizzati";
+$var_mod[84] = "chiedi_campi_form_personalizzati";
+$var_mod[85] = "ins_campi_form_personalizzati";
+$var_mod[86] = "campi_form_doc_condizioni";
+$var_mod[87] = "chiedi_campi_form_doc_condizioni";
+$var_mod[88] = "apertura_tag_font_rosse";
+$var_mod[89] = "chiusura_tag_font_rosse";
+$var_mod[90] = "stile_tabella_prenotazione";
+$var_mod[91] = "mostra_calendario_scelta_date";
+$var_mod[92] = "stile_riquadro_calendario";
+$var_mod[93] = "stile_tabella_calendario";
+$var_mod[94] = "stile_bottoni_calendario";
+$var_mod[95] = "stile_bottone_apertura_calendario";
+$var_mod[96] = "spostamento_orizzontale_calendario";
+$var_mod[97] = "colore_data_attiva_calendario";
+$var_mod[98] = "colore_data_selezionata_calendario";
+$var_mod[99] = "file_css_frame";
+$var_mod[100] = "file_js_frame";
+$var_mod[101] = "apri_nuova_finestra_da_frame";
+$var_mod[102] = "larghezza_finestra_da_frame";
+$var_mod[103] = "altezza_finestra_da_frame";
+$var_mod[104] = "tema_modello";
 
 $num_var_mod = count($var_mod);
 
 
 
 
-function recupera_var_modello_disponibilita ($nome_file,$percorso_cartella_modello,$pag,$fr_frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,$var_per_crea_mod,$anno_modello,$PHPR_TAB_PRE) {
+function recupera_var_modello_disponibilita ($nome_file,$percorso_cartella_modello,$pag,&$fr_frase,&$frase,$num_frasi,$var_mod,$num_var_mod,$tipo_periodi,$var_per_crea_mod,$anno_modello,$lingua_modello,$PHPR_TAB_PRE) {
+
+# Se sono state aggiunte frasi prima dell'uscita di una nuova versione
+/*for ($num_fr = 0 ; $num_fr < $num_frasi ; $num_fr++) {
+global ${$fr_frase[$num_fr]};
+${$fr_frase[$num_fr]} = mex2($frase[$num_fr],$pag,$lingua_modello);
+} # fine for $num_fr*/
 
 $linee_file = file("$percorso_cartella_modello/$nome_file");
 $num_linee_file = count($linee_file);
 if (substr($linee_file[0],0,70) == "<?php if (!@\$framed and !@\$_GET['framed'] and !@\$_POST['framed']) { ?>") $linee_file[0] = substr($linee_file[0],70);
 if (substr($linee_file[($num_linee_file - 1)],-31) == "<?php } # fine if (!\$framed) ?>") $linee_file[($num_linee_file - 1)] = substr($linee_file[($num_linee_file - 1)],0,-31);
+if (substr($linee_file[0],0,85) == "<?php if (empty(\$framed) and empty(\$_GET['framed']) and empty(\$_POST['framed'])) { ?>") $linee_file[0] = substr($linee_file[0],85);
+if (substr($linee_file[($num_linee_file - 1)],-37) == "<?php } # fine if (empty(\$framed)) ?>") $linee_file[($num_linee_file - 1)] = substr($linee_file[($num_linee_file - 1)],0,-37);
+
+global $prima_parte_html,$ultima_parte_html,$lingua_mex,$lingua_mod_esist;
+$lingua_mex_orig = $lingua_mex;
+$prima_parte_html = "";
+$ultima_parte_html = "";
+$linee_file_int = implode("",$linee_file);
+if (strstr($linee_file_int,"<!-- END1 ")) {
+$lingua_mod = explode("<!-- END1 ",$linee_file_int);
+if (substr($lingua_mod[1],2,1) == ":" or substr($lingua_mod[1],3,1) == ":") {
+$lingua_mod = explode(":",$lingua_mod[1]);
+$lingua_mod = strtolower($lingua_mod[0]);
+if ($lingua_mex != $lingua_mod and ($lingua_mod == "ita" or (preg_match("/[a-z]{2,2}/i",$lingua_mod) and @is_dir("./includes/lang/$lingua_mod")))) {
+$lingua_mex = $lingua_mod;
+$lingua_mod_esist = $lingua_mod;
+} # fine if ($lingua_mex != $lingua_mod and ($lingua_mod == "ita" or...
+} # fine if (substr($lingua_mod[1],2,1) == ":" or substr($lingua_mod[1],3,1) == ":")
+for ($num1 = 0 ; $num1 < $num_linee_file ; $num1++) {
+if (strstr($linee_file[$num1],"<!-- END1 ")) {
+$prima_parte_html = explode(trim($linee_file[$num1]),$linee_file_int);
+$prima_parte_html = $prima_parte_html[0];
+break;
+} # fine if (strstr($linee_file[$num1],"<!-- END1 "))
+} # fine for $num1
+} # fine if (strstr($linee_file_int,"<!-- END1 "))
+elseif (strstr($linee_file_int,"<!-- ".mex("FINE DELLA PRIMA PARTE DELL'HTML PERSONALE",$pag)."  -->")) {
+$prima_parte_html = explode("<!-- ".mex("FINE DELLA PRIMA PARTE DELL'HTML PERSONALE",$pag)."  -->",$linee_file_int);
+$prima_parte_html = $prima_parte_html[0];
+} # fine elseif (strstr($linee_file_int,"<!-- ".mex("FINE DELLA PRIMA PARTE DELL'HTML PERSONALE",$pag)."  -->"))
+if (strcmp(togli_acapo($prima_parte_html),"")) {
+while (!strcmp(togli_acapo(substr($prima_parte_html,0,1)),"")) $prima_parte_html = substr($prima_parte_html,1);
+while (!strcmp(togli_acapo(substr($prima_parte_html,-1)),"")) $prima_parte_html = substr($prima_parte_html,0,-1);
+} # fine if (togli_acapo($prima_parte_html) != "")
+if (strstr($linee_file_int,"<!-- START2:") and strstr($linee_file_int,"<!-- END2:")) {
+for ($num1 = 0 ; $num1 < $num_linee_file ; $num1++) {
+if (strstr($linee_file[$num1],"<!-- START2:")) {
+$ultima_parte_html = explode(trim($linee_file[$num1]),$linee_file_int);
+$ultima_parte_html = $ultima_parte_html[1];
+} # fine if (strstr($linee_file[$num1],"<!-- START2:"))
+if (strstr($linee_file[$num1],"<!-- END2:")) {
+if ($ultima_parte_html) {
+$ultima_parte_html = explode(trim($linee_file[$num1]),$ultima_parte_html);
+$ultima_parte_html = $ultima_parte_html[0];
+} # fine if ($ultima_parte_html)
+break;
+} # fine if (strstr($linee_file[$num1],"<!-- END2:"))
+} # fine for $num1
+} # fine if (strstr($linee_file_int,"<!-- START2:") and strstr($linee_file_int,"<!-- END2:"))
+elseif (strstr($linee_file_int,"<!-- ".mex("INIZIO DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  -->") and strstr($linee_file_int,"<!-- ".mex("FINE DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  -->")) {
+$ultima_parte_html = explode("<!-- ".mex("INIZIO DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  -->",$linee_file_int);
+$ultima_parte_html = explode("<!-- ".mex("FINE DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  -->",$ultima_parte_html[1]);
+$ultima_parte_html = $ultima_parte_html[0];
+} # fine elseif (strstr($linee_file_int,"<!-- ".mex("INIZIO DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  -->") and...
+if (togli_acapo($ultima_parte_html) != "") {
+while (togli_acapo(substr($ultima_parte_html,0,1)) == "") $ultima_parte_html = substr($ultima_parte_html,1);
+while (togli_acapo(substr($ultima_parte_html,-1)) == "") $ultima_parte_html = substr($ultima_parte_html,0,-1);
+} # fine if (togli_acapo($ultima_parte_html) != "")
+unset($linee_file_int);
+unset($lingua_mod);
+
 $var_anno = "\$".mex("var_anno",$pag);
 for ($num_va = 0 ; $num_va < $num_var_mod ; $num_va++) ${"var_".$var_mod[$num_va]} = "\$".mex("var_".$var_mod[$num_va],$pag);
 $var_colore_tema = "\$".mex("var_colore_tema",$pag);
@@ -234,7 +305,7 @@ $num_periodi_date++;
 
 if (substr($linea,0,strlen($fine_variabili)) == $fine_variabili) break;
 
-if ($variabile) {
+if (!empty($variabile)) {
 global $$variabile;
 $$variabile = explode("=",$linea);
 $$variabile = trim(str_replace(${$variabile}[0]."=","",$linea));
@@ -250,8 +321,8 @@ if (substr($vett,-1) == ")") $vett = substr($vett,0,-1);
 if (strcmp(trim($vett),"")) {
 $vett = str_replace("\\\"","#@%&",str_replace("\\\\","#@%^",$vett)).",";
 $in_apici = "NO";
-unset($val_in_apici);
-unset($val_non_apici);
+$val_in_apici = "";
+$val_non_apici = "";
 for ($num2 = 0 ; $num2 < strlen($vett) ; $num2++) {
 if (substr($vett,$num2,1) == "\"") {
 if ($in_apici == "NO") $in_apici = "SI";
@@ -264,8 +335,8 @@ if (substr($vett,$num2,1) == ",") {
 if ($val_in_apici) $val = $val_in_apici;
 else $val = trim($val_non_apici);
 ${$variabile}[$key] = str_replace("#@%^","\\",str_replace("#@%&","\"",$val));
-unset($val_in_apici);
-unset($val_non_apici);
+$val_in_apici = "";
+$val_non_apici = "";
 } # fine if (substr($vett,$num2,1) == ",")
 else {
 if (substr($vett,$num2,2) == "=>") {
@@ -273,8 +344,8 @@ if ($val_in_apici) $key = $val_in_apici;
 else $key = trim($val_non_apici);
 $key = str_replace("#@%^","\\",str_replace("#@%&","\"",$key));
 $num2++;
-unset($val_in_apici);
-unset($val_non_apici);
+$val_in_apici = "";
+$val_non_apici = "";
 } # fine if (substr($vett,$num2,2) == "=>")
 else $val_non_apici .= substr($vett,$num2,1);
 } # fine else if (substr($vett,$num2,1) == ",")
@@ -284,27 +355,12 @@ else $val_non_apici .= substr($vett,$num2,1);
 } # fine if (strcmp(trim($vett),""))
 } # fine if (substr($$variabile,0,5) == "array")
 else $$variabile = str_replace("\\\"","\"",$$variabile);
-} # fine if ($variabile)
+} # fine if (!empty($variabile))
 
 } # fine for $num1
 
-$linee_file = implode("",$linee_file);
-global $prima_parte_html,$ultima_parte_html;
-$prima_parte_html = explode("<!-- ".mex("FINE DELLA PRIMA PARTE DELL'HTML PERSONALE",$pag)."  -->",$linee_file);
-$prima_parte_html = $prima_parte_html[0];
-if (strcmp(togli_acapo($prima_parte_html),"")) {
-while (!strcmp(togli_acapo(substr($prima_parte_html,0,1)),"")) $prima_parte_html = substr($prima_parte_html,1);
-while (!strcmp(togli_acapo(substr($prima_parte_html,-1)),"")) $prima_parte_html = substr($prima_parte_html,0,-1);
-} # fine if (togli_acapo($prima_parte_html) != "")
-$ultima_parte_html = explode("<!-- ".mex("INIZIO DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  -->",$linee_file);
-$ultima_parte_html = explode("<!-- ".mex("FINE DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  -->",$ultima_parte_html[1]);
-$ultima_parte_html = $ultima_parte_html[0];
-if (togli_acapo($ultima_parte_html) != "") {
-while (togli_acapo(substr($ultima_parte_html,0,1)) == "") $ultima_parte_html = substr($ultima_parte_html,1);
-while (togli_acapo(substr($ultima_parte_html,-1)) == "") $ultima_parte_html = substr($ultima_parte_html,0,-1);
-} # fine if (togli_acapo($ultima_parte_html) != "")
 
-
+$continua = "";
 if ($var_per_crea_mod == "SI") {
 if (!$anno_modello) $anno_modello = $anno_modello_presente;
 $tableanni = $PHPR_TAB_PRE."anni";
@@ -321,19 +377,23 @@ if ($continua != "NO") {
 $SI = mex("SI",$pag);
 $NO = mex("NO",$pag);
 global $M_PHPR_DB_TYPE,$M_PHPR_DB_NAME,$M_PHPR_DB_HOST,$M_PHPR_DB_PORT,$M_PHPR_DB_USER,$M_PHPR_DB_PASS,$M_PHPR_LOAD_EXT,$M_PHPR_TAB_PRE,$m_stile_soldi,$m_stile_data,$m_valuta_sing,$m_valuta_plur,$utente_lis;
-if ($tipo_db == "mysql" and @function_exists('mysqli_connect')) $tipo_db = "mysqli";
-$M_PHPR_DB_TYPE = $tipo_db;
-$M_PHPR_DB_NAME = $nome_db;
-$M_PHPR_DB_HOST = $computer_db;
-$M_PHPR_DB_PORT = $porta_db;
-$M_PHPR_DB_USER = $utente_db;
-$M_PHPR_DB_PASS = $password_db;
-if (strtoupper($carica_estensione_db) == $SI) $carica_estensione_db = "SI";
+if (isset($tipo_db) and $tipo_db == "mysql" and @function_exists('mysqli_connect')) $tipo_db = "mysqli";
+$M_PHPR_DB_TYPE = fixstr($tipo_db);
+$M_PHPR_DB_NAME = fixstr($nome_db);
+$M_PHPR_DB_HOST = fixstr($computer_db);
+$M_PHPR_DB_PORT = fixstr($porta_db);
+$M_PHPR_DB_USER = fixstr($utente_db);
+$M_PHPR_DB_PASS = fixstr($password_db);
+if (strtoupper(fixstr($carica_estensione_db)) == $SI) $carica_estensione_db = "SI";
 else $carica_estensione_db = "NO";
 $M_PHPR_LOAD_EXT = $carica_estensione_db;
-$M_PHPR_TAB_PRE = $prefisso_tabelle_db;
-$m_stile_soldi = $stile_soldi;
-$m_stile_data = $stile_data;
+$M_PHPR_TAB_PRE = fixstr($prefisso_tabelle_db);
+$m_stile_soldi = "";
+if ($stile_soldi == mex("europa",$pag)) $m_stile_soldi = "europa";
+if ($stile_soldi == mex("usa",$pag)) $m_stile_soldi = "usa";
+$m_stile_data = "";
+if ($stile_data == mex("europa",$pag)) $m_stile_data = "europa";
+if ($stile_data == mex("usa",$pag)) $m_stile_data = "usa";
 $m_valuta_sing = $fr_Valuta_sing;
 $m_valuta_plur = $fr_Valuta_plur;
 if (strtoupper($anteponi_nome_valuta) == $SI) $anteponi_nome_valuta = "SI";
@@ -354,11 +414,11 @@ $nome_tariffa_imposto = "nome_tariffa_imposto".$numtariffa;
 global $$tariffa,$$nome_tariffa_imposto;
 $$tariffa = "";
 $$nome_tariffa_imposto = "";
-if (strtoupper($tariffe_mostra[$numtariffa]) == $SI) $$tariffa = "SI";
-$$nome_tariffa_imposto = $nomi_tariffe_imposte[$numtariffa];
+if (isset($tariffe_mostra[$numtariffa]) and strtoupper($tariffe_mostra[$numtariffa]) == $SI) $$tariffa = "SI";
+$$nome_tariffa_imposto = fixset($nomi_tariffe_imposte[$numtariffa]);
 } # fine for $numtariffa
 global $chiedi_num_app_tipologia,$max_num_app_tipologia,$parola_appartamento,$parola_appartamenti;
-if (strtoupper($chiedi_numero_appartamenti_per_tipologia) == $SI) $chiedi_num_app_tipologia = "SI";
+if (strtoupper(fixstr($chiedi_numero_appartamenti_per_tipologia)) == $SI) $chiedi_num_app_tipologia = "SI";
 else $chiedi_num_app_tipologia = "NO";
 $max_num_app_tipologia = $massimo_numero_appartamenti_per_tipologia;
 $parola_appartamenti = $fr_appartamenti;
@@ -367,10 +427,10 @@ global $aggiungi_tipologie,$max_num_tipologie,$cerca_app_vicini;
 if (strtoupper($aggiungi_altre_tipologie) == $SI) $aggiungi_tipologie = "SI";
 else $aggiungi_tipologie = "NO";
 $max_num_tipologie = $massimo_numero_altre_tipologie;
-if (strtoupper($cerca_appartamenti_vicini) == $SI) $cerca_app_vicini = "SI";
-if (strtoupper($cerca_appartamenti_vicini) == $NO) $cerca_app_vicini = "NO";
-if (strtoupper($cerca_appartamenti_vicini) == strtoupper(mex("se possibile",$pag))) $cerca_app_vicini = "se possibile";
-if (strtoupper($cerca_appartamenti_vicini) == strtoupper(mex("chiedere",$pag))) $cerca_app_vicini = "chiedere";
+if (strtoupper(fixstr($cerca_appartamenti_vicini)) == $SI) $cerca_app_vicini = "SI";
+if (strtoupper(fixstr($cerca_appartamenti_vicini)) == $NO) $cerca_app_vicini = "NO";
+if (strtoupper(fixstr($cerca_appartamenti_vicini)) == strtoupper(mex("se possibile",$pag))) $cerca_app_vicini = "se possibile";
+if (strtoupper(fixstr($cerca_appartamenti_vicini)) == strtoupper(mex("chiedere",$pag))) $cerca_app_vicini = "chiedere";
 global $chiedi_num_persone,$max_num_persone,$max_num_aggiungi_letti;
 if (strtoupper($chiedi_numero_persone) == $SI) $chiedi_num_persone = "SI";
 else $chiedi_num_persone = "NO";
@@ -390,13 +450,13 @@ $nome_costo_imposto = "nome_costo_imposto".$dati_ca[$numca]['id'];
 $nome_cat_imp = "nome_cat_imp".$dati_ca[$numca]['id'];
 global $$attiva_costo,$$nome_costo_imposto,$$nome_cat_imp;
 $$attiva_costo = "";
-if (strtoupper($costi_aggiuntivi_mostra[$dati_ca[$numca]['id']]) == $SI) $$attiva_costo = "SI";
-$$nome_costo_imposto = $nomi_costi_agg_imposti[$dati_ca[$numca]['id']];
-if ($dati_ca[$numca]['combina'] == "s") $$nome_cat_imp = $categorie_costi_agg_imposte[$dati_ca[$numca]['categoria']];
+if (strtoupper(fixstr($costi_aggiuntivi_mostra[$dati_ca[$numca]['id']])) == $SI) $$attiva_costo = "SI";
+$$nome_costo_imposto = fixset($nomi_costi_agg_imposti[$dati_ca[$numca]['id']]);
+if ($dati_ca[$numca]['combina'] == "s") $$nome_cat_imp = fixset($categorie_costi_agg_imposte[$dati_ca[$numca]['categoria']]);
 } # fine for $numca
 
 global $num_codici_promo;
-if ($campi_codici_promo['array_esistente']) $num_codici_promo = (count($campi_codici_promo) - 1);
+if (!empty($campi_codici_promo['array_esistente'])) $num_codici_promo = (count($campi_codici_promo) - 1);
 else $num_codici_promo = 0;
 for ($num1 = 1 ; $num1 <= $num_codici_promo ; $num1++) {
 global ${"codice_promo".$num1},${"tipo_codice_promo".$num1},${"costo_codice_promo".$num1};
@@ -417,14 +477,14 @@ for ($num1 = 0 ; $num1 < $num_regole ; $num1 = $num1 + 1) {
 $idregole = risul_query($regole,$num1,'idregole');
 $motivazione = risul_query($regole,$num1,'motivazione');
 if (!$motivazione) $motivazione = " ";
-if ($motivazioni_presenti[$motivazione] != "SI") {
+if (!isset($motivazioni_presenti[$motivazione]) or $motivazioni_presenti[$motivazione] != "SI") {
 $motivazioni_presenti[$motivazione] = "SI";
 $var_motivazione = "var_mot_".$num_motivazioni;
 $num_motivazioni++;
 global $$var_motivazione;
 $$var_motivazione = "";
-if (strtoupper($considera_motivazioni_regola1[$motivazione]) == $SI) $$var_motivazione = $motivazione;
-} # fine if ($motivazioni_presenti[$motivazione] != "SI")
+if (strtoupper(fixstr($considera_motivazioni_regola1[$motivazione])) == $SI) $$var_motivazione = $motivazione;
+} # fine if (!isset($motivazioni_presenti[$motivazione]) or $motivazioni_presenti[$motivazione] != "SI")
 } # fine for $num1
 if (strtoupper($mostra_frase_alternativa_regola1) == $SI) $mostra_frase_alternativa_regola1 = "SI";
 else $mostra_frase_alternativa_regola1 = "NO";
@@ -442,118 +502,153 @@ $ind_email = $indirizzo_email;
 $utente_mess = $utente_messaggio;
 $orig_prenota = $origine_prenotazione;
 
-global $maschera_envelope;
-if (strtoupper($mostra_richiesta_via_mail) == $SI) $mostra_richiesta_via_mail = "SI";
+if (strtoupper(fixstr($mostra_richiesta_via_mail)) == $SI) $mostra_richiesta_via_mail = "SI";
 else $mostra_richiesta_via_mail = "NO";
-if (strtoupper($manda_copia_richiesta_email) == $SI) $manda_copia_richiesta_email = "SI";
+if (strtoupper(fixstr($manda_copia_richiesta_email)) == $SI) $manda_copia_richiesta_email = "SI";
 else $manda_copia_richiesta_email = "NO";
-if (strtoupper($maschera_email) == $SI) $maschera_envelope = "SI";
-else $maschera_envelope = "NO";
-$chiedi_cognome = strtoupper($chiedi_cognome);
+$chiedi_cognome = strtoupper(fixstr($chiedi_cognome));
 if ($chiedi_cognome != $SI and $chiedi_cognome != $NO) $chiedi_cognome = "opzionale";
 if ($chiedi_cognome == $SI) $chiedi_cognome = "SI";
 if ($chiedi_cognome == $NO) $chiedi_cognome = "NO";
-$chiedi_nome = strtoupper($chiedi_nome);
+$chiedi_cognome2 = strtoupper(fixstr($chiedi_cognome2));
+if (!$chiedi_cognome2) $chiedi_cognome2 = $NO;
+if ($chiedi_cognome2 != $NO) $chiedi_cognome2 = "opzionale";
+else $chiedi_cognome2 = "NO";
+$chiedi_nome = strtoupper(fixstr($chiedi_nome));
 if ($chiedi_nome != $SI and $chiedi_nome != $NO) $chiedi_nome = "opzionale";
 if ($chiedi_nome == $SI) $chiedi_nome = "SI";
 if ($chiedi_nome == $NO) $chiedi_nome = "NO";
-$chiedi_email = strtoupper($chiedi_email);
+$chiedi_email = strtoupper(fixstr($chiedi_email));
 if ($chiedi_email != $SI and $chiedi_email != $NO) $chiedi_email = "opzionale";
 if ($chiedi_email == $SI) $chiedi_email = "SI";
 if ($chiedi_email == $NO) $chiedi_email = "NO";
-$chiedi_sesso = strtoupper($chiedi_sesso);
+if (empty($chiedi_email2)) $chiedi_email2 = $NO;
+$chiedi_email2 = strtoupper(fixstr($chiedi_email2));
+if ($chiedi_email2 != $SI and $chiedi_email2 != $NO) $chiedi_email2 = "opzionale";
+if ($chiedi_email2 == $SI) $chiedi_email2 = "SI";
+if ($chiedi_email2 == $NO) $chiedi_email2 = "NO";
+if (empty($chiedi_email_cert)) $chiedi_email_cert = $NO;
+$chiedi_email_cert = strtoupper(fixstr($chiedi_email_cert));
+if ($chiedi_email_cert != $SI and $chiedi_email_cert != $NO) $chiedi_email_cert = "opzionale";
+if ($chiedi_email_cert == $SI) $chiedi_email_cert = "SI";
+if ($chiedi_email_cert == $NO) $chiedi_email_cert = "NO";
+$chiedi_sesso = strtoupper(fixstr($chiedi_sesso));
 if ($chiedi_sesso != $SI and $chiedi_sesso != $NO) $chiedi_sesso = "opzionale";
 if ($chiedi_sesso == $SI) $chiedi_sesso = "SI";
 if ($chiedi_sesso == $NO) $chiedi_sesso = "NO";
-$chiedi_datanascita = strtoupper($chiedi_datanascita);
+$chiedi_datanascita = strtoupper(fixstr($chiedi_datanascita));
 if ($chiedi_datanascita != $SI and $chiedi_datanascita != $NO) $chiedi_datanascita = "opzionale";
 if ($chiedi_datanascita == $SI) $chiedi_datanascita = "SI";
 if ($chiedi_datanascita == $NO) $chiedi_datanascita = "NO";
-$chiedi_documento = strtoupper($chiedi_documento);
+$chiedi_documento = strtoupper(fixstr($chiedi_documento));
 if ($chiedi_documento != $SI and $chiedi_documento != $NO) $chiedi_documento = "opzionale";
 if ($chiedi_documento == $SI) $chiedi_documento = "SI";
 if ($chiedi_documento == $NO) $chiedi_documento = "NO";
-$chiedi_nazione = strtoupper($chiedi_nazione);
+$chiedi_nazione = strtoupper(fixstr($chiedi_nazione));
 if ($chiedi_nazione != $SI and $chiedi_nazione != $NO) $chiedi_nazione = "opzionale";
 if ($chiedi_nazione == $SI) $chiedi_nazione = "SI";
 if ($chiedi_nazione == $NO) $chiedi_nazione = "NO";
-$chiedi_citta = strtoupper($chiedi_citta);
+$chiedi_citta = strtoupper(fixstr($chiedi_citta));
 if ($chiedi_citta != $SI and $chiedi_citta != $NO) $chiedi_citta = "opzionale";
 if ($chiedi_citta == $SI) $chiedi_citta = "SI";
 if ($chiedi_citta == $NO) $chiedi_citta = "NO";
-$chiedi_regione = strtoupper($chiedi_regione);
+$chiedi_regione = strtoupper(fixstr($chiedi_regione));
 if ($chiedi_regione != $SI and $chiedi_regione != $NO) $chiedi_regione = "opzionale";
 if ($chiedi_regione == $SI) $chiedi_regione = "SI";
 if ($chiedi_regione == $NO) $chiedi_regione = "NO";
-$chiedi_via = strtoupper($chiedi_via);
+$chiedi_via = strtoupper(fixstr($chiedi_via));
 if ($chiedi_via != $SI and $chiedi_via != $NO) $chiedi_via = "opzionale";
 if ($chiedi_via == $SI) $chiedi_via = "SI";
 if ($chiedi_via == $NO) $chiedi_via = "NO";
-$chiedi_numcivico = strtoupper($chiedi_numcivico);
+$chiedi_numcivico = strtoupper(fixstr($chiedi_numcivico));
 if ($chiedi_numcivico != $SI and $chiedi_numcivico != $NO) $chiedi_numcivico = "opzionale";
 if ($chiedi_numcivico == $SI) $chiedi_numcivico = "SI";
 if ($chiedi_numcivico == $NO) $chiedi_numcivico = "NO";
-$chiedi_cap = strtoupper($chiedi_cap);
+$chiedi_cap = strtoupper(fixstr($chiedi_cap));
 if ($chiedi_cap != $SI and $chiedi_cap != $NO) $chiedi_cap = "opzionale";
 if ($chiedi_cap == $SI) $chiedi_cap = "SI";
 if ($chiedi_cap == $NO) $chiedi_cap = "NO";
-$chiedi_telefono = strtoupper($chiedi_telefono);
+$chiedi_telefono = strtoupper(fixstr($chiedi_telefono));
 if ($chiedi_telefono != $SI and $chiedi_telefono != $NO) $chiedi_telefono = "opzionale";
 if ($chiedi_telefono == $SI) $chiedi_telefono = "SI";
 if ($chiedi_telefono == $NO) $chiedi_telefono = "NO";
-$chiedi_telefono2 = strtoupper($chiedi_telefono2);
+$chiedi_telefono2 = strtoupper(fixstr($chiedi_telefono2));
 if ($chiedi_telefono2 != $SI and $chiedi_telefono2 != $NO) $chiedi_telefono2 = "opzionale";
 if ($chiedi_telefono2 == $SI) $chiedi_telefono2 = "SI";
 if ($chiedi_telefono2 == $NO) $chiedi_telefono2 = "NO";
-$chiedi_telefono3 = strtoupper($chiedi_telefono3);
+$chiedi_telefono3 = strtoupper(fixstr($chiedi_telefono3));
 if ($chiedi_telefono3 != $SI and $chiedi_telefono3 != $NO) $chiedi_telefono3 = "opzionale";
 if ($chiedi_telefono3 == $SI) $chiedi_telefono3 = "SI";
 if ($chiedi_telefono3 == $NO) $chiedi_telefono3 = "NO";
-$chiedi_fax = strtoupper($chiedi_fax);
+$chiedi_fax = strtoupper(fixstr($chiedi_fax));
 if ($chiedi_fax != $SI and $chiedi_fax != $NO) $chiedi_fax = "opzionale";
 if ($chiedi_fax == $SI) $chiedi_fax = "SI";
 if ($chiedi_fax == $NO) $chiedi_fax = "NO";
-$chiedi_codfiscale = strtoupper($chiedi_codfiscale);
+$chiedi_codfiscale = strtoupper(fixstr($chiedi_codfiscale));
 if (!$chiedi_codfiscale) $chiedi_codfiscale = $NO;
 if ($chiedi_codfiscale != $SI and $chiedi_codfiscale != $NO) $chiedi_codfiscale = "opzionale";
 if ($chiedi_codfiscale == $SI) $chiedi_codfiscale = "SI";
 if ($chiedi_codfiscale == $NO) $chiedi_codfiscale = "NO";
-$chiedi_partitaiva = strtoupper($chiedi_partitaiva);
+$chiedi_partitaiva = strtoupper(fixstr($chiedi_partitaiva));
 if (!$chiedi_partitaiva) $chiedi_partitaiva = $NO;
 if ($chiedi_partitaiva != $SI and $chiedi_partitaiva != $NO) $chiedi_partitaiva = "opzionale";
 if ($chiedi_partitaiva == $SI) $chiedi_partitaiva = "SI";
 if ($chiedi_partitaiva == $NO) $chiedi_partitaiva = "NO";
-$chiedi_commento = strtoupper($chiedi_commento);
+$chiedi_commento = strtoupper(fixstr($chiedi_commento));
 if ($chiedi_commento != $SI and $chiedi_commento != $NO) $chiedi_commento = "opzionale";
 if ($chiedi_commento == $SI) $chiedi_commento = "SI";
 if ($chiedi_commento == $NO) $chiedi_commento = "NO";
-$chiedi_oracheckin = strtoupper($chiedi_oracheckin);
+$chiedi_oracheckin = strtoupper(fixstr($chiedi_oracheckin));
 if ($chiedi_oracheckin != $SI and $chiedi_oracheckin != $NO) $chiedi_oracheckin = "opzionale";
 if ($chiedi_oracheckin == $SI) $chiedi_oracheckin = "SI";
 if ($chiedi_oracheckin == $NO) $chiedi_oracheckin = "NO";
-$chiedi_metodopagamento = strtoupper($chiedi_metodopagamento);
+$chiedi_valutapagamento = strtoupper(fixstr($chiedi_valutapagamento));
+if ($chiedi_valutapagamento == $SI) $chiedi_valutapagamento = "SI";
+else $chiedi_valutapagamento = "NO";
+$chiedi_metodopagamento = strtoupper(fixstr($chiedi_metodopagamento));
 if ($chiedi_metodopagamento != $SI and $chiedi_metodopagamento != $NO) $chiedi_metodopagamento = "opzionale";
 if ($chiedi_metodopagamento == $SI) $chiedi_metodopagamento = "SI";
 if ($chiedi_metodopagamento == $NO) $chiedi_metodopagamento = "NO";
 $tablepersonalizza = $PHPR_TAB_PRE."personalizza";
-$metodi_pagamento = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'metodi_pagamento' and idutente = '1'");
+global $id_utente;
+$metodi_pagamento = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'metodi_pagamento' and idutente = '$id_utente' ");
 $metodi_pagamento = risul_query($metodi_pagamento,0,'valpersonalizza');
 global $num_metodi_pagamento;
 $num_metodi_pagamento = 0;
 if ($metodi_pagamento) {
 $metodi_pagamento = explode(",",$metodi_pagamento);
 $num_metodi_pagamento = count($metodi_pagamento);
+$metodi_pagamenti_chiesti = array('array_esistente' => 1);
 for ($num1 = 0 ; $num1 < $num_metodi_pagamento ; $num1++) {
 $metodo = $metodi_pagamento[$num1];
 global ${"var_met_paga_".$num1},${"nome_met_paga_imposto_".$num1};
-if (strtoupper($metodi_pagamento_da_chiedere[$metodo]) == $SI) ${"var_met_paga_".$num1} = $metodo;
+if (strtoupper(fixstr($metodi_pagamento_da_chiedere[$metodo])) == $SI) {
+${"var_met_paga_".$num1} = $metodo;
+$metodi_pagamenti_chiesti[$metodo] = 1;
+} # fine if (strtoupper(fixstr($metodi_pagamento_da_chiedere[$metodo])) == $SI)
 else ${"var_met_paga_".$num1} = "";
 if (@get_magic_quotes_gpc()) ${"var_met_paga_".$num1} = addslashes(${"var_met_paga_".$num1});
-if ($nomi_metodi_pagamento_imposti[$metodo]) ${"nome_met_paga_imposto_".$num1} = $nomi_metodi_pagamento_imposti[$metodo];
+if (!empty($nomi_metodi_pagamento_imposti[$metodo])) ${"nome_met_paga_imposto_".$num1} = $nomi_metodi_pagamento_imposti[$metodo];
 else ${"nome_met_paga_imposto_".$num1} = "";
 if (@get_magic_quotes_gpc()) ${"nome_met_paga_imposto_".$num1} = addslashes(${"nome_met_paga_imposto_".$num1});
 } # fine for $num1
 } # fine if ($metodi_pagamento)
+if ($metodi_pagamento_da_chiedere['array_esistente']) {
+reset($metodi_pagamento_da_chiedere);
+foreach ($metodi_pagamento_da_chiedere as $metodo => $val_m) {
+if (empty($metodi_pagamenti_chiesti[$metodo])) {
+$num1++;
+$var_met_paga = "var_met_paga_".$num1;
+$nome_met_paga_imposto = "nome_met_paga_imposto_".$num1;
+global ${"var_met_paga_".$num1},${"nome_met_paga_imposto_".$num1};
+${"var_met_paga_".$num1} = $metodo;
+if (@get_magic_quotes_gpc()) ${"var_met_paga_".$num1} = addslashes(${"var_met_paga_".$num1});
+if (!empty($nomi_metodi_pagamento_imposti[$metodo])) ${"nome_met_paga_imposto_".$num1} = $nomi_metodi_pagamento_imposti[$metodo];
+else ${"nome_met_paga_imposto_".$num1} = "";
+if (@get_magic_quotes_gpc()) ${"nome_met_paga_imposto_".$num1} = addslashes(${"nome_met_paga_imposto_".$num1});
+} # fine if (empty($metodi_pagamenti_chiesti[$metodo]))
+} # fine foreach ($metodi_pagamento_da_chiedere as $metodo => $val_m)
+} # fine if ($metodi_pagamento_da_chiedere['array_esistente'])
 
 global $num_campi_pers;
 if ($campi_form_personalizzati['array_esistente']) $num_campi_pers = (count($campi_form_personalizzati) - 1);
@@ -579,29 +674,32 @@ if (${"chiedi_num_doc_cond".$num1} == $SI) ${"chiedi_num_doc_cond".$num1} = "SI"
 elseif (substr(${"chiedi_num_doc_cond".$num1},0,3) != "op_") ${"chiedi_num_doc_cond".$num1} = "opzionale";
 } # fine for $num1
 
-global $mostra_quadro_disp;
-$mostra_quadro_disp = "";
+global $mostra_quadro_disp,$raggr_quadro_disp;
+$mostra_quadro_disp = "NO";
 if (strtoupper($mostra_quadro_disponibilita) == $SI) $mostra_quadro_disp = "SI";
-if (strtoupper($raggruppa_quadro_disponibilita_con_persone) == $SI) $mostra_quadro_disp = "pers";
-if (strtoupper($raggruppa_quadro_disponibilita_con_regola_2) == $SI) $mostra_quadro_disp = "reg2";
+if (strtoupper($mostra_quadro_disponibilita) == $SI."_".$NO) $mostra_quadro_disp = "SI_NO";
+$raggr_quadro_disp = "app";
+if (strtoupper($raggruppa_quadro_disponibilita_con_persone) == $SI) $raggr_quadro_disp = "pers";
+if (strtoupper($raggruppa_quadro_disponibilita_con_regola_2) == $SI) $raggr_quadro_disp = "reg2";
 if (strtoupper($mostra_numero_liberi_quadro_disponibilita) == $SI) $mostra_numero_liberi_quadro_disponibilita = "SI";
 else $mostra_numero_liberi_quadro_disponibilita = "NO";
-if (strtoupper($mostra_calendario_scelta_date) == $SI) $mostra_calendario_scelta_date = "SI";
-else $mostra_calendario_scelta_date = "NO";
 if (strtoupper($allinea_disponibilita_con_arrivo) == $SI) $allinea_disponibilita_con_arrivo = "SI";
 else $allinea_disponibilita_con_arrivo = "NO";
+if (strtoupper($mostra_calendario_scelta_date) == $SI) $mostra_calendario_scelta_date = "SI";
+else $mostra_calendario_scelta_date = "NO";
 if (strtoupper($apri_nuova_finestra_da_frame) == $SI) $apri_nuova_finestra_da_frame = "SI";
 else $apri_nuova_finestra_da_frame = "NO";
 
-if (get_magic_quotes_gpc()) {
+if (@get_magic_quotes_gpc()) {
 $prima_parte_html = addslashes($prima_parte_html);
 $ultima_parte_html = addslashes($ultima_parte_html);
-} # fine if (get_magic_quotes_gpc())
+} # fine if (@get_magic_quotes_gpc())
 
 } # fine if ($continua != "NO")
 } # fine if ($var_per_crea_mod == "SI")
 
 
+$lingua_mex = $lingua_mex_orig;
 } # fine function recupera_var_modello_disponibilita
 
 
@@ -610,13 +708,13 @@ $ultima_parte_html = addslashes($ultima_parte_html);
 
 
 
-function crea_modello_disponibilita ($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,$silenzio,$fr_frase,$frase,$num_frasi,$tipo_periodi) {
+function crea_modello_disponibilita ($percorso_cartella_modello,$anno_modello,$PHPR_TAB_PRE,$pag,$lingua_modello,$silenzio,$fr_frase,$frase,$num_frasi,$tipo_periodi,$lingua_orig="") {
 global $num_periodi_date,$M_PHPR_DB_TYPE,$M_PHPR_DB_NAME,$M_PHPR_DB_HOST,$M_PHPR_DB_PORT,$M_PHPR_DB_USER,$M_PHPR_DB_PASS,$M_PHPR_LOAD_EXT,$M_PHPR_TAB_PRE,$estendi_ultima_data,$max_num_app_tipologia,$chiedi_num_app_tipologia,$parola_appartamenti,$parola_appartamento,$aggiungi_tipologie,$max_num_tipologie,$cerca_app_vicini,$chiedi_num_persone,$max_num_persone,$costo_aggiungi_letti,$max_num_aggiungi_letti,$sett_no_prenota;
-global $mostra_richiesta_via_mail,$mostra_costi_aggiuntivi,$num_colonne_costi_agg,$num_motivazioni,$mostra_quadro_disp,$mostra_numero_liberi_quadro_disponibilita,$allinea_disponibilita_con_arrivo,$m_stile_soldi,$m_stile_data,$anteponi_nome_valuta,$utente_lis,$aggiungi_costi_fissi,$assegna_con_regola2,$mostra_frase_alternativa_regola1,$mostra_caparra,$ind_email,$maschera_envelope,$manda_copia_richiesta_email;
-global $colore_sfondo_quadro_disponibilita,$colore_inizio_settimana_quadro_disponibilita,$colore_libero_quadro_disponibilita,$colore_occupato_quadro_disponibilita,$apertura_font_quadro_disponibilita,$chiusura_font_quadro_disponibilita,$apertura_tag_font,$chiusura_tag_font,$apertura_tag_font_rosse,$chiusura_tag_font_rosse,$stile_tabella_prenotazione,$m_valuta_sing,$m_valuta_plur,$frase_alternativa_regola1,$cambia_frasi,$utente_mess;
-global $orig_prenota,$num_metodi_pagamento,$num_campi_pers,$num_campi_doc_cond,$chiedi_cognome,$chiedi_nome,$chiedi_email,$chiedi_sesso,$chiedi_datanascita,$chiedi_documento,$chiedi_nazione,$chiedi_citta,$chiedi_regione,$chiedi_via,$chiedi_numcivico,$chiedi_cap,$chiedi_telefono,$chiedi_telefono2,$chiedi_telefono3,$chiedi_fax,$chiedi_codfiscale,$chiedi_partitaiva,$chiedi_commento,$chiedi_oracheckin,$chiedi_metodopagamento;
-global $mostra_bottone_paypal,$nome_modello_paypal,$mostra_calendario_scelta_date,$stile_riquadro_calendario,$stile_tabella_calendario,$stile_bottoni_calendario,$stile_bottone_apertura_calendario,$spostamento_orizzontale_calendario,$colore_data_attiva_calendario,$colore_data_selezionata_calendario,$prima_parte_html,$ultima_parte_html,$mostra_giorni_pieni,$modello_esistente;
-global $file_css_frame,$apri_nuova_finestra_da_frame,$altezza_finestra_da_frame,$larghezza_finestra_da_frame,$tema_modello,$num_codici_promo;
+global $mostra_richiesta_via_mail,$mostra_costi_aggiuntivi,$num_colonne_costi_agg,$num_motivazioni,$mostra_quadro_disp,$raggr_quadro_disp,$mostra_numero_liberi_quadro_disponibilita,$allinea_disponibilita_con_arrivo,$m_stile_soldi,$m_stile_data,$anteponi_nome_valuta,$utente_lis,$aggiungi_costi_fissi,$assegna_con_regola2,$mostra_frase_alternativa_regola1,$mostra_caparra,$ind_email,$manda_copia_richiesta_email;
+global $colore_sfondo_quadro_disponibilita,$colore_inizio_settimana_quadro_disponibilita,$colore_libero_quadro_disponibilita,$colore_occupato_quadro_disponibilita,$apertura_font_quadro_disponibilita,$chiusura_font_quadro_disponibilita,$apertura_tag_font,$chiusura_tag_font,$apertura_tag_font_rosse,$chiusura_tag_font_rosse,$stile_tabella_prenotazione,$m_valuta_sing,$m_valuta_plur,$frase_alternativa_regola1,$cambia_frasi;
+global $num_campi_pers,$num_campi_doc_cond,$chiedi_cognome,$chiedi_cognome2,$chiedi_nome,$chiedi_email,$chiedi_email2,$chiedi_email_cert,$chiedi_sesso,$chiedi_datanascita,$chiedi_documento,$chiedi_nazione,$chiedi_citta,$chiedi_regione,$chiedi_via,$chiedi_numcivico,$chiedi_cap,$chiedi_telefono,$chiedi_telefono2,$chiedi_telefono3,$chiedi_fax,$chiedi_codfiscale,$chiedi_partitaiva,$chiedi_commento,$chiedi_oracheckin;
+global $mostra_bottone_paypal,$nome_modello_paypal,$mostra_calendario_scelta_date,$stile_riquadro_calendario,$stile_tabella_calendario,$stile_bottoni_calendario,$stile_bottone_apertura_calendario,$spostamento_orizzontale_calendario,$colore_data_attiva_calendario,$colore_data_selezionata_calendario,$prima_parte_html,$ultima_parte_html,$mostra_giorni_pieni,$modello_esistente,$chiedi_valutapagamento,$chiedi_metodopagamento;
+global $orig_prenota,$num_metodi_pagamento,$file_css_frame,$file_js_frame,$apri_nuova_finestra_da_frame,$altezza_finestra_da_frame,$larghezza_finestra_da_frame,$tema_modello,$num_codici_promo,$parola_settimane,$id_transazione,$id_utente,$lingua_mex,$utente_mess,$secondo_cognome;
 $tablenometariffe_modello = $PHPR_TAB_PRE."ntariffe".$anno_modello;
 $tableperiodi_modello = $PHPR_TAB_PRE."periodi".$anno_modello;
 $tableanni = $PHPR_TAB_PRE."anni";
@@ -624,6 +722,7 @@ $tableutenti = $PHPR_TAB_PRE."utenti";
 $tablepersonalizza = $PHPR_TAB_PRE."personalizza";
 $tablecontratti = $PHPR_TAB_PRE."contratti";
 
+$continua = "";
 if (controlla_anno($anno_modello) != "SI") {
 $continua = "NO";
 $anno_modello = "";
@@ -634,13 +733,74 @@ if (numlin_query($anno_esistente) != 1) $continua = "NO";
 } # fine else if (controlla_anno($anno_modello) != "SI")
 if ($continua != "NO") {
 
+if (!$lingua_orig) $lingua_orig = $lingua_mex;
+$SI = mex("SI",$pag);
+$NO = mex("NO",$pag);
+
+global $anno;
+$utente_liste_tr = "";
+$tariffe_mostra_tr = array();
+$costi_aggiuntivi_mostra_tr = array();
+$considera_motivazioni_regola1_tr = array();
+$origine_prenotazione_tr = "";
+$metodi_pagamento_da_chiedere_tr = array();
+$campi_form_doc_condizioni_tr = array();
+$costo_aggiungi_letti_tr = "";
+$costi_campi_codici_promo_tr = array();
+$utente_messaggio_tr = "";
+if ($id_transazione) {
+$dati_transazione = recupera_dati_transazione($id_transazione,"",$anno,"SI",$tipo_transazione,"","NO");
+if ($tipo_transazione == "cpweb" and risul_query($dati_transazione,0,'spostamenti') == "ava") {
+$utente_liste_tr = risul_query($dati_transazione,0,'dati_transazione1');
+$tariffe_mostra_tr = unserialize(risul_query($dati_transazione,0,'dati_transazione2'));
+$costi_aggiuntivi_mostra_tr = unserialize(risul_query($dati_transazione,0,'dati_transazione3'));
+$considera_motivazioni_regola1_tr = unserialize(risul_query($dati_transazione,0,'dati_transazione4'));
+$origine_prenotazione_tr = risul_query($dati_transazione,0,'dati_transazione5');
+$metodi_pagamento_da_chiedere_tr = unserialize(risul_query($dati_transazione,0,'dati_transazione6'));
+$campi_form_doc_condizioni_tr = unserialize(risul_query($dati_transazione,0,'dati_transazione7'));
+$costo_aggiungi_letti_tr = risul_query($dati_transazione,0,'dati_transazione9');
+$costi_campi_codici_promo_tr = unserialize(risul_query($dati_transazione,0,'dati_transazione10'));
+$utente_messaggio_tr = risul_query($dati_transazione,0,'dati_transazione11');
+} # fine if ($tipo_transazione == "cpweb" and risul_query($dati_transazione,0,'spostamenti') == "ava")
+} # fine if ($id_transazione)
+if ($id_utente != 1) global $attiva_regole1_consentite,$regole1_consentite,$attiva_tariffe_consentite,$tariffe_consentite_vett,$attiva_costi_agg_consentiti,$costi_agg_consentiti_vett,$attiva_contratti_consentiti,$contratti_consentiti_vett;
+else {
+$attiva_regole1_consentite = "n";
+$attiva_tariffe_consentite = "n";
+$attiva_costi_agg_consentiti = "n";
+$attiva_contratti_consentiti = "n";
+global $pag_orig;
+if ($pag_orig) {
+global $origine_prenotazione,$metodi_pagamento_da_chiedere;
+$origine_prenotazione_tr = $origine_prenotazione;
+$metodi_pagamento_da_chiedere_tr = $metodi_pagamento_da_chiedere;
+} # fine if ($pag_orig)
+} # fine else if ($id_utente != 1)
+
 if ($estendi_ultima_data != "SI") $estendi_ultima_data = "NO";
 
 $date_in_menu = "";
 $idfineperiodo_prec = -10;
 if (!$num_periodi_date or controlla_num_pos($num_periodi_date) == "NO") $num_periodi_date = 1;
+$vett_ini = array();
+$vett_fine = array();
+$vett_int = array();
 for ($num1 = 0 ; $num1 < $num_periodi_date ; $num1++) {
 global ${"inizioperiodo".$num1},${"fineperiodo".$num1},${"intervalloperiodo".$num1};
+$vett_ini[$num1] = ${"inizioperiodo".$num1};
+$vett_fine[$num1] = ${"fineperiodo".$num1};
+$vett_int[$num1] = ${"intervalloperiodo".$num1};
+} # fine for $num1
+$num1 = 0;
+asort($vett_ini);
+reset ($vett_ini);
+foreach ($vett_ini as $ord => $val) {
+${"inizioperiodo".$num1} = $vett_ini[$ord];
+${"fineperiodo".$num1} = $vett_fine[$ord];
+${"intervalloperiodo".$num1} = $vett_int[$ord];
+$num1++;
+} # fine foreach ($vett_ini as $ord => $val)
+for ($num1 = 0 ; $num1 < $num_periodi_date ; $num1++) {
 $inizioperiodo = aggslashdb(${"inizioperiodo".$num1});
 $fineperiodo = aggslashdb(${"fineperiodo".$num1});
 $idinizioperiodo = esegui_query("select idperiodi from $tableperiodi_modello where datainizio = '$inizioperiodo' ");
@@ -668,7 +828,7 @@ ${"intervalloperiodo".$num1} = aggslashdb(${"intervalloperiodo".$num1});
 if (!${"intervalloperiodo".$num1} or controlla_num_pos(${"intervalloperiodo".$num1}) == "NO" or ${"intervalloperiodo".$num1} > 99) $continua = "NO";
 } # fine for $num1
 if ($continua == "NO") {
-if ($silenzio == "NO") echo mex("Le date sono sbagliate",$pag).". <br>";
+if ($silenzio == "NO") echo mex2("Le date sono sbagliate",$pag,$lingua_orig).". <br>";
 } # fine if ($continua == "NO")
 else {
 $file_intero = file(C_DATI_PATH."/selectperiodi$anno_modello.1.php");
@@ -683,11 +843,11 @@ $num_intervallo = 1;
 for ($num2 = 0 ; $num2 < $num_linee_file_intero ; $num2++) {
 if (substr($file_intero[$num2],0,7) == "<option") {
 $data_option = substr($file_intero[$num2],16,10);
-$id_data_option = esegui_query("select idperiodi from $tableperiodi_modello where datainizio = '$data_option' ");
+$id_data_option = esegui_query("select idperiodi from $tableperiodi_modello where datainizio = '".aggslashdb($data_option)."' ");
 $esiste_data_option = numlin_query($id_data_option);
 if ($esiste_data_option == 1) $id_data_option = risul_query($id_data_option,0,'idperiodi');
 else {
-$id_data_option = esegui_query("select idperiodi from $tableperiodi_modello where datafine = '$data_option' ");
+$id_data_option = esegui_query("select idperiodi from $tableperiodi_modello where datafine = '".aggslashdb($data_option)."' ");
 $id_data_option = risul_query($id_data_option,0,'idperiodi');
 } # fine else if ($esiste_data_option == 1)
 if ($id_data_option >= $inizioperiodo and $id_data_option <= ($fineperiodo + 1)) {
@@ -736,28 +896,29 @@ $m_names = "\\\"". mex2("Gen",$pag_gm,$lingua_modello)."\\\",\\\"". mex2("Feb",$
 
 if (controlla_num_pos($sett_no_prenota) == "NO" or $sett_no_prenota < 0 or $sett_no_prenota > 365) {
 $continua = "NO";
-global $parola_settimane;
-if ($silenzio == "NO") echo mex("Numero di $parola_settimane dopo cui prendere richieste errato",$pag).".<br>";
+if ($silenzio == "NO") echo mex2("Numero di $parola_settimane dopo cui prendere richieste errato",$pag,$lingua_orig).".<br>";
 } # fine if (controlla_num_pos($sett_no_prenota) == "NO" or $sett_no_prenota < 1 or $sett_no_prenota > 365)
 
 $utente_liste = $utente_lis;
 if (@get_magic_quotes_gpc()) $utente_liste = stripslashes($utente_liste);
-$utente_esistente = esegui_query("select idutenti from $tableutenti where nome_utente = '".aggslashdb($utente_liste)."'");
-if (numlin_query($utente_esistente) != 1) {
-$utente_liste = esegui_query("select nome_utente from $tableutenti where idutenti = '1'");
+$id_utente_liste = esegui_query("select idutenti from $tableutenti where nome_utente = '".aggslashdb($utente_liste)."'");
+if (numlin_query($id_utente_liste) != 1 or ($id_utente != 1 and $utente_liste != $utente_liste_tr)) {
+$id_utente_liste = $id_utente;
+$utente_liste = esegui_query("select nome_utente from $tableutenti where idutenti = '$id_utente' ");
 $utente_liste = risul_query($utente_liste,0,'nome_utente');
-} # fine if (numlin_query($utente_esistente) != 1)
+} # fine if (numlin_query($id_utente_liste) != 1 or...
+else $id_utente_liste = risul_query($id_utente_liste,0,'idutenti');
 
 if ($chiedi_num_app_tipologia != "SI") $chiedi_num_app_tipologia = "NO";
 if ($chiedi_num_app_tipologia == "SI" and controlla_num_pos($max_num_app_tipologia) == "NO") {
 $continua = "NO";
-if ($silenzio == "NO") echo mex("Numero massimo di appartamenti per tipologia errato",'unit.php').".<br>";
+if ($silenzio == "NO") echo mex2("Numero massimo di appartamenti per tipologia errato",'unit.php',$lingua_orig).".<br>";
 } # fine if ($chiedi_num_app_tipologia == "SI" and controlla_num_pos($max_num_app_tipologia) == "NO")
 if ($chiedi_num_app_tipologia == "NO" and controlla_num_pos($max_num_app_tipologia) == "NO") $max_num_app_tipologia = 0;
 
 if ($chiedi_num_app_tipologia == "SI" and !$parola_appartamenti) {
 $continua = "NO";
-if ($silenzio == "NO") echo mex("Si deve inserire la parola per indicare gli appartamenti",'unit.php').".<br>";
+if ($silenzio == "NO") echo mex2("Si deve inserire la parola per indicare gli appartamenti",'unit.php',$lingua_orig).".<br>";
 } # fine if ($chiedi_num_app_tipologia == "SI" and !$parola_appartamenti)
 if ($chiedi_num_app_tipologia != "SI" and !$parola_appartamento) $parola_appartamento = mex2("appartamento",'unit.php',$lingua_modello);
 if ($chiedi_num_app_tipologia != "SI" and !$parola_appartamenti) $parola_appartamenti = mex2("appartamenti",'unit.php',$lingua_modello);
@@ -765,14 +926,14 @@ if ($chiedi_num_app_tipologia != "SI" and !$parola_appartamenti) $parola_apparta
 if ($aggiungi_tipologie != "SI") $aggiungi_tipologie = "NO";
 if ($aggiungi_tipologie == "SI" and (controlla_num_pos($max_num_tipologie) == "NO" or $max_num_tipologie == 0)) {
 $continua = "NO";
-if ($silenzio == "NO") echo mex("Numero massimo di tipologie errato",$pag).".<br>";
+if ($silenzio == "NO") echo mex2("Numero massimo di tipologie errato",$pag,$lingua_orig).".<br>";
 } # fine if ($aggiungi_tipologie == "SI" and controlla_num_pos($max_num_tipologie) == "NO" and $max_num_tipologie != 0)
 if ($aggiungi_tipologie != "SI" and (controlla_num_pos($max_num_tipologie) == "NO" or $max_num_tipologie == 0)) $max_num_tipologie = 3;
 if ($cerca_app_vicini != "SI" and $cerca_app_vicini != "se possibile" and $cerca_app_vicini != "chiedere") $cerca_app_vicini = "NO";
 
 if ($chiedi_num_persone == "SI" and controlla_num_pos($max_num_persone) == "NO") {
 $continua = "NO";
-if ($silenzio == "NO") echo mex("Numero massimo di persone errato",$pag).".<br>";
+if ($silenzio == "NO") echo mex2("Numero massimo di persone errato",$pag,$lingua_orig).".<br>";
 } # fine if ($chiedi_num_persone == "SI" and controlla_num_pos($max_num_persone) == "NO")
 if ($chiedi_num_persone != "SI" and controlla_num_pos($max_num_persone) == "NO") $max_num_persone = 0;
 
@@ -780,17 +941,18 @@ $rigatariffe = esegui_query("select * from $tablenometariffe_modello where idnta
 $numero_tariffe = risul_query($rigatariffe,0,'nomecostoagg');
 $dati_ca = dati_costi_agg_ntariffe($tablenometariffe_modello,$numero_tariffe);
 if ($chiedi_num_persone != "SI") $costo_aggiungi_letti = "";
-if ($costo_aggiungi_letti != "" and ($dati_ca[$dati_ca['id'][$costo_aggiungi_letti]]['letto'] != "s" or $dati_ca[$dati_ca['id'][$costo_aggiungi_letti]]['numsett'] == "c" or $dati_ca[$dati_ca['id'][$costo_aggiungi_letti]]['mostra'] != "s" or $dati_ca[$costo_aggiungi_letti]['combina'] == "s")) $continua = "NO";
+if ($costo_aggiungi_letti != "" and $attiva_costi_agg_consentiti != "n" and $costi_agg_consentiti_vett[$costo_aggiungi_letti] != "SI" and $costo_aggiungi_letti != $costo_aggiungi_letti_tr) $costo_aggiungi_letti = "";
+if ($costo_aggiungi_letti != "" and ($dati_ca[$dati_ca['id'][$costo_aggiungi_letti]]['letto'] != "s" or $dati_ca[$dati_ca['id'][$costo_aggiungi_letti]]['numsett'] == "c" or $dati_ca[$dati_ca['id'][$costo_aggiungi_letti]]['mostra'] != "s" or $dati_ca[$dati_ca['id'][$costo_aggiungi_letti]]['combina'] == "s")) $continua = "NO";
 
 if ($chiedi_num_persone == "SI" and $costo_aggiungi_letti != "" and (controlla_num_pos($max_num_aggiungi_letti) == "NO" or $max_num_aggiungi_letti == 0)) {
 $continua = "NO";
-if ($silenzio == "NO") echo mex("Numero massimo di letti aggiuntivi errato",$pag).".<br>";
+if ($silenzio == "NO") echo mex2("Numero massimo di letti aggiuntivi errato",$pag,$lingua_orig).".<br>";
 } # fine if ($chiedi_num_persone == "SI" and $costo_aggiungi_letti != "" and...
 if (($chiedi_num_persone != "SI" or $costo_aggiungi_letti == "") and (controlla_num_pos($max_num_aggiungi_letti) == "NO" or $max_num_aggiungi_letti == 0)) $max_num_aggiungi_letti = 2;
 
 if ($mostra_costi_aggiuntivi == "SI" and (controlla_num_pos($num_colonne_costi_agg) == "NO" or $num_colonne_costi_agg == 0)) {
 $continua = "NO";
-if ($silenzio == "NO") echo mex("Numero di colonne dei costi aggiuntivi errato",$pag).".<br>";
+if ($silenzio == "NO") echo mex2("Numero di colonne dei costi aggiuntivi errato",$pag,$lingua_orig).".<br>";
 } # fine if ($mostra_costi_aggiuntivi == "SI" and (controlla_num_pos($num_colonne_costi_agg) == "NO" or $num_colonne_costi_agg == 0))
 if ($mostra_costi_aggiuntivi != "SI" and (controlla_num_pos($num_colonne_costi_agg) == "NO" or $num_colonne_costi_agg == 0)) $num_colonne_costi_agg = 2;
 
@@ -804,31 +966,34 @@ $utente_messaggio = $utente_mess;
 
 if ($mostra_richiesta_via_mail == "SI" and !preg_match('/^[_\.0-9a-z-]+@([0-9a-z][0-9a-z-]+\.)+[a-z]{2,4}$/i',$indirizzo_email) and !$utente_messaggio) {
 $continua = "NO";
-if ($silenzio == "NO") echo mex("Indirizzo email non valido",$pag).".<br>";
+if ($silenzio == "NO") echo mex2("Indirizzo email non valido",$pag,$lingua_orig).".<br>";
 } # fine if ($mostra_richiesta_via_mail == "SI" and ...
 
 if ($utente_messaggio and $utente_messaggio != "tutti") {
 if (@get_magic_quotes_gpc()) $utente_messaggio = stripslashes($utente_messaggio);
 $utente_esistente = esegui_query("select idutenti from $tableutenti where nome_utente = '".aggslashdb($utente_messaggio)."'");
-if (numlin_query($utente_esistente) != 1) $continua = "NO";
+if (numlin_query($utente_esistente) != 1 or ($id_utente != 1 and $id_utente != risul_query($utente_esistente,0,'idutenti') and $utente_messaggio != $utente_messaggio_tr)) $continua = "NO";
 } # fine if ($utente_messaggio and $utente_messaggio != "tutti")
 
-if ((string) $orig_prenota != "") {
-$origini_prenota = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'origini_prenota' and idutente = '1'");
+if ((string) $orig_prenota != "" and $orig_prenota != $origine_prenotazione_tr) {
+$origini_prenota = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'origini_prenota' and idutente = '$id_utente' ");
 $origini_prenota = risul_query($origini_prenota,0,'valpersonalizza');
 if ($origini_prenota) {
-if (get_magic_quotes_gpc()) $orig_prenota = stripslashes($orig_prenota);
+if (@get_magic_quotes_gpc()) $orig_prenota = stripslashes($orig_prenota);
 $origini_prenota = explode(",",$origini_prenota);
 $trovato = "NO";
 for ($num1 = 0 ; $num1 < count($origini_prenota) ; $num1++) if ($origini_prenota[$num1] == $orig_prenota) $trovato = "SI";
 if ($trovato == "NO") $orig_prenota = "";
 } # fine if ($origini_prenota)
 else $orig_prenota = "";
-} # fine if ((string) $orig_prenota != "")
+} # fine if ((string) $orig_prenota != "" and $orig_prenota != $origine_prenotazione_tr)
 
 if ($chiedi_cognome != "SI" and $chiedi_cognome != "opzionale" and $chiedi_cognome != "NO") $chiedi_cognome = "NO";
+if (!$secondo_cognome or ($chiedi_cognome2 != "opzionale" and $chiedi_cognome2 != "NO")) $chiedi_cognome2 = "NO";
 if ($chiedi_nome != "SI" and $chiedi_nome != "opzionale" and $chiedi_nome != "NO") $chiedi_nome = "opzionale";
 if ($chiedi_email != "SI" and $chiedi_email != "opzionale" and $chiedi_email != "NO") $chiedi_email = "SI";
+if ($chiedi_email2 != "SI" and $chiedi_email2 != "opzionale" and $chiedi_email2 != "NO") $chiedi_email2 = "NO";
+if ($chiedi_email_cert != "SI" and $chiedi_email_cert != "opzionale" and $chiedi_email_cert != "NO") $chiedi_email_cert = "NO";
 if ($chiedi_sesso != "SI" and $chiedi_sesso != "opzionale" and $chiedi_sesso != "NO") $chiedi_sesso = "NO";
 if ($chiedi_datanascita != "SI" and $chiedi_datanascita != "opzionale" and $chiedi_datanascita != "NO") $chiedi_datanascita = "NO";
 if ($chiedi_documento != "SI" and $chiedi_documento != "opzionale" and $chiedi_documento != "NO") $chiedi_documento = "NO";
@@ -846,6 +1011,7 @@ if ($chiedi_codfiscale != "SI" and $chiedi_codfiscale != "opzionale" and $chiedi
 if ($chiedi_partitaiva != "SI" and $chiedi_partitaiva != "opzionale" and $chiedi_partitaiva != "NO") $chiedi_partitaiva = "opzionale";
 if ($chiedi_commento != "SI" and $chiedi_commento != "opzionale" and $chiedi_commento != "NO") $chiedi_commento = "opzionale";
 if ($chiedi_oracheckin != "SI" and $chiedi_oracheckin != "opzionale" and $chiedi_oracheckin != "NO") $chiedi_oracheckin = "NO";
+if ($chiedi_valutapagamento != "SI" and $chiedi_valutapagamento != "NO") $chiedi_valutapagamento = "NO";
 if ($chiedi_metodopagamento != "SI" and $chiedi_metodopagamento != "opzionale" and $chiedi_metodopagamento != "NO") $chiedi_metodopagamento = "NO";
 
 if (!$num_metodi_pagamento) $num_metodi_pagamento = 0;
@@ -861,12 +1027,13 @@ if (!$num_campi_doc_cond) $num_campi_doc_cond = 0;
 if (controlla_num_pos($num_campi_doc_cond) == "NO") $continua = "NO";
 else {
 $num_campo_doc_cond = 0;
-$doc_usati = "";
+$doc_usati = array();
 for ($num1 = 1 ; $num1 <= $num_campi_doc_cond ; $num1++) {
 $num_doc_cond = "num_doc_cond".$num1;
 $chiedi_num_doc_cond = "chiedi_num_doc_cond".$num1;
 global $$num_doc_cond,$$chiedi_num_doc_cond;
-if (strcmp($$num_doc_cond,"") and !$doc_usati[$$num_doc_cond]) {
+if (strcmp((string) $$num_doc_cond,"") and empty($doc_usati[$$num_doc_cond])) {
+if ($attiva_contratti_consentiti == "n" or $contratti_consentiti_vett[$$num_doc_cond] == "SI" or $campi_form_doc_condizioni_tr[$num1] == $$num_doc_cond) {
 if (controlla_num_pos($$num_doc_cond) == "NO") $continua = "NO";
 else {
 $contr_txt = esegui_query("select numero from $tablecontratti where (tipo = 'contrtxt' or tipo = 'contrhtm') and numero = '".$$num_doc_cond."' ");
@@ -887,7 +1054,8 @@ $chiedi_campi_form_doc_condizioni .= "\"".$num_campo_doc_cond."\" => \"".mex($$c
 } # fine else if (numlin_query($salva_contr))
 } # fine else if (!numlin_query($contr_txt))
 } # fine else if (controlla_num_pos($num_doc_email_conferma) == "NO")
-} # fine if (strcmp($$num_doc_cond,"") and !$doc_usati[$$num_doc_cond])
+} # fine if ($attiva_contratti_consentiti == "n" or $contratti_consentiti_vett[$$num_doc_cond] == "SI" or $campi_form_doc_condizioni_tr[$num1] == $$num_doc_cond)
+} # fine if (strcmp((string) $$num_doc_cond,"") and empty($doc_usati[$$num_doc_cond]))
 } # fine for $num1
 if ($campi_form_doc_condizioni) $campi_form_doc_condizioni = substr($campi_form_doc_condizioni,0,-1);
 if ($chiedi_campi_form_doc_condizioni) $chiedi_campi_form_doc_condizioni = substr($chiedi_campi_form_doc_condizioni,0,-1);
@@ -907,33 +1075,36 @@ $num_regole2 = numlin_query($regole2);
 for ($num1 = 0 ; $num1 < $num_regole2 ; $num1++) $regola2_tariffa[risul_query($regole2,$num1,'tariffa_per_app')] = 1;
 $tariffa_senza_regola2 = 0;
 for ($numtariffa = 1 ; $numtariffa <= $numero_tariffe ; $numtariffa++) {
+if ($attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[$numtariffa]) and $tariffe_consentite_vett[$numtariffa] == "SI") or strtoupper(fixstr($tariffe_mostra_tr[$numtariffa])) == $SI) {
 $tariffa = "tariffa".$numtariffa;
 global $$tariffa;
 if ($$tariffa == "SI") {
-$tariffe_mostra .= " $numtariffa => \"".mex("SI",$pag)."\",";
-if (!$regola2_tariffa[$tariffa]) $tariffa_senza_regola2 = 1;
+$tariffe_mostra .= " $numtariffa => \"$SI\",";
+if (empty($regola2_tariffa[$tariffa])) $tariffa_senza_regola2 = 1;
 } # fine if ($$tariffa == "SI")
 $nome_tariffa_imposto = "nome_tariffa_imposto".$numtariffa;
 global $$nome_tariffa_imposto;
 $$nome_tariffa_imposto = formatta_input_var_x_file($$nome_tariffa_imposto);
 if ($$nome_tariffa_imposto) $nomi_tariffe_imposte .= "$numtariffa => \"".$$nome_tariffa_imposto."\",";
+} # fine if ($attiva_tariffe_consentite == "n" or (isset($tariffe_consentite_vett[$numtariffa]) and...
 } # fine for $numtariffa
 if ($tariffe_mostra) $tariffe_mostra = substr($tariffe_mostra,0,-1);
 if ($nomi_tariffe_imposte) $nomi_tariffe_imposte = substr($nomi_tariffe_imposte,0,-1);
-if ($tariffa_senza_regola2 and $silenzio == "NO") echo "<b class=\"colwarn\">".mex("Attenzione",$pag)."</b>: ".mex("ci sono tariffe senza regola di assegnazione n. 2",$pag)." (".strtolower(mex("Mobile in tutti gli appartamenti",'unit.php')).").<br><br>";
+if ($tariffa_senza_regola2 and $silenzio == "NO") echo "<b class=\"colwarn\">".mex2("Attenzione",$pag,$lingua_orig)."</b>: ".mex2("ci sono tariffe senza regola di assegnazione n. 2",$pag,$lingua_orig)." (".strtolower(mex2("Mobile in tutti gli appartamenti",'unit.php',$lingua_orig)).").<br><br>";
 
-unset($nomi_costi_imposti);
-unset($costi_attivati);
-unset($nomi_categorie_imposte);
-unset($nomi_cat_presenti);
+$nomi_costi_imposti = "";
+$costi_attivati = "";
+$nomi_categorie_imposte = "";
+$nomi_cat_presenti = array();
 for ($numca = 0 ; $numca < $dati_ca['num'] ; $numca++) {
+if ($attiva_costi_agg_consentiti == "n" or $costi_agg_consentiti_vett[$dati_ca[$numca]['id']] == "SI" or strtoupper($costi_aggiuntivi_mostra_tr[$dati_ca[$numca]['id']]) == $SI) {
 global ${"attiva_costo".$dati_ca[$numca]['id']};
-if (${"attiva_costo".$dati_ca[$numca]['id']} == "SI") $costi_attivati .= " ".$dati_ca[$numca]['id']." => \"".mex("SI",$pag)."\",";
+if (isset(${"attiva_costo".$dati_ca[$numca]['id']}) and ${"attiva_costo".$dati_ca[$numca]['id']} == "SI") $costi_attivati .= " ".$dati_ca[$numca]['id']." => \"$SI\",";
 $nome_costo_imposto = "nome_costo_imposto".$dati_ca[$numca]['id'];
 global $$nome_costo_imposto;
 $$nome_costo_imposto = formatta_input_var_x_file($$nome_costo_imposto);
-if (strcmp($$nome_costo_imposto,"")) $nomi_costi_imposti .= $dati_ca[$numca]['id']." => \"".$$nome_costo_imposto."\",";
-if ($dati_ca[$numca]['combina'] == "s" and !$nomi_cat_presenti[$dati_ca[$numca]['categoria']]) {
+if (strcmp((string) $$nome_costo_imposto,"")) $nomi_costi_imposti .= $dati_ca[$numca]['id']." => \"".$$nome_costo_imposto."\",";
+if ($dati_ca[$numca]['combina'] == "s" and empty($nomi_cat_presenti[$dati_ca[$numca]['categoria']])) {
 $nome_cat_imp = "nome_cat_imp".$dati_ca[$numca]['id'];
 global $$nome_cat_imp;
 $$nome_cat_imp = formatta_input_var_x_file($$nome_cat_imp);
@@ -942,7 +1113,8 @@ $nomi_cat_presenti[$dati_ca[$numca]['categoria']] = 1;
 $categoria = formatta_input_var_x_file($dati_ca[$numca]['categoria']);
 $nomi_categorie_imposte .= "\"$categoria\" => \"".$$nome_cat_imp."\",";
 } # fine if ($$nome_cat_imp)
-} # fine if ($dati_ca[$numca]['combina'] == "s")
+} # fine if ($dati_ca[$numca]['combina'] == "s" and empty($nomi_cat_presenti[$dati_ca[$numca]['categoria']]))
+} # fine if ($attiva_costi_agg_consentiti == "n" or $costi_agg_consentiti_vett[$dati_ca[$numca]['id']] == "SI" or...
 } # fine for $numca
 if ($nomi_costi_imposti) $nomi_costi_imposti = substr($nomi_costi_imposti,0,-1);
 if ($costi_attivati) $costi_attivati = substr($costi_attivati,0,-1);
@@ -957,10 +1129,11 @@ $codice_promo = "codice_promo".$num1;
 $tipo_codice_promo = "tipo_codice_promo".$num1;
 $costo_codice_promo = "costo_codice_promo".$num1;
 global $$codice_promo,$$tipo_codice_promo,$$costo_codice_promo;
-if (get_magic_quotes_gpc()) $$codice_promo = stripslashes($$codice_promo);
+if (@get_magic_quotes_gpc()) $$codice_promo = stripslashes($$codice_promo);
 $$codice_promo = formatta_input_var_x_file($$codice_promo);
 $$costo_codice_promo = formatta_input_var_x_file($$costo_codice_promo);
-if ($$codice_promo and ($$tipo_codice_promo == "+" or $$tipo_codice_promo == "-") and strcmp($dati_ca['id'][$$costo_codice_promo],"") and $$costo_codice_promo != $costo_aggiungi_letti) {
+if ($$codice_promo and ($$tipo_codice_promo == "+" or $$tipo_codice_promo == "-") and strcmp(fixstr($dati_ca['id'][$$costo_codice_promo]),"") and $$costo_codice_promo != $costo_aggiungi_letti) {
+if ($attiva_costi_agg_consentiti == "n" or $costi_agg_consentiti_vett[$$costo_codice_promo] == "SI" or substr($costi_campi_codici_promo_tr[$num1],1) == $$costo_codice_promo) {
 $num_codice_promo++;
 $campi_codici_promo .= "\"".$num_codice_promo."\" => \"".$$codice_promo."\",";
 $costi_campi_codici_promo .= "\"".$num_codice_promo."\" => \"".$$tipo_codice_promo.$$costo_codice_promo."\",";
@@ -969,9 +1142,10 @@ $costo_associato = 0;
 for ($numtariffa = 1 ; $numtariffa <= $numero_tariffe ; $numtariffa++) if ($dati_ca[$dati_ca['id'][$$costo_codice_promo]]['tariffa'.$numtariffa]) $costo_associato = 1;
 if (!$costo_associato) $costi_senza_associa .= ", \"<em>".$dati_ca[$dati_ca['id'][$$costo_codice_promo]]['nome']."</em>\"";
 } # fine if ($$tipo_codice_promo == "+" and $silenzio == "NO")
+} # fine if ($attiva_costi_agg_consentiti == "n" or $costi_agg_consentiti_vett[$$costo_codice_promo] == "SI" or
 } # fine if ($$codice_promo and ($$tipo_codice_promo == "+" or...
 } # fine for $num1
-#if ($costi_senza_associa) echo "<b class=\"colwarn\">".mex("Attenzione",$pag)."</b>: ".mex("alcuni costi aggiuntivi con codice promozionale",$pag)." (".substr($costi_senza_associa,2).") ".mex("non sono associati a tariffe, alcune loro caratteristiche potrebbero venir modificate se non compatibili",$pag).".<br><br>";
+#if ($costi_senza_associa) echo "<b class=\"colwarn\">".mex2("Attenzione",$pag,$lingua_orig)."</b>: ".mex2("alcuni costi aggiuntivi con codice promozionale",$pag,$lingua_orig)." (".substr($costi_senza_associa,2).") ".mex2("non sono associati a tariffe, alcune loro caratteristiche potrebbero venir modificate se non compatibili",$pag,$lingua_orig).".<br><br>";
 if ($campi_codici_promo) $campi_codici_promo = substr($campi_codici_promo,0,-1);
 if ($costi_campi_codici_promo) $costi_campi_codici_promo = substr($costi_campi_codici_promo,0,-1);
 
@@ -982,7 +1156,10 @@ global $$var_motivazione;
 $motivazione = $$var_motivazione;
 if ($motivazione) {
 $motivazione = formatta_input_var_x_file($motivazione);
-$motivazioni_regola1 .= "\"$motivazione\" => \"".mex("SI",$pag)."\",";
+$regola1_consentita = 0;
+if ($attiva_regole1_consentite == "n" or strtoupper($considera_motivazioni_regola1_tr[$motivazione]) == $SI) $regola1_consentita = 1;
+else for ($num2 = 0 ; $num2 < count($regole1_consentite) ; $num2++) if ($regole1_consentite[$num2] == $motivazione) $regola1_consentita = 1;
+if ($regola1_consentita) $motivazioni_regola1 .= "\"$motivazione\" => \"$SI\",";
 } # fine if ($motivazione)
 } # fine for $num1
 if ($motivazioni_regola1) $motivazioni_regola1 = substr($motivazioni_regola1,0,-1);
@@ -991,8 +1168,9 @@ if ($utente_messaggio == "tutti") $utente_messaggio = mex("tutti",$pag);
 
 $metodi_pagamento_da_chiedere = "";
 $nomi_metodi_pagamento_imposti = "";
-$metodi_pagamento = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'metodi_pagamento' and idutente = '1'");
-$metodi_pagamento = risul_query($metodi_pagamento,0,'valpersonalizza');
+$metodi_pagamenti_chiesti = array('array_esistente' => 1);
+$metodi_pagamento = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'metodi_pagamento' and idutente = '$id_utente' ");
+$metodi_pagamento = (string) risul_query($metodi_pagamento,0,'valpersonalizza');
 $metodi_pagamento = explode(",",$metodi_pagamento);
 for ($num1 = 0 ; $num1 < count($metodi_pagamento) ; $num1++) $esiste_met_paga[$metodi_pagamento[$num1]] = "SI";
 for ($num1 = 0 ; $num1 < $num_metodi_pagamento ; $num1++) {
@@ -1003,12 +1181,33 @@ $met_paga_compara = $$var_met_paga;
 if (@get_magic_quotes_gpc()) $met_paga_compara = stripslashes($met_paga_compara);
 else $met_paga_compara = $$var_met_paga;
 if ($$var_met_paga and $esiste_met_paga[$met_paga_compara]) {
+if (isset($metodi_pagamento_da_chiedere_tr[$met_paga_compara]) and strtoupper($metodi_pagamento_da_chiedere_tr[$met_paga_compara]) == $SI) $metodi_pagamenti_chiesti[$met_paga_compara] = 1;
 $$var_met_paga = formatta_input_var_x_file($$var_met_paga);
 $$nome_met_paga_imposto = formatta_input_var_x_file($$nome_met_paga_imposto);
-$metodi_pagamento_da_chiedere .= "\"".$$var_met_paga."\" => \"".mex("SI",$pag)."\",";
+$metodi_pagamento_da_chiedere .= "\"".$$var_met_paga."\" => \"$SI\",";
 if ($$nome_met_paga_imposto) $nomi_metodi_pagamento_imposti .= "\"".$$var_met_paga."\" => \"".$$nome_met_paga_imposto."\",";
 } # fine ($$var_met_paga and $esiste_met_paga[$$var_met_paga])
 } # fine for $num1
+if (!empty($metodi_pagamento_da_chiedere_tr['array_esistente'])) {
+reset($metodi_pagamento_da_chiedere_tr);
+foreach ($metodi_pagamento_da_chiedere_tr as $metodo => $val_m) {
+if (empty($metodi_pagamenti_chiesti[$metodo])) {
+$num1++;
+$var_met_paga = "var_met_paga_".$num1;
+$nome_met_paga_imposto = "nome_met_paga_imposto_".$num1;
+global $$var_met_paga,$$nome_met_paga_imposto;
+$met_paga_compara = $$var_met_paga;
+if (@get_magic_quotes_gpc()) $met_paga_compara = stripslashes($met_paga_compara);
+else $met_paga_compara = $$var_met_paga;
+if ($$var_met_paga and $met_paga_compara == $metodo) {
+$$var_met_paga = formatta_input_var_x_file($$var_met_paga);
+$$nome_met_paga_imposto = formatta_input_var_x_file($$nome_met_paga_imposto);
+$metodi_pagamento_da_chiedere .= "\"".$$var_met_paga."\" => \"$SI\",";
+if ($$nome_met_paga_imposto) $nomi_metodi_pagamento_imposti .= "\"".$$var_met_paga."\" => \"".$$nome_met_paga_imposto."\",";
+} # fine ($$var_met_paga and $met_paga_compara == $metodo)
+} # fine if (empty($metodi_pagamenti_chiesti[$metodo]))
+} # fine foreach ($metodi_pagamento_da_chiedere_tr as $metodo => $val_m)
+} # fine if (!empty($metodi_pagamento_da_chiedere_tr['array_esistente']))
 if ($metodi_pagamento_da_chiedere) $metodi_pagamento_da_chiedere = substr($metodi_pagamento_da_chiedere,0,-1);
 if ($nomi_metodi_pagamento_imposti) $nomi_metodi_pagamento_imposti = substr($nomi_metodi_pagamento_imposti,0,-1);
 
@@ -1021,7 +1220,7 @@ $campo_pers = "campo_pers".$num1;
 $chiedi_campo_pers = "chiedi_campo_pers".$num1;
 $ins_campo_pers = "ins_campo_pers".$num1;
 global $$campo_pers,$$chiedi_campo_pers,$$ins_campo_pers;
-if (get_magic_quotes_gpc()) $$campo_pers = stripslashes($$campo_pers);
+if (@get_magic_quotes_gpc()) $$campo_pers = stripslashes($$campo_pers);
 $$campo_pers = formatta_input_var_x_file($$campo_pers);
 $$ins_campo_pers = formatta_input_var_x_file($$ins_campo_pers);
 if ($$campo_pers and ($$chiedi_campo_pers == "SI" or $$chiedi_campo_pers == "opzionale")) {
@@ -1035,38 +1234,41 @@ if ($campi_form_personalizzati) $campi_form_personalizzati = substr($campi_form_
 if ($chiedi_campi_form_personalizzati) $chiedi_campi_form_personalizzati = substr($chiedi_campi_form_personalizzati,0,-1);
 if ($ins_campi_form_personalizzati) $ins_campi_form_personalizzati = substr($ins_campi_form_personalizzati,0,-1);
 
-if (!$mostra_quadro_disp) {
-$mostra_quadro_disponibilita = "NO";
-$raggruppa_quadro_disponibilita_con_regola_2 = "NO";
-$raggruppa_quadro_disponibilita_con_persone = "NO";
-} # fine if (!$mostra_quadro_disp)
-else {
-$mostra_quadro_disponibilita = "SI";
-if ($mostra_quadro_disp == "reg2") $raggruppa_quadro_disponibilita_con_regola_2 = "SI";
+if ($mostra_quadro_disp == "SI" or $mostra_quadro_disp == "SI_NO") $mostra_quadro_disponibilita = $mostra_quadro_disp;
+else $mostra_quadro_disponibilita ="NO";
+if ($mostra_quadro_disponibilita == "SI_NO") $mostra_quadro_disponibilita = $SI."_".$NO;
+else $mostra_quadro_disponibilita = mex("$mostra_quadro_disponibilita",$pag);
+if ($raggr_quadro_disp == "reg2") $raggruppa_quadro_disponibilita_con_regola_2 = "SI";
 else $raggruppa_quadro_disponibilita_con_regola_2 = "NO";
-if ($mostra_quadro_disp == "pers") $raggruppa_quadro_disponibilita_con_persone = "SI";
+if ($raggr_quadro_disp == "pers") $raggruppa_quadro_disponibilita_con_persone = "SI";
 else $raggruppa_quadro_disponibilita_con_persone = "NO";
-} # fine else if (!$mostra_quadro_disp)
 if ($mostra_numero_liberi_quadro_disponibilita != "SI") $mostra_numero_liberi_quadro_disponibilita = "NO";
 if ($allinea_disponibilita_con_arrivo != "SI") $allinea_disponibilita_con_arrivo = "NO";
 
-if (substr($spostamento_orizzontale_calendario,0,1) == "+") $spostamento_orizzontale_calendario = substr($spostamento_orizzontale_calendario,1);
-if (!strcmp($spostamento_orizzontale_calendario,"") or controlla_num($spostamento_orizzontale_calendario) == "NO") $spostamento_orizzontale_calendario = 2;
+if (substr((string) $spostamento_orizzontale_calendario,0,1) == "+") $spostamento_orizzontale_calendario = substr($spostamento_orizzontale_calendario,1);
+if (!strcmp((string) $spostamento_orizzontale_calendario,"") or controlla_num($spostamento_orizzontale_calendario) == "NO") $spostamento_orizzontale_calendario = 2;
 
-if (defined("C_MASCHERA_EMAIL") and C_MASCHERA_EMAIL != "") $maschera_envelope = C_MASCHERA_EMAIL;
 if (defined('C_RESTRIZIONI_DEMO_ADMIN') and C_RESTRIZIONI_DEMO_ADMIN == "SI") {
 $indirizzo_email = C_EMAIL_DEMO_ADMIN;
 $manda_copia_richiesta_email = "NO";
 } # fine if (defined('C_RESTRIZIONI_DEMO_ADMIN') and C_RESTRIZIONI_DEMO_ADMIN == "SI")
 
-if ($file_css_frame == "http://") $file_css_frame = "";
+if (defined('C_CARTELLA_CREA_MODELLI') and defined('C_CARTELLA_UPLOAD_IMG') and C_CARTELLA_UPLOAD_IMG != "" and @is_dir(C_CARTELLA_CREA_MODELLI."/".C_CARTELLA_UPLOAD_IMG)) $sovrascrivi_upl = 1;
+else $sovrascrivi_upl = 0;
+if ($file_css_frame == "https://") $file_css_frame = "";
+elseif (function_exists('upload_hd_img')) upload_hd_img($file_css_frame,"css",$sovrascrivi_upl,"css");
+if ($file_js_frame == "https://") $file_js_frame = "";
+if (!preg_match("/^((?!php).)+\.js$/i",$file_js_frame)) $file_js_frame = "";
+if ($file_js_frame and function_exists('upload_hd_img')) upload_hd_img($file_js_frame,"js",$sovrascrivi_upl,"js");
 if ($apri_nuova_finestra_da_frame != "SI") $apri_nuova_finestra_da_frame = "NO";
 if (!$larghezza_finestra_da_frame or controlla_num_pos($larghezza_finestra_da_frame) == "NO") $larghezza_finestra_da_frame = "700";
 if (!$altezza_finestra_da_frame or controlla_num_pos($altezza_finestra_da_frame) == "NO") $altezza_finestra_da_frame = "620";
 
 $num_colori = 0;
+$num_valori = 0;
+$tema_trovato = 0;
 $extra_head_frame = "";
-if (strcmp($tema_modello,"")) {
+if (strcmp((string) $tema_modello,"")) {
 include("./includes/templates/temi_mod_disp.php");
 $num_temi = count($template_theme_name);
 for ($num1 = 1 ; $num1 <= $num_temi ; $num1++) {
@@ -1083,26 +1285,34 @@ $valori_tema = $template_theme_values[$tema_sel];
 $num_valori = count($valori_tema);
 for ($num1 = 1 ; $num1 <= $num_valori ; $num1++) {
 global ${"valore_tema_".$num1};
+if (!empty($valori_tema[$num1]['pattern']) and !preg_match("/".$valori_tema[$num1]['pattern']."/i",(string) ${"valore_tema_".$num1})) ${"valore_tema_".$num1} = "";
 ${"valore_tema_".$num1} = formatta_input_var_x_file(${"valore_tema_".$num1});
 $valore_sost = ${"valore_tema_".$num1};
-if (!strcmp($valore_sost,"")) $valore_sost = $valori_tema[$num1]['null'];
-elseif (strcmp($valori_tema[$num1]['replace'],"")) $valore_sost = str_replace("[theme_value_$num1]",$valore_sost,$valori_tema[$num1]['replace']);
+if (!strcmp((string) $valore_sost,"")) $valore_sost = fixstr($valori_tema[$num1]['null']);
+elseif (isset($valori_tema[$num1]['replace']) and strcmp((string) $valori_tema[$num1]['replace'],"")) $valore_sost = str_replace("[theme_value_$num1]",$valore_sost,$valori_tema[$num1]['replace']);
 $prima_parte_html = str_replace("[theme_value_$num1]",$valore_sost,$prima_parte_html);
 $ultima_parte_html = str_replace("[theme_value_$num1]",$valore_sost,$ultima_parte_html);
 $extra_head_frame = str_replace("[theme_value_$num1]",$valore_sost,$extra_head_frame);
+if (${"valore_tema_".$num1} and (!empty($valori_tema[$num1]['img']) or !empty($valori_tema[$num1]['file'])) and function_exists('upload_hd_img')) {
+$lingua_mex_orig = $lingua_mex;
+$lingua_mex = $lingua_orig;
+if (!empty($valori_tema[$num1]['file'])) upload_hd_img(${"valore_tema_".$num1},$num1,$sovrascrivi_upl,$valori_tema[$num1]['file']);
+else upload_hd_img(${"valore_tema_".$num1},$num1,$sovrascrivi_upl);
+$lingua_mex = $lingua_mex_orig;
+} # fine if (${"valore_tema_".$num1} and (!empty($valori_tema[$num1]['img']) or...
 } # fine for $num1
 $colori_tema = $template_theme_colors[$tema_sel];
 $num_colori = count($colori_tema);
 for ($num1 = 1 ; $num1 <= $num_colori ; $num1++) {
 global ${"colore_tema_".$num1};
-if (!preg_match("/^#[0-9a-f]{3,3}$/i",${"colore_tema_".$num1}) and !preg_match("/^#[0-9a-f]{6,6}$/i",${"colore_tema_".$num1})) ${"colore_tema_".$num1} = $colori_tema[$num1]['default'];
+if (!preg_match("/^#[0-9a-f]{3,3}$/i",(string) ${"colore_tema_".$num1}) and !preg_match("/^#[0-9a-f]{6,6}$/i",(string) ${"colore_tema_".$num1})) ${"colore_tema_".$num1} = $colori_tema[$num1]['default'];
 $prima_parte_html = str_replace("[theme_color_$num1]",${"colore_tema_".$num1},$prima_parte_html);
 $ultima_parte_html = str_replace("[theme_color_$num1]",${"colore_tema_".$num1},$ultima_parte_html);
 $extra_head_frame = str_replace("[theme_color_$num1]",${"colore_tema_".$num1},$extra_head_frame);
 } # fine for $num1
 } # fine if ($tema_trovato)
 else $tema_modello = "";
-} # fine if (strcmp($tema_modello,""))
+} # fine if (strcmp((string) $tema_modello,""))
 
 if (defined('C_EXT_DB_DATA_PATH') and C_EXT_DB_DATA_PATH) {
 $HOTELD_DB_TYPE = "";
@@ -1116,9 +1326,9 @@ include(C_EXT_DB_DATA_PATH);
 if ($HOTELD_DB_TYPE) $M_PHPR_DB_TYPE = "";
 if ($HOTELD_DB_NAME) $M_PHPR_DB_NAME = "";
 if ($HOTELD_DB_HOST) $M_PHPR_DB_HOST = "";
-if (strcmp($HOTELD_DB_PORT,"")) $M_PHPR_DB_PORT = "";
+if (strcmp((string) $HOTELD_DB_PORT,"")) $M_PHPR_DB_PORT = "";
 if ($HOTELD_DB_USER) $M_PHPR_DB_USER = "";
-if (strcmp($HOTELD_DB_PASS,"")) $M_PHPR_DB_PASS = "";
+if (strcmp((string) $HOTELD_DB_PASS,"")) $M_PHPR_DB_PASS = "";
 if ($HOTELD_TAB_PRE) $M_PHPR_TAB_PRE = "";
 } # fine if (defined('C_EXT_DB_DATA_PATH') and C_EXT_DB_DATA_PATH)
 
@@ -1144,7 +1354,6 @@ $mostra_caparra = formatta_input_var_x_file($mostra_caparra);
 $mostra_richiesta_via_mail = formatta_input_var_x_file($mostra_richiesta_via_mail);
 $indirizzo_email = formatta_input_var_x_file($indirizzo_email);
 $manda_copia_richiesta_email = formatta_input_var_x_file($manda_copia_richiesta_email);
-$maschera_envelope = formatta_input_var_x_file($maschera_envelope);
 $mostra_giorni_pieni = formatta_input_var_x_file($mostra_giorni_pieni);
 $orig_prenota = formatta_input_var_x_file($orig_prenota);
 $mostra_bottone_paypal = formatta_input_var_x_file($mostra_bottone_paypal);
@@ -1171,18 +1380,25 @@ $m_valuta_sing = formatta_input_var_x_file($m_valuta_sing);
 $m_valuta_plur = formatta_input_var_x_file($m_valuta_plur);
 $frase_alternativa_regola1 = formatta_input_var_x_file($frase_alternativa_regola1);
 $file_css_frame = formatta_input_var_x_file($file_css_frame);
+$file_js_frame = formatta_input_var_x_file($file_js_frame);
 $extra_head_frame = formatta_input_var_x_file($extra_head_frame);
-if (get_magic_quotes_gpc()) $prima_parte_html = stripslashes($prima_parte_html);
+if (@get_magic_quotes_gpc()) $prima_parte_html = stripslashes($prima_parte_html);
 $prima_parte_html = str_replace("<?","ERROR",$prima_parte_html);
 $prima_parte_html = str_replace("?>","ERROR",$prima_parte_html);
 $prima_parte_html = str_replace("<%","ERROR",$prima_parte_html);
 $prima_parte_html = str_replace("%>","ERROR",$prima_parte_html);
 $prima_parte_html = preg_replace("/<script[^>]*php.*>/i","ERROR",$prima_parte_html);
-if (get_magic_quotes_gpc()) $ultima_parte_html = stripslashes($ultima_parte_html);
+$prima_parte_html = str_replace("<!-- END1 ","<!-- ED1 ",$prima_parte_html);
+$prima_parte_html = str_replace("<!-- START2:","<!-- ST2:",$prima_parte_html);
+$prima_parte_html = str_replace("<!-- END2:","<!-- ED2:",$prima_parte_html);
+if (@get_magic_quotes_gpc()) $ultima_parte_html = stripslashes($ultima_parte_html);
 $ultima_parte_html = str_replace("<?","ERROR",$ultima_parte_html);
 $ultima_parte_html = str_replace("?>","ERROR",$ultima_parte_html);
 $ultima_parte_html = str_replace("<%","ERROR",$ultima_parte_html);
 $ultima_parte_html = str_replace("%>","ERROR",$ultima_parte_html);
+$ultima_parte_html = str_replace("<!-- END1 ","<!-- ED1 ",$ultima_parte_html);
+$ultima_parte_html = str_replace("<!-- START2:","<!-- ST2:",$ultima_parte_html);
+$ultima_parte_html = str_replace("<!-- END2:","<!-- ED2:",$ultima_parte_html);
 $ultima_parte_html = preg_replace("/<script[^>]*php.*>/i","ERROR",$ultima_parte_html);
 # FRASI
 if ($cambia_frasi == "SI" or $modello_esistente == "SI") {
@@ -1216,20 +1432,28 @@ else $cost_percorso_a_dati = "./";
 } # fine else if (substr(C_DATI_PATH,0,1) == "/")
 } # fine if ((string) $cost_percorso_a_dati == "")
 
+$lista_lingue = "";
+$lang_dir = opendir("./includes/lang/");
+while ($ini_lingua = readdir($lang_dir)) {
+if ($ini_lingua != "." and $ini_lingua != ".." and strlen($ini_lingua) < 4 and @is_file("./includes/lang/$ini_lingua/l_n")) $lista_lingue .= ",".$ini_lingua;
+} # fine while ($file = readdir($lang_dig))
+closedir($lang_dir);
+if ($lista_lingue) $lista_lingue = str_replace("\"","",substr($lista_lingue,1));
+
 $nome_file = mex2("mdl_disponibilita",$pag,$lingua_modello).".php";
 $file = @fopen("$percorso_cartella_modello/$nome_file","w+");
 if ($file) {
 flock($file,2);
-fwrite($file,"<?php if (!@\$framed and !@\$_GET['framed'] and !@\$_POST['framed']) { ?>$prima_parte_html
+fwrite($file,"<?php if (empty(\$framed) and empty(\$_GET['framed']) and empty(\$_POST['framed'])) { ?>$prima_parte_html
 
 
 
 
-<!-- ".mex("FINE DELLA PRIMA PARTE DELL'HTML PERSONALE",$pag)."  -->
+<!-- END1 ".strtoupper($lingua_mex).": ".mex("FINE DELLA PRIMA PARTE DELL'HTML PERSONALE",$pag)."  -->
 
 
 <?php
-} # fine if (!\$framed and !\$_GET['framed'] and !\$_POST['framed'])
+} # fine if (empty(\$framed) and...
 
 
 # ".mex("INIZIO VARIABILI MODIFICABILI",$pag)." (".mex("modificare il valore sulla destra",$pag).")
@@ -1279,7 +1503,6 @@ fwrite($file,"<?php if (!@\$framed and !@\$_GET['framed'] and !@\$_POST['framed'
 \$".mex("var_mostra_richiesta_via_mail",$pag)." = \"".mex("$mostra_richiesta_via_mail",$pag)."\";
 \$".mex("var_indirizzo_email",$pag)." = \"$indirizzo_email\";
 \$".mex("var_manda_copia_richiesta_email",$pag)." = \"".mex("$manda_copia_richiesta_email",$pag)."\";
-\$".mex("var_maschera_email",$pag)." = \"".mex("$maschera_envelope",$pag)."\";
 \$".mex("var_mostra_giorni_pieni",$pag)." = \"".mex("$mostra_giorni_pieni",$pag)."\";
 \$".mex("var_mostra_bottone_paypal",$pag)." = \"".mex("$mostra_bottone_paypal",$pag)."\";
 \$".mex("var_nome_modello_paypal",$pag)." = \"".$nome_modello_paypal."\";
@@ -1287,8 +1510,11 @@ fwrite($file,"<?php if (!@\$framed and !@\$_GET['framed'] and !@\$_POST['framed'
 \$".mex("var_origine_prenotazione",$pag)." = \"".$orig_prenota."\";
 
 \$".mex("var_chiedi_cognome",$pag)." = \"".mex("$chiedi_cognome",$pag)."\";
+\$".mex("var_chiedi_cognome2",$pag)." = \"".mex("$chiedi_cognome2",$pag)."\";
 \$".mex("var_chiedi_nome",$pag)." = \"".mex("$chiedi_nome",$pag)."\";
 \$".mex("var_chiedi_email",$pag)." = \"".mex("$chiedi_email",$pag)."\";
+\$".mex("var_chiedi_email2",$pag)." = \"".mex("$chiedi_email2",$pag)."\";
+\$".mex("var_chiedi_email_cert",$pag)." = \"".mex("$chiedi_email_cert",$pag)."\";
 \$".mex("var_chiedi_sesso",$pag)." = \"".mex("$chiedi_sesso",$pag)."\";
 \$".mex("var_chiedi_datanascita",$pag)." = \"".mex("$chiedi_datanascita",$pag)."\";
 \$".mex("var_chiedi_documento",$pag)." = \"".mex("$chiedi_documento",$pag)."\";
@@ -1306,6 +1532,7 @@ fwrite($file,"<?php if (!@\$framed and !@\$_GET['framed'] and !@\$_POST['framed'
 \$".mex("var_chiedi_partitaiva",$pag)." = \"".mex("$chiedi_partitaiva",$pag)."\";
 \$".mex("var_chiedi_commento",$pag)." = \"".mex("$chiedi_commento",$pag)."\";
 \$".mex("var_chiedi_oracheckin",$pag)." = \"".mex("$chiedi_oracheckin",$pag)."\";
+\$".mex("var_chiedi_valutapagamento",$pag)." = \"".mex("$chiedi_valutapagamento",$pag)."\";
 \$".mex("var_chiedi_metodopagamento",$pag)." = \"".mex("$chiedi_metodopagamento",$pag)."\";
 \$".mex("var_metodi_pagamento_da_chiedere",$pag)." = array($metodi_pagamento_da_chiedere);
 \$".mex("var_nomi_metodi_pagamento_imposti",$pag)." = array($nomi_metodi_pagamento_imposti);
@@ -1315,7 +1542,7 @@ fwrite($file,"<?php if (!@\$framed and !@\$_GET['framed'] and !@\$_POST['framed'
 \$".mex("var_campi_form_doc_condizioni",$pag)." = array($campi_form_doc_condizioni);
 \$".mex("var_chiedi_campi_form_doc_condizioni",$pag)." = array($chiedi_campi_form_doc_condizioni);
 
-\$".mex("var_mostra_quadro_disponibilita",$pag)." = \"".mex("$mostra_quadro_disponibilita",$pag)."\";
+\$".mex("var_mostra_quadro_disponibilita",$pag)." = \"$mostra_quadro_disponibilita\";
 \$".mex("var_raggruppa_quadro_disponibilita_con_regola_2",$pag)." = \"".mex("$raggruppa_quadro_disponibilita_con_regola_2",$pag)."\";
 \$".mex("var_raggruppa_quadro_disponibilita_con_persone",$pag)." = \"".mex("$raggruppa_quadro_disponibilita_con_persone",$pag)."\";
 \$".mex("var_colore_sfondo_quadro_disponibilita",$pag)." = \"$colore_sfondo_quadro_disponibilita\";
@@ -1342,6 +1569,7 @@ fwrite($file,"<?php if (!@\$framed and !@\$_GET['framed'] and !@\$_POST['framed'
 \$".mex("var_chiusura_tag_font_rosse",$pag)." = \"$chiusura_tag_font_rosse\";
 \$".mex("var_stile_tabella_prenotazione",$pag)." = \"$stile_tabella_prenotazione\";
 \$".mex("var_file_css_frame",$pag)." = \"$file_css_frame\";
+\$".mex("var_file_js_frame",$pag)." = \"$file_js_frame\";
 \$".mex("var_apri_nuova_finestra_da_frame",$pag)." = \"".mex("$apri_nuova_finestra_da_frame",$pag)."\";
 \$".mex("var_larghezza_finestra_da_frame",$pag)." = \"$larghezza_finestra_da_frame\";
 \$".mex("var_altezza_finestra_da_frame",$pag)." = \"$altezza_finestra_da_frame\";
@@ -1364,6 +1592,8 @@ for ($num_fr = 0 ; $num_fr < $num_frasi ; $num_fr++) fwrite($file,"\$".mex("var_
 fwrite($file,"
 # ".mex("FRASI EMAIL",$pag)."
 \$".mex("var_fre_Email",$pag)." = \"".mex("Email",$pag)."\";
+\$".mex("var_fre_Email_alternativa",$pag)." = \"".mex("Email alternativa",$pag)."\";
+\$".mex("var_fre_Email_certificata_o_codice_destinatario",$pag)." = \"".mex("Email certificata (PEC) o codice destinatario",$pag)."\";
 \$".mex("var_fre_Nome",$pag)." = \"".mex("Nome",$pag)."\";
 \$".mex("var_fre_Commento",$pag)." = \"".mex("Commento",$pag)."\";
 \$".mex("var_fre_Periodo",$pag)." = \"".mex("Periodo",$pag)."\";
@@ -1395,6 +1625,7 @@ fwrite($file,"
 \$".mex("var_fre_Codice_fiscale",$pag)." = \"".mex("Codice fiscale",$pag)."\";
 \$".mex("var_fre_Partita_iva",$pag)." = \"".mex("Partita iva",$pag)."\";
 \$".mex("var_fre_Orario_stimato_di_arrivo",$pag)." = \"".mex("Orario stimato di arrivo",$pag)."\";
+\$".mex("var_fre_Valuta_della_caparra",$pag)." = \"".mex("Valuta della caparra",$pag)."\";
 \$".mex("var_fre_Metodo_di_pagamento_della_caparra",$pag)." = \"".mex("Metodo di pagamento della caparra",$pag)."\";
 
 # ".mex("PERIODI NEI MENU",$pag)."
@@ -1427,15 +1658,144 @@ else echo \"".mex("La variabile \\\$PHP_SELF non è definita, si dovrà editare 
 
 define('C_PERCORSO_A_DATI',\"$cost_percorso_a_dati\");
 define('C_PAGINA_WEB','1');
+");
+if (defined('C_MASCHERA_EMAIL') and C_MASCHERA_EMAIL != "") fwrite($file,"define('C_MASCHERA_EMAIL',\"".C_MASCHERA_EMAIL."\");
+");
+if (defined('C_PERCORSO_PHPMAILER') and C_PERCORSO_PHPMAILER != "") fwrite($file,"define('C_PERCORSO_PHPMAILER',\"".C_PERCORSO_PHPMAILER."\");
+");
+fwrite($file,"
+
+\$var_pag = array();
+\$var_pag[0] = 'framed';
+\$var_pag[1] = 'num_tipologie';
+\$var_pag[2] = 'contr_disp';
+\$var_pag[3] = 'prenota_vicine';
+\$var_pag[4] = 'tor_ind';
+\$var_pag[5] = 'num_categorie_persone';
+\$var_pag[6] = 'aggiungi_nuova_tipologia';
+\$var_pag[7] = 'elimina_ultima_tipologia';
+\$var_pag[8] = 'da_passo2';
+\$var_pag[9] = 'manda_mail';
+\$var_pag[10] = 'cognome_richiedente';
+\$var_pag[11] = 'cognome2_richiedente';
+\$var_pag[12] = 'nome_richiedente';
+\$var_pag[13] = 'email_richiedente';
+\$var_pag[14] = 'email2_richiedente';
+\$var_pag[15] = 'sesso';
+\$var_pag[16] = 'giornonascita';
+\$var_pag[17] = 'mesenascita';
+\$var_pag[18] = 'annonascita';
+\$var_pag[19] = 'documento';
+\$var_pag[20] = 'nazione';
+\$var_pag[21] = 'regione';
+\$var_pag[22] = 'citta';
+\$var_pag[23] = 'cap';
+\$var_pag[24] = 'via';
+\$var_pag[25] = 'numcivico';
+\$var_pag[26] = 'telefono';
+\$var_pag[27] = 'telefono2';
+\$var_pag[28] = 'telefono3';
+\$var_pag[29] = 'fax';
+\$var_pag[30] = 'email_cert_richiedente';
+\$var_pag[31] = 'codfiscale';
+\$var_pag[32] = 'partitaiva';
+\$var_pag[33] = 'commento';
+\$var_pag[34] = 'data_oracheckin';
+\$var_pag[35] = 'ora_oracheckin';
+\$var_pag[36] = 'min_oracheckin';
+\$var_pag[37] = 'lista_tariffe_p2';
+\$var_pag[38] = 'aggiungi_tipologie_p2';
+\$var_pag[39] = 'chiedi_num_persone_passo_1_p2';
+\$var_pag[40] = 'valuta_pagamento';
+\$var_pag[41] = 'rel';
+\$var_pag[42] = 'rel_sup';
+\$var_pag[43] = 'id_ut_sel';
+\$var_pag[44] = 'cmp';
+\$var_pag[45] = 'mostra_cod';
+\$var_pag[46] = 'pieno';
+\$var_pag[47] = 'd';
+\$var_pag[48] = 'dati_relutenti';
+\$var_pag[49] = 'id';
+\$var_pag[50] = 'tipodoc';
+\$var_pag[51] = 'metodo_pagamento';
+\$n_var_pag = 52;
+\$num2 = 1;
+if (isset(\$_POST['num_tipologie'])) \$num2 = (int) \$_POST['num_tipologie'];
+elseif (isset(\$_GET['num_tipologie'])) \$num2 = (int) \$_GET['num_tipologie'];
+\$num4 = 0;
+if (isset(\$_POST['num_categorie_persone'])) \$num4 = (int) \$_POST['num_categorie_persone'];
+elseif (isset(\$_GET['num_categorie_persone'])) \$num4 = (int) \$_GET['num_categorie_persone'];
+for (\$num1 = 1 ; \$num1 <= \$num2 ; \$num1++) {
+\$var_pag[\$n_var_pag++] = \"inizioperiodo\$num1\";
+\$var_pag[\$n_var_pag++] = \"fineperiodo\$num1\";
+\$var_pag[\$n_var_pag++] = \"numpersone\$num1\";
+\$var_pag[\$n_var_pag++] = \"numero_tariffa\$num1\";
+\$var_pag[\$n_var_pag++] = \"num_app_tipo_richiesti\$num1\";
+\$var_pag[\$n_var_pag++] = \"numcostiagg\$num1\";
+for (\$num3 = 0 ; \$num3 < \$num4 ; \$num3++) \$var_pag[\$n_var_pag++] = \"cat\$num3\".\"_numpers\$num1\";
+\$num5 = 0;
+if (isset(\$_POST[\"numcostiagg\$num1\"])) \$num5 = (int) \$_POST[\"numcostiagg\$num1\"];
+elseif (isset(\$_GET[\"numcostiagg\$num1\"])) \$num5 = (int) \$_GET[\"numcostiagg\$num1\"];
+for (\$num3 = 1 ; \$num3 <= \$num5 ; \$num3++) {
+\$var_pag[\$n_var_pag++] = \"idcostoagg\$num3\".\"_\$num1\";
+\$var_pag[\$n_var_pag++] = \"nummoltiplica_ca\$num3\".\"_\$num1\";
+\$var_pag[\$n_var_pag++] = \"costoagg\$num3\".\"_\$num1\";
+\$var_pag[\$n_var_pag++] = \"numsettimane\$num3\".\"_\$num1\";
+\$var_pag[\$n_var_pag++] = \"catpers_ca\$num3\".\"_\$num1\";
+\$var_pag[\$n_var_pag++] = \"id_periodi_costo\$num3\".\"_\$num1\";
+\$var_pag[\$n_var_pag++] = \"idca_cat\$num3\".\"_\$num1\";
+\$var_pag[\$n_var_pag++] = \"lista_sett_passa\$num3\".\"_\$num1\";
+\$num6 = 0;
+if (isset(\$_POST[\"lista_sett_passa\$num3\".\"_\$num1\"])) \$num6 = \$_POST[\"lista_sett_passa\$num3\".\"_\$num1\"];
+elseif (isset(\$_GET[\"lista_sett_passa\$num3\".\"_\$num1\"])) \$num6 = \$_GET[\"lista_sett_passa\$num3\".\"_\$num1\"];
+if (\$num6) {
+\$num6 = explode(\",\",\$num6);
+\$num8 = count(\$num6);
+for (\$num7 = 1 ; \$num7 < \$num8 ; \$num7++) \$var_pag[\$n_var_pag++] = \"sett\".(int) \$num6[\$num7].\"costo\$num3\".\"_\$num1\";
+} # fine if (\$num6)
+} # fine for for \$num3
+} # fine for \$num1
+\$num2 = count(\$".mex("var_campi_form_personalizzati",$pag).");
+for (\$num1 = 1 ; \$num1 <= \$num2 ; \$num1++) \$var_pag[\$n_var_pag++] = \"campo_pers\$num1\";
+\$num2 = count(\$".mex("var_campi_form_doc_condizioni",$pag).");
+for (\$num1 = 1 ; \$num1 <= \$num2 ; \$num1++) \$var_pag[\$n_var_pag++] = \"cond_contr\".\$".mex("var_campi_form_doc_condizioni",$pag)."[\$num1];
+\$num2 = 0;
+if (isset(\$_POST['lista_tariffe_p2'])) \$num2 = \$_POST['lista_tariffe_p2'];
+elseif (isset(\$_GET['lista_tariffe_p2'])) \$num2 = \$_GET['lista_tariffe_p2'];
+if (\$num2) {
+\$num3 = explode(',',\$num2);
+\$num2 = count(\$num3);
+for (\$num1 = 1 ; \$num1 < \$num2 ; \$num1++) {
+\$num4 = (int) \$num3[\$num1];
+\$var_pag[\$n_var_pag++] = \"num_app_tipo_richiesti_p2_\$num4\";
+\$var_pag[\$n_var_pag++] = \"numcostiagg_p2_\$num4\";
+\$var_pag[\$n_var_pag++] = \"pren_ora\$num4\";
+\$num6 = 0;
+if (isset(\$_POST[\"numcostiagg_p2_\$num4\"])) \$num6 = (int) \$_POST[\"numcostiagg_p2_\$num4\"];
+elseif (isset(\$_GET[\"numcostiagg_p2_\$num4\"])) \$num6 = (int) \$_GET[\"numcostiagg_p2_\$num4\"];
+for (\$num5 = 1 ; \$num5 <= \$num6 ; \$num5++) {
+\$var_pag[\$n_var_pag++] = \"idcostoagg_p2_\$num5\".\"_\$num4\";
+\$var_pag[\$n_var_pag++] = \"nummoltiplica_ca_p2_\$num5\".\"_\$num4\";
+\$var_pag[\$n_var_pag++] = \"costoagg_p2_\$num5\".\"_\$num4\";
+\$var_pag[\$n_var_pag++] = \"numsettimane_p2_\$num5\".\"_\$num4\";
+\$var_pag[\$n_var_pag++] = \"catpers_ca_p2_\$num5\".\"_\$num4\";
+\$var_pag[\$n_var_pag++] = \"id_periodi_costo_p2_\$num5\".\"_\$num4\";
+\$var_pag[\$n_var_pag++] = \"idca_cat_p2_\$num5\".\"_\$num4\";
+} # fine for \$num5
+} # fine for \$num1
+unset(\$num2);
+unset(\$num3);
+} # fine if (\$num2)
 
 \$anno = \$".mex("var_anno",$pag).";
+\$parole_sost = 0;
 \$PHPR_DB_TYPE = \$".mex("var_tipo_db",$pag).";
 \$PHPR_DB_NAME = \$".mex("var_nome_db",$pag).";
 \$PHPR_DB_HOST = \$".mex("var_computer_db",$pag).";
 \$PHPR_DB_PORT = \$".mex("var_porta_db",$pag).";
 \$PHPR_DB_USER = \$".mex("var_utente_db",$pag).";
 \$PHPR_DB_PASS = \$".mex("var_password_db",$pag).";
-if (strtoupper(\$".mex("var_carica_estensione_db",$pag).") == \"".mex("SI",$pag)."\") \$PHPR_LOAD_EXT = \"SI\";
+if (strtoupper(\$".mex("var_carica_estensione_db",$pag).") == \"$SI\") \$PHPR_LOAD_EXT = \"SI\";
 else \$PHPR_LOAD_EXT = \"NO\";
 \$PHPR_TAB_PRE = \$".mex("var_prefisso_tabelle_db",$pag).";
 ");
@@ -1456,49 +1816,52 @@ if (strcmp(\$HOTELD_DB_PASS,\"\")) \$PHPR_DB_PASS = \$HOTELD_DB_PASS;
 if (\$HOTELD_TAB_PRE) \$PHPR_TAB_PRE = \$HOTELD_TAB_PRE;
 ");
 fwrite($file,"\$lingua_modello = \$".mex("var_lingua_modello",$pag).";
+\$stile_soldi = \"\";
 if (\$".mex("var_stile_soldi",$pag)." == \"".mex("europa",$pag)."\") \$stile_soldi = \"europa\";
 if (\$".mex("var_stile_soldi",$pag)." == \"".mex("usa",$pag)."\") \$stile_soldi = \"usa\";
+\$stile_data = \"\";
 if (\$".mex("var_stile_data",$pag)." == \"".mex("europa",$pag)."\") \$stile_data = \"europa\";
 if (\$".mex("var_stile_data",$pag)." == \"".mex("usa",$pag)."\") \$stile_data = \"usa\";
-if (strtoupper(\$".mex("var_anteponi_nome_valuta",$pag).") == \"".mex("SI",$pag)."\") \$anteponi_nome_valuta = \"SI\";
+if (strtoupper(\$".mex("var_anteponi_nome_valuta",$pag).") == \"$SI\") \$anteponi_nome_valuta = \"SI\";
 else \$anteponi_nome_valuta = \"NO\";
 \$utente_liste = \$".mex("var_utente_liste",$pag).";
-if (strtoupper(\$".mex("var_estendi_ultima_data",$pag).") == \"".mex("SI",$pag)."\") \$estendi_ultima_data = \"SI\";
+\$ut_lis = \"\";
+if (strtoupper(\$".mex("var_estendi_ultima_data",$pag).") == \"$SI\") \$estendi_ultima_data = \"SI\";
 else \$estendi_ultima_data = \"NO\";
 \$sett_no_prenota = \$".mex("var_periodi_no_richieste",$pag).";
 unset(\$tariffe_mostra);
 reset (\$".mex("var_tariffe_mostra",$pag).");
 foreach (\$".mex("var_tariffe_mostra",$pag)." as \$key => \$val) {
-if (strtoupper(\$val) == \"".mex("SI",$pag)."\") \$tariffe_mostra[\$key] = \"SI\";
-if (strtoupper(\$val) == \"".mex("NO",$pag)."\") \$tariffe_mostra[\$key] = \"NO\";
+if (strtoupper(\$val) == \"$SI\") \$tariffe_mostra[\$key] = \"SI\";
+if (strtoupper(\$val) == \"$NO\") \$tariffe_mostra[\$key] = \"NO\";
 } # fine foreach
 \$n_tariffe_imposte = \$".mex("var_nomi_tariffe_imposte",$pag).";
-if (strtoupper(\$".mex("var_chiedi_numero_appartamenti_per_tipologia",$pag).") == \"".mex("SI",$pag)."\") \$chiedi_num_app_tipologia = \"SI\";
+if (strtoupper(\$".mex("var_chiedi_numero_appartamenti_per_tipologia",$pag).") == \"$SI\") \$chiedi_num_app_tipologia = \"SI\";
 else \$chiedi_num_app_tipologia = \"NO\";
 \$max_num_app_tipologia = \$".mex("var_massimo_numero_appartamenti_per_tipologia",$pag).";
-if (strtoupper(\$".mex("var_aggiungi_altre_tipologie",$pag).") == \"".mex("SI",$pag)."\") \$aggiungi_tipologie = \"SI\";
+if (strtoupper(\$".mex("var_aggiungi_altre_tipologie",$pag).") == \"$SI\") \$aggiungi_tipologie = \"SI\";
 else \$aggiungi_tipologie = \"NO\";
 \$max_num_tipologie = \$".mex("var_massimo_numero_altre_tipologie",$pag).";
 \$cerca_app_vicini = \"NO\";
-if (\$".mex("var_cerca_appartamenti_vicini",$pag)." == \"".mex("SI",$pag)."\") \$cerca_app_vicini = \"SI\";
+if (\$".mex("var_cerca_appartamenti_vicini",$pag)." == \"$SI\") \$cerca_app_vicini = \"SI\";
 if (\$".mex("var_cerca_appartamenti_vicini",$pag)." == \"".mex("se possibile",$pag)."\") \$cerca_app_vicini = \"se_poss\";
 if (\$".mex("var_cerca_appartamenti_vicini",$pag)." == \"".mex("chiedere",$pag)."\") \$cerca_app_vicini = \"chiedere\";
-if (strtoupper(\$".mex("var_chiedi_numero_persone",$pag).") == \"".mex("SI",$pag)."\") \$chiedi_num_persone = \"SI\";
+if (strtoupper(\$".mex("var_chiedi_numero_persone",$pag).") == \"$SI\") \$chiedi_num_persone = \"SI\";
 else \$chiedi_num_persone = \"NO\";
 \$max_num_persone = \$".mex("var_massimo_numero_persone",$pag).";
 \$costo_aggiungi_letti = \$".mex("var_costo_aggiungi_letti",$pag).";
 \$max_num_aggiungi_letti = \$".mex("var_massimo_numero_letti_aggiuntivi",$pag).";
-if (strtoupper(\$".mex("var_chiedi_costi_aggiuntivi_di_pag_inserzione",$pag).") == \"".mex("SI",$pag)."\") \$mostra_costi_aggiuntivi = \"SI\";
+if (strtoupper(\$".mex("var_chiedi_costi_aggiuntivi_di_pag_inserzione",$pag).") == \"$SI\") \$mostra_costi_aggiuntivi = \"SI\";
 else \$mostra_costi_aggiuntivi = \"NO\";
 \$num_colonne_costi_agg = \$".mex("var_numero_colonne_costi_aggiuntivi",$pag).";
-if (strtoupper(\$".mex("var_aggiungi_costi_fissi",$pag).") == \"".mex("SI",$pag)."\") \$aggiungi_costi_fissi = \"SI\";
-if (strtoupper(\$".mex("var_aggiungi_costi_fissi",$pag).") == \"".mex("NO",$pag)."\") \$aggiungi_costi_fissi = \"NO\";
-if (\$aggiungi_costi_fissi != \"SI\" and \$aggiungi_costi_fissi != \"NO\") \$aggiungi_costi_fissi = \"sel\";
-unset(\$costi_agg_mostra);
+if (strtoupper(\$".mex("var_aggiungi_costi_fissi",$pag).") == \"$SI\") \$aggiungi_costi_fissi = \"SI\";
+if (strtoupper(\$".mex("var_aggiungi_costi_fissi",$pag).") == \"$NO\") \$aggiungi_costi_fissi = \"NO\";
+if (!isset(\$aggiungi_costi_fissi) or (\$aggiungi_costi_fissi != \"SI\" and \$aggiungi_costi_fissi != \"NO\")) \$aggiungi_costi_fissi = \"sel\";
+\$costi_agg_mostra = array();
 reset (\$".mex("var_costi_aggiuntivi_mostra",$pag).");
 foreach (\$".mex("var_costi_aggiuntivi_mostra",$pag)." as \$key => \$val) {
-if (strtoupper(\$val) == \"".mex("SI",$pag)."\") \$costi_agg_mostra[\$key] = \"SI\";
-if (strtoupper(\$val) == \"".mex("NO",$pag)."\") \$costi_agg_mostra[\$key] = \"NO\";
+if (strtoupper(\$val) == \"$SI\") \$costi_agg_mostra[\$key] = \"SI\";
+if (strtoupper(\$val) == \"$NO\") \$costi_agg_mostra[\$key] = \"NO\";
 } # fine foreach
 \$n_costi_agg_imposti = \$".mex("var_nomi_costi_agg_imposti",$pag).";
 \$cat_costi_agg_imposte = \$".mex("var_categorie_costi_agg_imposte",$pag).";
@@ -1519,137 +1882,147 @@ if ((\$tipo_cod_promo == \"-\" or \$tipo_cod_promo == \"+\") and \$costo_cod_pro
 } # fine if ((\$tipo_cod_promo == \"-\" or \$tipo_cod_promo == \"+\") and...
 } # fine if (strcmp(\$val,\"\"))
 } # fine foreach
-if (strtoupper(\$".mex("var_assegna_con_regola2",$pag).") == \"".mex("SI",$pag)."\") \$assegna_con_regola2 = \"SI\";
+if (strtoupper(\$".mex("var_assegna_con_regola2",$pag).") == \"$SI\") \$assegna_con_regola2 = \"SI\";
 else \$assegna_con_regola2 = \"NO\";
 unset(\$motivazioni_regola1);
 reset (\$".mex("var_considera_motivazioni_regola1",$pag).");
 foreach (\$".mex("var_considera_motivazioni_regola1",$pag)." as \$key => \$val) {
-if (strtoupper(\$val) == \"".mex("SI",$pag)."\") \$motivazioni_regola1[\$key] = \"SI\";
-if (strtoupper(\$val) == \"".mex("NO",$pag)."\") \$motivazioni_regola1[\$key] = \"NO\";
+if (strtoupper(\$val) == \"$SI\") \$motivazioni_regola1[\$key] = \"SI\";
+if (strtoupper(\$val) == \"$NO\") \$motivazioni_regola1[\$key] = \"NO\";
 } # fine foreach
-if (strtoupper(\$".mex("var_mostra_frase_alternativa_regola1",$pag).") == \"".mex("SI",$pag)."\") \$mostra_frase_alternativa_regola1 = \"SI\";
+if (strtoupper(\$".mex("var_mostra_frase_alternativa_regola1",$pag).") == \"$SI\") \$mostra_frase_alternativa_regola1 = \"SI\";
 else \$mostra_frase_alternativa_regola1 = \"NO\";
-if (strtoupper(\$".mex("var_mostra_caparra",$pag).") == \"".mex("SI",$pag)."\") \$mostra_caparra = \"SI\";
+if (strtoupper(\$".mex("var_mostra_caparra",$pag).") == \"$SI\") \$mostra_caparra = \"SI\";
 else \$mostra_caparra = \"NO\";
-if (strtoupper(\$".mex("var_mostra_richiesta_via_mail",$pag).") == \"".mex("SI",$pag)."\") \$mostra_richiesta_via_mail = \"SI\";
+if (strtoupper(\$".mex("var_mostra_richiesta_via_mail",$pag).") == \"$SI\") \$mostra_richiesta_via_mail = \"SI\";
 else \$mostra_richiesta_via_mail = \"NO\";
 \$indirizzo_email = \$".mex("var_indirizzo_email",$pag).";
-if (strtoupper(\$".mex("var_manda_copia_richiesta_email",$pag).") == \"".mex("SI",$pag)."\") \$manda_copia_richiesta_email = \"SI\";
+if (strtoupper(\$".mex("var_manda_copia_richiesta_email",$pag).") == \"$SI\") \$manda_copia_richiesta_email = \"SI\";
 else \$manda_copia_richiesta_email = \"NO\";
-if (strtoupper(\$".mex("var_maschera_email",$pag).") == \"".mex("SI",$pag)."\") \$maschera_envelope = \"SI\";
-else \$maschera_envelope = \"NO\";
-if (strtoupper(\$".mex("var_mostra_giorni_pieni",$pag).") == \"".mex("SI",$pag)."\") \$mostra_giorni_pieni = \"SI\";
+if (strtoupper(\$".mex("var_mostra_giorni_pieni",$pag).") == \"$SI\") \$mostra_giorni_pieni = \"SI\";
 else \$mostra_giorni_pieni = \"NO\";
-if (strtoupper(\$".mex("var_mostra_bottone_paypal",$pag).") == \"".mex("SI",$pag)."\") \$mostra_bottone_paypal = \"SI\";
+if (strtoupper(\$".mex("var_mostra_bottone_paypal",$pag).") == \"$SI\") \$mostra_bottone_paypal = \"SI\";
 else \$mostra_bottone_paypal = \"NO\";
 \$nome_modello_paypal = \$".mex("var_nome_modello_paypal",$pag).";
 \$utente_messaggio = \$".mex("var_utente_messaggio",$pag).";
 if (strtolower(\$utente_messaggio) == strtolower(\"".mex("tutti",$pag)."\")) \$utente_messaggio = \"tutti\";
 \$origine_prenotazione = \$".mex("var_origine_prenotazione",$pag).";
+\$lista_lingue = \"$lista_lingue\";
 
 \$chiedi_cognome = \$".mex("var_chiedi_cognome",$pag).";
-if (strtoupper(\$chiedi_cognome) == \"".mex("SI",$pag)."\") \$chiedi_cognome = \"SI\";
-if (strtoupper(\$chiedi_cognome) == \"".mex("NO",$pag)."\") \$chiedi_cognome = \"NO\";
+if (strtoupper(\$chiedi_cognome) == \"$SI\") \$chiedi_cognome = \"SI\";
+if (strtoupper(\$chiedi_cognome) == \"$NO\") \$chiedi_cognome = \"NO\";
+\$chiedi_cognome2 = \$".mex("var_chiedi_cognome2",$pag).";
+if (strtoupper(\$chiedi_cognome2) == \"$NO\") \$chiedi_cognome2 = \"NO\";
 \$chiedi_nome = \$".mex("var_chiedi_nome",$pag).";
-if (strtoupper(\$chiedi_nome) == \"".mex("SI",$pag)."\") \$chiedi_nome = \"SI\";
-if (strtoupper(\$chiedi_nome) == \"".mex("NO",$pag)."\") \$chiedi_nome = \"NO\";
+if (strtoupper(\$chiedi_nome) == \"$SI\") \$chiedi_nome = \"SI\";
+if (strtoupper(\$chiedi_nome) == \"$NO\") \$chiedi_nome = \"NO\";
 \$chiedi_email = \$".mex("var_chiedi_email",$pag).";
-if (strtoupper(\$chiedi_email) == \"".mex("SI",$pag)."\") \$chiedi_email = \"SI\";
-if (strtoupper(\$chiedi_email) == \"".mex("NO",$pag)."\") \$chiedi_email = \"NO\";
+if (strtoupper(\$chiedi_email) == \"$SI\") \$chiedi_email = \"SI\";
+if (strtoupper(\$chiedi_email) == \"$NO\") \$chiedi_email = \"NO\";
+\$chiedi_email2 = \$".mex("var_chiedi_email2",$pag).";
+if (strtoupper(\$chiedi_email2) == \"$SI\") \$chiedi_email2 = \"SI\";
+if (strtoupper(\$chiedi_email2) == \"$NO\") \$chiedi_email2 = \"NO\";
+\$chiedi_email_cert = \$".mex("var_chiedi_email_cert",$pag).";
+if (strtoupper(\$chiedi_email_cert) == \"$SI\") \$chiedi_email_cert = \"SI\";
+if (strtoupper(\$chiedi_email_cert) == \"$NO\") \$chiedi_email_cert = \"NO\";
 \$chiedi_sesso = \$".mex("var_chiedi_sesso",$pag).";
-if (strtoupper(\$chiedi_sesso) == \"".mex("SI",$pag)."\") \$chiedi_sesso = \"SI\";
-if (strtoupper(\$chiedi_sesso) == \"".mex("NO",$pag)."\") \$chiedi_sesso = \"NO\";
+if (strtoupper(\$chiedi_sesso) == \"$SI\") \$chiedi_sesso = \"SI\";
+if (strtoupper(\$chiedi_sesso) == \"$NO\") \$chiedi_sesso = \"NO\";
 \$chiedi_datanascita = \$".mex("var_chiedi_datanascita",$pag).";
-if (strtoupper(\$chiedi_datanascita) == \"".mex("SI",$pag)."\") \$chiedi_datanascita = \"SI\";
-if (strtoupper(\$chiedi_datanascita) == \"".mex("NO",$pag)."\") \$chiedi_datanascita = \"NO\";
+if (strtoupper(\$chiedi_datanascita) == \"$SI\") \$chiedi_datanascita = \"SI\";
+if (strtoupper(\$chiedi_datanascita) == \"$NO\") \$chiedi_datanascita = \"NO\";
 \$chiedi_documento = \$".mex("var_chiedi_documento",$pag).";
-if (strtoupper(\$chiedi_documento) == \"".mex("SI",$pag)."\") \$chiedi_documento = \"SI\";
-if (strtoupper(\$chiedi_documento) == \"".mex("NO",$pag)."\") \$chiedi_documento = \"NO\";
+if (strtoupper(\$chiedi_documento) == \"$SI\") \$chiedi_documento = \"SI\";
+if (strtoupper(\$chiedi_documento) == \"$NO\") \$chiedi_documento = \"NO\";
 \$chiedi_nazione = \$".mex("var_chiedi_nazione",$pag).";
-if (strtoupper(\$chiedi_nazione) == \"".mex("SI",$pag)."\") \$chiedi_nazione = \"SI\";
-if (strtoupper(\$chiedi_nazione) == \"".mex("NO",$pag)."\") \$chiedi_nazione = \"NO\";
+if (strtoupper(\$chiedi_nazione) == \"$SI\") \$chiedi_nazione = \"SI\";
+if (strtoupper(\$chiedi_nazione) == \"$NO\") \$chiedi_nazione = \"NO\";
 \$chiedi_citta = \$".mex("var_chiedi_citta",$pag).";
-if (strtoupper(\$chiedi_citta) == \"".mex("SI",$pag)."\") \$chiedi_citta = \"SI\";
-if (strtoupper(\$chiedi_citta) == \"".mex("NO",$pag)."\") \$chiedi_citta = \"NO\";
+if (strtoupper(\$chiedi_citta) == \"$SI\") \$chiedi_citta = \"SI\";
+if (strtoupper(\$chiedi_citta) == \"$NO\") \$chiedi_citta = \"NO\";
 \$chiedi_regione = \$".mex("var_chiedi_regione",$pag).";
-if (strtoupper(\$chiedi_regione) == \"".mex("SI",$pag)."\") \$chiedi_regione = \"SI\";
-if (strtoupper(\$chiedi_regione) == \"".mex("NO",$pag)."\") \$chiedi_regione = \"NO\";
+if (strtoupper(\$chiedi_regione) == \"$SI\") \$chiedi_regione = \"SI\";
+if (strtoupper(\$chiedi_regione) == \"$NO\") \$chiedi_regione = \"NO\";
 \$chiedi_via = \$".mex("var_chiedi_via",$pag).";
-if (strtoupper(\$chiedi_via) == \"".mex("SI",$pag)."\") \$chiedi_via = \"SI\";
-if (strtoupper(\$chiedi_via) == \"".mex("NO",$pag)."\") \$chiedi_via = \"NO\";
+if (strtoupper(\$chiedi_via) == \"$SI\") \$chiedi_via = \"SI\";
+if (strtoupper(\$chiedi_via) == \"$NO\") \$chiedi_via = \"NO\";
 \$chiedi_numcivico = \$".mex("var_chiedi_numcivico",$pag).";
-if (strtoupper(\$chiedi_numcivico) == \"".mex("SI",$pag)."\") \$chiedi_numcivico = \"SI\";
-if (strtoupper(\$chiedi_numcivico) == \"".mex("NO",$pag)."\") \$chiedi_numcivico = \"NO\";
+if (strtoupper(\$chiedi_numcivico) == \"$SI\") \$chiedi_numcivico = \"SI\";
+if (strtoupper(\$chiedi_numcivico) == \"$NO\") \$chiedi_numcivico = \"NO\";
 \$chiedi_cap = \$".mex("var_chiedi_cap",$pag).";
-if (strtoupper(\$chiedi_cap) == \"".mex("SI",$pag)."\") \$chiedi_cap = \"SI\";
-if (strtoupper(\$chiedi_cap) == \"".mex("NO",$pag)."\") \$chiedi_cap = \"NO\";
+if (strtoupper(\$chiedi_cap) == \"$SI\") \$chiedi_cap = \"SI\";
+if (strtoupper(\$chiedi_cap) == \"$NO\") \$chiedi_cap = \"NO\";
 \$chiedi_telefono = \$".mex("var_chiedi_telefono",$pag).";
-if (strtoupper(\$chiedi_telefono) == \"".mex("SI",$pag)."\") \$chiedi_telefono = \"SI\";
-if (strtoupper(\$chiedi_telefono) == \"".mex("NO",$pag)."\") \$chiedi_telefono = \"NO\";
+if (strtoupper(\$chiedi_telefono) == \"$SI\") \$chiedi_telefono = \"SI\";
+if (strtoupper(\$chiedi_telefono) == \"$NO\") \$chiedi_telefono = \"NO\";
 \$chiedi_telefono2 = \$".mex("var_chiedi_telefono2",$pag).";
-if (strtoupper(\$chiedi_telefono2) == \"".mex("SI",$pag)."\") \$chiedi_telefono2 = \"SI\";
-if (strtoupper(\$chiedi_telefono2) == \"".mex("NO",$pag)."\") \$chiedi_telefono2 = \"NO\";
+if (strtoupper(\$chiedi_telefono2) == \"$SI\") \$chiedi_telefono2 = \"SI\";
+if (strtoupper(\$chiedi_telefono2) == \"$NO\") \$chiedi_telefono2 = \"NO\";
 \$chiedi_telefono3 = \$".mex("var_chiedi_telefono3",$pag).";
-if (strtoupper(\$chiedi_telefono3) == \"".mex("SI",$pag)."\") \$chiedi_telefono3 = \"SI\";
-if (strtoupper(\$chiedi_telefono3) == \"".mex("NO",$pag)."\") \$chiedi_telefono3 = \"NO\";
+if (strtoupper(\$chiedi_telefono3) == \"$SI\") \$chiedi_telefono3 = \"SI\";
+if (strtoupper(\$chiedi_telefono3) == \"$NO\") \$chiedi_telefono3 = \"NO\";
 \$chiedi_fax = \$".mex("var_chiedi_fax",$pag).";
-if (strtoupper(\$chiedi_fax) == \"".mex("SI",$pag)."\") \$chiedi_fax = \"SI\";
-if (strtoupper(\$chiedi_fax) == \"".mex("NO",$pag)."\") \$chiedi_fax = \"NO\";
+if (strtoupper(\$chiedi_fax) == \"$SI\") \$chiedi_fax = \"SI\";
+if (strtoupper(\$chiedi_fax) == \"$NO\") \$chiedi_fax = \"NO\";
 \$chiedi_codfiscale = \$".mex("var_chiedi_codfiscale",$pag).";
-if (strtoupper(\$chiedi_codfiscale) == \"".mex("SI",$pag)."\") \$chiedi_codfiscale = \"SI\";
-if (strtoupper(\$chiedi_codfiscale) == \"".mex("NO",$pag)."\") \$chiedi_codfiscale = \"NO\";
+if (strtoupper(\$chiedi_codfiscale) == \"$SI\") \$chiedi_codfiscale = \"SI\";
+if (strtoupper(\$chiedi_codfiscale) == \"$NO\") \$chiedi_codfiscale = \"NO\";
 \$chiedi_partitaiva = \$".mex("var_chiedi_partitaiva",$pag).";
-if (strtoupper(\$chiedi_partitaiva) == \"".mex("SI",$pag)."\") \$chiedi_partitaiva = \"SI\";
-if (strtoupper(\$chiedi_partitaiva) == \"".mex("NO",$pag)."\") \$chiedi_partitaiva = \"NO\";
+if (strtoupper(\$chiedi_partitaiva) == \"$SI\") \$chiedi_partitaiva = \"SI\";
+if (strtoupper(\$chiedi_partitaiva) == \"$NO\") \$chiedi_partitaiva = \"NO\";
 \$chiedi_commento = \$".mex("var_chiedi_commento",$pag).";
-if (strtoupper(\$chiedi_commento) == \"".mex("SI",$pag)."\") \$chiedi_commento = \"SI\";
-if (strtoupper(\$chiedi_commento) == \"".mex("NO",$pag)."\") \$chiedi_commento = \"NO\";
+if (strtoupper(\$chiedi_commento) == \"$SI\") \$chiedi_commento = \"SI\";
+if (strtoupper(\$chiedi_commento) == \"$NO\") \$chiedi_commento = \"NO\";
 \$chiedi_oracheckin = \$".mex("var_chiedi_oracheckin",$pag).";
-if (strtoupper(\$chiedi_oracheckin) == \"".mex("SI",$pag)."\") \$chiedi_oracheckin = \"SI\";
-if (strtoupper(\$chiedi_oracheckin) == \"".mex("NO",$pag)."\") \$chiedi_oracheckin = \"NO\";
+if (strtoupper(\$chiedi_oracheckin) == \"$SI\") \$chiedi_oracheckin = \"SI\";
+if (strtoupper(\$chiedi_oracheckin) == \"$NO\") \$chiedi_oracheckin = \"NO\";
+\$chiedi_valutapagamento = \$".mex("var_chiedi_valutapagamento",$pag).";
+if (strtoupper(\$chiedi_valutapagamento) == \"$SI\") \$chiedi_valutapagamento = \"SI\";
+else \$chiedi_valutapagamento = \"NO\";
 \$chiedi_metodopagamento = \$".mex("var_chiedi_metodopagamento",$pag).";
-if (strtoupper(\$chiedi_metodopagamento) == \"".mex("SI",$pag)."\") \$chiedi_metodopagamento = \"SI\";
-if (strtoupper(\$chiedi_metodopagamento) == \"".mex("NO",$pag)."\") \$chiedi_metodopagamento = \"NO\";
-unset(\$metodi_pagamento_da_chiedere);
+if (strtoupper(\$chiedi_metodopagamento) == \"$SI\") \$chiedi_metodopagamento = \"SI\";
+if (strtoupper(\$chiedi_metodopagamento) == \"$NO\") \$chiedi_metodopagamento = \"NO\";
+\$metodi_pagamento_da_chiedere = array();
 reset (\$".mex("var_metodi_pagamento_da_chiedere",$pag).");
 foreach (\$".mex("var_metodi_pagamento_da_chiedere",$pag)." as \$key => \$val) {
-if (strtoupper(\$val) == \"".mex("SI",$pag)."\") \$metodi_pagamento_da_chiedere[\$key] = \"SI\";
-if (strtoupper(\$val) == \"".mex("NO",$pag)."\") \$metodi_pagamento_da_chiedere[\$key] = \"NO\";
+if (strtoupper(\$val) == \"$SI\") \$metodi_pagamento_da_chiedere[\$key] = \"SI\";
+if (strtoupper(\$val) == \"$NO\") \$metodi_pagamento_da_chiedere[\$key] = \"NO\";
 } # fine foreach
 \$nomi_metodi_pagamento_imposti = \$".mex("var_nomi_metodi_pagamento_imposti",$pag).";
 \$campi_form_personalizzati = \$".mex("var_campi_form_personalizzati",$pag).";
-unset(\$chiedi_campi_form_personalizzati);
+\$chiedi_campi_form_personalizzati = array();
 reset (\$".mex("var_chiedi_campi_form_personalizzati",$pag).");
 foreach (\$".mex("var_chiedi_campi_form_personalizzati",$pag)." as \$key => \$val) {
-if (strtoupper(\$val) == \"".mex("SI",$pag)."\") \$chiedi_campi_form_personalizzati[\$key] = \"SI\";
+if (strtoupper(\$val) == \"$SI\") \$chiedi_campi_form_personalizzati[\$key] = \"SI\";
 } # fine foreach
 \$ins_campi_form_personalizzati = \$".mex("var_ins_campi_form_personalizzati",$pag).";
 \$campi_form_doc_condizioni = \$".mex("var_campi_form_doc_condizioni",$pag).";
-unset(\$chiedi_campi_form_doc_condizioni);
+\$chiedi_campi_form_doc_condizioni = array();
 reset (\$".mex("var_chiedi_campi_form_doc_condizioni",$pag).");
 foreach (\$".mex("var_chiedi_campi_form_doc_condizioni",$pag)." as \$key => \$val) {
-if (strtoupper(\$val) == \"".mex("SI",$pag)."\") \$chiedi_campi_form_doc_condizioni[\$key] = \"SI\";
+if (strtoupper(\$val) == \"$SI\") \$chiedi_campi_form_doc_condizioni[\$key] = \"SI\";
 if (substr(\$val,0,3) == \"op_\") \$chiedi_campi_form_doc_condizioni[\$key] = \$val;
 } # fine foreach
 
-\$mostra_quadro_disp = \"\";
-if (strtoupper(\$".mex("var_mostra_quadro_disponibilita",$pag).") == \"".mex("SI",$pag)."\") {
-\$mostra_quadro_disp = \"app\";
-if (strtoupper(\$".mex("var_raggruppa_quadro_disponibilita_con_persone",$pag).") == \"".mex("SI",$pag)."\") \$mostra_quadro_disp = \"pers\";
-if (strtoupper(\$".mex("var_raggruppa_quadro_disponibilita_con_regola_2",$pag).") == \"".mex("SI",$pag)."\") \$mostra_quadro_disp = \"reg2\";
-} # fine if (strtoupper(\$".mex("var_mostra_quadro_disponibilita",$pag).") == \"".mex("SI",$pag)."\")
+\$mostra_quadro_disp = \"NO\";
+if (strtoupper(\$".mex("var_mostra_quadro_disponibilita",$pag).") == \"$SI\") \$mostra_quadro_disp = \"SI\";
+if (strtoupper(\$".mex("var_mostra_quadro_disponibilita",$pag).") == \"$SI"."_$NO\") \$mostra_quadro_disp = \"SI_NO\";
+\$raggr_quadro_disp = \"app\";
+if (strtoupper(\$".mex("var_raggruppa_quadro_disponibilita_con_persone",$pag).") == \"$SI\") \$raggr_quadro_disp = \"pers\";
+if (strtoupper(\$".mex("var_raggruppa_quadro_disponibilita_con_regola_2",$pag).") == \"$SI\") \$raggr_quadro_disp = \"reg2\";
 \$c_sfondo_tab_disp = \$".mex("var_colore_sfondo_quadro_disponibilita",$pag).";
 \$c_inisett_tab_disp = \$".mex("var_colore_inizio_settimana_quadro_disponibilita",$pag).";
 \$c_libero_tab_disp = \$".mex("var_colore_libero_quadro_disponibilita",$pag).";
 \$c_occupato_tab_disp = \$".mex("var_colore_occupato_quadro_disponibilita",$pag) .";
 \$aper_font_tab_disp = \$".mex("var_apertura_font_quadro_disponibilita",$pag).";
 \$chiu_font_tab_disp = \$".mex("var_chiusura_font_quadro_disponibilita",$pag).";
-if (strtoupper(\$".mex("var_mostra_numero_liberi_quadro_disponibilita",$pag).") == \"".mex("SI",$pag)."\") \$mostra_num_liberi = \"SI\";
+if (strtoupper(\$".mex("var_mostra_numero_liberi_quadro_disponibilita",$pag).") == \"$SI\") \$mostra_num_liberi = \"SI\";
 else \$mostra_num_liberi = \"NO\";
-if (strtoupper(\$".mex("var_allinea_disponibilita_con_arrivo",$pag).") == \"".mex("SI",$pag)."\") \$allinea_disponibilita_con_arrivo = \"SI\";
+if (strtoupper(\$".mex("var_allinea_disponibilita_con_arrivo",$pag).") == \"$SI\") \$allinea_disponibilita_con_arrivo = \"SI\";
 else \$allinea_disponibilita_con_arrivo = \"NO\";
 
-if (strtoupper(\$".mex("var_mostra_calendario_scelta_date",$pag).") == \"".mex("SI",$pag)."\") \$mostra_calendario_scelta_date = \"SI\";
+if (strtoupper(\$".mex("var_mostra_calendario_scelta_date",$pag).") == \"$SI\") \$mostra_calendario_scelta_date = \"SI\";
 else \$mostra_calendario_scelta_date = \"NO\";
 \$stile_riquadro_calendario = \$".mex("var_stile_riquadro_calendario",$pag).";
 \$stile_tabella_calendario = \$".mex("var_stile_tabella_calendario",$pag).";
@@ -1665,7 +2038,8 @@ else \$mostra_calendario_scelta_date = \"NO\";
 \$chiusura_tag_font_rosse = \$".mex("var_chiusura_tag_font_rosse",$pag).";
 \$stile_tabella_prenotazione = \$".mex("var_stile_tabella_prenotazione",$pag).";
 \$file_css_frame = \$".mex("var_file_css_frame",$pag).";
-if (strtoupper(\$".mex("var_apri_nuova_finestra_da_frame",$pag).") == \"".mex("SI",$pag)."\") \$apri_nuova_finestra_da_frame = \"SI\";
+\$file_js_frame = \$".mex("var_file_js_frame",$pag).";
+if (strtoupper(\$".mex("var_apri_nuova_finestra_da_frame",$pag).") == \"$SI\") \$apri_nuova_finestra_da_frame = \"SI\";
 else \$apri_nuova_finestra_da_frame = \"NO\";
 \$larghezza_finestra_da_frame = \$".mex("var_larghezza_finestra_da_frame",$pag).";
 \$altezza_finestra_da_frame = \$".mex("var_altezza_finestra_da_frame",$pag).";
@@ -1682,6 +2056,8 @@ else \$apri_nuova_finestra_da_frame = \"NO\";
 for ($num_fr = 0 ; $num_fr < $num_frasi ; $num_fr++) fwrite($file,"\$".$fr_frase[$num_fr]." = \$".mex("var_".$fr_frase[$num_fr],$pag).";
 ");
 fwrite($file,"\$fre_Email = \$".mex("var_fre_Email",$pag).";
+\$fre_Email_alternativa = \$".mex("var_fre_Email_alternativa",$pag).";
+\$fre_Email_certificata_o_codice_destinatario = \$".mex("var_fre_Email_certificata_o_codice_destinatario",$pag).";
 \$fre_Nome = \$".mex("var_fre_Nome",$pag).";
 \$fre_Commento = \$".mex("var_fre_Commento",$pag).";
 \$fre_Periodo = \$".mex("var_fre_Periodo",$pag).";
@@ -1713,6 +2089,7 @@ fwrite($file,"\$fre_Email = \$".mex("var_fre_Email",$pag).";
 \$fre_Codice_fiscale = \$".mex("var_fre_Codice_fiscale",$pag).";
 \$fre_Partita_iva = \$".mex("var_fre_Partita_iva",$pag).";
 \$fre_Orario_stimato_di_arrivo = \$".mex("var_fre_Orario_stimato_di_arrivo",$pag).";
+\$fre_Valuta_della_caparra = \$".mex("var_fre_Valuta_della_caparra",$pag).";
 \$fre_Metodo_di_pagamento_della_caparra = \$".mex("var_fre_Metodo_di_pagamento_della_caparra",$pag).";
 
 # PERIODI NEI MENU
@@ -1739,17 +2116,30 @@ includi_file("./includes/funzioni.php",$file);
 includi_file("./includes/liberasettimane.php",$file);
 includi_file("./includes/funzioni_tariffe.php",$file);
 includi_file("./includes/funzioni_costi_agg.php",$file);
-includi_file("./includes/funzioni_quadro_disp.php",$file);
+fwrite($file,"
+#use PHPMailer\PHPMailer\PHPMailer;
+#use PHPMailer\PHPMailer\SMTP;
+");
+includi_file("./includes/funzioni_email.php",$file);
+if ($mostra_quadro_disp == "SI" or $mostra_quadro_disp == "SI_NO") includi_file("./includes/funzioni_quadro_disp.php",$file);
 includi_file("./includes/funzioni_clienti.php",$file);
 includi_file("./includes/funzioni_dati_relutenti.php",$file);
 if ($campi_form_personalizzati) {
 fwrite($file,"
-\$campi_pers_comm = esegui_query(\"select valpersonalizza from \$PHPR_TAB_PRE\".\"personalizza where idpersonalizza = 'campi_pers_comm' and idutente = '1' \");
-if (numlin_query(\$campi_pers_comm)) {
-\$campi_pers_comm = explode(\">\",risul_query(\$campi_pers_comm,0,'valpersonalizza'));
-\$num_commenti_pers = count(\$campi_pers_comm);
-} # fine if (numlin_query(\$campi_pers_comm))
-else \$num_commenti_pers = 0;
+\$num_commenti_pers = 0;
+\$campi_pers_comm = array();
+\$campi_esist = array();
+\$campi_pers = esegui_query(\"select valpersonalizza from \$PHPR_TAB_PRE\".\"personalizza where idpersonalizza = 'campi_pers_comm' \");
+for (\$num1 = 0 ; \$num1 < numlin_query(\$campi_pers) ; \$num1++) {
+\$campi_pers_corr = explode(\">\",risul_query(\$campi_pers,\$num1,'valpersonalizza'));
+for (\$num2 = 0 ; \$num2 < count(\$campi_pers_corr) ; \$num2++) {
+if (empty(\$campi_esist[\$campi_pers_corr[\$num2]])) {
+\$campi_esist[\$campi_pers_corr[\$num2]] = 1;
+\$campi_pers_comm[\$num_commenti_pers] = \$campi_pers_corr[\$num2];
+\$num_commenti_pers++;
+} # fine if (empty(\$campi_esist[\$campi_pers_corr[\$num2]]))
+} # fine for \$num2
+} # fine for \$num1
 ");
 } # fine if ($campi_form_personalizzati)
 elseif ($campi_form_doc_condizioni) fwrite($file,"
@@ -1757,18 +2147,34 @@ elseif ($campi_form_doc_condizioni) fwrite($file,"
 ");
 if ($campi_form_doc_condizioni) {
 fwrite($file,"
-\$campi_pers_cliente = esegui_query(\"select * from \$PHPR_TAB_PRE\".\"personalizza where idpersonalizza = 'campi_pers_cliente' and idutente = '1' \");
-if (numlin_query(\$campi_pers_cliente)) {
-\$campi_pers_cliente = explode(\">\",risul_query(\$campi_pers_cliente,0,'valpersonalizza'));
-\$num_campi_pers_cliente = count(\$campi_pers_cliente);
-} # fine if (numlin_query(\$campi_pers_cliente))
-else \$num_campi_pers_cliente = 0;
+\$num_campi_pers_cliente = 0;
+\$campi_pers_cliente = array();
+\$campi_esist = array();
+\$campi_pers = esegui_query(\"select * from \$PHPR_TAB_PRE\".\"personalizza where idpersonalizza = 'campi_pers_cliente' \");
+for (\$num1 = 0 ; \$num1 < numlin_query(\$campi_pers) ; \$num1++) {
+\$campi_pers_corr = explode(\">\",risul_query(\$campi_pers,\$num1,'valpersonalizza'));
+for (\$num2 = 0 ; \$num2 < count(\$campi_pers_corr) ; \$num2++) {
+if (empty(\$campi_esist[\$campi_pers_corr[\$num2]])) {
+\$campi_esist[\$campi_pers_corr[\$num2]] = 1;
+\$campi_pers_cliente[\$num_campi_pers_cliente] = \$campi_pers_corr[\$num2];
+\$num_campi_pers_cliente++;
+} # fine if (empty(\$campi_esist[\$campi_pers_corr[\$num2]]))
+} # fine for \$num2
+} # fine for \$num1
+\$ut_lis = esegui_query(\"select idutenti from \$PHPR_TAB_PRE\".\"utenti where nome_utente = '\".aggslashdb(\$utente_liste).\"'\");
+if (numlin_query(\$ut_lis) != 1) \$ut_lis = 1;
+else \$ut_lis = risul_query(\$ut_lis,0,'idutenti');
+\$dati_cat_pers = dati_cat_pers(\$ut_lis,\$PHPR_TAB_PRE.\"personalizza\",\$lingua_modello,\"v\",0);
+\$dati_allegato = array('num' => 0, 'num_iim' => 0);
 \$commento_personalizzato_ = \"commento_personalizzato_\";
 \$campo_personalizzato_ = \"campo_personalizzato_\";
+\$num_persone_tipo_ = \"num_persone_tipo_\";
+\$allegato_ = \"allegato\";
 ");
+includi_file("./includes/funzioni_testo.php",$file);
+if ($id_utente_liste != 1) includi_file("./includes/funzioni_appartamenti.php",$file);
 includi_file("./includes/variabili_contratto.php",$file);
 includi_file("./includes/funzioni_contratti.php",$file);
-includi_file("./includes/funzioni_testo.php",$file);
 fwrite($file,"
 function crea_trad_var_vett (&\$trad_var_vett) {
 \$trad_var_vett = array();
@@ -1803,6 +2209,12 @@ if (!@is_array(\$trad_var_vett)) \$trad_var_vett['new_line'] = 'avanzamento_riga
 ");
 } # fine if ($campi_form_doc_condizioni)
 
+if (defined('C_NUM_HOSTING') and C_NUM_HOSTING != "") {
+fwrite($file,"
+if (!defined('C_NUM_HOSTING')) define('C_NUM_HOSTING','".C_NUM_HOSTING."');
+");
+} # fine if (defined('C_NUM_HOSTING') and C_NUM_HOSTING != "")
+
 if (defined("C_FILE_SCADENZA_ACCOUNT") and C_FILE_SCADENZA_ACCOUNT != "") {
 $f_scad_acc = explode("/",$percorso_cartella_modello);
 $num_f_scad_acc = count($f_scad_acc);
@@ -1812,7 +2224,7 @@ $file_scad_acc .= C_FILE_SCADENZA_ACCOUNT;
 fwrite($file,"
 \$disattivato = \"\";
 \$scadenza = trim(@implode(@file(\"$file_scad_acc\")));
-\$adesso = date(\"YmdHis\");
+\$adesso = date(\"Ymd\").\"000000\";
 if (!\$scadenza or \$scadenza < \$adesso) {
 \$disattivato = \"SI\";
 echo \"Expired account.<br>\";
@@ -1826,17 +2238,17 @@ if (defined("C_FILE_SCADENZA_ACCOUNT") and C_FILE_SCADENZA_ACCOUNT != "") fwrite
 } # fine if (!\$disattivato)
 ");
 fwrite($file,"
-if (!\$framed) {
+if (empty(\$framed)) {
 ?>
 
 
-<!-- ".mex("INIZIO DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  -->
+<!-- START2: ".mex("INIZIO DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  -->
 
 
 
 
 $ultima_parte_html
-<!-- ".mex("FINE DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  --><?php } # fine if (!\$framed) ?>");
+<!-- END2: ".mex("FINE DELLA SECONDA PARTE DELL'HTML PERSONALE",$pag)."  --><?php } # fine if (empty(\$framed)) ?>");
 flock($file,3);
 fclose($file);
 $exec_crea_mod = substr(decoct(@fileperms('./crea_modelli.php')),-3,1);
@@ -1852,38 +2264,15 @@ else $url_pagina_link = "$percorso_cartella_modello/$nome_file";
 } # fine if ($silenzio != "totale" or ($silenzio != "NO" and...
 
 if ($silenzio == "NO") echo "<br>";
-if ($silenzio != "totale") echo mex("Una pagina chiamata",$pag)." <b><a href=\"$url_pagina_link\" target=\"_blank\">$nome_file</a></b> ".mex("è stata creata nella directory",$pag)." \"$percorso_cartella_modello\".<br>";
+if ($silenzio != "totale") echo mex2("Una pagina chiamata",$pag,$lingua_orig)." <b><a href=\"$url_pagina_link\" target=\"_blank\">$nome_file</a></b> ".mex2("è stata creata nella directory",$pag,$lingua_orig)." \"$percorso_cartella_modello\".<br>";
 if ($silenzio == "NO") {
-if (defined('C_CARTELLA_CREA_MODELLI')) echo mex("Si può creare un link verso questa pagina dal proprio sito internet",$pag).".<br>";
-else echo mex("Si può cambiare la directory dove vengono create le pagine da \"configura e personalizza\"",$pag).".<br>";
+if (defined('C_CARTELLA_CREA_MODELLI')) echo mex2("Si può creare un link verso questa pagina dal proprio sito internet",$pag,$lingua_orig).".<br>";
+else echo mex2("Si può cambiare la directory dove vengono create le pagine da \"configura e personalizza\"",$pag,$lingua_orig).".<br>";
 
-if (defined("C_FILE_DOMINIO") and C_FILE_DOMINIO != "" and C_NASCONDI_MARCA != "SI") {
-$altri_domini = @file(C_FILE_DOMINIO);
-if ($altri_domini) {
-if (defined("C_CARTELLA_CREA_MODELLI") and C_CARTELLA_CREA_MODELLI != "") $percorso_cartella_dominio = substr($percorso_cartella_modello,strlen(C_CARTELLA_CREA_MODELLI));
-else $percorso_cartella_dominio = $percorso_cartella_modello;
-if (substr($percorso_cartella_dominio,0,1) == "/") $percorso_cartella_dominio = substr($percorso_cartella_dominio,1);
-if (strcmp($percorso_cartella_dominio,"") and substr($percorso_cartella_dominio,-1) != "/") $percorso_cartella_dominio .= "/";
-if (substr($percorso_cartella_dominio,0,2) == "./") $percorso_cartella_dominio = substr($percorso_cartella_dominio,2);
-$lista_altri_domini = "";
-$num_altri_domini = count($altri_domini);
-for ($num1 = 0 ; $num1 < $num_altri_domini ; $num1++) {
-if ($num1 == 0) $altro_dominio = "https://";
-else $altro_dominio = "http://";
-$altro_dominio .= trim($altri_domini[$num1])."/$percorso_cartella_dominio$nome_file";
-if ($num1 == 0) $url_pagina = $altro_dominio;
-if ($altro_dominio != $url_pagina_link) {
-$lista_altri_domini .= "<b><a href=\"$altro_dominio\" target=\"_blank\">$altro_dominio</a></b>";
-if ($num1 == 0) $lista_altri_domini .= " (".mex("sicuro",$pag).")";
-$lista_altri_domini .= "<br>";
-} # fine if ($altro_dominio != $url_pagina_link)
-} # fine for $num1
-if ($lista_altri_domini) echo "<br><br>".mex("Indirizzi alternativi da cui la pagina è raggiungibile",$pag).":<br><div class=\"linhbox\">$lista_altri_domini</div>";
-} # fine if ($altri_domini)
-} # fine if (defined("C_FILE_DOMINIO") and C_FILE_DOMINIO != "" and C_NASCONDI_MARCA != "SI")
+mostra_indirizzi_alernativi($percorso_cartella_modello,$nome_file,$url_pagina,$url_pagina_link,$pag,$lingua_orig);
 
 if ($tema_trovato and $framed_mode_example[$tema_sel] and $url_pagina) {
-echo "<br><br>".mex("Esempio di codice html per includere il primo passo della form in modalità frame su altre pagine del sito",$pag).":<br>
+echo "<br><br>".mex2("Esempio di codice html per includere il primo passo della form in modalità frame su altre pagine del sito",$pag,$lingua_orig).":<br>
 <textarea rows=4 cols=108 wrap=\"off\" readonly=\"true\">
 ".htmlspecialchars(str_replace("[page_url]",$url_pagina,$framed_mode_example[$tema_sel]))."
 </textarea><br>";
@@ -1892,7 +2281,7 @@ echo "<br>";
 
 } # fine if ($silenzio == "NO")
 } # fine if ($file)
-else if ($silenzio == "NO") echo mex("Non ho il permesso di scrittura nella cartella",$pag)." $percorso_cartella_modello.<br>";
+else if ($silenzio == "NO") echo mex2("Non ho il permesso di scrittura nella cartella",$pag,$lingua_orig)." $percorso_cartella_modello.<br>";
 
 } # fine if ($continua != "NO")
 } # fine function crea_modello_disponibilita
@@ -1981,8 +2370,8 @@ if (!$num_periodi_date) $inizioperiodo0 = "";
 
 if ($num_periodi_date != 0) {
 if ($id_data_ini_periodi_prec) {
-$tabelle_lock = array("$tabletransazioniweb","$tablemessaggi");
-$altre_tab_lock = array("$tableperiodi_prec","$tableperiodi");
+$tabelle_lock = array($tabletransazioniweb,$tablemessaggi);
+$altre_tab_lock = array($tableperiodi_prec,$tableperiodi);
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
 $data_ini_periodi_prec = esegui_query("select datainizio from $tableperiodi_prec where idperiodi = '$id_data_ini_periodi_prec' ");
 $data_ini_periodi_prec = risul_query($data_ini_periodi_prec,0,'datainizio');

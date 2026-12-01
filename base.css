@@ -25,6 +25,8 @@ border-left-width: 1px; border-bottom-width: 1px; border-right-width: 1px; }
 input.sbutton, button { border-radius: 3px; }
 .cpbutton, input.rbutton { border-radius: 2px; }
 .rd_r button, .wbutton {  background-image: none; }
+.floatrbut { float: right; position: -webkit-sticky; position: sticky; top: 6px; padding-right: 15px; }
+.floatcbut { position: -webkit-sticky; position: sticky; top: 0px; background-color: #ffffff; width: 100%; padding-top: 2px; }
 button { padding: 0; }
 
 button.pos {
@@ -57,6 +59,12 @@ textarea { border-color: #444444 }
 table,td { border-color: #CCCCCC; }
 table.t1 tr td { padding: 3px; }
 table.t1 tr td, table.t1wc tr td { text-align: center; }
+.t1top, .m1top { position: -webkit-sticky; position: sticky; top: 0; background-clip: padding-box; }
+.t1top { background-color: var(--t1color); }
+.t1left, .t1left1 { position: -webkit-sticky; position: sticky; left: 0; background-color: var(--t1color); background-clip: padding-box; }
+.t1left1 { min-width: 60px; }
+.t1left2 { position: -webkit-sticky; position: sticky; left: 60px; background-color: var(--t1color); background-clip: padding-box; }
+.t1wc .t1top, .t1wc .t1left, .t1wc .t1left1, .t1wc .t1left2 { background-color: #ffffff; }
 tr.t1row2 { background-color: #CADCE3; }
 
 table.m1ext { margin-left: auto; margin-right: auto; border: 1px solid #26316a; }
@@ -77,6 +85,8 @@ table.m1 tr td td { border: none; }
 table.buttonbar { width: 98%; }
 
 select { background-color: #FFFFFF; }
+span.long_select { display:inline-block; max-width: 94%; }
+span.long_select select { width: 100%; }
 
 
 .logout { font-size: x-small; padding: 1px; float: left; }
@@ -87,6 +97,7 @@ select { background-color: #FFFFFF; }
 
 .bspacer { height: 6px; }
 .linhbox { line-height: 1.5; }
+.linhbox2 { line-height: 1.8; }
 .wsnowrap, .wsnw { white-space: nowrap; }
 .smlscr { display: none; }
 
@@ -94,11 +105,14 @@ select { background-color: #FFFFFF; }
 .colblu { color: blue; }
 .colinfo { color: blue; }
 .colwarn { color: #F88017; }
+.infobox { border: 4px solid blue; padding: 8px; }
 
 .bcolunconf { background-color: #CC0000; }
 .bcolconf { background-color: #FF9900; }
 .bcoldeposit { background-color: #FFEE22; }
 .bcolpaid { background-color: #99CCD4; }
+.bcoldeleted, .bcoldeleted .t1left { background-color: #999999; }
+.bcolclosed { background-color: #777777; }
 
 
 .txtcenter { text-align: center; }
@@ -106,6 +120,7 @@ select { background-color: #FFFFFF; }
 .floatleft { float: left; }
 .smallfont { font-size: 80%; }
 .xsmallfont { font-size: 70%; }
+.biggerfont { font-size: larger; }
 
 
 table.modres { border-collapse : collapse; max-width: 770px; margin: 0 2px 0 0; }
@@ -122,13 +137,10 @@ table.vmon, table.vtab, #mm_act { margin-left: auto; margin-right: auto; border:
 #mm_sub2 { height: 12px; }
 #mm_sub3 { height: 14px; }
 #mm_act td { height: 48px; vertical-align: top; }
-#mm_sub4  { padding: 8px 6px 8px 6px }
+#mm_sub4  { padding: 8px 6px 8px 6px; max-width: 780px; }
 #mm_sub5  { margin-top: 18px; margin-bottom: 20px; }
 #mm_sub6  { margin-top: 20px; margin-bottom: 20px; }
 .mm_sub7 { height: 10px; }
-
-
-
 
 
 

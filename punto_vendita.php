@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2018 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2025 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -24,16 +24,56 @@ $pag = "punto_vendita.php";
 $titolo = "HotelDruid: Punto Vendita";
 $base_js = 1;
 
+$var_pag = array();
+$var_pag[0] = 'categoria';
+$var_pag[1] = 'agg_costo';
+$var_pag[2] = 'id_costi';
+$var_pag[3] = 'id_prenota';
+$var_pag[4] = 'azzera';
+$var_pag[5] = 'inprenota';
+$var_pag[6] = 'incassa';
+$var_pag[7] = 'valuta_pagamento_sel';
+$var_pag[8] = 'metodo_pagamento_sel';
+$var_pag[9] = 'id_cassa_sel';
+$var_pag[10] = 'num_costi_passa';
+$var_pag[11] = 'ini_periodo_passa';
+$var_pag[12] = 'fine_periodo_passa';
+$var_pag[13] = 'aggiungi';
+$var_pag[14] = 'sottrai';
+$var_pag[15] = 'canc_incassa';
+$var_pag[16] = 'canc_costo';
+$var_pag[17] = 'moltiplica';
+$var_pag[18] = 'origine_vecchia';
+$var_pag[19] = 'torna_indietro';
+$var_pag[20] = 'indietro';
+$var_pag[21] = 'canc_idprenota';
+$n_var_pag = 22;
+$num2 = 0;
+if (isset($_POST['num_costi_passa'])) $num2 = (int) $_POST['num_costi_passa'];
+elseif (isset($_GET['num_costi_passa'])) $num2 = (int) $_GET['num_costi_passa'];
+$num6 = 0;
+if (isset($_POST['ini_periodo_passa'])) $num6 = (int) $_POST['ini_periodo_passa'];
+elseif (isset($_GET['ini_periodo_passa'])) $num6 = (int) $_GET['ini_periodo_passa'];
+$num7 = 0;
+if (isset($_POST['fine_periodo_passa'])) $num7 = (int) $_POST['fine_periodo_passa'];
+elseif (isset($_GET['fine_periodo_passa'])) $num7 = (int) $_GET['fine_periodo_passa'];
+for ($num1 = 0 ; $num1 < $num2 ; $num1++) {
+$var_pag[$n_var_pag++] = "id_periodi_costo$num1";
+$num3 = "";
+if (isset($_POST["id_periodi_costo$num1"])) $num3 = $_POST["id_periodi_costo$num1"];
+elseif (isset($_GET["id_periodi_costo$num1"])) $num3 = $_GET["id_periodi_costo$num1"];
+if ($num3 == "inserire") for ($num5 = $num6 ; $num5 <= $num7 ; $num5++) $var_pag[$n_var_pag++] = "sett$num5"."costo$num1";
+} # fine for $num1
+
 include("./costanti.php");
 include(C_DATI_PATH."/dati_connessione.php");
 include("./includes/funzioni_$PHPR_DB_TYPE.php");
 $numconnessione = connetti_db($PHPR_DB_NAME,$PHPR_DB_HOST,$PHPR_DB_PORT,$PHPR_DB_USER,$PHPR_DB_PASS,$PHPR_LOAD_EXT);
 include("./includes/funzioni.php");
-include(C_DATI_PATH."/lingua.php");
+#include(C_DATI_PATH."/lingua.php");
 include("./includes/sett_gio.php");
 include("./includes/funzioni_tariffe.php");
 include("./includes/funzioni_costi_agg.php");
-include("./includes/sett_gio.php");
 $tablenometariffe = $PHPR_TAB_PRE."ntariffe".$anno;
 $tableprenota = $PHPR_TAB_PRE."prenota".$anno;
 $tableperiodi = $PHPR_TAB_PRE."periodi".$anno;
@@ -57,6 +97,7 @@ if ($id_utente) {
 if ($id_utente != 1) {
 $tableprivilegi = $PHPR_TAB_PRE."privilegi";
 $tablerelgruppi = $PHPR_TAB_PRE."relgruppi";
+$prendi_gruppi = "";
 $privilegi_annuali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '$anno'");
 if (numlin_query($privilegi_annuali_utente) == 0) $anno_utente_attivato = "NO";
 else {
@@ -130,6 +171,7 @@ $priv_vedi_tab_prenotazioni = "s";
 $vedi_clienti = "SI";
 $attiva_casse_consentite = "n";
 $attiva_contratti_consentiti = "n";
+$priv_ins_nuove_prenota = "s";
 $priv_mod_prenotazioni = "s";
 $priv_mod_costi_agg = "s";
 $priv_mod_prenota_iniziate = "s";
@@ -152,6 +194,7 @@ if ($anno_utente_attivato == "SI" and $priv_mod_prenotazioni != "n" and $priv_mo
 
 
 if ($priv_ins_nuove_prenota == "n") $show_bar = "NO";
+$titolo = "HotelDruid: ".mex("Punto Vendita",$pag);
 if ($tema[$id_utente] and $tema[$id_utente] != "base" and @is_dir("./themes/".$tema[$id_utente]."/php")) include("./themes/".$tema[$id_utente]."/php/head.php");
 else include("./includes/head.php");
 
@@ -167,7 +210,8 @@ else $ordine_costi = "nomecostoagg";
 
 
 $dati_tariffe = dati_tariffe($tablenometariffe,"","",$tableregole);
-$dati_ca = dati_costi_agg_ntariffe($tablenometariffe,$dati_tariffe['num'],"NO",$ordine_costi,$tableappartamenti);
+$dati_cat_pers = dati_cat_pers($id_utente,$tablepersonalizza,$lingua_mex,"v",1,1);
+$dati_ca = dati_costi_agg_ntariffe($tablenometariffe,$dati_tariffe['num'],"NO",$ordine_costi,$tableappartamenti,$dati_cat_pers);
 $id_periodo_corrente = calcola_id_periodo_corrente($anno);
 $attiva_checkin = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'attiva_checkin' and idutente = '$id_utente'");
 $attiva_checkin = risul_query($attiva_checkin,0,'valpersonalizza');
@@ -180,20 +224,25 @@ return $rowbgcolor;
 } # fine function rowbgcolor
 
 
-
+$tabelle_lock = null;
+if (!isset($inprenota)) $inprenota = null;
+if (!isset($id_prenota)) $id_prenota = null;
+if (!isset($id_costi)) $id_costi = null;
 if ($inprenota and $id_prenota) {
 $tabelle_lock = array($tableprenota,$tablecostiprenota,$tablerelinventario);
-$altre_tab_lock = array($tableperiodi,$tablecasse);
+$altre_tab_lock = array($tableperiodi,$tablecontratti,$tablepersonalizza,$tablecasse);
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
 } # fine if ($inprenota and $id_prenota)
 
 
 $d_caparra = 0;
 $d_num_persone = 0;
+$num_letti_agg = array('max' => 0);
 
 
-if ($canc_idprenota or $azzera) $id_prenota = "";
+if (!empty($canc_idprenota) or !empty($azzera)) $id_prenota = "";
 if ($id_prenota) {
+if (controlla_num_pos($id_prenota) == "NO") $id_prenota = "";
 $id_prenota = aggslashdb($id_prenota);
 $dati_prenota = esegui_query("select * from $tableprenota where idprenota = '$id_prenota'");
 if (!numlin_query($dati_prenota)) $id_prenota = "";
@@ -210,7 +259,7 @@ if ($id_periodo_corrente >= $id_inizio_prenota) $id_prenota = "";
 if ($priv_mod_prenota_ore != "000") {
 $adesso = date("YmdHis",(time() + (C_DIFF_ORE * 3600)));
 $data_ins = risul_query($dati_prenota,0,'datainserimento');
-$limite = date("YmdHis",mktime((substr($data_ins,11,2) + $priv_mod_prenota_ore),substr($data_ins,14,2),substr($data_ins,17,2),substr($data_ins,5,2),substr($data_ins,8,2),substr($data_ins,0,4)));
+$limite = date("YmdHis",mktime((substr($data_ins,11,2) + (int) $priv_mod_prenota_ore),substr($data_ins,14,2),substr($data_ins,17,2),substr($data_ins,5,2),substr($data_ins,8,2),substr($data_ins,0,4)));
 if ($adesso > $limite) $id_prenota = "";
 } # fine if ($priv_mod_prenota_ore != "000")
 if ($attiva_checkin == "SI") {
@@ -231,22 +280,22 @@ $app_prenota = risul_query($dati_prenota,0,'idappartamenti');
 $d_tariffa = risul_query($dati_prenota,0,'tariffa');
 $d_tariffa = explode("#@&",$d_tariffa);
 $d_nome_tariffa = $d_tariffa[0];
-$d_costo_tariffa = (double) $d_tariffa[1];
-$d_sconto = (double) risul_query($dati_prenota,0,'sconto');
-if (!$d_sconto) $d_sconto = (double) 0;
-$d_costo_tot = (double) risul_query($dati_prenota,0,'tariffa_tot');
-if (!$d_costo_tot) $d_costo_tot = (double) 0;
+$d_costo_tariffa = (float) fixset($d_tariffa[1]);
+$d_sconto = (float) risul_query($dati_prenota,0,'sconto');
+if (!$d_sconto) $d_sconto = (float) 0;
+$d_costo_tot = (float) risul_query($dati_prenota,0,'tariffa_tot');
+if (!$d_costo_tot) $d_costo_tot = (float) 0;
 $d_caparra = risul_query($dati_prenota,0,'caparra');
 $d_num_persone = risul_query($dati_prenota,0,'num_persone');
 if (!$d_num_persone) $d_num_persone = 0;
+$d_cat_persone = dati_cat_pers_p($dati_prenota,0,$dati_cat_pers,$d_num_persone);
 $d_tariffesettimanali = risul_query($dati_prenota,0,'tariffesettimanali');
-unset($num_letti_agg);
-$dati_cap = dati_costi_agg_prenota($tablecostiprenota,$id_prenota);
-$d_costo_agg_tot = (double) 0;
+$dati_cap = dati_costi_agg_prenota($tablecostiprenota,$id_prenota,$dati_cat_pers);
+$d_costo_agg_tot = (float) 0;
 for ($numca = 0 ; $numca < $dati_cap['num'] ; $numca++) {
-aggiorna_letti_agg_in_periodi($dati_cap,$numca,$num_letti_agg,$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$dati_cap[$numca]['moltiplica_costo'],"","");
-$d_prezzo_costo_agg[$numca] = (double) calcola_prezzo_totale_costo($dati_cap,$numca,$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$dati_cap[$numca]['moltiplica_costo'],$d_costo_tariffa,$d_tariffesettimanali,($d_costo_tariffa + $d_costo_agg_tot - $d_sconto),$d_caparra,$d_num_persone);
-$d_costo_agg_tot = (double) $d_costo_agg_tot + $d_prezzo_costo_agg[$numca];
+aggiorna_letti_agg_in_periodi($dati_cap,$numca,$num_letti_agg,$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$dati_cap[$numca]['moltiplica_costo'],"","",fixset($dati_cap[$numca]['cat_pers']),"0");
+$d_prezzo_costo_agg[$numca] = (float) calcola_prezzo_totale_costo($dati_cap,$numca,$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$dati_cap[$numca]['moltiplica_costo'],$d_costo_tariffa,$d_tariffesettimanali,($d_costo_tariffa + $d_costo_agg_tot - $d_sconto),$d_caparra,$d_num_persone,fixset($dati_cap[$numca]['cat_pers']),0);
+$d_costo_agg_tot = (float) $d_costo_agg_tot + $d_prezzo_costo_agg[$numca];
 } # fine for $numca
 $d_pagato = risul_query($dati_prenota,0,'pagato');
 if (!$d_pagato) $d_pagato = 0;
@@ -265,17 +314,17 @@ $azione = 0;
 $testo_azione = "";
 $mostra_contr = 0;
 
-if ($azzera) {
+if (!empty($azzera)) {
 $azione = 1;
 $id_costi = "";
-} # fine if ($azzera)
+} # fine if (!empty($azzera))
 
-if ($canc_incassa) {
+if (!empty($canc_incassa)) {
 $azione = 1;
 $incassa = 0;
-} # fine if ($canc_incassa)
+} # fine if (!empty($canc_incassa))
 
-if ($agg_costo and (strcmp($dati_ca['id'][$agg_costo],"") or substr($agg_costo,0,1) == "c") and !$azione) {
+if (!empty($agg_costo) and (strcmp(fixstr($dati_ca['id'][$agg_costo]),"") or substr($agg_costo,0,1) == "c") and !$azione) {
 $azione = 1;
 if (substr($agg_costo,0,1) != "c") {
 if ($id_costi) $id_costi .= ",";
@@ -290,34 +339,34 @@ $id_costi .= $dati_ca[$num1]['id'];
 } # fine if ($dati_ca[$num1]['combina'] == "s" and...
 } # fine for $num1
 } # fine else if (substr($agg_costo,0,1) != "c")
-} # fine if ($agg_costo and (strcmp($dati_ca['id'][$agg_costo],"") or...
+} # fine if (!empty($agg_costo) and (strcmp(fixstr($dati_ca['id'][$agg_costo]),"") or...
 
-if (strcmp($canc_costo,"") and !$azione) {
+if (isset($canc_costo) and strcmp((string) $canc_costo,"") and !$azione) {
 $azione = 1;
 $costi = explode(",",$id_costi);
 $num_costi = count($costi);
 $id_costi = "";
 for ($num1 = 0 ; $num1 < $num_costi ; $num1++) if ($num1 != $canc_costo) $id_costi .= $costi[$num1].",";
 $id_costi = substr($id_costi,0,-1);
-} # fine if (strcmp($canc_costo,"") and !$azione)
+} # fine if (isset($canc_costo) and strcmp((string) $canc_costo,"") and !$azione)
 
-if ((($moltiplica and controlla_num_pos($moltiplica) != "NO") or ($aggiungi and controlla_num_pos($aggiungi) != "NO") or ($sottrai and controlla_num_pos($sottrai) != "NO")) and $id_costi and !$azione) {
+if (((!empty($moltiplica) and controlla_num_pos($moltiplica) != "NO") or (!empty($aggiungi) and controlla_num_pos($aggiungi) != "NO") or (!empty($sottrai) and controlla_num_pos($sottrai) != "NO")) and !empty($id_costi) and !$azione) {
 $azione = 1;
 $costi = explode(",",$id_costi);
 $ultimo_costo = $costi[(count($costi) - 1)];
 $id_costi = substr($id_costi,0,(-1 * (strlen($ultimo_costo) + 1)));
 $ultimo_costo = explode("x",$ultimo_costo);
-$molt_ultimo_costo = $ultimo_costo[1];
+$molt_ultimo_costo = fixset($ultimo_costo[1]);
 $ultimo_costo = $ultimo_costo[0];
 $num_uc = $dati_ca['id'][$ultimo_costo];
 if ($dati_ca[$num_uc]['moltiplica'] == "c") {
 if (!$molt_ultimo_costo) $molt_ultimo_costo = 1;
-if ($moltiplica) $moltiplica = $molt_ultimo_costo * $moltiplica;
-if ($aggiungi) $moltiplica = $molt_ultimo_costo + $aggiungi;
-if ($sottrai) {
+if (!empty($moltiplica)) $moltiplica = $molt_ultimo_costo * $moltiplica;
+if (!empty($aggiungi)) $moltiplica = $molt_ultimo_costo + $aggiungi;
+if (!empty($sottrai)) {
 $moltiplica = $molt_ultimo_costo - $sottrai;
 if ($moltiplica < 0) $moltiplica = 0;
-} # fine if ($sottrai)
+} # fine if (!empty($sottrai))
 if ($moltiplica) {
 if ($id_costi) $id_costi .= ",";
 $id_costi .= $ultimo_costo;
@@ -325,24 +374,24 @@ if ($moltiplica > 1) $id_costi .= "x$moltiplica";
 } # fine if ($moltiplica)
 } # fine if ($dati_ca[$num_uc]['moltiplica'] == "c")
 else {
-if ($aggiungi) $moltiplica = $aggiungi + 1;
+if (empty($moltiplica)) $moltiplica = 0;
+if (!empty($aggiungi)) $moltiplica = $aggiungi + 1;
 for ($num1 = 1 ; $num1 <= $moltiplica ; $num1++) $id_costi .= ",".$ultimo_costo;
 if (substr($id_costi,0,1) == ",") $id_costi = substr($id_costi,1);
 } # fine else if ($dati_ca[$num_uc]['moltiplica'] == "c")
-} # fine if ((($moltiplica and controlla_num_pos($moltiplica) != "NO") or ($aggiungi and...
+} # fine if (((!empty($moltiplica) and controlla_num_pos($moltiplica) != "NO") or (!empty($aggiungi) and...
 
 
 
 $val_tot = 0;
 $errore_cassa = 0;
 $errore_prenota = 0;
-unset($errori_costi);
-$errori_costi[-1] = 0;
-unset($val_costo);
+$errori_costi = array(-1 => 0);
+$val_costo = array(-1 => 0);
 unset($settimane_costo);
 unset($n_moltiplica_costo);
 unset($moltiplica_costo);
-unset($moltiplica_max);
+$moltiplica_max = array();
 unset($beniinv_presenti);
 unset($num_costi_presenti);
 unset($calcolabile_js);
@@ -360,15 +409,16 @@ $id_costi = "";
 
 for ($num1 = 0 ; $num1 < $num_costi ; $num1++) {
 $id_costo = explode("x",$costi[$num1]);
-$molt_costo = $id_costo[1];
+$molt_costo = fixset($id_costo[1]);
 $id_costo = $id_costo[0];
 $numca = $dati_ca['id'][$id_costo];
 if ($dati_ca[$numca]['moltiplica'] != "c") $molt_costo = "";
-if (strcmp($numca,"")) {
+if (strcmp((string) $numca,"")) {
 if ($attiva_costi_agg_consentiti == "n" or $costi_agg_consentiti_vett[$id_costo] == "SI") {
 
 $molt_costo_orig = $molt_costo;
 if (!$molt_costo) $molt_costo = 1;
+$errori_costi[$num_costo] = "";
 
 if ($id_prenota) {
 if (str_replace(",$app_prenota,","",",".$dati_ca[$numca]['appincompatibili'].",") != ",".$dati_ca[$numca]['appincompatibili'].",") {
@@ -381,27 +431,28 @@ if ($dati_ca[$numca]['combina'] == "s") continue;
 $errori_costi[$num_costo] .= ", ".mex("periodo non permesso",$pag);
 $errore_prenota = 1;
 } # fine if ($periodo_costo_trovato == "NO")
-if ($dati_ca[$numca]["incomp_".$tipotariffa] == "i") {
+if (!empty($dati_ca[$numca]["incomp_".$tipotariffa])) {
 if ($dati_ca[$numca]['combina'] == "s") continue;
 $errori_costi[$num_costo] .= ", ".mex("tariffa incompatibile",$pag);
 $errore_prenota = 1;
-} # fine if ($dati_ca[$numca]["incomp_".$tipotariffa] == "i")
+} # fine if (!empty($dati_ca[$numca]["incomp_".$tipotariffa]))
 
 $id_periodi_costo = "id_periodi_costo".$num_costo;
-if ($$id_periodi_costo == "inserire") {
+if (isset($$id_periodi_costo) and $$id_periodi_costo == "inserire") {
 $$id_periodi_costo = "";
 for ($num2 = $idinizioperiodo; $num2 <= $idfineperiodo; $num2++) {
-if (${"sett".$num2."costo".$num_costo} == "SI") $$id_periodi_costo .= ",".$num2;
+if (isset(${"sett".$num2."costo".$num_costo}) and ${"sett".$num2."costo".$num_costo} == "SI") $$id_periodi_costo .= ",".$num2;
 } # fine for $num2
 if ($$id_periodi_costo) $$id_periodi_costo .= ",";
 else $$id_periodi_costo = "nessuno";
-} # fine if ($$id_periodi_costo == "inserire")
-if ($dati_ca[$numca]['numsett'] == "c" and $dati_ca[$numca]['associasett'] == "s" and !$$id_periodi_costo) {
+} # fine if (isset($$id_periodi_costo) and $$id_periodi_costo == "inserire")
+if ($dati_ca[$numca]['numsett'] == "c" and $dati_ca[$numca]['associasett'] == "s" and empty($$id_periodi_costo)) {
 echo "<hr style=\"width: 30%; margin-left: 0; text-align: left;\">
-".mex("Scegliere $parola_le $parola_settimane in cui applicare il costo aggiuntivo",$pag)." ".$dati_ca[$numca]['nome']."$per_la_prenotazione:<br>
+".mex("Scegliere $parola_le $parola_settimane in cui applicare il costo aggiuntivo",$pag)." ".$dati_ca[$numca]['nome'].":<br>
 <form accept-charset=\"utf-8\" method=\"post\" action=\"punto_vendita.php#finetab\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
+<input type=\"hidden\" name=\"num_costi_passa\" value=\"$num_costi\">
 <table style=\"text-align: center;\">";
 for ($num2 = $idinizioperiodo; $num2 <= $idfineperiodo; $num2++) {
 $periodo_costo_trovato = "NO";
@@ -421,10 +472,12 @@ echo "<tr><td style=\"height: 50px; width: 30px\">
 } # fine for $num2
 echo "</table>";
 $$id_periodi_costo = "inserire";
-for ($numca2 = 0 ; $numca2 <= $num_costo ; $numca2++) if (${"id_periodi_costo".$numca2}) echo "<input type=\"hidden\" name=\"id_periodi_costo$numca2\" value=\"".${"id_periodi_costo".$numca2}."\">";
-echo "<input type=\"hidden\" name=\"id_costi\" value=\"$id_costi_orig\">
+for ($numca2 = 0 ; $numca2 <= $num_costo ; $numca2++) if (!empty(${"id_periodi_costo".$numca2})) echo "<input type=\"hidden\" name=\"id_periodi_costo$numca2\" value=\"".${"id_periodi_costo".$numca2}."\">";
+echo "<input type=\"hidden\" name=\"ini_periodo_passa\" value=\"$idinizioperiodo\">
+<input type=\"hidden\" name=\"fine_periodo_passa\" value=\"$idfineperiodo\">
+<input type=\"hidden\" name=\"id_costi\" value=\"$id_costi_orig\">
 <input type=\"hidden\" name=\"id_prenota\" value=\"$id_prenota\">
-<input type=\"hidden\" name=\"categoria\" value=\"$categoria\">
+<input type=\"hidden\" name=\"categoria\" value=\"".htmlspecialchars($categoria)."\">
 <button class=\"pos\" type=\"submit\" style=\"height: 60px; width: 140px; margin: 2px;\"><b>".mex("Continua",$pag)."</b></button>
 </div></form><hr align=\"left\" style=\"width: 30%; margin-left: 0; text-align: left;\">";
 $blocca_schermo = 1;
@@ -432,9 +485,9 @@ $id_costi = "";
 break;
 } # fine if ($dati_ca[$numca]['numsett'] == "c" and $dati_ca[$numca]['associasett'] == "s" and...
 else {
-$id_periodi_costo_aux = $$id_periodi_costo;
+$id_periodi_costo_aux = fixset($$id_periodi_costo);
 $settimane_costo[$num_costo] = calcola_settimane_costo($tableperiodi,$dati_ca,$numca,$idinizioperiodo,$idfineperiodo,$id_periodi_costo_aux,"1");
-aggiorna_letti_agg_in_periodi($dati_ca,$numca,$num_letti_agg,$idinizioperiodo,$idfineperiodo,$settimane_costo[$num_costo],"",$molt_costo,$d_num_persone);
+aggiorna_letti_agg_in_periodi($dati_ca,$numca,$num_letti_agg,$idinizioperiodo,$idfineperiodo,$settimane_costo[$num_costo],"",$molt_costo,$d_num_persone,$dati_cat_pers,"0");
 } # fine else if ($dati_ca[$numca]['numsett'] == "c" and $dati_ca[$numca]['associasett'] == "s" and...
 
 if (($dati_ca[$numca]['moltiplica'] == "p" or $dati_ca[$numca]['moltiplica'] == "t") and !$d_num_persone) {
@@ -450,7 +503,7 @@ else {
 $idinizioperiodo = $id_periodo_corrente;
 $idfineperiodo = $id_periodo_corrente;
 $settimane_costo[$num_costo] = calcola_settimane_costo($tableperiodi,$dati_ca,$numca,$idinizioperiodo,$idfineperiodo,",$id_periodo_corrente,","1");
-calcola_moltiplica_costo($dati_ca,$numca,$moltiplica_costo[$num_costo],$idinizioperiodo,$idfineperiodo,$settimane_costo[$num_costo],$molt_costo,"1","");
+calcola_moltiplica_costo($dati_ca,$numca,$moltiplica_costo[$num_costo],$idinizioperiodo,$idfineperiodo,$settimane_costo[$num_costo],$molt_costo,"1","",$num_letti_agg);
 if (trova_periodo_permesso_costo($dati_ca,$numca,$idinizioperiodo,$idfineperiodo,"1") == "NO") {
 if ($dati_ca[$numca]['combina'] == "s") continue;
 $errori_costi[$num_costo] .= ", ".mex("periodo non permesso",$pag);
@@ -462,7 +515,7 @@ $errori_costi[$num_costo] .= ", ".mex("numero massimo raggiunto",$pag);
 $errore_prenota = 1;
 $errore_cassa = 1;
 } # fine if (controlla_num_limite_costo($tablecostiprenota,$tableprenota,$dati_ca,$numca,$num_costi_presenti,$idinizioperiodo,$idfineperiodo,$settimane_costo[$num_costo],$moltiplica_costo[$num_costo],"","") == "NO")
-if ($dati_ca[$numca]['tipo_beniinv'] == "mag") {
+if (isset($dati_ca[$numca]['tipo_beniinv']) and $dati_ca[$numca]['tipo_beniinv'] == "mag") {
 $nrc = "";
 $risul = controlla_beni_inventario_costo($tablerelinventario,$dati_ca,$numca,$beniinv_presenti,$nrc,"SI",$idinizioperiodo,$idfineperiodo,$settimane_costo[$num_costo],$moltiplica_costo[$num_costo],"");
 if ($risul != "SI") {
@@ -470,7 +523,7 @@ $errori_costi[$num_costo] .= ", ".mex("bene non presente in inventario",$pag);
 $errore_prenota = 1;
 $errore_cassa = 1;
 } # fine if ($risul != "SI")
-} # fine if ($dati_ca[$numca]['tipo_beniinv'] == "mag")
+} # fine if (isset($dati_ca[$numca]['tipo_beniinv']) and $dati_ca[$numca]['tipo_beniinv'] == "mag")
 if ($dati_ca[$numca]['molt_max'] == "n" and $molt_costo > $dati_ca[$numca]['molt_max_num']) {
 $errori_costi[$num_costo] .= ", ".mex("moltiplicato per più di",$pag)." ".$dati_ca[$numca]['molt_max_num'];
 $errore_prenota = 1;
@@ -493,9 +546,9 @@ $errore_cassa = 1;
 if ($dati_ca[$numca]['tipo_val'] == "t" or $dati_ca[$numca]['tipo_val'] == "r") $calcolabile_js['nessuno'] = 1;
 if (!$calcolabile_js['nessuno']) {
 $calcolabile_js[$num_costo] = 1;
-if ($errori_costi[$num_costo]) $calcolabile_js[$num_costo] = 0;
-if ($dati_ca[$numca]['tipo'] != "u" or $dati_ca[$num1]['tipo_val'] != "f") $calcolabile_js[$num_costo] = 0;
-if ($dati_ca[$numca]['letto'] == "s" or $dati_ca[$numca]['numlimite'] or $dati_ca[$numca]['tipo_beniinv'] or $dati_ca[$numca]['periodipermessi'] or $dati_ca[$numca]['appincompatibili']) $calcolabile_js[$num_costo] = 0;
+if (!empty($errori_costi[$num_costo])) $calcolabile_js[$num_costo] = 0;
+if ($dati_ca[$numca]['tipo'] != "u" or $dati_ca[$numca]['tipo_val'] != "f") $calcolabile_js[$num_costo] = 0;
+if ($dati_ca[$numca]['letto'] == "s" or $dati_ca[$numca]['numlimite'] or !empty($dati_ca[$numca]['tipo_beniinv']) or $dati_ca[$numca]['periodipermessi'] or $dati_ca[$numca]['appincompatibili']) $calcolabile_js[$num_costo] = 0;
 if ($dati_ca[$numca]['moltiplica'] != "1" and $dati_ca[$numca]['moltiplica'] != "c") $calcolabile_js[$num_costo] = 0;
 if ($dati_ca[$numca]['moltiplica'] == "c") $moltiplicabile_js[$num_costo] = 1;
 else $moltiplicabile_js[$num_costo] = 0;
@@ -510,7 +563,7 @@ if ($molt_costo_orig) $testo_costi .= " x$molt_costo_orig";
 
 $num_costo++;
 } # fine if ($attiva_costi_agg_consentiti == "n" or $costi_agg_consentiti_vett[$id_costo] == "SI")
-} # fine if (strcmp($numca,""))
+} # fine if (strcmp((string) $numca,""))
 } # fine for $num1
 
 
@@ -522,7 +575,7 @@ unset($num_ripetizioni_costo);
 
 for ($numca = 0 ; $numca < $dati_cap['num'] ; $numca++) {
 if ($dati_cap[$numca]['moltiplica'] == "t") {
-calcola_moltiplica_costo($dati_cap,$numca,$n_moltiplica_costo[$numca],$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],"",$d_num_persone,$num_letti_agg);
+calcola_moltiplica_costo($dati_cap,$numca,$n_moltiplica_costo[$numca],$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],"",$d_num_persone,$d_cat_persone,$num_letti_agg);
 $num_costo = $dati_ca['id'][$dati_cap[$numca]['idntariffe']];
 if ($dati_ca[$num_costo]['id'] == $dati_cap[$numca]['idntariffe'] and $dati_cap[$numca]['nome'] == $dati_ca[$num_costo]['nome'] and $dati_ca[$num_costo]['numlimite']) $num_limite = (string) $dati_ca[$num_costo]['numlimite'];
 else $num_limite = (string) 0;
@@ -530,50 +583,84 @@ if (controlla_num_limite_costo($tablecostiprenota,$tableprenota,$dati_cap,$numca
 $errori_costi[-1] .= ", ".mex("numero massimo raggiunto",$pag);
 $errore_prenota = 1;
 } # fine if (controlla_num_limite_costo($tablecostiprenota,$tableprenota,$dati_cap,$numca,$num_costi_presenti,$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$n_moltiplica_costo[$numca],$num_limite,"") == "NO")
-if ($dati_cap[$numca]['tipo_beniinv'] == "mag") {
+if (isset($dati_cap[$numca]['tipo_beniinv']) and $dati_cap[$numca]['tipo_beniinv'] == "mag") {
 $risul = controlla_beni_inventario_costo($tablerelinventario,$dati_cap,$numca,$beniinv_presenti,$num_ripetizioni_costo['cap'][$numca],"SI",$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$n_moltiplica_costo[$numca],"");
 if ($risul != "SI") {
 $errori_costi[-1] .= ", ".mex("bene non presente in inventario",$pag);
 $errore_prenota = 1;
 $errore_cassa = 1;
 } # fine if ($risul != "SI")
-} # fine if ($dati_cap[$numca]['tipo_beniinv'] == "mag")
+} # fine if (isset($dati_cap[$numca]['tipo_beniinv']) and $dati_cap[$numca]['tipo_beniinv'] == "mag")
 } # fine if ($dati_cap[$numca]['moltiplica'] == "t")
 else $n_moltiplica_costo[$numca] = $dati_cap[$numca]['moltiplica_costo'];
 } # fine for $numca
 
 for ($num1 = 0 ; $num1 < $num_costi ; $num1++) {
 $id_costo = explode("x",$costi[$num1]);
-$molt_costo = $id_costo[1];
+$molt_costo = fixset($id_costo[1]);
 if (!$molt_costo) $molt_costo = 1;
 $id_costo = $id_costo[0];
 $numca = $dati_ca['id'][$id_costo];
-$moltiplica_max[$num1] = calcola_moltiplica_costo($dati_ca,$numca,$moltiplica_costo[$num1],$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$molt_costo,$d_num_persone,$num_letti_agg);
+$moltiplica_max[$num1] = calcola_moltiplica_costo($dati_ca,$numca,$moltiplica_costo[$num1],$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$molt_costo,$d_num_persone,$d_cat_persone,$num_letti_agg);
 if (controlla_num_limite_costo($tablecostiprenota,$tableprenota,$dati_ca,$numca,$num_costi_presenti,$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$moltiplica_costo[$num1],"","") == "NO") {
 $errori_costi[$num1] .= ", ".mex("numero massimo raggiunto",$pag);
 $errore_prenota = 1;
 } # fine if (controlla_num_limite_costo($tablecostiprenota,$tableprenota,$dati_ca,$numca,$num_costi_presenti,$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$moltiplica_costo[$num1],"","") == "NO")
-if ($dati_ca[$numca]['tipo_beniinv']) {
-$risul = controlla_beni_inventario_costo($tablerelinventario,$dati_ca,$numca,$beniinv_presenti,$num_ripetizioni_costo[$num1],"SI",$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$moltiplica_costo[$num1],"");
+if (!empty($dati_ca[$numca]['tipo_beniinv'])) {
+$risul = controlla_beni_inventario_costo($tablerelinventario,$dati_ca,$numca,$beniinv_presenti,$num_ripetizioni_costo[$num1],"SI",$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$moltiplica_costo[$num1],$app_prenota);
 if ($risul != "SI") {
 $errori_costi[$num1] .= ", ".mex("bene non presente in inventario",$pag);
 $errore_prenota = 1;
 if ($dati_ca[$numca]['tipo_beniinv'] != "app") $errore_cassa = 1;
 } # fine if ($risul != "SI")
-} # fine if ($dati_ca[$numca]['tipo_beniinv'])
+} # fine if (!empty($dati_ca[$numca]['tipo_beniinv']))
 if ($dati_ca[$numca]['moltiplica'] == "c" and $dati_ca[$numca]['molt_max'] != "x") {
 $num_max = 0;
+$num_max_check = 0;
 if ($dati_ca[$numca]['molt_max'] == "n") $num_max = $dati_ca[$numca]['molt_max_num'];
-if ($dati_ca[$numca]['molt_max'] != "n" and $d_num_persone) $num_max = $d_num_persone;
-if ($dati_ca[$numca]['molt_max'] == "t" and $num_letti_agg['max']) $num_max += $num_letti_agg['max'];
-if ($num_max) {
+if ($dati_ca[$numca]['molt_max'] != "n" and $d_num_persone) {
+$num_max = $d_num_persone;
+if ($num_max) $num_max_check = 1;
+if (!empty($dati_ca[$numca]['modo_cp_molt'])) {
+$cat_persone_corr = $d_cat_persone;
+if (empty($cat_persone_corr)) {
+$cat_persone_corr = array(0 => array());
+$cat_persone_corr[0]['molt'] = $d_num_persone;
+$cat_persone_corr[0]['ord'] = 0;
+$cat_persone_corr['ord'][0] = 0;
+$cat_persone_corr['num'] = 1;
+} # fine if (empty($cat_persone_corr))
+if ($dati_ca[$numca]['modo_cp_molt'] == "i") $num_max = 0;
+for ($num2 = 0 ; $num2 < $dati_ca[$numca]['cp_molt']['num'] ; $num2++) {
+$cp = $dati_ca[$numca]['cp_molt']['ord'][$num2];
+if ($dati_ca[$numca]['cp_molt'][$cp]['esist'] and $cat_persone_corr[$cat_persone_corr['ord'][$cp]]['molt']) {
+if ($dati_ca[$numca]['modo_cp_molt'] == "i") $num_max += $cat_persone_corr[$cat_persone_corr['ord'][$cp]]['molt'];
+else $num_max = $num_max - $cat_persone_corr[$cat_persone_corr['ord'][$cp]]['molt'];
+} # fine if ($dati_ca[$numca]['cp_molt'][$cp]['esist'] and $cat_persone_corr[$cat_persone_corr['ord'][$cp]]['molt'])
+} # fine for $num2
+} # fine if (!empty($dati_ca[$numca]['modo_cp_molt']))
+} # fine if ($dati_ca[$numca]['molt_max'] != "n" and $d_num_persone)
+if ($dati_ca[$numca]['molt_max'] == "t" and $num_letti_agg['max']) {
+$num_letti_agg_corr = $num_letti_agg['max'];
+if ($num_letti_agg_corr) $num_max_check = 1;
+if (isset($dati_ca[$numca]['modo_cp_molt']) and $dati_ca[$numca]['modo_cp_molt'] == "i") $num_letti_agg_corr = 0;
+for ($num2 = 0 ; $num2 < fixset($dati_ca[$numca]['cp_molt']['num']) ; $num2++) {
+$cp = $dati_ca[$numca]['cp_molt']['ord'][$num2];
+if ($dati_ca[$numca]['cp_molt'][$cp]['esist'] and $num_letti_agg['catp_tot_max'][$cp]) {
+if ($dati_ca[$numca]['modo_cp_molt'] == "i") $num_letti_agg_corr += $num_letti_agg['catp_tot_max'][$cp];
+else $num_letti_agg_corr = $num_letti_agg_corr - $num_letti_agg['catp_tot_max'][$cp];
+} # fine if ($dati_ca[$numca]['cp_molt'][$cp]['esist'] and $num_letti_agg['catp_tot_max'][$cp])
+} # fine for $num2
+$num_max += $num_letti_agg_corr;
+} # fine if ($dati_ca[$numca]['molt_max'] == "t" and $num_letti_agg['max'])
+if ($num_max or $num_max_check) {
 if ($dati_ca[$numca]['molt_max'] != "n" and $dati_ca[$numca]['molt_max_num']) $num_max = $num_max - $dati_ca[$numca]['molt_max_num'];
 if ($molt_costo > $num_max) {
-$errori_costi[$num_costo] .= ", ".mex("moltiplicato per più di",$pag)." $num_max";
+$errori_costi[$num1] .= ", ".mex("moltiplicato per più di",$pag)." $num_max";
 $errore_prenota = 1;
 if ($dati_ca[$numca]['molt_max'] == "n") $errore_cassa = 1;
 } # fine if ($molt_costo > $num_max)
-} # fine if ($num_max)
+} # fine if ($num_max or $num_max_check)
 } # fine if ($dati_ca[$numca]['moltiplica'] == "c" and $dati_ca[$num1]['molt_max'] != "x")
 } # fine for $num1
 
@@ -581,7 +668,7 @@ if ($dati_ca[$numca]['molt_max'] == "n") $errore_cassa = 1;
 for ($numca = 0 ; $numca < $dati_cap['num'] ; $numca++) {
 if ($dati_cap[$numca]['tipo_val'] != "t" and $dati_cap[$numca]['tipo_val'] != "r") {
 if ($dati_cap[$numca]['moltiplica'] == "t") {
-$n_prezzo_costo_agg[$numca] = (double) calcola_prezzo_totale_costo($dati_cap,$numca,$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$n_moltiplica_costo[$numca],$d_costo_tariffa,$d_tariffesettimanali,1,$d_caparra,$d_num_persone);
+$n_prezzo_costo_agg[$numca] = (float) calcola_prezzo_totale_costo($dati_cap,$numca,$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$n_moltiplica_costo[$numca],$d_costo_tariffa,$d_tariffesettimanali,1,$d_caparra,$d_num_persone,$dati_cap[$numca]['cat_pers'],0);
 if ($n_prezzo_costo_agg[$numca] != $d_prezzo_costo_agg[$numca]) $val_costo[-1] += $n_prezzo_costo_agg[$numca] - $d_prezzo_costo_agg[$numca];
 } # fine if ($dati_cap[$numca]['moltiplica'] == "t")
 else $n_prezzo_costo_agg[$numca] = $d_prezzo_costo_agg[$numca];
@@ -591,12 +678,12 @@ $n_costo_agg_tot = $n_costo_agg_tot + $n_prezzo_costo_agg[$numca];
 # calcolo prezzo per costi nuovi
 for ($num1 = 0 ; $num1 < $num_costi ; $num1++) {
 $id_costo = explode("x",$costi[$num1]);
-$molt_costo = $id_costo[1];
+$molt_costo = fixset($id_costo[1]);
 $id_costo = $id_costo[0];
 $numca = $dati_ca['id'][$id_costo];
 if ($dati_ca[$numca]['tipo_val'] != "f" or $dati_ca[$numca]['tipo'] != "u" or $dati_ca[$numca]['moltiplica'] == "p" or $dati_ca[$numca]['moltiplica'] == "t") {
 if ($dati_ca[$numca]['tipo_val'] != "t" and $dati_ca[$numca]['tipo_val'] != "r") {
-$val_costo[$num1] = (double) calcola_prezzo_totale_costo($dati_ca,$numca,$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$moltiplica_costo[$num1],$d_costo_tariffa,$d_tariffesettimanali,1,$d_caparra,$d_num_persone);
+$val_costo[$num1] = (float) calcola_prezzo_totale_costo($dati_ca,$numca,$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$moltiplica_costo[$num1],$d_costo_tariffa,$d_tariffesettimanali,1,$d_caparra,$d_num_persone,$dati_cat_pers,0);
 $n_costo_agg_tot = $n_costo_agg_tot + $val_costo[$num1];
 $val_tot += $val_costo[$num1];
 } # fine if ($dati_ca[$numca]['tipo_val'] != "t" and $dati_ca[$numca]['tipo_val'] != "r")
@@ -609,7 +696,7 @@ for ($numca = 0 ; $numca < $dati_cap['num'] ; $numca++) {
 if ($dati_cap[$numca]['tipo_val'] == "r") {
 $calcolabile_js['nessuno'] = 1;
 $costo_totale_provvisorio = $d_costo_tariffa + $n_costo_agg_tot - $d_sconto;
-$n_prezzo_costo_agg[$numca] = (double) calcola_prezzo_totale_costo($dati_cap,$numca,$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$n_moltiplica_costo[$numca],$d_costo_tariffa,$d_tariffesettimanali,$costo_totale_provvisorio,$d_caparra,$d_num_persone);
+$n_prezzo_costo_agg[$numca] = (float) calcola_prezzo_totale_costo($dati_cap,$numca,$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$n_moltiplica_costo[$numca],$d_costo_tariffa,$d_tariffesettimanali,$costo_totale_provvisorio,$d_caparra,$d_num_persone,"","");
 if ($d_prezzo_costo_agg[$numca] != $n_prezzo_costo_agg[$numca]) $val_costo[-1] += $n_prezzo_costo_agg[$numca] - $d_prezzo_costo_agg[$numca];
 $n_costo_agg_tot = $n_costo_agg_tot + $n_prezzo_costo_agg[$numca];
 } # fine if ($dati_cap[$numca][tipo_val] == "r")
@@ -621,7 +708,7 @@ $id_costo = $id_costo[0];
 $numca = $dati_ca['id'][$id_costo];
 if ($dati_ca[$numca]['tipo_val'] == "r") {
 $costo_totale_provvisorio = $d_costo_tariffa + $n_costo_agg_tot - $d_sconto;
-$val_costo[$num1] = (double) calcola_prezzo_totale_costo($dati_ca,$numca,$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$moltiplica_costo[$num1],$d_costo_tariffa,$d_tariffesettimanali,$costo_totale_provvisorio,$d_caparra,$d_num_persone);
+$val_costo[$num1] = (float) calcola_prezzo_totale_costo($dati_ca,$numca,$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$moltiplica_costo[$num1],$d_costo_tariffa,$d_tariffesettimanali,$costo_totale_provvisorio,$d_caparra,$d_num_persone,"","");
 $n_costo_agg_tot = $n_costo_agg_tot + $val_costo[$num1];
 $val_tot += $val_costo[$num1];
 } # fine if ($dati_ca[$numca][tipo_val] == "r")
@@ -632,7 +719,7 @@ for ($numca = 0 ; $numca < $dati_cap['num'] ; $numca++) {
 if ($dati_cap[$numca]['tipo_val'] == "t") {
 $calcolabile_js['nessuno'] = 1;
 $costo_totale_provvisorio = $d_costo_tariffa + $n_costo_agg_tot - $d_sconto;
-$n_prezzo_costo_agg[$numca] = (double) calcola_prezzo_totale_costo($dati_cap,$numca,$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$n_moltiplica_costo[$numca],$d_costo_tariffa,$d_tariffesettimanali,$costo_totale_provvisorio,$d_caparra,$d_num_persone);
+$n_prezzo_costo_agg[$numca] = (float) calcola_prezzo_totale_costo($dati_cap,$numca,$idinizioperiodo,$idfineperiodo,$dati_cap[$numca]['settimane'],$n_moltiplica_costo[$numca],$d_costo_tariffa,$d_tariffesettimanali,$costo_totale_provvisorio,$d_caparra,$d_num_persone,"","");
 if ($d_prezzo_costo_agg[$numca] != $n_prezzo_costo_agg[$numca]) $val_costo[-1] += $n_prezzo_costo_agg[$numca] - $d_prezzo_costo_agg[$numca];
 $n_costo_agg_tot = $n_costo_agg_tot + $n_prezzo_costo_agg[$numca];
 } # fine if ($dati_cap[$numca][tipo_val] == "t")
@@ -644,7 +731,7 @@ $id_costo = $id_costo[0];
 $numca = $dati_ca['id'][$id_costo];
 if ($dati_ca[$numca]['tipo_val'] == "t") {
 $costo_totale_provvisorio = $d_costo_tariffa + $n_costo_agg_tot - $d_sconto;
-$val_costo[$num1] = (double) calcola_prezzo_totale_costo($dati_ca,$numca,$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$moltiplica_costo[$num1],$d_costo_tariffa,$d_tariffesettimanali,$costo_totale_provvisorio,$d_caparra,$d_num_persone);
+$val_costo[$num1] = (float) calcola_prezzo_totale_costo($dati_ca,$numca,$idinizioperiodo,$idfineperiodo,$settimane_costo[$num1],$moltiplica_costo[$num1],$d_costo_tariffa,$d_tariffesettimanali,$costo_totale_provvisorio,$d_caparra,$d_num_persone,"","");
 $n_costo_agg_tot = $n_costo_agg_tot + $val_costo[$num1];
 $val_tot += $val_costo[$num1];
 } # fine if ($dati_ca[$numca][tipo_val] == "t")
@@ -659,16 +746,16 @@ elseif ($id_prenota) $calcolabile_js['nessuno'] = 1;
 
 
 
-if (!$blocca_schermo) {
+if (empty($blocca_schermo)) {
 
 
 if ($id_costi and !$errore_cassa) {
-unset($tabelle_lock);
-if ($incassa and $priv_ins_entrate == "s" and !$azione) {
-$tabelle_lock = array($tablecosti,$tablerelinventario);
+$tabelle_lock2 = null;
+if (!empty($incassa) and $priv_ins_entrate == "s" and !$azione) {
+$tabelle_lock2 = array($tablecosti,$tablerelinventario);
 $altre_tab_lock = array($tablepersonalizza,$tableutenti,$tablecasse);
-$tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
-} # fine if ($incassa and $priv_ins_entrate == "s" and !$azione)
+$tabelle_lock2 = lock_tabelle($tabelle_lock2,$altre_tab_lock);
+} # fine if (!empty($incassa) and $priv_ins_entrate == "s" and !$azione)
 $casse = esegui_query("select * from $tablecasse order by idcasse");
 $num_casse = numlin_query($casse);
 $num_casse_attive = 0;
@@ -677,39 +764,59 @@ unset($nomi_casse);
 $cassa_trovata = 0;
 for ($num1 = 0 ; $num1 < $num_casse ; $num1++) {
 $id_cassa = risul_query($casse,$num1,'idcasse');
-if ($attiva_casse_consentite == "n" or $casse_consentite_vett[$id_cassa] == "SI") {
+if ($attiva_casse_consentite == "n" or (isset($casse_consentite_vett[$id_cassa]) and $casse_consentite_vett[$id_cassa] == "SI")) {
 if ($id_cassa == 1) $nome_cassa = "";
 else $nome_cassa = risul_query($casse,$num1,'nome_cassa');
 $num_casse_attive++;
 $id_casse[$num_casse_attive] = $id_cassa;
 $nomi_casse[$id_cassa] = $nome_cassa;
-if ($id_cassa_sel == $id_cassa) $cassa_trovata = 1;
-} # fine if ($attiva_casse_consentite == "n" or $casse_consentite_vett[$id_cassa] == "SI")
+if (isset($id_cassa_sel) and $id_cassa_sel == $id_cassa) $cassa_trovata = 1;
+} # fine if ($attiva_casse_consentite == "n" or (isset($casse_consentite_vett[$id_cassa]) and...
 } # fine for $num1
 if (!$num_casse_attive) {
 $errore_cassa = 1;
-if ($tabelle_lock) unlock($tabelle_lock);
+if ($tabelle_lock2) unlock_tabelle($tabelle_lock2);
 } # fine if (!$num_casse_attive)
 if (!$cassa_trovata) $id_cassa_sel = "";
+if ($tabelle_lock2) $tabelle_lock = $tabelle_lock2;
+unset($tabelle_lock2);
 } # fine if ($id_costi and !$errore_cassa)
 
 
-if ($incassa and !$errore_cassa and $id_costi and $priv_ins_entrate == "s" and !$azione) {
+if (!empty($incassa) and !$errore_cassa and $id_costi and $priv_ins_entrate == "s" and !$azione) {
 $azione = 1;
 
 $metodi_pagamento = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'metodi_pagamento' and idutente = '$id_utente'");
 $metodi_pagamento = risul_query($metodi_pagamento,0,'valpersonalizza');
-if (($num_casse_attive > 1 or $metodi_pagamento) and !$id_cassa_sel) {
+$altre_valute = altre_valute();
+if (($num_casse_attive > 1 or $metodi_pagamento or $altre_valute['num']) and !$id_cassa_sel) {
 $testo_azione = "<input type=\"hidden\" name=\"id_costi\" value=\"$id_costi\">
 <input type=\"hidden\" name=\"incassa\" value=\"1\">
-<input type=\"hidden\" name=\"categoria\" value=\"$categoria\">
+<input type=\"hidden\" name=\"categoria\" value=\"".htmlspecialchars($categoria)."\">
 <input type=\"hidden\" name=\"id_prenota\" value=\"$id_prenota\">";
+if ($altre_valute['num']) {
+$val_entrata = formatta_soldi($val_tot);
+$testo_azione .= "<br>".mex("Valuta",$pag).":<br><br>
+<select name=\"valuta_pagamento_sel\" style=\"font-size: xx-large;\">
+<option value=\"\">".punti_in_num($val_entrata,$stile_soldi)." $Euro</option>";
+for ($num1 = 0 ; $num1 < $altre_valute['num'] ; $num1++) {
+$val_entrata_valuta = (float) $val_entrata * (float) $altre_valute[$num1]['cambio'];
+$val_entrata_valuta = $val_entrata_valuta / (float) $altre_valute[$num1]['arrotond'];
+$val_entrata_valuta = round($val_entrata_valuta);
+$val_entrata_valuta = $val_entrata_valuta * (float) $altre_valute[$num1]['arrotond'];
+$val_entrata_valuta_p = punti_in_num($val_entrata_valuta,$stile_soldi);
+#if (substr($val_entrata_valuta_p,0,1) != "-") $val_entrata_valuta_p = "+".$val_entrata_valuta_p;
+$testo_azione .=  "<option value=\"".htmlspecialchars($altre_valute[$num1]['nome'])."\">$val_entrata_valuta_p ".$altre_valute[$num1]['nome']."</option>";
+} # fine for $num1
+$testo_azione .= "</select>";
+if ($metodi_pagamento) $testo_azione .= "<br><br>";
+} # fine if ($altre_valute['num'])
 if ($metodi_pagamento) {
 $testo_azione .= "<br>".mex("Metodo pagamento",$pag).":<br><br>
 <select name=\"metodo_pagamento_sel\" style=\"font-size: xx-large;\">
 <option value=\"\">----</option>";
 $metodi_pagamento = explode(",",$metodi_pagamento);
-for ($num1 = 0 ; $num1 < count($metodi_pagamento) ; $num1++) $testo_azione .= "<option value=\"".$metodi_pagamento[$num1]."\"$sel>".$metodi_pagamento[$num1]."</option>";
+for ($num1 = 0 ; $num1 < count($metodi_pagamento) ; $num1++) $testo_azione .= "<option value=\"".htmlspecialchars($metodi_pagamento[$num1])."\">".$metodi_pagamento[$num1]."</option>";
 $testo_azione .= "</select>";
 } # fine if ($metodi_pagamento)
 for ($num1 = 1 ; $num1 <= $num_casse_attive ; $num1++) {
@@ -718,17 +825,15 @@ if ($id_casse[$num1] == 1) $testo_azione .= mex("in cassa principale",$pag)."</b
 else $testo_azione .= mex("in cassa",$pag)." \"".$nomi_casse[$id_casse[$num1]]."\"</b></button>";
 } # fine for $num1
 $testo_azione .= "<button class=\"pos\" type=\"submit\" name=\"canc_incassa\" value=\"1\" style=\"height: 60px; width: 140px; margin: 2px;\"><b>".mex("Annulla",$pag)."</b></button>";
-} # fine if (($num_casse_attive > 1 or $metodi_pagamento) and !$id_cassa_sel)
+} # fine if (($num_casse_attive > 1 or $metodi_pagamento or $altre_valute['num']) and !$id_cassa_sel)
 
 else {
 if ($num_casse_attive == 1) $id_cassa = $id_casse[1];
 else $id_cassa = $id_cassa_sel;
 $nome_cassa = $nomi_casse[$id_cassa];
-if (strcmp($metodo_pagamento_sel,"")) {
-if (get_magic_quotes_gpc()) $metodo_pagamento_sel = stripslashes($metodo_pagamento_sel);
-$metodo_pagamento_sel = htmlspecialchars($metodo_pagamento_sel);
-if (str_replace(",$metodo_pagamento_sel,",",",",$metodi_pagamento,") == ",$metodi_pagamento,") $metodo_pagamento_sel = "";
-} # fine if (strcmp($metodo_pagamento_sel,""))
+if (@get_magic_quotes_gpc()) $metodo_pagamento_sel = stripslashes($metodo_pagamento_sel);
+$metodo_pagamento_sel = htmlspecialchars(fixstr($metodo_pagamento_sel),ENT_COMPAT);
+if (strcmp($metodo_pagamento_sel,"") and str_replace(",$metodo_pagamento_sel,",",",",$metodi_pagamento,") == ",$metodi_pagamento,") $metodo_pagamento_sel = "";
 $datainserimento = date("Y-m-d H:i:s",(time() + (C_DIFF_ORE * 3600)));
 $val_entrata = formatta_soldi($val_tot);
 $persona_costo = "";
@@ -739,7 +844,24 @@ $persona_costo = risul_query($nome_utente,0,'nome_utente');
 $provenienza_costo = "";
 $idcosti = esegui_query("select max(idcosti) from $tablecosti");
 $idcosti = risul_query($idcosti,0,0) + 1;
-esegui_query("insert into $tablecosti (idcosti,nome_costo,val_costo,tipo_costo,nome_cassa,persona_costo,provenienza_costo,metodo_pagamento,datainserimento,hostinserimento,utente_inserimento) values ('$idcosti','".aggslashdb($testo_costi)."','$val_entrata','e','".aggslashdb($nome_cassa)."','".aggslashdb($persona_costo)."','".aggslashdb($provenienza_costo)."','".aggslashdb($metodo_pagamento_sel)."','$datainserimento','$HOSTNAME','$id_utente') ");
+esegui_query("insert into $tablecosti (idcosti,nome_costo,val_costo,tipo_costo,nome_cassa,persona_costo,provenienza_costo,metodo_pagamento,data_transazione,datainserimento,hostinserimento,utente_inserimento) values ('$idcosti','".aggslashdb($testo_costi)."','$val_entrata','e','".aggslashdb($nome_cassa)."','".aggslashdb($persona_costo)."','".aggslashdb($provenienza_costo)."','".aggslashdb($metodo_pagamento_sel)."','$datainserimento','$datainserimento','$HOSTNAME','$id_utente') ");
+if ($altre_valute['num'] and isset($altre_valute['id'][$valuta_pagamento_sel]) and strcmp((string) $altre_valute['id'][$valuta_pagamento_sel],"")) {
+$valuta_corr = $altre_valute['id'][$valuta_pagamento_sel];
+$val_entrata_valuta = (float) $val_entrata * (float) $altre_valute[$valuta_corr]['cambio'];
+$val_entrata_valuta = $val_entrata_valuta / (float) $altre_valute[$valuta_corr]['arrotond'];
+$val_entrata_valuta = round($val_entrata_valuta);
+$val_entrata_valuta = $val_entrata_valuta * (float) $altre_valute[$valuta_corr]['arrotond'];
+$valuta = $altre_valute[$valuta_corr]['nome'].">".$altre_valute[$valuta_corr]['cambio'].">".$altre_valute[$valuta_corr]['arrotond'];
+esegui_query("update $tablecosti set valuta = '".aggslashdb($valuta)."', costo_valuta = '".aggslashdb($val_entrata_valuta)."' where idcosti = '$idcosti' ");
+$val_valuta_paga = $val_entrata_valuta;
+$tasso_cambio_paga = $altre_valute[$valuta_corr]['cambio'];
+$valuta_paga = $altre_valute[$valuta_corr]['nome'];
+} # fine if ($altre_valute['num'] and isset($altre_valute['id'][$valuta_pagamento_sel]) and...
+else {
+$val_valuta_paga = "";
+$tasso_cambio_paga = "";
+$valuta_paga = "";
+} # fine else if ($altre_valute['num'] and isset($altre_valute['id'][$valuta_pagamento_sel]) and...
 $testo_azione = "<br>".mex("I costi sono stati inseriti",$pag)." <b>";
 if ($id_cassa == 1) $testo_azione .= mex("nella cassa principale",$pag);
 else $testo_azione .= mex("nella cassa",$pag)." \"$nome_cassa\"";
@@ -751,21 +873,21 @@ $costi = explode(",",$id_costi);
 $num_costi = count($costi);
 for ($num1 = 0 ; $num1 < $num_costi ; $num1++) {
 $id_costo = explode("x",$costi[$num1]);
-$molt_costo = $id_costo[1];
+$molt_costo = fixset($id_costo[1]);
 $id_costo = $id_costo[0];
 $numca = $dati_ca['id'][$id_costo];
-if ($dati_ca[$numca]['tipo_beniinv'] == "mag") {
+if (isset($dati_ca[$numca]['tipo_beniinv']) and $dati_ca[$numca]['tipo_beniinv'] == "mag") {
 $idmag = $dati_ca[$numca]['mag_beniinv'];
 for ($num2 = 0 ; $num2 < $dati_ca[$numca]['num_beniinv'] ; $num2++) {
 $id_beneinv = $dati_ca[$numca]['id_beneinv'][$num2];
 esegui_query("update $tablerelinventario set quantita = '".$beniinv_presenti["mag".$idmag][$id_beneinv]."' where idbeneinventario = '$id_beneinv' and idmagazzino = '$idmag' ");
 } # fine for $num2
-} # fine ($dati_ca[$numca]['tipo_beniinv'] == "mag")
+} # fine (isset($dati_ca[$numca]['tipo_beniinv']) and $dati_ca[$numca]['tipo_beniinv'] == "mag")
 } # fine for $num1
-} # fine else if (($num_casse_attive > 1 or $metodi_pagamento) and !$nome_cassa_sel)
+} # fine else if (($num_casse_attive > 1 or $metodi_pagamento or $altre_valute['num']) and !$nome_cassa_sel)
 
 unlock_tabelle($tabelle_lock);
-} # fine if ($incassa and !$errore_cassa and...
+} # fine if (!empty($incassa) and !$errore_cassa and...
 
 
 if ($inprenota and !$errore_prenota and !$azione) {
@@ -789,7 +911,7 @@ if ($id_periodo_corrente >= $id_inizio_prenota) $modifica_pren = 0;
 if ($priv_mod_prenota_ore != "000") {
 $adesso = date("YmdHis",(time() + (C_DIFF_ORE * 3600)));
 $data_ins = risul_query($dati_prenota,$num1,'datainserimento');
-$limite = date("YmdHis",mktime((substr($data_ins,11,2) + $priv_mod_prenota_ore),substr($data_ins,14,2),substr($data_ins,17,2),substr($data_ins,5,2),substr($data_ins,8,2),substr($data_ins,0,4)));
+$limite = date("YmdHis",mktime((substr($data_ins,11,2) + (int) $priv_mod_prenota_ore),substr($data_ins,14,2),substr($data_ins,17,2),substr($data_ins,5,2),substr($data_ins,8,2),substr($data_ins,0,4)));
 if ($adesso > $limite) $modifica_pren = 0;
 } # fine if ($priv_mod_prenota_ore != "000")
 if ($modifica_pren) {
@@ -818,7 +940,7 @@ $select_prenota .= "<option value=\"$id_prenota\">$app_prenota$cliente_vedi</opt
 } # fine for $num1
 if ($select_prenota) {
 $testo_azione = "<input type=\"hidden\" name=\"id_costi\" value=\"$id_costi\">
-<input type=\"hidden\" name=\"categoria\" value=\"$categoria\">";
+<input type=\"hidden\" name=\"categoria\" value=\"".htmlspecialchars($categoria)."\">";
 /*if ($id_costi) {
 $costi = explode(",",$id_costi);
 $num_costi = count($costi);
@@ -835,7 +957,7 @@ else {
 if ($attiva_checkin == "SI") $testo_azione = "<br>".mex("Attualmente non ci sono prenotazioni che abbiano registrato l'entrata",$pag).".<br><br>";
 else $testo_azione = "<br>".mex("Oggi non ci sono prenotazioni",$pag).".<br><br>";
 $testo_azione .= "<input type=\"hidden\" name=\"id_costi\" value=\"$id_costi\">
-<input type=\"hidden\" name=\"categoria\" value=\"$categoria\">
+<input type=\"hidden\" name=\"categoria\" value=\"".htmlspecialchars($categoria)."\">
 <button class=\"pos\" type=\"submit\" style=\"height: 60px; width: 140px; margin: 2px;\"><b>".mex("OK",$pag)."</b></button>";
 } # fine else if ($select_prenota)
 } # fine if (!$id_prenota)
@@ -862,8 +984,9 @@ $moltiplica = $moltiplica_costo[$num1];
 $idcostiprenota++;
 $tipo_ca = $dati_ca[$numca]['tipo'].$dati_ca[$numca]['tipo_val'];
 $valore_ca = $dati_ca[$numca]['valore'];
-$valore_perc_ca = $dati_ca[$numca]['valore_perc'];
-$associasett_ca = $dati_ca[$numca]['associasett'];
+$valore_perc_ca = fixset($dati_ca[$numca]['valore_perc']);
+$associasett_ca = fixset($dati_ca[$numca]['associasett']);
+$letto_ca = $dati_ca[$numca]['letto'];
 if ($dati_ca[$numca]['var_percentuale'] != "s" and $dati_ca[$numca]['tipo_val'] != "f") {
 $tipo_ca = $dati_ca[$numca]['tipo']."f";
 $moltiplica = 1;
@@ -874,7 +997,8 @@ $associasett_ca = "n";
 $valore_ca = $val_costo[$num1];
 $valore_perc_ca = 0;
 } # fine if ($dati_ca[$numca][var_percentuale] != "s" and...
-if ($dati_ca[$numca]['var_moltiplica'] == "s") $varmoltiplica_ca = $dati_ca[$numca]['moltiplica'].$dati_ca[$numca]['molt_max'].$dati_ca[$numca]['molt_agg'].",".$dati_ca[$numca]['molt_max_num'];
+elseif ($dati_ca[$numca]['perc_catpers'] == "s") $letto_ca = "p";
+if ($dati_ca[$numca]['var_moltiplica'] == "s") $varmoltiplica_ca = $dati_ca[$numca]['moltiplica'].$dati_ca[$numca]['molt_max'].$dati_ca[$numca]['molt_agg'].",".$dati_ca[$numca]['molt_max_num'].$dati_ca[$numca]['cp_molt_int'];
 else $varmoltiplica_ca = "cx0,";
 if ($dati_ca[$numca]['var_numsett'] == "s") $varnumsett_ca = $dati_ca[$numca]['numsett_orig'];
 else $varnumsett_ca = "c";
@@ -889,11 +1013,11 @@ else $vartariffeassociate_ca = "";
 $vartariffeincomp_ca = "";
 if ($dati_ca[$numca]['var_tariffei'] == "s") {
 for ($numtariffa = 1 ; $numtariffa <= $dati_tariffe['num'] ; $numtariffa++) {
-if ($dati_ca[$numca]["incomp_tariffa".$numtariffa] == "i") $vartariffeincomp_ca .= ",".$numtariffa;
+if (!empty($dati_ca[$numca]["incomp_tariffa".$numtariffa])) $vartariffeincomp_ca .= ",".$numtariffa;
 } # fine for $numtariffa
 if ($vartariffeincomp_ca) $vartariffeincomp_ca = substr($vartariffeincomp_ca,1);
 } # fine if ($dati_ca[$num_costo][var_tariffei] == "s")
-esegui_query("insert into $tablecostiprenota (idcostiprenota,idprenota,tipo,nome,valore,associasett,settimane,moltiplica,letto,idntariffe,varmoltiplica,varnumsett,varperiodipermessi,varbeniinv,varappincompatibili,vartariffeassociate,vartariffeincomp,datainserimento,hostinserimento,utente_inserimento) values ('$idcostiprenota','$id_prenota','$tipo_ca','".aggslashdb($dati_ca[$numca]['nome'])."','$valore_ca','$associasett_ca','$sett_costo','$moltiplica','".$dati_ca[$numca]['letto']."','$id_costo','$varmoltiplica_ca','$varnumsett_ca','$varperiodipermessi_ca','$varbeniinv_ca','$varappincompatibili_ca','$vartariffeassociate_ca','$vartariffeincomp_ca','$datainserimento','$HOSTNAME','$id_utente')");
+esegui_query("insert into $tablecostiprenota (idcostiprenota,idprenota,tipo,nome,valore,associasett,settimane,moltiplica,letto,idntariffe,varmoltiplica,varnumsett,varperiodipermessi,varbeniinv,varappincompatibili,vartariffeassociate,vartariffeincomp,datainserimento,hostinserimento,utente_inserimento) values ('$idcostiprenota','$id_prenota','$tipo_ca','".aggslashdb($dati_ca[$numca]['nome'])."','$valore_ca','$associasett_ca','$sett_costo','$moltiplica','$letto_ca','$id_costo','$varmoltiplica_ca','$varnumsett_ca','$varperiodipermessi_ca','$varbeniinv_ca','$varappincompatibili_ca','$vartariffeassociate_ca','$vartariffeincomp_ca','$datainserimento','$HOSTNAME','$id_utente')");
 if (substr($tipo_ca,1,1) != "f") esegui_query("update $tablecostiprenota set valore_perc = '$valore_perc_ca', arrotonda = '".$dati_ca[$numca]['arrotonda']."' where idcostiprenota = '$idcostiprenota'");
 if ($dati_ca[$numca]['tasseperc']) esegui_query("update $tablecostiprenota set tasseperc = '".$dati_ca[$numca]['tasseperc']."' where idcostiprenota = '$idcostiprenota'");
 } # fine for $num1
@@ -904,11 +1028,15 @@ esegui_query("update $tableprenota set tariffa_tot = '$n_costo_tot', data_modifi
 $testo_azione = "<br>".mex("I costi sono stati inseriti sulla prenotazione dell'appartamento",'unit.php')." <b>$app_prenota</b>.<br><br>
 <button class=\"pos\" type=\"submit\" style=\"height: 60px; width: 140px; margin: 2px;\"><b>".mex("OK",$pag)."</b></button>";
 $mostra_contr = 1;
+$metodo_pagamento_sel = "";
+$val_valuta_paga = "";
+$tasso_cambio_paga = "";
+$valuta_paga = "";
 } # fine elseif ($id_costi)
 } # fine if ($inprenota and !$errore_prenota and !$azione)
 
 
-if ($inprenota and $id_prenota) unlock_tabelle($tabelle_lock);
+if ($inprenota and $id_prenota and $tabelle_lock) unlock_tabelle($tabelle_lock);
 
 
 
@@ -920,12 +1048,12 @@ $vett_js_molt_c = "";
 $vett_js_val_c = "";
 $id_js = "";
 $onclick = "";
-if ($val_costo[-1]) {
+if (!empty($val_costo[-1])) {
 $testo_costi .= "<tr style=\"background-color: ".rowbgcolor().";\"><td style=\"width: 34px; height: 34px;\">&nbsp;</td>
 <td>".mex("Altri costi prenotazione",$pag)."</td>
 <td style=\"width: 40px; text-align: right;\">(".punti_in_num($val_costo[-1],$stile_soldi,"2").")</td></tr>";
 $val_tot_pren = $val_tot + $val_costo[-1];
-} # fine if ($val_costo[-1])
+} # fine if (!empty($val_costo[-1]))
 else $val_tot_pren = $val_tot;
 if (!$id_costi) $num_costi = 0;
 else {
@@ -934,28 +1062,28 @@ $num_costi = count($costi);
 } # fine else if (!$id_costi)
 for ($num1 = 0 ; $num1 < $num_costi ; $num1++) {
 $numca = explode("x",$costi[$num1]);
-$molt_costo = $numca[1];
+$molt_costo = fixset($numca[1]);
 $id_costo = $numca[0];
 $numca = $dati_ca['id'][$id_costo];
-if ($moltiplica_max[$num1]) $molt_costo = $moltiplica_max[$num1];
+if (!empty($moltiplica_max[$num1])) $molt_costo = $moltiplica_max[$num1];
 elseif ($dati_ca[$numca]['moltiplica'] == "p" or $dati_ca[$numca]['moltiplica'] == "t") $molt_costo = "?";
 $onclick = "";
-if ($calcolabile_js[$num1]) {
+if (!empty($calcolabile_js[$num1])) {
 $vett_js_id_c .= ",'$id_costo'";
 $vett_js_nomi_c .= ",'".str_replace("'","\\'",str_replace("\\","\\\\",$dati_ca[$numca]['nome']))."'";
 $vett_js_molt_c .= ",'$molt_costo'";
 $vett_js_val_c .= ",'".$val_costo[$num1]."'";
 if (!$calcolabile_js['nessuno']) $onclick = " onclick=\"return canc_cos_pv($num1);\"";
-} # fine if ($calcolabile_js[$num1])
+} # fine if (!empty($calcolabile_js[$num1]))
 else {
 $vett_js_id_c .= ",''";
 $vett_js_nomi_c .= ",''";
 $vett_js_molt_c .= ",''";
 $vett_js_val_c .= ",''";
-} # fine else if ($calcolabile_js[$num1])
+} # fine else if (!empty($calcolabile_js[$num1]))
 if ($molt_costo and $molt_costo != 1) $molt_costo = " <b>x$molt_costo</b>";
 else $molt_costo = "";
-if ($errori_costi[$num1]) $redclass = " class=\"colred\" title=\"".substr($errori_costi[$num1],2)."\"";
+if (!empty($errori_costi[$num1])) $redclass = " class=\"colred\" title=\"".substr($errori_costi[$num1],2)."\"";
 else $redclass = "";
 if ($val_costo[$num1] != "?") $val_costo_vedi = punti_in_num($val_costo[$num1],$stile_soldi,"2");
 else {
@@ -969,15 +1097,16 @@ $testo_costi .= "</td><td$redclass>".$dati_ca[$numca]['nome']."$molt_costo</td>
 <td style=\"width: 40px; text-align: right;\">$val_costo_vedi</td></tr>";
 } # fine for $num1
 
-if (strcmp($n_categoria,"")) $categoria = $n_categoria;
-if ($no_categoria) $categoria = "";
+if (isset($n_categoria) and strcmp((string) $n_categoria,"")) $categoria = $n_categoria;
+if (!empty($no_categoria)) $categoria = "";
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"punto_vendita.php#finetab\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
+<input type=\"hidden\" name=\"num_costi_passa\" value=\"$num_costi\">
 <input type=\"hidden\" id=\"id_costi\" name=\"id_costi\" value=\"$id_costi\">
 <input type=\"hidden\" name=\"id_prenota\" value=\"$id_prenota\">
-<input type=\"hidden\" id=\"nomecat\" name=\"categoria\" value=\"$categoria\">";
-for ($numca2 = 0 ; $numca2 < $num_costi ; $numca2++) if (${"id_periodi_costo".$numca2}) echo "<input type=\"hidden\" name=\"id_periodi_costo$numca2\" value=\"".${"id_periodi_costo".$numca2}."\">";
+<input type=\"hidden\" id=\"nomecat\" name=\"categoria\" value=\"".htmlspecialchars(fixstr($categoria))."\">";
+for ($numca2 = 0 ; $numca2 < $num_costi ; $numca2++) if (!empty(${"id_periodi_costo".$numca2})) echo "<input type=\"hidden\" name=\"id_periodi_costo$numca2\" value=\"".htmlspecialchars(${"id_periodi_costo".$numca2})."\">";
 echo "<div style=\"float: left; border: 1px solid black; width: 300px; height: 385px; margin: 0 2px 1px 1px;\">
 <div style=\" height: 276px; overflow: auto;\">
 <table id=\"tab_costi\" cellspacing=0 style=\"width: 100%; padding: 2px;\">
@@ -1022,10 +1151,11 @@ echo "<br><hr class=\"pos\">
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"origine\" value=\"punto_vendita.php\">";
-if ($incassa) {
+if (!empty($incassa)) {
+$note_paga = "";
 for ($num1 = 0 ; $num1 < $num_costi ; $num1++) {
 $numca = explode("x",$costi[$num1]);
-$molt_costo = $numca[1];
+$molt_costo = fixset($numca[1]);
 if (!$molt_costo) $molt_costo = 1;
 $id_costo = $numca[0];
 $numca = $dati_ca['id'][$id_costo];
@@ -1035,15 +1165,23 @@ echo "<input type=\"hidden\" name=\"nome_costo_agg$num1"."_1\" value=\"".$dati_c
 <input type=\"hidden\" name=\"moltiplica_max_costo_agg$num1"."_1\" value=\"$molt_costo\">
 <input type=\"hidden\" name=\"data_inserimento_costo_agg$num1"."_1\" value=\"".substr($datainserimento,0,10)."\">
 <input type=\"hidden\" name=\"utente_inserimento_costo_agg$num1"."_1\" value=\"$id_utente\">";
+if ($note_paga) $note_paga .= ", ";
+$note_paga .= $dati_ca[$numca]['nome'];
+if ($molt_costo > 1) $note_paga .= " x$molt_costo";
 } # fine for $num1
 echo "<input type=\"hidden\" name=\"num_costi_aggiuntivi_1\" value=\"$num_costi\">
 <input type=\"hidden\" name=\"data_paga0_1\" value=\"".substr($datainserimento,0,10)."\">
+<input type=\"hidden\" name=\"data_operazione_paga0_1\" value=\"".substr($datainserimento,0,10)."\">
 <input type=\"hidden\" name=\"utente_paga0_1\" value=\"$id_utente\">
 <input type=\"hidden\" name=\"metodo_paga0_1\" value=\"$metodo_pagamento_sel\">
+<input type=\"hidden\" name=\"note_paga0_1\" value=\"$note_paga\">
 <input type=\"hidden\" name=\"saldo_paga0_1\" value=\"$val_tot\">
+<input type=\"hidden\" name=\"valuta_paga0_1\" value=\"$valuta_paga\">
+<input type=\"hidden\" name=\"tasso_cambio_paga0_1\" value=\"$tasso_cambio_paga\">
+<input type=\"hidden\" name=\"valore_valuta_paga0_1\" value=\"$val_valuta_paga\">
 <input type=\"hidden\" name=\"num_pagamenti_1\" value=\"1\">
 <input type=\"hidden\" name=\"num_ripeti\" value=\"1\">";
-} # fine if ($incassa)
+} # fine if (!empty($incassa))
 if ($inprenota) echo "<input type=\"hidden\" name=\"lista_prenota\" value=\",$id_prenota,\">";
 unset($nome_contratto);
 $nomi_contratti = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'nomi_contratti' and idutente = '$id_utente'");
@@ -1056,14 +1194,19 @@ $nome_contratto[$dati_nome_contratto[0]] = $dati_nome_contratto[1];
 } # fine for $num1
 $max_contr = esegui_query("select max(numero) from $tablecontratti where tipo $LIKE 'contr%'");
 $max_contr = risul_query($max_contr,0,0);
+$contr_escludi = array();
+$escludi_pag = esegui_query("select numero from $tablecontratti where tipo = 'pag_esc' and testo $LIKE '%,pos,%' ");
+for ($num1 = 0 ; $num1 < numlin_query($escludi_pag) ; $num1++) $contr_escludi[risul_query($escludi_pag,$num1,'numero')] = 1;
 for ($num_contratto = 1 ; $num_contratto <= $max_contr ; $num_contratto++) {
-if ($attiva_contratti_consentiti == "n" or $contratti_consentiti_vett[$num_contratto] == "SI") {
-if ($nome_contratto[$num_contratto]) $num_contratto_vedi = $nome_contratto[$num_contratto];
+if (empty($contr_escludi[$num_contratto])) {
+if ($attiva_contratti_consentiti == "n" or (isset($contratti_consentiti_vett[$num_contratto]) and $contratti_consentiti_vett[$num_contratto] == "SI")) {
+if (!empty($nome_contratto[$num_contratto])) $num_contratto_vedi = $nome_contratto[$num_contratto];
 else $num_contratto_vedi = mex("documento",$pag)." ".$num_contratto;
 echo "<div style=\"float: left; padding: 2px;\">
 <button class=\"pos\" type=\"submit\" name=\"numero_contratto\" value=\"$num_contratto\" style=\"min-height: 60px; min-width: 70px; max-width: 110px;\">$num_contratto_vedi</button>
 </div>";
 } # fine if ($attiva_contratti_consentiti == "n" or...
+} # fine if (empty($contr_escludi[$num_contratto]))
 } # fine for $num_contratto
 echo "</div></form>";
 } # fine if ($mostra_contr)
@@ -1146,35 +1289,36 @@ var t2row2color = '$t2row2color';
 
 
 $testo_no_categoria = "";
-unset($testo_categoria);
+$testo_categoria = array();
 unset($costi_agg_raggr);
-unset($onclick_ins_js);
+$onclick_ins_js = array();
 unset($combina_mostrato);
 for ($num1 = 0 ; $num1 < $dati_ca['num'] ; $num1++) {
-if ($attiva_costi_agg_consentiti == "n" or $costi_agg_consentiti_vett[$dati_ca[$num1]['id']] == "SI") {
+if ($attiva_costi_agg_consentiti == "n" or (isset($costi_agg_consentiti_vett[$dati_ca[$num1]['id']]) and $costi_agg_consentiti_vett[$dati_ca[$num1]['id']] == "SI")) {
 $testo_costo = "";
 $nome_costo = $dati_ca[$num1]['nome'];
 $id_costo = $dati_ca[$num1]['id'];
 
 if (!$calcolabile_js['nessuno']) {
 if ($dati_ca[$num1]['tipo'] == "u" and $dati_ca[$num1]['tipo_val'] == "f") {
-if ($dati_ca[$num1]['letto'] != "s" and !$dati_ca[$num1]['numlimite'] and !$dati_ca[$num1]['tipo_beniinv'] and !$dati_ca[$num1]['periodipermessi'] and !$dati_ca[$num1]['appincompatibili']) {
+if ($dati_ca[$num1]['letto'] != "s" and !$dati_ca[$num1]['numlimite'] and empty($dati_ca[$num1]['tipo_beniinv']) and !$dati_ca[$num1]['periodipermessi'] and !$dati_ca[$num1]['appincompatibili']) {
 if ($dati_ca[$num1]['moltiplica'] == "1" or $dati_ca[$num1]['moltiplica'] == "c") {
 if ($dati_ca[$num1]['moltiplica'] == "c") $moltiplicab = 1;
 else $moltiplicab = 0;
 $onclick_ins_js[$id_costo] = " onclick=\"return ins_cos_pv('$id_costo','$nome_costo','1','".$dati_ca[$num1]['valore']."','1','$moltiplicab');\"";
 } # fine if ($dati_ca[$num1]['moltiplica'] == "1" or $dati_ca[$num1]['moltiplica'] == "c")
-} # fine if ($dati_ca[$num1]['letto'] != "s" and !$dati_ca[$num1]['numlimite'] and !$dati_ca[$num1]['tipo_beniinv'] and...
+} # fine if ($dati_ca[$num1]['letto'] != "s" and !$dati_ca[$num1]['numlimite'] and empty($dati_ca[$num1]['tipo_beniinv']) and...
 } # fine if ($dati_ca[$num1]['tipo'] == "u" and $dati_ca[$num1]['tipo_val'] == "f")
 } # fine if (!$calcolabile_js['nessuno'])
 
 $categ = $dati_ca[$num1]['categoria'];
 if (strcmp(trim($categ),"")) {
 #if (!$costi_agg_raggr[$categ]) $ultima_categoria = $categ;
+if (!isset($costi_agg_raggr[$categ])) $costi_agg_raggr[$categ] = "";
 $costi_agg_raggr[$categ] .= $id_costo.",";
 } # fine if (strcmp(trim($categ),""))
 else $testo_no_categoria .= "<div style=\"float: left; padding: 2px;\">
-<button class=\"pos\" type=\"submit\" name=\"agg_costo\" value=\"$id_costo\"".$onclick_ins_js[$id_costo]." style=\"min-height: 60px; min-width: 70px; max-width: 110px;\">$nome_costo</button>
+<button class=\"pos\" type=\"submit\" name=\"agg_costo\" value=\"$id_costo\"".fixset($onclick_ins_js[$id_costo])." style=\"min-height: 60px; min-width: 70px; max-width: 110px;\">$nome_costo</button>
 </div>";
 } # fine if ($attiva_costi_agg_consentiti == "n" or...
 } # fine for $num1
@@ -1198,7 +1342,7 @@ $num_id_costi = count($id_costi_vett);
 for ($num1 = 0 ; $num1 < $num_id_costi ; $num1++) {
 $id_costo = $id_costi_vett[$num1];
 $num_costo = $dati_ca['id'][$id_costo];
-if ($dati_ca[$num_costo]['combina'] != "s" or !$combina_mostrato[$categ]) {
+if ($dati_ca[$num_costo]['combina'] != "s" or empty($combina_mostrato[$categ])) {
 $nome_costo = $dati_ca[$num_costo]['nome'];
 if ($dati_ca[$num_costo]['combina'] == "s") {
 $nome_costo = htmlspecialchars($categ);
@@ -1206,10 +1350,11 @@ $id_costo = "c".$nome_costo;
 $combina_mostrato[$categ] = 1;
 } # fine if ($dati_ca[$num_costo]['combina'] == "s")
 if (!$calcolabile_js['nessuno']) $id_js = " id=\"ins_c$id_costo\"";
+if (!isset($testo_categoria[$categ])) $testo_categoria[$categ] = "";
 $testo_categoria[$categ] .= "<div style=\"float: left; padding: 2px;\">
-<button$id_js class=\"pos\" type=\"submit\" name=\"agg_costo\" value=\"$id_costo\"".$onclick_ins_js[$id_costo]." style=\"min-height: 60px; min-width: 70px; max-width: 110px;\">$nome_costo</button>
+<button$id_js class=\"pos\" type=\"submit\" name=\"agg_costo\" value=\"$id_costo\"".fixset($onclick_ins_js[$id_costo])." style=\"min-height: 60px; min-width: 70px; max-width: 110px;\">$nome_costo</button>
 </div>";
-} # fine if ($dati_ca[$num_costo]['combina'] != "s" or !$combina_mostrato[$categ])
+} # fine if ($dati_ca[$num_costo]['combina'] != "s" or empty($combina_mostrato[$categ]))
 } # fine for $num1
 $num_cat++;
 } # fine foreach ($costi_agg_raggr as $categ => $id_costi_cat)
@@ -1217,7 +1362,7 @@ echo "<hr class=\"pos\">";
 } # fine if (@is_array($costi_agg_raggr))
 
 echo "<div id=\"cattxt\">";
-if (strcmp($categoria,"") and $testo_categoria[$categoria]) echo $testo_categoria[$categoria];
+if (strcmp((string) $categoria,"") and $testo_categoria[$categoria]) echo $testo_categoria[$categoria];
 else echo $testo_no_categoria;
 echo "</div>";
 
@@ -1261,7 +1406,7 @@ echo "<div style=\"text-align: center; clear: both;\"><br><br>
 <button class=\"bkmm\" type=\"submit\"><div>".mex("Torna al menù principale",$pag)."</div></button>
 </div></form></div><div style=\"height: 20px\"></div>";
 
-} # fine if (!$blocca_schermo)
+} # fine if (empty($blocca_schermo))
 
 
 

@@ -2,6 +2,7 @@
 
 switch ($messaggio) {
 
+case "Costi Gestione":  			$messaggio = "Management Costs"; break;
 case "Si deve inserire un nome per l' entrata":	$messaggio = "You must inset a reason for the cashbox income"; break;
 case "Si deve inserire il valore dell' entrata":	$messaggio = "You must inset the value of the cashbox income"; break;
 case "L'entrata è stata inserita":  		$messaggio = "Cashbox income has been inserted"; break;

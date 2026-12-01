@@ -2,7 +2,7 @@
 
 ##################################################################################
 #    HOTELDRUID
-#    Copyright (C) 2001-2018 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
+#    Copyright (C) 2001-2023 by Marco Maria Francesco De Santis (marco@digitaldruid.net)
 #
 #    This program is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU Affero General Public License as published by
@@ -22,6 +22,50 @@
 
 $pag = "gestione_utenti.php";
 $titolo = "HotelDruid: Gestione Utenti";
+
+$var_pag = array();
+$var_pag[0] = 'modifica_pass';
+$var_pag[1] = 'id_utente_pass';
+$var_pag[2] = 'continua';
+$var_pag[3] = 'prima_pass';
+$var_pag[4] = 'seconda_pass';
+$var_pag[5] = 'tipo_pass';
+$var_pag[6] = 'modifica_utenti';
+$var_pag[7] = 'num_utenti_tab';
+$var_pag[8] = 'nome';
+$var_pag[9] = 'aggiungi_utente';
+$var_pag[10] = 'importa_priv';
+$var_pag[11] = 'tipo_importa';
+$var_pag[12] = 'id_utente_importa';
+$var_pag[13] = 'id_utente_esporta';
+$var_pag[14] = 'modifica_gruppi';
+$var_pag[15] = 'id_utente_mod';
+$var_pag[16] = 'nuovo_gruppo';
+$var_pag[17] = 'lista_idg_passa';
+$var_pag[18] = 'cancella';
+$var_pag[19] = 'id_utente_canc';
+$n_var_pag = 20;
+$num2 = 0;
+if (isset($_POST['num_utenti_tab'])) $num2 = (int) $_POST['num_utenti_tab'];
+elseif (isset($_GET['num_utenti_tab'])) $num2 = (int) $_GET['num_utenti_tab'];
+for ($num1 = 0 ; $num1 < $num2 ; $num1++) {
+$var_pag[$n_var_pag++] = "id_utente_tab$num1";
+$num3= 0;
+if (isset($_POST["id_utente_tab$num1"])) $num3 = (int) $_POST["id_utente_tab$num1"];
+elseif (isset($_GET["id_utente_tab$num1"])) $num3 = (int) $_GET["id_utente_tab$num1"];
+$var_pag[$n_var_pag++] = "nome$num3";
+$var_pag[$n_var_pag++] = "prima_pass$num3";
+$var_pag[$n_var_pag++] = "seconda_pass$num3";
+$var_pag[$n_var_pag++] = "tipo_pass$num3";
+} # fine for $num1
+$num2 = 0;
+if (isset($_POST['lista_idg_passa'])) $num2 = $_POST['lista_idg_passa'];
+elseif (isset($_GET['lista_idg_passa'])) $num2 = $_GET['lista_idg_passa'];
+if ($num2) {
+$num2 = explode(",",$num2);
+$num3 = count($num2);
+for ($num1 = 1 ; $num1 < $num3 ; $num1++) $var_pag[$n_var_pag++] = "gruppo".(int) $num2[$num1];
+} # fine if ($num2)
 
 include("./costanti.php");
 include(C_DATI_PATH."/dati_connessione.php");
@@ -44,39 +88,63 @@ $tableanni = $PHPR_TAB_PRE."anni";
 $tableclienti = $PHPR_TAB_PRE."clienti";
 
 $id_utente = controlla_login($numconnessione,$PHPR_TAB_PRE,$id_sessione,$nome_utente_phpr,$password_phpr,$anno);
-if ($id_utente and $id_utente == 1) {
+if ($id_utente) {
 
 
+if ($id_utente != 1) {
+$privilegi_annuali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '$anno'");
+if (numlin_query($privilegi_annuali_utente) == 0) $anno_utente_attivato = "NO";
+else {
+$anno_utente_attivato = "SI";
+$privilegi_globali_utente = esegui_query("select * from $tableprivilegi where idutente = '$id_utente' and anno = '1'");
+$priv_mod_pers = risul_query($privilegi_globali_utente,0,'priv_mod_pers');
+$priv_mod_pass = substr($priv_mod_pers,10,1);
+} # fine else if (numlin_query($privilegi_annuali_utente) == 0)
+} # fine if ($id_utente != 1)
+else {
+$anno_utente_attivato = "SI";
+$priv_mod_pass = "s";
+} # fine else if ($id_utente != 1)
+
+
+if ($anno_utente_attivato == "SI" and $priv_mod_pass != "n") {
+$mostra_tabella_iniziale = "";
+$mess_agg = "";
+
+
+$titolo = "HotelDruid: ".mex("Gestione Utenti",$pag);
 if ($tema[$id_utente] and $tema[$id_utente] != "base" and @is_dir("./themes/".$tema[$id_utente]."/php")) include("./themes/".$tema[$id_utente]."/php/head.php");
 else include("./includes/head.php");
 
 
-if ($modifica_utenti) {
+if (!empty($modifica_utenti) and $id_utente == 1) {
 $mostra_tabella_iniziale = "NO";
 $tabelle_lock = array($tableutenti,$tablesessioni);
 $tabelle_lock = lock_tabelle($tabelle_lock);
 if (defined('C_RESTRIZIONI_DEMO_ADMIN') and C_RESTRIZIONI_DEMO_ADMIN == "SI") $cond_escludi_admin = " where idutenti != '1'";
 else $cond_escludi_admin = "";
 $lista_utenti = esegui_query("select idutenti,nome_utente,password,tipo_pass from $tableutenti$cond_escludi_admin order by idutenti");
+$num_lista_utenti = numlin_query($lista_utenti);
 
-if ($continua != "SI") {
+if (!isset($continua) or $continua != "SI") {
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"gestione_utenti.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <input type=\"hidden\" name=\"modifica_utenti\" value=\"SI\">
+<input type=\"hidden\" name=\"num_utenti_tab\" value=\"$num_lista_utenti\">
 <input type=\"hidden\" name=\"continua\" value=\"SI\">";
-for ($num1 = 0 ; $num1 < numlin_query($lista_utenti) ; $num1++) {
+for ($num1 = 0 ; $num1 < $num_lista_utenti ; $num1++) {
 $cambiato = "NO";
 $id = risul_query($lista_utenti,$num1,'idutenti');
-if (get_magic_quotes_gpc()) {
+if (@get_magic_quotes_gpc()) {
 ${"nome".$id} = stripslashes(${"nome".$id});
 ${"prima_pass".$id} = stripslashes(${"prima_pass".$id});
-} # fine if (get_magic_quotes_gpc())
-${"nome".$id} = elimina_caratteri_slash (${"nome".$id});
+} # fine if (@get_magic_quotes_gpc())
+${"nome".$id} = trim(elimina_caratteri_slash(${"nome".$id}));
 ${"tipo_pass".$id} = aggslashdb(${"tipo_pass".$id});
-${"prima_pass".$id} = aggslashdb(${"prima_pass".$id});
+${"prima_pass".$id} = aggslashdb(fixset(${"prima_pass".$id}));
 $nome = risul_query($lista_utenti,$num1,'nome_utente');
-if (htmlspecialchars(${"nome".$id}) != ${"nome".$id}) ${"nome".$id} = $nome;
+if (htmlspecialchars(${"nome".$id},ENT_COMPAT) != ${"nome".$id}) ${"nome".$id} = $nome;
 $tipo_pass = risul_query($lista_utenti,$num1,'tipo_pass');
 $cambia_nome = 0;
 if ($nome != ${"nome".$id} and str_replace("&","",${"nome".$id}) == ${"nome".$id}) {
@@ -115,7 +183,8 @@ echo "".mex("Inserisci una nuova password",$pag).": <input type=\"password\" nam
 } # fine if ($n_tipo_pass != "n")
 echo "<input type=\"hidden\" name=\"tipo_pass$id\" value=\"$n_tipo_pass\">";
 } # fine if ($tipo_pass != ${"tipo_pass".$id})
-if ($cambiato == "SI") echo "<hr style=\"width: 45%; margin-left: 0; text-align: left;\">";
+if ($cambiato == "SI") echo "<input type=\"hidden\" name=\"id_utente_tab$num1\" value=\"$id\">
+<hr style=\"width: 45%; margin-left: 0; text-align: left;\">";
 } # fine for $num1
 echo "<button class=\"musr\" type=\"submit\"><div>".mex("Continua",$pag)."</div></button>
 </div></form><br>
@@ -124,14 +193,14 @@ echo "<button class=\"musr\" type=\"submit\"><div>".mex("Continua",$pag)."</div>
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <button class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
 </div></form>";
-} # fine if ($continua != "SI")
+} # fine if (!isset($continua) or $continua != "SI")
 
 else {
-for ($num1 = 0 ; $num1 < numlin_query($lista_utenti) ; $num1++) {
+for ($num1 = 0 ; $num1 < $num_lista_utenti ; $num1++) {
 $id = risul_query($lista_utenti,$num1,'idutenti');
-${"nome".$id} = elimina_caratteri_slash (${"nome".$id});
-${"tipo_pass".$id} = aggslashdb(${"tipo_pass".$id});
-${"prima_pass".$id} = aggslashdb(${"prima_pass".$id});
+${"nome".$id} = trim(elimina_caratteri_slash(${"nome".$id}));
+${"tipo_pass".$id} = aggslashdb(fixset(${"tipo_pass".$id}));
+${"prima_pass".$id} = aggslashdb(fixset(${"prima_pass".$id}));
 $nome = risul_query($lista_utenti,$num1,'nome_utente');
 $tipo_pass = risul_query($lista_utenti,$num1,'tipo_pass');
 $nome_esistente = esegui_query("select idutenti from $tableutenti where nome_utente = '".${"nome".$id}."'");
@@ -141,12 +210,42 @@ $continua = "NO";
 echo mex("<div style=\"display: inline; color: red;\">Esiste già</div> un utente chiamato",$pag)." ".${"nome".$id}.".<br>";
 } # fine if (numlin_query($nome_esistente) != 0)
 $n_tipo_pass = ${"tipo_pass".$id};
-if ($n_tipo_pass and $tipo_pass != $n_tipo_pass) {
-if ($n_tipo_pass != "n" and (!${"prima_pass".$id} or ${"prima_pass".$id} != ${"seconda_pass".$id} or ${"prima_pass".$id} != str_replace("&","",${"prima_pass".$id}))) {
+if ($n_tipo_pass and $tipo_pass != $n_tipo_pass and $n_tipo_pass != "n") {
+if (!${"prima_pass".$id} or ${"prima_pass".$id} != ${"seconda_pass".$id} or ${"prima_pass".$id} != str_replace("&","",${"prima_pass".$id})) {
 $continua = "NO";
 echo mex("Nuova password dell'utente",$pag)." $id ".mex("<div style=\"display: inline; color: red;\">non</div> inserita correttamente",$pag).".<br>";
-} # fine if ($n_tipo_pass != "n" and (!${"prima_pass".$id} or...
-} # fine if ($n_tipo_pass and $tipo_pass != $n_tipo_pass)
+} # fine if (!${"prima_pass".$id} or ${"prima_pass".$id} != ${"seconda_pass".$id} or...
+else {
+$lung_min = 4;
+if (defined('C_MINIMA_LUNGHEZZA_PASS') and C_MINIMA_LUNGHEZZA_PASS > 0 and controlla_num_pos(C_MINIMA_LUNGHEZZA_PASS) == "SI") $lung_min = C_MINIMA_LUNGHEZZA_PASS;
+$lung_pass = strlen(${"prima_pass".$id});
+if ($lung_pass < $lung_min) {
+$continua = "NO";
+echo "<span style=\"color: red;\">".mex("Password troppo debole",$pag)."</span> (".mex("almeno",$pag)." $lung_min ".mex("caratteri",$pag).").<br>";
+} # fine if ($lung_pass < $lung_min)
+else {
+$pass_debole = 0;
+if (strstr("012345678901234567890",${"prima_pass".$id}) or strstr("098765432109876543210",${"prima_pass".$id})) $pass_debole = 1;
+else {
+$max_lung_ripetizioni = 1;
+$ripetizione_corr = 1;
+$ultimo_car = substr(${"prima_pass".$id},0,1);
+for ($num2 = 1 ; $num2 < $lung_pass ; $num2++) {
+$car_corr = substr(${"prima_pass".$id},$num2,1);
+if ($car_corr == $ultimo_car) $ripetizione_corr++;
+else $ripetizione_corr = 1;
+if ($ripetizione_corr > $max_lung_ripetizioni) $max_lung_ripetizioni = $ripetizione_corr;
+$ultimo_car = $car_corr;
+} # fine for $num2
+if ($max_lung_ripetizioni > ceil($lung_pass / 2) and $max_lung_ripetizioni > ($lung_pass - $lung_min)) $pass_debole = 1;
+} # fine else if (strstr("012345678901234567890",${"prima_pass".$id}) or...
+if ($pass_debole) {
+$continua = "NO";
+echo "<span style=\"color: red;\">".mex("Password troppo debole",$pag)."</span>.<br>";
+} # fine if ($pass_debole)
+} # fine else if ($lung_pass < $lung_min)
+} # fine else if (!${"prima_pass".$id} or ${"prima_pass".$id} != ${"seconda_pass".$id} or...
+} # fine if ($n_tipo_pass and $tipo_pass != $n_tipo_pass and...
 } # fine for $num1
 if ($continua == "NO") {
 echo mex("<b>Non</b> è stato effettuato nessun cambiamento",$pag).".<br>";
@@ -172,7 +271,7 @@ if ($n_tipo_pass != "n") {
 $n_pass = ${"prima_pass".$id};
 $salt = "";
 if ($n_tipo_pass == "5") {
-srand((double) microtime() * 1000000);
+srand((int) ((float) microtime() * 1000000.0));
 $valori = "=?#@%abcdefghijkmnpqrstuvwxzABCDEFGHJKLMNPQRSTUVWXZ1234567890";
 $salt = substr($valori,rand(0,4),1);
 for ($num2 = 0 ; $num2 < 19 ; $num2++) $salt .= substr($valori,rand(0,60),1);
@@ -192,16 +291,17 @@ if ($id == 1 and @is_file(C_DATI_PATH."/abilita_login")) unlink(C_DATI_PATH."/ab
 } # fine if ($n_tipo_pass and $tipo_pass != $n_tipo_pass)
 } # fine for $num1
 } # fine else if ($continua == "NO")
-} # fine else if ($continua != "SI")
+} # fine else if (!isset($continua) or $continua != "SI")
 
 unlock_tabelle($tabelle_lock);
-} # fine if ($modifica_utenti)
+} # fine if (!empty($modifica_utenti) and $id_utente == 1)
 
 
-if ($aggiungi_utente) {
-if (htmlspecialchars($nome) != $nome) $nome = "";
+if (!empty($aggiungi_utente) and $id_utente == 1) {
+if (htmlspecialchars($nome,ENT_COMPAT) != $nome) $nome = "";
 if ($nome) {
-$nome = elimina_caratteri_slash($nome);
+$nome = trim(elimina_caratteri_slash($nome));
+$continua = "";
 $tabelle_lock = array($tablepersonalizza,$tableutenti,$tableprivilegi,$tablerelutenti);
 $altre_tab_lock = array($tablenazioni,$tableregioni);
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
@@ -231,11 +331,13 @@ $nuovo_id = esegui_query("select max(idutenti) from $tableutenti");
 $nuovo_id = risul_query($nuovo_id,0,0) + 1;
 $nomi_contr = esegui_query("select valpersonalizza from $tablepersonalizza where idpersonalizza = 'nomi_contratti' and idutente = '1' ");
 $nomi_contr = risul_query($nomi_contr,0,'valpersonalizza');
+$cat_pers = esegui_query("select * from $tablepersonalizza where idpersonalizza = 'num_categorie_persone' and idutente = '1' ");
+$num_cat_pers = risul_query($cat_pers,0,'valpersonalizza_num');
 esegui_query("insert into $tableutenti (idutenti,nome_utente,tipo_pass,datainserimento,hostinserimento) values ('$nuovo_id','$nome','n','$datainserimento','$HOSTNAME')");
-esegui_query("insert into $tableprivilegi (idutente,anno,casse_consentite,priv_mod_pers,priv_ins_clienti,prefisso_clienti,priv_messaggi,priv_inventario) values ('$nuovo_id','1','n,','nnnnnn','nnnss','n,','nn','nnnnnnnnn')");
+esegui_query("insert into $tableprivilegi (idutente,anno,casse_consentite,priv_mod_pers,priv_ins_clienti,prefisso_clienti,priv_messaggi,priv_inventario) values ('$nuovo_id','1','n,','nnnnnnnnnnn','nnnss','n,','nn','nnnnnnnnn')");
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('col_tab_tutte_prenota','$nuovo_id','nu#@&cg#@&in#@&fi#@&tc#@&ca#@&pa#@&ap#@&pe#@&co')");
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('rig_tab_tutte_prenota','$nuovo_id','to#@&ta#@&ca#@&pc')");
-esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('dati_struttura','$nuovo_id','#@&#@&#@&#@&#@&#@&#@&#@&#@&#@&#@&')");
+esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('dati_struttura','$nuovo_id','#@&#@&#@&#@&#@&#@&#@&#@&#@&#@&#@&#@&')");
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('valuta','$nuovo_id','Euro')");
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('arrotond_predef','$nuovo_id','1')");
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('arrotond_tasse','$nuovo_id','0.01')");
@@ -256,6 +358,19 @@ esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersona
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza_num) values ('num_righe_tab_doc_salvati','$nuovo_id','100')");
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza_num) values ('num_righe_tab_storia_soldi','$nuovo_id','200')");
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('stile_data','$nuovo_id','europa')");
+esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('stile_nomi','$nuovo_id','ma1or')");
+if ($num_cat_pers > 1) {
+$perc_cat_pers = risul_query($cat_pers,0,'valpersonalizza');
+esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza,valpersonalizza_num) values ('num_categorie_persone','$nuovo_id','".aggslashdb($perc_cat_pers)."','$num_cat_pers')");
+$nomi_cat_pers = esegui_query("select * from $tablepersonalizza where idpersonalizza $LIKE 'nomi_cat_pers_%' and idutente = '1' ");
+$num_nomi_cat_pers = numlin_query($nomi_cat_pers);
+for ($num1 = 0 ; $num1 < $num_nomi_cat_pers ; $num1++) {
+$l_cat_pers = risul_query($nomi_cat_pers,$num1,'idpersonalizza');
+$n_cat_pers = risul_query($nomi_cat_pers,$num1,'valpersonalizza');
+esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('".aggslashdb($l_cat_pers)."','$nuovo_id','".aggslashdb($n_cat_pers)."')");
+} # fine for $num1
+} # fine if ($num_cat_pers > 1)
+else esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza_num) values ('num_categorie_persone','$nuovo_id','1')");
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza_num) values ('ore_anticipa_periodo_corrente','$nuovo_id','0')");
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('metodi_pagamento','$nuovo_id','')");
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente,valpersonalizza) values ('origini_prenota','$nuovo_id','')");
@@ -291,7 +406,7 @@ $linee[$num_lin] = "\$tema[".$nuovo_id."] = \"blu\";
 ";
 $num_lin++;
 $linee[$num_lin] = $file_tema[$num1];
-} # fine if (substr($file_lingua[$num1],0,2) ==..
+} # fine if (substr($file_tema[$num1],0,2) ==..
 else $linee[$num_lin] = $file_tema[$num1];
 $num_lin++;
 } # fine for $num1
@@ -307,22 +422,54 @@ aggiorna_relutenti("","","","SI",$id_utente,$nuovo_id,"","","","","",1,"","paren
 } # fine else if ($continua == "NO")
 
 } # fine if ($nome)
-} # fine if ($aggiungi_utente)
+} # fine if (!empty($aggiungi_utente) and $id_utente == 1)
 
 
-if ($modifica_pass) {
+if (!empty($modifica_pass) and ($id_utente == 1 or ($priv_mod_pass == "p" and fixset($id_utente_pass) == $id_utente))) {
 $tabelle_lock = array($tableutenti);
 $altre_tab_lock = "";
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
 $dati_utente = esegui_query("select * from $tableutenti where idutenti = '".aggslashdb($id_utente_pass)."' ");
-if (numlin_query($dati_utente) != 1) $continua = "NO";
+if (numlin_query($dati_utente) != 1 or controlla_num_pos($id_utente_pass) != "SI") $continua = "NO";
 else $nome_utente = risul_query($dati_utente,0,'nome_utente');
 if ($id_utente_pass == 1 and defined('C_RESTRIZIONI_DEMO_ADMIN') and C_RESTRIZIONI_DEMO_ADMIN == "SI") $continua = "NO";
-if ($continua == "SI" and ($prima_pass != $seconda_pass or $prima_pass == "" or $prima_pass != str_replace("&","",$prima_pass))) {
+if (isset($continua)and $continua == "SI") {
+if ($prima_pass != $seconda_pass or $prima_pass == "" or $prima_pass != str_replace("&","",$prima_pass)) {
 unset($continua);
 echo mex("Le nuove password non coincidono",$pag).".<br><br>";
-} # fine if ($continua == "SI" and ($prima_pass != $seconda_pass or...
-if (!$continua) {
+} # fine if ($prima_pass != $seconda_pass or...
+else {
+$lung_min = 4;
+if (defined('C_MINIMA_LUNGHEZZA_PASS') and C_MINIMA_LUNGHEZZA_PASS > 0 and controlla_num_pos(C_MINIMA_LUNGHEZZA_PASS) == "SI") $lung_min = C_MINIMA_LUNGHEZZA_PASS;
+$lung_pass = strlen($prima_pass);
+if ($lung_pass < $lung_min) {
+unset($continua);
+echo "<span style=\"color: red;\">".mex("Password troppo debole",$pag)."</span> (".mex("almeno",$pag)." $lung_min ".mex("caratteri",$pag).").<br><br>";
+} # fine if ($lung_pass < $lung_min)
+else {
+$pass_debole = 0;
+if (strstr("012345678901234567890",$prima_pass) or strstr("098765432109876543210",$prima_pass)) $pass_debole = 1;
+else {
+$max_lung_ripetizioni = 1;
+$ripetizione_corr = 1;
+$ultimo_car = substr($prima_pass,0,1);
+for ($num2 = 1 ; $num2 < $lung_pass ; $num2++) {
+$car_corr = substr($prima_pass,$num2,1);
+if ($car_corr == $ultimo_car) $ripetizione_corr++;
+else $ripetizione_corr = 1;
+if ($ripetizione_corr > $max_lung_ripetizioni) $max_lung_ripetizioni = $ripetizione_corr;
+$ultimo_car = $car_corr;
+} # fine for $num2
+if ($max_lung_ripetizioni > ceil($lung_pass / 2) and $max_lung_ripetizioni > ($lung_pass - $lung_min)) $pass_debole = 1;
+} # fine else if (strstr("012345678901234567890",$prima_pass) or...
+if ($pass_debole) {
+unset($continua);
+echo "<span style=\"color: red;\">".mex("Password troppo debole",$pag)."</span>.<br><br>";
+} # fine if ($pass_debole)
+} # fine else if ($lung_pass < $lung_min)
+} # fine else if (prima_pass != $seconda_pass or...
+} # fine if (isset($continua) and $continua == "SI")
+if (empty($continua)) {
 $mostra_tabella_iniziale = "NO";
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"gestione_utenti.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
@@ -333,8 +480,8 @@ echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"gestione_utenti.ph
 ".mex("Inserisci una nuova password per l'utente",$pag)." <b>$nome_utente</b>.<br><br>
 ".mex("Nuova password",$pag).": <input type=\"password\" name=\"prima_pass\" size=\"12\"><br>
 ".mex("Ripeti la password",$pag).": <input type=\"password\" name=\"seconda_pass\" size=\"12\"><br><br>";
-echo "<input type=\"hidden\" name=\"tipo_pass$id\" value=\"$n_tipo_pass\">";
-if ($cambiato == "SI") echo "<hr style=\"width: 45%; margin-left: 0; text-align: left;\">";
+#echo "<input type=\"hidden\" name=\"tipo_pass$id\" value=\"$n_tipo_pass\">";
+if (isset($cambiato) and $cambiato == "SI") echo "<hr style=\"width: 45%; margin-left: 0; text-align: left;\">";
 echo "<button class=\"cont\" type=\"submit\"><div>".mex("Continua",$pag)."</div></button>
 </div></form><br>
 <form accept-charset=\"utf-8\" method=\"post\" action=\"gestione_utenti.php\"><div>
@@ -342,34 +489,40 @@ echo "<button class=\"cont\" type=\"submit\"><div>".mex("Continua",$pag)."</div>
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
 <button class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
 </div></form>";
-} # fine if (!$continua)
-if ($continua == "SI") {
+} # fine if (empty($continua))
+if (isset($continua) and $continua == "SI") {
 $tipo_pass = risul_query($dati_utente,0,'tipo_pass');
 if ($tipo_pass != "n") {
 $salt = "";
 if ($tipo_pass == "5") {
-srand((double) microtime() * 1000000);
+srand((float) microtime() * 1000000);
 $valori = "=?#@%abcdefghijkmnpqrstuvwxzABCDEFGHJKLMNPQRSTUVWXZ1234567890";
 $salt = substr($valori,rand(0,4),1);
 for ($num1 = 0 ; $num1 < 19 ; $num1++) $salt .= substr($valori,rand(0,60),1);
 for ($num1 = 0 ; $num1 < 15 ; $num1++) $prima_pass = md5($prima_pass.substr($salt,0,(20 - $num1)));
 } # fine if ($tipo_pass == "5")
+$mess_agg .= "<b>".mex("Password aggiornata",$pag)."</b>!<br><br>";
 esegui_query("update $tableutenti set password = '$prima_pass', salt = '$salt' where idutenti = '$id_utente_pass'");
 } # fine if ($tipo_pass != "n")
-} # fine if ($continua == "SI")
+} # fine if (isset($continua) and $continua == "SI")
 unlock_tabelle($tabelle_lock);
-} # fine if ($modifica_pass)
+} # fine if (!empty($modifica_pass) and ($id_utente == 1 or ($priv_mod_pass == "p" and fixset($id_utente_pass) == $id_utente)))
 
 
-if ($modifica_gruppi) {
-if (htmlspecialchars($nuovo_gruppo) != $nuovo_gruppo) $nuovo_gruppo = "";
-$nuovo_gruppo = elimina_caratteri_slash($nuovo_gruppo);
+if (!empty($modifica_gruppi) and $id_utente == 1) {
+$continua = fixset($continua);
+$nuovo_gruppo = fixstr($nuovo_gruppo);
+if (htmlspecialchars($nuovo_gruppo,ENT_COMPAT) != $nuovo_gruppo) $nuovo_gruppo = "";
+$nuovo_gruppo = trim(elimina_caratteri_slash($nuovo_gruppo));
 $tabelle_lock = array("$tableutenti","$tablegruppi","$tablerelgruppi");
 $altre_tab_lock = "";
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
+if (controlla_num_pos($id_utente_mod) != "SI") $continua = "NO";
+else {
 $dati_utente = esegui_query("select * from $tableutenti where idutenti = '".aggslashdb($id_utente_mod)."' ");
 if (numlin_query($dati_utente) != 1) $continua = "NO";
 else $nome_utente = risul_query($dati_utente,0,"nome_utente");
+} # fine else if (controlla_num_pos($id_utente_mod) != "SI")
 unset($nome_gruppo);
 $lista_gruppi = esegui_query("select idgruppi,nome_gruppo from $tablegruppi order by idgruppi");
 $num_lista_gruppi = numlin_query($lista_gruppi);
@@ -391,7 +544,7 @@ echo mex("Esiste già un gruppo chiamato",$pag)." $nuovo_gruppo.<br>";
 if ($nuovo_gruppo != str_replace("&","",$nuovo_gruppo)) $continua = "NO";
 } # fine if ($nuovo_gruppo)
 if ($continua != "NO") {
-unset($gruppi_utente);
+$gruppi_utente = array();
 $gruppi = esegui_query("select idgruppo from $tablerelgruppi where idutente = '$id_utente_mod' and idgruppo is not NULL ");
 $num_gruppi = numlin_query($gruppi);
 for ($num1 = 0 ; $num1 < $num_gruppi ; $num1++) $gruppi_utente[risul_query($gruppi,$num1,'idgruppo')] = "SI";
@@ -405,13 +558,16 @@ echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"gestione_utenti.ph
 <input type=\"hidden\" name=\"id_utente_mod\" value=\"$id_utente_mod\">
 <input type=\"hidden\" name=\"continua\" value=\"SI\">
 ".mex("Gruppi dell'utente",$pag)." <b>$nome_utente</b>:<br><br>";
+$lista_idg_passa = "";
 for ($num1 = 0 ; $num1 < $num_lista_gruppi ; $num1++) {
 $id_gruppo = risul_query($lista_gruppi,$num1,'idgruppi');
-if ($gruppi_utente[$id_gruppo] == "SI") { $checked = " checked"; $tag_b = "<b>"; $slash_b = "</b>"; }
+$lista_idg_passa .= ",$id_gruppo";
+if (isset($gruppi_utente[$id_gruppo]) and $gruppi_utente[$id_gruppo] == "SI") { $checked = " checked"; $tag_b = "<b>"; $slash_b = "</b>"; }
 else { $checked = ""; $tag_b = ""; $slash_b = ""; }
 echo "<label><input type=\"checkbox\" name=\"gruppo$id_gruppo\" value=\"SI\"$checked> $tag_b".$nome_gruppo[$id_gruppo]."$slash_b</label><br>";
 } # fine for $num1
 echo "".mex("Nuovo gruppo",$pag)." <input type=\"text\" name=\"nuovo_gruppo\" size=\"12\"><br><br>
+<input type=\"hidden\" name=\"lista_idg_passa\" value=\"$lista_idg_passa\">
 <button class=\"edit\" type=\"submit\"><div>".mex("Modifica",$pag)."</div></button>
 </div></form><br><hr style=\"width: 45%; margin-left: 0; text-align: left;\"><br>";
 } # fine if (!$continua)
@@ -424,11 +580,11 @@ $gruppo_log = $gruppo_log[0];
 } # fine if (substr($PHPR_LOG,0,2) == "SI" and $PHPR_LOG != "SI" and substr($PHPR_LOG,2,1) != ",")
 for ($num1 = 0 ; $num1 < $num_lista_gruppi ; $num1++) {
 $id_gruppo = risul_query($lista_gruppi,$num1,'idgruppi');
-if ($gruppi_utente[$id_gruppo] != "SI" and ${"gruppo".$id_gruppo} == "SI") {
+if ((!isset($gruppi_utente[$id_gruppo]) or $gruppi_utente[$id_gruppo] != "SI") and isset(${"gruppo".$id_gruppo}) and ${"gruppo".$id_gruppo} == "SI") {
 esegui_query("insert into $tablerelgruppi (idutente,idgruppo) values ('$id_utente_mod','$id_gruppo')");
 if ($id_gruppo == $gruppo_log) $n_phpr_log = $PHPR_LOG.",$id_utente_mod";
-} # fine if ($gruppi_utente[$id_gruppo] != "SI" and ${"gruppo".$id_gruppo} == "SI")
-if ($gruppi_utente[$id_gruppo] == "SI" and ${"gruppo".$id_gruppo} != "SI") {
+} # fine if ((!isset($gruppi_utente[$id_gruppo]) or $gruppi_utente[$id_gruppo] != "SI") and isset(${"gruppo".$id_gruppo}) and...
+if (isset($gruppi_utente[$id_gruppo]) and $gruppi_utente[$id_gruppo] == "SI" and (!isset(${"gruppo".$id_gruppo}) or ${"gruppo".$id_gruppo} != "SI")) {
 esegui_query("delete from $tablerelgruppi where idutente = '$id_utente_mod' and idgruppo = '$id_gruppo' ");
 $gruppo_presente = esegui_query("select idgruppo from $tablerelgruppi where idgruppo = '$id_gruppo'");
 if (numlin_query($gruppo_presente) == 0) {
@@ -436,7 +592,7 @@ esegui_query("delete from $tablegruppi where idgruppi = '$id_gruppo' ");
 if ($id_gruppo == $gruppo_log) $n_phpr_log = "NO";
 } # fine if (numlin_query($gruppo_presente) == 0)
 elseif ($id_gruppo == $gruppo_log) $n_phpr_log = substr(str_replace(",$id_utente_mod,",",","$PHPR_LOG,"),0,-1);
-} # fine if ($gruppi_utente[$id_gruppo] == "SI" and ${"gruppo".$id_gruppo} != "SI") 
+} # fine if (isset($gruppi_utente[$id_gruppo]) and $gruppi_utente[$id_gruppo] == "SI" and (!isset(${"gruppo".$id_gruppo}) or...
 } # fine for $num1
 if ($nuovo_gruppo) {
 $nuovo_id = esegui_query("select max(idgruppi) from $tablegruppi");
@@ -467,10 +623,10 @@ echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"gestione_utenti.ph
 <button class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
 </div></form>";
 } # fine if ($mostra_tabella_iniziale == "NO")
-} # fine if ($modifica_gruppi)
+} # fine if (!empty($modifica_gruppi) and $id_utente == 1)
 
 
-if ($cancella or $importa_priv) {
+if (!empty($cancella) or !empty($importa_priv)) {
 function cancella_relazioni_utente ($tablerelutenti,$idrelutenti,$tablerel,$idrel) {
 $relazioni = esegui_query("select $idrel from $tablerel");
 $num_rel = numlin_query($relazioni);
@@ -480,11 +636,12 @@ $rel_esist = esegui_query("select $idrelutenti from $tablerelutenti where $idrel
 if (numlin_query($rel_esist) == 0) esegui_query("delete from $tablerel where $idrel = '$relazione' ");
 } # fine for $num1
 } # fine function cancella_relazioni_utente
-} # fine if ($cancella or $importa_priv)
+} # fine if (!empty($cancella) or !empty($importa_priv))
 
 
-if ($cancella) {
-if ($id_utente_canc == 1) $id_utente_canc = 0;
+if (!empty($cancella) and $id_utente == 1) {
+$continua = fixset($continua);
+if ($id_utente_canc == 1 or controlla_num_pos($id_utente_canc) != "SI") $id_utente_canc = 0;
 $id_utente_canc = aggslashdb($id_utente_canc);
 $dati_collegati = "NO";
 $clienti_esist = esegui_query("select idclienti from $tableclienti where utente_inserimento = '$id_utente_canc' ");
@@ -573,10 +730,10 @@ distruggi_lock_file($filelock,C_DATI_PATH."/tema.php");
 } # fine else if ($continua != "SI")
 } # fine if ($continua != "NO")
 unlock_tabelle($tabelle_lock);
-} # fine if ($cancella)
+} # fine if (!empty($cancella) and $id_utente == 1)
 
 
-if ($importa_priv) {
+if (!empty($importa_priv) and $id_utente == 1) {
 $id_utente_importa = aggslashdb($id_utente_importa);
 $id_utente_esporta = aggslashdb($id_utente_esporta);
 include("./includes/funzioni_menu.php");
@@ -594,7 +751,7 @@ for ($num1 = 0 ; $num1 < $num_ut_imp ; $num1++) $id_utenti_importa[$num1] = risu
 else $id_utenti_importa[0] = $id_utente_importa;
 for ($num_imp = 0 ; $num_imp < count($id_utenti_importa) ; $num_imp++) {
 $id_utente_importa = $id_utenti_importa[$num_imp];
-if ($id_utente_importa >= 2 and $id_utente_esporta >= 2 and $id_utente_importa != $id_utente_esporta) {
+if ($id_utente_importa >= 2 and $id_utente_esporta >= 2 and controlla_num_pos($id_utente_importa) == "SI" and controlla_num_pos($id_utente_esporta) == "SI" and $id_utente_importa != $id_utente_esporta) {
 $utente_imp = esegui_query("select * from $tableutenti where idutenti = '$id_utente_importa' ");
 $utente_esp = esegui_query("select * from $tableutenti where idutenti = '$id_utente_esporta' ");
 if (numlin_query($utente_imp) == 1 and numlin_query($utente_esp) == 1) {
@@ -607,15 +764,15 @@ for ($num1 = 0 ; $num1 < $num_pers ; $num1++) {
 $e_idpersonalizza = aggslashdb(risul_query($pers,$num1,'idpersonalizza'));
 $e_valpersonalizza = aggslashdb(risul_query($pers,$num1,'valpersonalizza'));
 $e_valpersonalizza_num = aggslashdb(risul_query($pers,$num1,'valpersonalizza_num'));
-if (strcmp($e_valpersonalizza,"")) {
+if (strcmp((string) $e_valpersonalizza,"")) {
 $valpersonalizza = ",valpersonalizza";
 $e_valpersonalizza = ",'$e_valpersonalizza'";
-} # fine if (strcmp($e_valpersonalizza,""))
+} # fine if (strcmp((string) $e_valpersonalizza,""))
 else $valpersonalizza = "";
-if (strcmp($e_valpersonalizza_num,"")) {
+if (strcmp((string) $e_valpersonalizza_num,"")) {
 $valpersonalizza_num = ",valpersonalizza_num";
 $e_valpersonalizza_num = ",'$e_valpersonalizza_num'";
-} # fine if (strcmp($e_valpersonalizza_num,""))
+} # fine if (strcmp((string) $e_valpersonalizza_num,""))
 else $valpersonalizza_num = "";
 esegui_query("insert into $tablepersonalizza (idpersonalizza,idutente$valpersonalizza$valpersonalizza_num) values ('$e_idpersonalizza','$id_utente_importa'$e_valpersonalizza$e_valpersonalizza_num) ");
 } # fine for $num1
@@ -623,6 +780,14 @@ $pers_importate = "SI";
 } # fine if ($tipo_importa == "pers" or $tipo_importa == "priv_pers" or $tipo_importa == "pers_grup" or $tipo_importa == "pers_grup")
 
 if ($tipo_importa == "priv" or $tipo_importa == "priv_pers" or $tipo_importa == "priv_grup" or $tipo_importa == "priv_pers_grup") {
+$priv = esegui_query("select anno from $tableprivilegi where idutente = '$id_utente_importa' and anno != '1' ");
+$num_priv = numlin_query($priv);
+for ($num1 = 0 ; $num1 < $num_priv ; $num1++) {
+$disattiva_anno = aggslashdb(risul_query($priv,$num1,'anno'));
+if (@is_file(C_DATI_PATH."/selectperiodi$disattiva_anno.$id_utente_importa.php")) unlink(C_DATI_PATH."/selectperiodi$disattiva_anno.$id_utente_importa.php");
+if (@is_file(C_DATI_PATH."/selperiodimenu$disattiva_anno.$id_utente_importa.php")) unlink(C_DATI_PATH."/selperiodimenu$disattiva_anno.$id_utente_importa.php");
+esegui_query("delete from $tablepersonalizza where idpersonalizza = 'giorno_vedi_ini_sett$disattiva_anno' and idutente = '$id_utente_importa'");
+} # fine for $num1
 esegui_query("delete from $tableprivilegi where idutente = '$id_utente_importa' ");
 $priv = esegui_query("select * from $tableprivilegi where idutente = '$id_utente_esporta' ");
 $num_priv = numlin_query($priv);
@@ -650,10 +815,12 @@ esegui_query("insert into $tableprivilegi (idutente,anno,regole1_consentite,tari
 if ($e_anno != 1) {
 $tipo_periodi_cambia = esegui_query("select * from $tableanni where idanni = '$e_anno'");
 $tipo_periodi_cambia = risul_query($tipo_periodi_cambia,0,'tipo_periodi');
-$lingua_mex = $lingua[$id_utente_importa];
+$locale_mex = substr(strstr($lingua[$id_utente_importa],"-"),1);
+$lingua_mex = str_replace("-$locale_mex","",$lingua[$id_utente_importa]);
 crea_menu_date(C_DATI_PATH."/selectperiodi$e_anno.$id_utente_esporta.php",C_DATI_PATH."/selectperiodi$e_anno.$id_utente_importa.php",$tipo_periodi_cambia);
 crea_menu_date(C_DATI_PATH."/selperiodimenu$e_anno.$id_utente_esporta.php",C_DATI_PATH."/selperiodimenu$e_anno.$id_utente_importa.php",$tipo_periodi_cambia);
-$lingua_mex = $lingua[$id_utente];
+$locale_mex = substr(strstr($lingua[$id_utente],"-"),1);
+$lingua_mex = str_replace("-$locale_mex","",$lingua[$id_utente]);
 $giorno_vedi_ini_sett = esegui_query("select valpersonalizza_num from $tablepersonalizza where idpersonalizza = 'giorno_vedi_ini_sett$e_anno' and idutente = '$id_utente_esporta'");
 if (numlin_query($giorno_vedi_ini_sett) == 1) {
 $giorno_vedi_ini_sett = risul_query($giorno_vedi_ini_sett,0,'valpersonalizza_num');
@@ -678,22 +845,25 @@ $grup_importati = "SI";
 } # fine if ($tipo_importa == "grup" or $tipo_importa == "priv_grup" or $tipo_importa == "pers_grup" or $tipo_importa == "priv_pers_grup")
 
 } # fine if (numlin_query($utente_imp) == 1 and numlin_query($utente_esp) == 1)
-} # fine if ($id_utente_importa >= 2 and...
+} # fine if ($id_utente_importa >= 2 and $id_utente_esporta >= 2 and...
 } # fine for $num_imp
-if ($priv_importati == "SI") echo "<b>".mex("Privilegi importati",$pag).".</b><br>";
-if ($pers_importate == "SI") echo "<b>".mex("Personalizzazioni importate",$pag).".</b><br>";
-if ($grup_importati == "SI") echo "<b>".mex("Gruppi importati",$pag).".</b><br>";
+if (isset($priv_importati) and $priv_importati == "SI") echo "<b>".mex("Privilegi importati",$pag).".</b><br>";
+if (isset($pers_importate) and $pers_importate == "SI") echo "<b>".mex("Personalizzazioni importate",$pag).".</b><br>";
+if (isset($grup_importati) and $grup_importati == "SI") echo "<b>".mex("Gruppi importati",$pag).".</b><br>";
 unlock_tabelle($tabelle_lock);
-} # fine if ($importa_priv)
+} # fine if (!empty($importa_priv) and $id_utente == 1)
 
 
 
-if ($mostra_tabella_iniziale != "NO") {
+if (!isset($mostra_tabella_iniziale) or $mostra_tabella_iniziale != "NO") {
 
-echo "<h4 id=\"h_usrs\"><span>".mex("Gestione degli utenti di hoteldruid",$pag)."</span></h4><br>";
+echo "<h4 id=\"h_usrs\"><span>";
+if (defined('C_NASCONDI_MARCA') and C_NASCONDI_MARCA == "SI") echo mex("Gestione degli utenti",$pag);
+else echo mex("Gestione degli utenti di hoteldruid",$pag);
+echo "</span></h4><br>$mess_agg";
 
 $tabelle_lock = "";
-$altre_tab_lock = array("$tableutenti","$tablegruppi","$tablerelgruppi");
+$altre_tab_lock = array($tableutenti,$tablegruppi,$tablerelgruppi);
 $tabelle_lock = lock_tabelle($tabelle_lock,$altre_tab_lock);
 $lista_utenti = esegui_query("select idutenti,nome_utente,password,tipo_pass from $tableutenti order by idutenti");
 $num_lista_utenti = numlin_query($lista_utenti);
@@ -725,14 +895,16 @@ echo "<div style=\"text-align: center;\">
 <div class=\"tab_cont\">
 <table class=\"usrs\" style=\"margin-left: auto; margin-right: auto;\" border=1 cellspacing=1 cellpadding=1>
 <tr style=\"background-color: $t1color;\"><td align=\"center\">".mex("N°",$pag)."</td>
-<td align=\"center\">".mex("nome",$pag)."</td>
-<td align=\"center\">".mex("login",$pag)."</td>
-<td align=\"center\">".mex("modifica",$pag)."</td></tr>";
+<td align=\"center\">".mex("nome",$pag)."</td>";
+if ($id_utente == 1) echo "<td align=\"center\">".mex("login",$pag)."</td>";
+echo "<td align=\"center\">".mex("modifica",$pag)."</td></tr>";
 $anni = esegui_query("select * from $tableanni order by idanni");
 $num_anni = numlin_query($anni);
 
 for ($num1 = 0 ; $num1 < $num_lista_utenti ; $num1++) {
 $id = risul_query($lista_utenti,$num1,'idutenti');
+if ($id_utente == 1 or ($priv_mod_pass == "p" and $id == $id_utente)) {
+
 $nome = risul_query($lista_utenti,$num1,'nome_utente');
 $tipo_pass = risul_query($lista_utenti,$num1,'tipo_pass');
 if ($tipo_pass == "n") $disab_sel = " selected";
@@ -748,8 +920,12 @@ else $mhash_sel = "";
 echo "<tr><td align=\"center\" valign=\"middle\">$id";
 if ($id == 1) echo "*";
 echo "</td>
-<td align=\"center\" valign=\"middle\"><input type=\"text\" name=\"nome$id\" size=\"15\" value=\"$nome\"></td>
-<td align=\"center\" valign=\"middle\"><select name=\"tipo_pass$id\">";
+<td align=\"center\" valign=\"middle\">";
+if ($id_utente == 1) echo "<input type=\"text\" name=\"nome$id\" size=\"15\" value=\"$nome\">";
+else echo "$nome";
+echo "<input type=\"hidden\" name=\"id_utente_tab$num1\" value=\"$id\"></td>";
+if ($id_utente == 1) {
+echo "<td align=\"center\" valign=\"middle\"><select name=\"tipo_pass$id\">";
 if (!defined('C_DISABILITA_PASS_ADMIN') or C_DISABILITA_PASS_ADMIN != "NO" or $id != 1 or $disab_sel) echo "<option value=\"n\"$disab_sel>".mex("disabilitato",$pag)."</option>";
 #echo "<option value=\"t\"$testo_sel>".mex("password conservata in chiaro",$pag)."</option>";
 echo "<option value=\"5\"$md5_sel>".mex("password criptata con md5",$pag)."</option>";
@@ -757,15 +933,18 @@ echo "<option value=\"5\"$md5_sel>".mex("password criptata con md5",$pag)."</opt
 #<option value=\"h\"$mhash_sel>".mex("password criptata con mhash",$pag)."</option>";
 echo "</select>";
 if ($id == 1) echo "**";
-echo "</td>
-<td align=\"center\" valign=\"middle\"><small>";
+echo "</td>";
+} # fine if ($id_utente == 1)
+echo "<td align=\"center\" valign=\"middle\"><small>";
 if ($tipo_pass != "n") echo "<a href=\"./gestione_utenti.php?anno=$anno&amp;id_sessione=$id_sessione&amp;modifica_pass=SI&amp;id_utente_pass=$id\">".mex("password",$pag)."</a>";
 if ($tipo_pass != "n" and $id != 1) echo "<br>";
-if ($id != 1) echo "<a href=\"./privilegi_utenti.php?anno=$anno&amp;id_sessione=$id_sessione&amp;id_utente_privilegi=$id\">".mex("privilegi",$pag)."</a>";
-if (!is_array($gruppi_utente_nome[$id])) $titolo_gruppi = "";
+if ($id != 1 and $id_utente == 1) echo "<a href=\"./privilegi_utenti.php?anno=$anno&amp;id_sessione=$id_sessione&amp;id_utente_privilegi=$id\">".mex("privilegi",$pag)."</a>";
+if ($id_utente == 1) {
+if (!isset($gruppi_utente_nome[$id]) or !is_array($gruppi_utente_nome[$id])) $titolo_gruppi = "";
 else $titolo_gruppi = " title=\"".htmlspecialchars(implode(", ",$gruppi_utente_nome[$id]))."\"";
 echo "<br><a$titolo_gruppi href=\"./gestione_utenti.php?anno=$anno&amp;id_sessione=$id_sessione&amp;modifica_gruppi=SI&amp;id_utente_mod=$id\">".mex("gruppi",$pag)."</a>";
-if ($id != 1) {
+} # fine if ($id_utente == 1)
+if ($id != 1 and $id_utente == 1) {
 $dati_collegati = "NO";
 $clienti_esist = esegui_query("select idclienti from $tableclienti where utente_inserimento = '$id' ");
 if (numlin_query($clienti_esist) > 0) $dati_collegati = "SI";
@@ -784,17 +963,23 @@ if (numlin_query($soldo_esist) > 0) { $dati_collegati = "SI"; break; }
 } # fine for $num2
 } # fine if ($dati_collegati != "SI")
 if ($dati_collegati != "SI") echo "<br><a href=\"./gestione_utenti.php?anno=$anno&amp;id_sessione=$id_sessione&amp;cancella=SI&amp;id_utente_canc=$id\">".mex("cancella",$pag)."</a>";
-} # fine if ($id != 1)
+} # fine if ($id != 1 and $id_utente == 1)
 echo "</small></td></tr>";
+
+} # fine if ($id_utente == 1 or ($priv_mod_pass == "p" and $id == $id_utente))
 } # fine for $num1
 
-echo "</table></div>
-<small>* ".mex("Amministratore",$pag).".&nbsp;&nbsp;&nbsp;
+echo "</table></div>";
+if ($id_utente == 1) {
+echo "<small>* ".mex("Amministratore",$pag).".&nbsp;&nbsp;&nbsp;
 ** ".mex("Abilitare per usare altri utenti",$pag).".</small><br>
 <input type=\"hidden\" name=\"modifica_utenti\" value=\"1\">
-<button class=\"musr\" type=\"submit\"><div>".mex("Modifica gli utenti",$pag)."</div></button>
-</div></form></div><br>";
+<input type=\"hidden\" name=\"num_utenti_tab\" value=\"$num_lista_utenti\">
+<button class=\"musr\" type=\"submit\"><div>".mex("Modifica gli utenti",$pag)."</div></button>";
+} # fine if ($id_utente == 1)
+echo "</div></form></div><br>";
 
+if ($id_utente == 1) {
 if ($num_lista_utenti > 2) {
 $option_select_utenti = "";
 for ($num1 = 0 ; $num1 < $num_lista_utenti ; $num1++) {
@@ -838,7 +1023,7 @@ $num_utenti_esistenti = esegui_query("select idutenti from $tableutenti");
 $num_utenti_esistenti = numlin_query($num_utenti_esistenti);
 if ($num_utenti_esistenti >= C_MASSIMO_NUM_UTENTI) $aggiungi_utenti = "NO";
 } # fine if (defined("C_MASSIMO_NUM_UTENTI") and C_MASSIMO_NUM_UTENTI != 0)
-if ($aggiungi_utenti != "NO") {
+if (!isset($aggiungi_utenti) or $aggiungi_utenti != "NO") {
 echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"gestione_utenti.php\"><div>
 <input type=\"hidden\" name=\"anno\" value=\"$anno\">
 <input type=\"hidden\" name=\"id_sessione\" value=\"$id_sessione\">
@@ -847,7 +1032,8 @@ echo "<form accept-charset=\"utf-8\" method=\"post\" action=\"gestione_utenti.ph
 <input type=\"hidden\" name=\"aggiungi_utente\" value=\"1\">
 <button class=\"ausr\" type=\"submit\"><div>".mex("Aggiungi",$pag)."</div></button>
 </div></form>";
-} # fine if ($aggiungi_utenti != "NO")
+} # fine if (!isset($aggiungi_utenti) or $aggiungi_utenti != "NO")
+} # fine if ($id_utente == 1)
 
 echo "<br><div style=\"text-align: center;\">
 <form accept-charset=\"utf-8\" method=\"post\" action=\"personalizza.php\"><div>
@@ -856,7 +1042,7 @@ echo "<br><div style=\"text-align: center;\">
 <button class=\"gobk\" type=\"submit\"><div>".mex("Torna indietro",$pag)."</div></button>
 </div></form><br></div>";
 
-} # fine if ($mostra_tabella_iniziale != "NO")
+} # fine if (!isset($mostra_tabella_iniziale) or $mostra_tabella_iniziale != "NO")
 
 
 
@@ -864,7 +1050,8 @@ if ($tema[$id_utente] and $tema[$id_utente] != "base" and @is_dir("./themes/".$t
 else include("./includes/foot.php");
 
 
-} # fine if ($id_utente and $id_utente == 1)
+} # fine if ($anno_utente_attivato == "SI" and $priv_mod_pass != "n")
+} # fine if ($id_utente)
 
 
 
